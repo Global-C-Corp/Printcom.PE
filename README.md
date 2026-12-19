@@ -136,17 +136,24 @@ Nettoyage des données de test, à faire avant le lancement commercial :
 - supprimer les comptes et fiches de test créés pendant les validations (production et previews), puis vérifier qu'aucune fiche « ZZ » ou de démonstration n'est publiée ;
 - supprimer les médias de test du store Blob ;
 - décider du sort des branches `backup/*`, qui contiennent les comptes de l'équipe ;
-- révoquer les clés AI Gateway et stockage objet que l'intégration crée pour chaque nouvelle preview (voir R2).
+- révoquer les clés AI Gateway et stockage objet que l'intégration crée pour chaque nouvelle preview (voir R2) ;
+- supprimer le schéma `neon_auth` de `main`, puis vérifier que le service Neon Auth ne répond plus (voir R2) ;
+- retirer de Vercel les variables inertes des services coupés (voir R2).
 
 **R2, services Neon inutilisés** (corrigé le 19/12/2026, sauf mention) :
 
-- Neon Auth : désactivé sur `main` et sur les deux previews. Ses tables vides (schéma `neon_auth`, 0 compte) restent présentes et son point d'accès répond encore. Leur suppression attend l'accord du propriétaire ; une sauvegarde a été créée avant (`backup/main-avant-cloture-phase02-2026-12-19`).
+- Neon Auth : intégration retirée sur `main` et sur les deux previews. L'API Neon répond « non activé » et la route des clés de signature (JWKS) est fermée. Vérification du 19/12/2026, en lecture seule :
+  - le service répond encore (`/ok`, routes de connexion et d'inscription), car il lit sa configuration dans le schéma `neon_auth`, où l'inscription par email reste ouverte ;
+  - 0 compte et 0 session sur les trois branches ;
+  - l'adresse du service n'apparaît ni dans le code ni dans le site public, et aucune variable `NEXT_PUBLIC_*` ne l'expose ;
+  - le rôle `neon_auth` n'a aucun droit sur les tables du site, comptes Payload compris ; l'API de données Neon est désactivée.
+- Risque résiduel faible, accepté jusqu'au nettoyage d'avant lancement : un tiers connaissant l'adresse pourrait créer un compte Neon Auth, sans aucun accès au site ni à l'admin. Fermeture définitive par suppression du schéma `neon_auth`, avec l'accord du propriétaire ; sauvegarde prête : `backup/main-avant-cloture-phase02-2026-12-19`.
 - Realtime : désactivé sur les trois branches.
 - AI Gateway et stockage objet : services de plateforme Neon, non désactivables. Les 8 clés transmises à Vercel sont révoquées. Neon recrée automatiquement 2 clés internes par défaut, jamais exportées vers Vercel.
 - Variables Vercel des services coupés (`NEON_AUTH_*`, `VITE_NEON_AUTH_URL`, `NEON_REALTIME_*`, `NEON_AI_GATEWAY_*`, `AWS_*`, `NEON_DATA_API_URL`) : inertes, toujours listées, à retirer dans Vercel lors du nettoyage.
 - Version de Node du projet Vercel alignée sur 24.x.
 
-**Projet Vercel en double `printcom.pe`** : sans variables ni base, jamais en ligne, aucun lien avec `printcom-pe`. Sa suppression se confirme dans le tableau de bord Vercel (Settings > General > Delete Project).
+**Projet Vercel en double `printcom.pe`** : sans variables ni base, jamais en ligne, aucun lien avec `printcom-pe`. Supprimé par le propriétaire le 19/12/2026 ; absence vérifiée dans la liste des projets Vercel. Seul `printcom-pe` est relié au dépôt.
 
 ## Sauvegarde et restauration
 
