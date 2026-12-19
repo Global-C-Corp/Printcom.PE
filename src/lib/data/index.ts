@@ -424,7 +424,13 @@ export type ExpertisePage = {
   materials: Term[]
   finishes: Term[]
   technologies: Term[]
+  updatedAt: string | null
 }
+
+/** Aucune section à afficher : ni introduction publiée ni terme publié. */
+export const expertiseEmpty = (page: ExpertisePage): boolean =>
+  !Object.values(page.intro).some(Boolean) &&
+  page.materials.length + page.finishes.length + page.technologies.length === 0
 
 export async function getExpertise(): Promise<ExpertisePage> {
   'use cache'
@@ -471,6 +477,70 @@ export async function getExpertise(): Promise<ExpertisePage> {
     materials,
     finishes,
     technologies,
+    updatedAt: published ? (page.updatedAt ?? null) : null,
+  }
+}
+
+// --- Paramètres de routes et sitemap -------------------------------------------------------------
+
+/**
+ * Cache Components exige au moins un paramètre dans generateStaticParams. Sans contenu publié, cette
+ * valeur réservée (hors SLUG_PATTERN) est prérendue en 404 ; les slugs publiés plus tard sont rendus
+ * à la demande puis mis en cache. Les pages lisent `params` hors Suspense : notFound() répond 404.
+ */
+export const RESERVED_PARAM = '_'
+
+/** Slugs publiés d'une collection (generateStaticParams). */
+export async function getPublishedSlugs(collection: 'products' | 'categories' | 'campaigns'): Promise<string[]> {
+  'use cache'
+  cacheLife('hours')
+  cacheTag(collectionTag(collection))
+  const client = await payload()
+  const result = await client.find({
+    collection,
+    ...PUBLIC,
+    depth: 0,
+    pagination: false,
+    select: { slug: true } as never,
+  })
+  return result.docs.map((doc) => (doc as { slug: string }).slug)
+}
+
+export type SitemapSource = {
+  products: { slug: string; updatedAt: string; noindex: boolean }[]
+  families: { slug: string; updatedAt: string; noindex: boolean; empty: boolean }[]
+  campaigns: { slug: string; updatedAt: string; noindex: boolean }[]
+  expertise: { updatedAt: string | null; empty: boolean }
+}
+
+const noindexOf = (seo: unknown): boolean => Boolean((seo as { noindex?: boolean | null } | null)?.noindex)
+
+/** Contenus publiés pour le sitemap : trois requêtes, plus la page Expertises déjà mise en cache. */
+export async function getSitemapSource(): Promise<SitemapSource> {
+  'use cache'
+  cacheLife('hours')
+  cacheTag(collectionTag('products'), collectionTag('categories'), collectionTag('campaigns'), globalTag('expertise'))
+  const client = await payload()
+  const list = { ...PUBLIC, depth: 0, pagination: false } as const
+  const [products, categories, campaigns, expertise] = await Promise.all([
+    client.find({ collection: 'products', ...list, select: { slug: true, updatedAt: true, seo: true, category: true } }),
+    client.find({ collection: 'categories', ...list, select: { slug: true, updatedAt: true, seo: true } }),
+    client.find({ collection: 'campaigns', ...list, select: { slug: true, updatedAt: true, seo: true } }),
+    getExpertise(),
+  ])
+  const filled = new Set(
+    products.docs.map((doc) => (typeof doc.category === 'object' && doc.category ? doc.category.id : doc.category)),
+  )
+  return {
+    products: products.docs.map((doc) => ({ slug: doc.slug, updatedAt: doc.updatedAt, noindex: noindexOf(doc.seo) })),
+    families: categories.docs.map((doc) => ({
+      slug: doc.slug,
+      updatedAt: doc.updatedAt,
+      noindex: noindexOf(doc.seo),
+      empty: !filled.has(doc.id),
+    })),
+    campaigns: campaigns.docs.map((doc) => ({ slug: doc.slug, updatedAt: doc.updatedAt, noindex: noindexOf(doc.seo) })),
+    expertise: { updatedAt: expertise.updatedAt, empty: expertiseEmpty(expertise) },
   }
 }
 

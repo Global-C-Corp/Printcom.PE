@@ -1,10 +1,36 @@
 import type { Metadata } from 'next'
 
 import type { ConfigImage } from '../configurator/index.ts'
+import { indexingEnabled } from '../launch.ts'
+
+export type RobotsInput = {
+  /** Production lancée (src/lib/launch.ts). Avant : rien n'est indexable. */
+  launched: boolean
+  /** Exclusion éditoriale (champ admin `seo.noindex`). */
+  noindex?: boolean | null
+  /** Page sans contenu publié : catalogue ou famille vides, hub sans collection, accueil en shell. */
+  empty?: boolean
+  /** Variante non destinée à l'index : catalogue filtré ou recherché, page utilitaire. */
+  variant?: boolean
+}
+
+export type Robots = { index: boolean; follow: boolean }
+
+/**
+ * Règle d'indexation (T14). Avant le lancement : `noindex, nofollow` partout. Ensuite : une page
+ * exclue reste `follow`, crawlable, pour que le noindex soit lu et ses liens suivis.
+ */
+export const robotsFor = ({ launched, noindex, empty, variant }: RobotsInput): Robots => {
+  if (!launched) return { index: false, follow: false }
+  return { index: !(noindex || empty || variant), follow: true }
+}
+
+/** Une page figure au sitemap si et seulement si elle serait indexable après le lancement. */
+export const inSitemap = (input: Omit<RobotsInput, 'launched'>): boolean => robotsFor({ ...input, launched: true }).index
 
 /**
  * Métadonnées d'une page, construites à partir de la même lecture publiée que le HTML (T14).
- * URL relatives résolues par metadataBase (layout). Le noindex global reste actif jusqu'au gate.
+ * URL relatives résolues par metadataBase (layout) : canonical absolue.
  */
 export const pageMetadata = (args: {
   title: string
@@ -12,12 +38,16 @@ export const pageMetadata = (args: {
   path: string
   image?: ConfigImage | null
   noindex?: boolean | null
+  empty?: boolean
+  variant?: boolean
 }): Metadata => ({
   title: args.title,
   description: args.description || undefined,
   alternates: { canonical: args.path },
   openGraph: {
     type: 'website',
+    locale: 'fr_MA',
+    siteName: 'Printcom',
     title: args.title,
     description: args.description || undefined,
     url: args.path,
@@ -25,5 +55,5 @@ export const pageMetadata = (args: {
       ? [{ url: args.image.url, width: args.image.width, height: args.image.height, alt: args.image.alt }]
       : undefined,
   },
-  ...(args.noindex ? { robots: { index: false, follow: true } } : {}),
+  robots: robotsFor({ launched: indexingEnabled(), noindex: args.noindex, empty: args.empty, variant: args.variant }),
 })

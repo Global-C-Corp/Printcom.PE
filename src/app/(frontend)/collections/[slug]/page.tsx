@@ -1,16 +1,20 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
 
 import { Container } from '@/components/Container'
-import { Skeleton } from '@/components/Skeleton'
 import { CampaignView } from '@/components/views/CampaignView'
-import { getCampaign } from '@/lib/data'
+import { getCampaign, getPublishedSlugs, RESERVED_PARAM } from '@/lib/data'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { SLUG_PATTERN } from '@/lib/slugify'
 import { paths } from '@/lib/urls'
 
 type Props = { params: Promise<{ slug: string }> }
+
+/** Collections publiées. Voir RESERVED_PARAM. */
+export async function generateStaticParams() {
+  const slugs = await getPublishedSlugs('campaigns')
+  return (slugs.length ? slugs : [RESERVED_PARAM]).map((slug) => ({ slug }))
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
@@ -25,18 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-async function Content({ params }: Props) {
+/** `params` lu hors Suspense : une collection inconnue répond une vraie 404 (T14). */
+export default async function CampaignPage({ params }: Props) {
   const { slug } = await params
   if (!SLUG_PATTERN.test(slug)) notFound()
-  return <CampaignView slug={slug} />
-}
-
-export default function CampaignPage({ params }: Props) {
   return (
     <Container className="py-32">
-      <Suspense fallback={<Skeleton lines={6} />}>
-        <Content params={params} />
-      </Suspense>
+      <CampaignView slug={slug} />
     </Container>
   )
 }

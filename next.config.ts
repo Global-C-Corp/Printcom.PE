@@ -3,6 +3,8 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
+import { indexingEnabled } from './src/lib/launch'
+
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
@@ -32,17 +34,19 @@ const securityHeaders = [
     value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
   },
   { key: 'Content-Security-Policy-Report-Only', value: contentSecurityPolicy },
-  // Aucune indexation avant le gate de lancement (T18 phase 4). À retirer à ce moment-là uniquement.
-  { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
 ]
+
+// Aucune indexation tant que l'interrupteur de lancement (src/lib/launch.ts) n'est pas activé.
+const noindex = { key: 'X-Robots-Tag', value: 'noindex, nofollow' }
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Cache Components : lectures publiées mises en cache par 'use cache' + cacheTag,
   // invalidées par les hooks Payload (src/hooks/revalidate.ts). Supporté par Payload 3.97.
   cacheComponents: true,
-  // Recommandé pour un nouveau projet Cache Components : <Link> prérécupère le shell statique.
-  partialPrefetching: true,
+  // partialPrefetching retiré (Phase 04) : avec cette option, une URL non prérendue reçoit d'abord le
+  // shell statique en 200, donc un slug inconnu devenait une soft 404 (T14). Sans elle, les pages
+  // dynamiques lisent leurs paramètres avant tout envoi et notFound() répond une vraie 404.
   images: {
     localPatterns: [{ pathname: '/api/media/file/**' }],
     remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
@@ -52,7 +56,15 @@ const nextConfig: NextConfig = {
     return [{ source: '/catalogue/goodies', destination: '/produits/goodies', permanent: true }]
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      {
+        source: '/:path*',
+        headers: indexingEnabled() ? securityHeaders : [...securityHeaders, noindex],
+      },
+      // Admin et API : jamais indexés, même après le lancement.
+      { source: '/admin/:path*', headers: [noindex] },
+      { source: '/api/:path*', headers: [noindex] },
+    ]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

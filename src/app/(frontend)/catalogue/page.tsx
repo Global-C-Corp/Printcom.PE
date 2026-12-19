@@ -20,9 +20,6 @@ import { pageMetadata } from '@/lib/seo/metadata'
 import { SLUG_PATTERN } from '@/lib/slugify'
 import { paths } from '@/lib/urls'
 
-// Une seule URL canonique : les combinaisons de filtres ne sont pas indexées (T7).
-export const metadata: Metadata = pageMetadata({ title: 'Catalogue', path: paths.catalogue() })
-
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
 const one = (value: string | string[] | undefined): string => (Array.isArray(value) ? value[0] : value) ?? ''
@@ -54,6 +51,25 @@ const hrefFor = (query: CatalogueQuery, page: number): string => {
   if (page > 1) params.set('page', String(page))
   const search = params.toString()
   return search ? `${paths.catalogue()}?${search}` : paths.catalogue()
+}
+
+/**
+ * Indexation du catalogue (T7, T14) : la page nue et sa pagination sont indexables, avec une canonical
+ * propre par page ; toute recherche ou combinaison de filtres reste `noindex, follow`. Catalogue vide :
+ * non indexable.
+ */
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const query = parseQuery(await searchParams)
+  const variant = Boolean(
+    query.q || query.famille || query.supports.length || query.finitions.length || query.usages.length,
+  )
+  const all = await searchProducts({ ...parseQuery({}), page: 1 })
+  return pageMetadata({
+    title: query.page > 1 && !variant ? `Catalogue, page ${query.page}` : 'Catalogue',
+    path: variant ? paths.catalogue() : hrefFor(parseQuery({ page: String(query.page) }), query.page),
+    variant,
+    empty: all.totalDocs === 0 || query.page > all.totalPages,
+  })
 }
 
 const Checkboxes = ({ legend, name, terms, selected, prefix }: { legend: string; name: string; terms: Term[]; selected: string[]; prefix: string }) =>

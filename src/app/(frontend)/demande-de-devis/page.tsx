@@ -13,7 +13,8 @@ import { pageMetadata } from '@/lib/seo/metadata'
 import { SLUG_PATTERN } from '@/lib/slugify'
 import { GOODIES_SLUG, paths } from '@/lib/urls'
 
-export const metadata: Metadata = pageMetadata({ title: 'Demande de devis', path: paths.quote() })
+// Page utilitaire (formulaire, variantes ?produit= et ?collection=) : jamais indexée, liens suivis.
+export const metadata: Metadata = pageMetadata({ title: 'Demande de devis', path: paths.quote(), variant: true })
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 

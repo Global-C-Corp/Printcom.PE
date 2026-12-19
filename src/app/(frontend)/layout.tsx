@@ -2,9 +2,14 @@ import type { Metadata } from 'next'
 import { Rubik } from 'next/font/google'
 import type { ReactNode } from 'react'
 
+import { Analytics } from '@/components/Analytics'
+import { JsonLd } from '@/components/JsonLd'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { env } from '@/lib/env'
+import { indexingEnabled } from '@/lib/launch'
+import { graph, organization, website } from '@/lib/seo/jsonld'
+import { robotsFor } from '@/lib/seo/metadata'
 
 import './globals.css'
 
@@ -14,14 +19,22 @@ const rubik = Rubik({ subsets: ['latin'], display: 'swap', variable: '--font-rub
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: { default: 'Printcom', template: '%s | Printcom' },
-  // Aucune indexation avant le gate de lancement (T18 phase 4).
-  robots: { index: false, follow: false },
+  // Par défaut non indexable : chaque page indexable l'active par pageMetadata (src/lib/seo/metadata.ts).
+  // Avant le lancement (src/lib/launch.ts) : noindex, nofollow partout.
+  robots: robotsFor({ launched: indexingEnabled(), empty: true }),
 }
 
 export default function FrontendLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={rubik.variable}>
       <body className="flex min-h-dvh flex-col bg-surface font-sans text-text antialiased">
+        {/* Entités du site (MOD-016 C), référencées par @id depuis les pages. Sans logo ni profils non vérifiés. */}
+        <JsonLd
+          data={graph(
+            organization({ siteUrl: env.siteUrl, name: 'Printcom' }),
+            website({ siteUrl: env.siteUrl, name: 'Printcom' }),
+          )}
+        />
         <a
           href="#contenu"
           className="sr-only z-(--z-menu) rounded-sm bg-action px-16 py-8 text-on-action focus:not-sr-only focus:fixed focus:left-16 focus:top-16"
@@ -33,6 +46,7 @@ export default function FrontendLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   )

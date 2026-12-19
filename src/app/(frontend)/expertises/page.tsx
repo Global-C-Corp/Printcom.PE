@@ -4,13 +4,16 @@ import { Breadcrumb } from '@/components/Breadcrumb'
 import { Container } from '@/components/Container'
 import { JsonLd } from '@/components/JsonLd'
 import { RichText } from '@/components/RichText'
-import { getExpertise, type Term } from '@/lib/data'
+import { expertiseEmpty, getExpertise, type Term } from '@/lib/data'
 import { env } from '@/lib/env'
 import { breadcrumbList, definedTerm, graph, type TermSection } from '@/lib/seo/jsonld'
 import { absoluteUrl, paths } from '@/lib/urls'
 import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata: Metadata = pageMetadata({ title: 'Expertises', path: paths.expertises() })
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getExpertise()
+  return pageMetadata({ title: 'Expertises', path: paths.expertises(), empty: expertiseEmpty(page) })
+}
 
 type Section = { id: 'solutions' | 'services' | TermSection; title: string; terms: Term[] }
 
