@@ -8,7 +8,10 @@ import { getCampaigns } from '@/lib/data'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { paths } from '@/lib/urls'
 
-export const metadata: Metadata = pageMetadata({ title: 'Collections', path: paths.campaigns() })
+export async function generateMetadata(): Promise<Metadata> {
+  const campaigns = await getCampaigns()
+  return pageMetadata({ title: 'Collections', path: paths.campaigns(), empty: campaigns.length === 0 })
+}
 
 /** Hub des Collections commerciales publiées (T6, T10). */
 export default async function CollectionsPage() {

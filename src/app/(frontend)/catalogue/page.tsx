@@ -20,9 +20,6 @@ import { pageMetadata } from '@/lib/seo/metadata'
 import { SLUG_PATTERN } from '@/lib/slugify'
 import { paths } from '@/lib/urls'
 
-// Une seule URL canonique : les combinaisons de filtres ne sont pas indexées (T7).
-export const metadata: Metadata = pageMetadata({ title: 'Catalogue', path: paths.catalogue() })
-
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
 const one = (value: string | string[] | undefined): string => (Array.isArray(value) ? value[0] : value) ?? ''
@@ -54,6 +51,25 @@ const hrefFor = (query: CatalogueQuery, page: number): string => {
   if (page > 1) params.set('page', String(page))
   const search = params.toString()
   return search ? `${paths.catalogue()}?${search}` : paths.catalogue()
+}
+
+/**
+ * Indexation du catalogue (T7, T14) : la page nue et sa pagination sont indexables, avec une canonical
+ * propre par page ; toute recherche ou combinaison de filtres reste `noindex, follow`. Catalogue vide :
+ * non indexable.
+ */
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const query = parseQuery(await searchParams)
+  const variant = Boolean(
+    query.q || query.famille || query.supports.length || query.finitions.length || query.usages.length,
+  )
+  const all = await searchProducts({ ...parseQuery({}), page: 1 })
+  return pageMetadata({
+    title: query.page > 1 && !variant ? `Catalogue, page ${query.page}` : 'Catalogue',
+    path: variant ? paths.catalogue() : hrefFor(parseQuery({ page: String(query.page) }), query.page),
+    variant,
+    empty: all.totalDocs === 0 || query.page > all.totalPages,
+  })
 }
 
 const Checkboxes = ({ legend, name, terms, selected, prefix }: { legend: string; name: string; terms: Term[]; selected: string[]; prefix: string }) =>
@@ -137,7 +153,8 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
   const [facets, results] = await Promise.all([getCatalogueFacets(), searchProducts(query)])
   const active = [query.q ? 1 : 0, query.famille ? 1 : 0, query.supports.length, query.finitions.length, query.usages.length].reduce((a, b) => a + b, 0)
   return (
-    <div className="mt-32 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-40">
+    // Hauteur minimale identique à l'attente : le pied de page ne remonte ni ne saute (CLS mesuré en Phase 04).
+    <div className="mt-32 min-h-screen lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-40">
       <aside aria-label="Filtres" className="hidden lg:block">
         <Filters facets={facets} query={query} prefix="filtres" />
       </aside>
@@ -156,9 +173,10 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
         </p>
         {results.cards.length > 0 ? (
           <CardGrid>
-            {results.cards.map((card) => (
+            {results.cards.map((card, index) => (
               <li key={card.slug}>
-                <ProductCard card={card} headingLevel="h2" />
+                {/* Première carte : image LCP du catalogue (mesure Lighthouse Phase 04). */}
+                <ProductCard card={card} headingLevel="h2" priority={index === 0} />
               </li>
             ))}
           </CardGrid>
@@ -204,7 +222,7 @@ export default function CataloguePage({ searchParams }: { searchParams: SearchPa
       />
       <h1 className="mt-24 text-40 font-semibold">Catalogue</h1>
       <Families />
-      <Suspense fallback={<div className="mt-32"><Skeleton lines={6} /></div>}>
+      <Suspense fallback={<div className="mt-32 min-h-screen"><Skeleton lines={6} /></div>}>
         <Results searchParams={searchParams} />
       </Suspense>
     </Container>

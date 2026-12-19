@@ -5,7 +5,16 @@ import type { Card } from '@/lib/data'
 import { MediaImage } from './MediaImage'
 
 /** Carte produit (T7) : image, nom, lien, action, jamais de prix. Toute la carte est cliquable. */
-export function ProductCard({ card, headingLevel = 'h3' }: { card: Card; headingLevel?: 'h2' | 'h3' }) {
+export function ProductCard({
+  card,
+  headingLevel = 'h3',
+  priority = false,
+}: {
+  card: Card
+  headingLevel?: 'h2' | 'h3'
+  /** Image LCP seulement (première carte visible sans défilement). */
+  priority?: boolean
+}) {
   const Heading = headingLevel
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface">
@@ -13,6 +22,7 @@ export function ProductCard({ card, headingLevel = 'h3' }: { card: Card; heading
         <MediaImage
           image={card.image}
           fill
+          priority={priority}
           sizes="(min-width: 1069px) 280px, (min-width: 735px) 33vw, 50vw"
         />
       </div>

@@ -3,6 +3,7 @@ import * as migration_20261219_024031_media_storage_fields from './20261219_0240
 import * as migration_20261219_041456_phase02_content_model from './20261219_041456_phase02_content_model';
 import * as migration_20261219_041546_phase02_seed_taxonomy from './20261219_041546_phase02_seed_taxonomy';
 import * as migration_20261219_151943_phase03_frontend from './20261219_151943_phase03_frontend';
+import * as migration_20261219_174349_phase04_readiness from './20261219_174349_phase04_readiness';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261219_151943_phase03_frontend.up,
     down: migration_20261219_151943_phase03_frontend.down,
-    name: '20261219_151943_phase03_frontend'
+    name: '20261219_151943_phase03_frontend',
+  },
+  {
+    up: migration_20261219_174349_phase04_readiness.up,
+    down: migration_20261219_174349_phase04_readiness.down,
+    name: '20261219_174349_phase04_readiness'
   },
 ];

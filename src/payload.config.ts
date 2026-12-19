@@ -39,6 +39,8 @@ export default buildConfig({
   secret: env.payloadSecret,
   admin: {
     user: Users.slug,
+    // Avatar intégré : aucune requête vers Gravatar (empreinte de l'email envoyée à un tiers, CSP).
+    avatar: 'default',
     importMap: {
       baseDir: path.resolve(dirname),
     },

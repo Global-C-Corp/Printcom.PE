@@ -4,7 +4,7 @@ Plateforme B2B Print et Expo : Next.js (App Router) + Payload CMS 3, PostgreSQL 
 
 - Source normative : `docs/PRINTCOM-MASTER-SPECIFICATION.md`.
 - Règles pour les agents IA : `CLAUDE.md`.
-- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 (site public, configurateur, devis) validée sur la preview le 19/12/2026, pas encore fusionnée. Aucun contenu commercial publié.
+- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 (site public, configurateur, devis) en production depuis le 19/12/2026. Phase 04 (préparation au lancement) en cours sur la preview. En production, `noindex` et devis fermé jusqu'au lancement commercial. Aucun contenu commercial publié.
 
 ## Démarrage local
 
@@ -107,9 +107,56 @@ Démonstration `[DÉMO]` (accord du propriétaire, 19/12/2026) : `pnpm demo` cr�
 
 Limites connues :
 
-- Une adresse inconnue sous `/produits/`, `/catalogue/` ou `/collections/` affiche la page introuvable avec `noindex`, mais répond `200` (rendu en flux de Next.js). Vrai `404` à traiter en Phase 04 avec le sitemap et le canonical définitifs.
-- La recherche porte sur le nom et les synonymes, et distingue les accents (« etude » ne trouve pas « étude »). En attendant mieux (Phase 04), ajouter la forme sans accent dans les synonymes si besoin.
 - Retirer un support ou une finition d'un produit est refusé tant qu'une combinaison impossible du configurateur le cite : supprimer d'abord la combinaison.
+
+## Lancement, SEO et mesure (Phase 04)
+
+**Interrupteur de lancement** : `src/lib/launch.ts`, `COMMERCIAL_LAUNCH = false`. Une seule PR, avec l'accord du propriétaire, le passera à `true` au gate de lancement commercial. Il pilote :
+
+- l'indexation : `noindex` (balise et en-tête) sur tout le site tant qu'il est fermé ; ensuite, chaque page applique sa règle ;
+- la ligne `Sitemap:` du `robots.txt` ;
+- l'ouverture des devis en production (toujours ouverts en local et sur les previews) ;
+- la mesure d'audience et l'origine des demandes en production.
+
+Avant de l'activer : domaine `printcom.ma` relié au projet, `SITE_URL` de production mise à jour, redirections 301 des anciennes adresses du site actuel, textes légaux et consentement validés (Phase 05), forfait Pro (règles WAF, événements), puis `pnpm seo:check https://printcom.ma --expect-index`.
+
+**SEO** :
+
+- Pages indexables après lancement : produits, familles, collections, catalogue et ses pages (`?page=n`, canonical propre), expertises.
+- `noindex, follow` : catalogue filtré ou recherché, `/demande-de-devis`, page sans contenu publié, et case `noindex` du bloc SEO dans l'admin.
+- `robots.txt` : tout est autorisé sauf `/admin` et `/api`.
+- `sitemap.xml` : pages indexables seulement, avec la date de dernière modification ; mis à jour à chaque publication. Vide en production tant que rien n'est publié.
+- Adresse inconnue sous `/produits/`, `/catalogue/` ou `/collections/` : vraie `404`. Une fiche publiée après le déploiement est servie dès sa publication.
+- Données structurées : Organization et WebSite sur toutes les pages, plus celles de chaque page (Product sans prix ni avis, fil d'Ariane, FAQ des collections).
+- Recherche du catalogue insensible aux accents et à la casse (« etude » trouve « étude »), sur le nom et les synonymes.
+- Contrôle : `pnpm seo:check <url>` vérifie le sitemap (statut, canonical, robots, un seul `h1`, JSON-LD sans offre, prix ni avis), les pages orphelines et la `404`. Après le lancement, ajouter `--expect-index`. Sur une preview protégée : variable `SEO_CHECK_COOKIE` (cookie d'un lien de partage Vercel) ou `SEO_CHECK_BYPASS` (clé d'automatisation Vercel), jamais écrites dans Git ni dans un rapport.
+
+**Performance** (référence à ne pas dégrader) :
+
+Mesure Lighthouse 12 du 19/12/2026 sur la preview (contenus `[DÉMO]`), mobile avec réseau lent simulé.
+
+| Page | Mobile : score, LCP, CLS, TBT | Desktop : score, LCP, CLS, TBT |
+|---|---|---|
+| Catalogue | 95, 2,8 s, 0, 30 ms | 96, 1,3 s, 0, 10 ms |
+| Famille | 97, 2,3 s, 0, 134 ms | 100, 0,7 s, 0, 0 ms |
+| Collection | 93, 3,0 s, 0, 138 ms | 100, 0,7 s, 0, 0 ms |
+| Produit et configurateur | 94, 3,0 s, 0, 65 ms | 100, 0,8 s, 0, 3 ms |
+| Demande de devis | 93, 2,8 s, 0,081, 74 ms | 100, 0,7 s, 0,004, 0 ms |
+
+- JavaScript transféré : 165 à 172 Ko par page en mobile, 194 Ko en desktop.
+- Corrigé en Phase 04 : image de la première carte du catalogue chargée en priorité (LCP mobile observé : 1,9 s avant, 0,5 s après) ; hauteur minimale commune à l'attente et aux résultats du catalogue (CLS desktop : 0,102 avant, 0 après).
+- LCP mobile : le chiffre du tableau est l'estimation de Lighthouse avec réseau lent simulé, de 2,3 à 3,0 s, au-dessus du seuil « bon » de 2,5 s sur quatre pages. Le chargement réellement observé pendant la mesure reste entre 0,4 et 0,5 s. Après le lancement, les données réelles de Speed Insights font référence.
+- Cache : `x-vercel-cache: HIT` sur le catalogue et les familles ; fiche produit `PRERENDER` au premier appel, puis `HIT`.
+
+**Mesure commerciale** :
+
+- Demande de devis : référence, statut, page d'origine, page d'arrivée sur le site et site d'origine (nom de domaine seul, vide en accès direct). L'origine n'est enregistrée qu'avec une demande envoyée ; une valeur malformée est ignorée sans bloquer l'envoi.
+- Événements, slug produit seulement, aucune donnée personnelle : `configurator_started`, `configurator_completed`, `quote_submitted` (après enregistrement). Vercel ne les enregistre qu'avec le forfait Pro ; sur Hobby, les pages vues suffisent.
+- Web Analytics et Speed Insights : scripts natifs Vercel, sans paquet ni cookie tiers. Actifs sur les previews ; en production après le lancement et la validation légale. Activés dans le projet Vercel par le propriétaire le 19/12/2026 (gratuit).
+- Consolidation mensuelle, sans CRM :
+  - trafic organique : Google Search Console, après le lancement ;
+  - leads et closing : admin, Demandes de devis, filtrées par date et par statut ;
+  - chiffre d'affaires et marge : tableur de l'équipe, rapproché par la référence `DV-…`.
 
 ## Sécurité
 
@@ -121,14 +168,21 @@ En place :
 - Cookies `Secure` en production, `SameSite=Lax`. CORS et CSRF limités aux origines du site.
 - GraphQL désactivé. Télémétrie Payload désactivée.
 - Médias : JPEG, PNG, WebP, AVIF uniquement. Le type réel du fichier est contrôlé. SVG refusé. Texte alternatif obligatoire. Écriture réservée à l'équipe.
-- En-têtes : `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`. CSP en mode observation (`Report-Only`), à rendre bloquante en Phase 4.
-- `X-Robots-Tag: noindex, nofollow` sur tout le site jusqu'au gate de lancement.
+- En-têtes : `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, HSTS (envoyé par Vercel).
+- CSP bloquante depuis la Phase 04, testée sans aucune violation sur le site public et l'admin (connexion, édition, champ JSON, upload). Site public : origines du site et du store Blob seulement. Admin : en plus, le CDN jsDelivr, d'où Payload charge l'éditeur JSON. Previews : en plus, la barre d'outils Vercel. Upload direct de l'admin vers Blob : la source `https://vercel.com/api/blob/` garde sa barre oblique finale, sans laquelle le navigateur refuse l'envoi (corrigé avant la fusion de la Phase 04, vérifié sur la preview). Toute nouvelle origine doit être ajoutée dans `next.config.ts` puis testée.
+- `X-Robots-Tag: noindex, nofollow` sur tout le site tant que l'interrupteur de lancement est fermé, et toujours sur `/admin` et `/api`.
+- Admin : avatar intégré, aucune requête vers Gravatar.
 
 Limites connues :
 
 - Pas de double authentification native dans Payload. Un plugin serait une décision à prendre plus tard.
 - Pas de fournisseur email : « mot de passe oublié » n'envoie rien (seuls destinataire et sujet sont journalisés). Un administrateur réinitialise le mot de passe d'un autre compte.
 - Les envois directs navigateur → Blob (réservés à l'équipe connectée) ne sont pas limités en taille par Payload.
+- Audit des dépendances (19/12/2026) : `sharp` corrigé (0.35.6), `dompurify` forcé en 3.5.x. Restent :
+  - `happy-dom`, 2 failles hautes, utilisé par l'éditeur de texte riche pour convertir du HTML côté serveur ; le site ne lui soumet aucun contenu externe. Correctif uniquement en version 21, incompatible avec `@lexical/headless` 0.50 (Payload 3.97). À revoir à chaque mise à jour de Payload.
+  - `esbuild`, faille modérée du serveur de développement, outil de génération des migrations ; jamais exécuté par le site.
+- L'éditeur JSON de l'admin charge Monaco depuis jsDelivr (choix par défaut de Payload) : cette version ne dépend pas du lockfile.
+- Store Blob partagé entre production et previews : supprimer un média dans l'admin d'une preview supprime le fichier du même nom partout. La production ne compte aucun média aujourd'hui. Un store dédié aux previews est à décider avant le lancement (point ouvert).
 
 ## Rate limiting (Vercel WAF)
 
@@ -138,15 +192,16 @@ Forfait Hobby : une seule règle possible. À créer dans **Firewall > Configure
 
 | Nom | Conditions (OU) | Méthode | Limite | Action |
 |---|---|---|---|---|
-| `auth` | chemin égal à `/api/users/login`, `/api/users/forgot-password`, `/api/users/reset-password`, `/api/users/first-register`, `/api/users/unlock`, `/demande-de-devis/envoyer` (cible ; voir l'état constaté ci-dessous) | POST | 5 requêtes / 300 s / IP | 429 |
+| `auth` | chemin égal à `/api/users/login`, `/api/users/forgot-password`, `/api/users/reset-password`, `/api/users/first-register`, `/api/users/unlock`, `/demande-de-devis/envoyer` | POST | 5 requêtes / 300 s / IP | 429 |
 
 Décision D6 (19/12/2026) : l'envoi de devis partage cette règle unique, compteur commun avec la connexion. Ajout du chemin `/demande-de-devis/envoyer` : modification de production, faite par le propriétaire.
 
 État constaté le 19/12/2026 (tests en rafale sur la production) :
 
 - `/api/users/login` et `/demande-de-devis/envoyer` sont couverts : 13 réponses `429` sur 100 envois de devis, et compteur partagé (la connexion répond `429` juste après une rafale sur le devis).
-- `/api/users/first-register` et `/api/users/reset-password` ne sont pas couverts : aucun `429` sur 60 essais, au moment même où la connexion était bloquée. `forgot-password` et `unlock` n'ont pas été testés. Leur ajout reste à décider par le propriétaire (point ouvert).
-- Sur les previews, la protection Vercel répond `401` avant la règle : la limite n'y est pas observable de l'extérieur, et seule l'équipe connectée atteint le formulaire.
+- Chemins annexes de connexion (`forgot-password`, `reset-password`, `first-register`, `unlock`) : ajoutés par le propriétaire le 19/12/2026 (Phase 04), puis testés en production avec des requêtes sans effet (email inexistant, jeton invalide, aucun compte créé). Les quatre répondent `429` en rafale, avec le compteur commun à la connexion et au devis.
+- Le blocage n'est pas immédiat : le pare-feu laisse d'abord passer une rafale (jusqu'à une trentaine d'essais), puis répond `429`. C'est un comptage approximatif de Vercel, suffisant contre la force brute ; les limites seront revues avec les règles Pro au lancement.
+- Sur les previews, la protection Vercel répond `401` aux visiteurs anonymes avant la règle. Pour l'équipe connectée, la règle s'applique aussi : après les tests en production, l'envoi d'un devis sur la preview depuis la même adresse a reçu `429` (compteur commun à la production et aux previews).
 
 La connexion de l'admin passe par `/api/users/login`. Les fonctions serveur de l'admin exigent une session : elles ne permettent pas de contourner cette règle.
 
@@ -157,7 +212,7 @@ Règles à ajouter au passage au forfait Pro (seuils initiaux du CDC T13, à aju
 | Upload (jeton d'envoi) | POST `/api/vercel-blob-client-upload-route`, POST `/api/media` | 5 / min |
 | API publique dynamique | `/api/*` | 120 / min |
 | Devis (règle propre) | POST `/demande-de-devis/envoyer` | 5 / min |
-| Recherche | GET `/catalogue` avec `q` | 60 / min (réserve D6 : aucune limite dédiée avant la Phase 04 ; requête bornée à 80 caractères, résultats paginés) |
+| Recherche | GET `/catalogue` avec `q` | 60 / min (réserve D6 ; d'ici là, requête bornée à 80 caractères et 8 mots, résultats paginés) |
 
 Vérification sur une preview : envoyer 6 requêtes POST sur `/api/users/login` en moins de 5 minutes. La 6e doit répondre `429`, puis l'accès doit revenir après la fenêtre. Non testable en local.
 
@@ -197,7 +252,9 @@ Nettoyage des données de test, à faire avant le lancement commercial :
 ## Sauvegarde et restauration
 
 - Code : retour arrière par **Instant Rollback** Vercel, si le schéma de base reste compatible.
-- Données : restauration Neon (point-in-time) vers une nouvelle branche, vérification, puis bascule après décision du propriétaire uniquement. Fenêtre de restauration actuelle : 6 heures (forfait gratuit Neon). Avant toute migration de production : créer une branche de sauvegarde de `main`. Sauvegardes conservées, sans machine attachée : `backup/main-avant-phase02-2026-12-19` (production avant la Phase 02) et `backup/main-avant-cloture-phase02-2026-12-19` (production avant la clôture R2).
+- Données : restauration Neon (point-in-time) vers une nouvelle branche, vérification, puis bascule après décision du propriétaire uniquement. Fenêtre de restauration actuelle : 6 heures (forfait gratuit Neon). Avant toute migration de production : créer une branche de sauvegarde de `main`. Sauvegardes conservées, sans machine attachée : `backup/main-avant-phase02-2026-12-19` (production avant la Phase 02), `backup/main-avant-cloture-phase02-2026-12-19` (production avant la clôture R2) et `backup/main-avant-phase03-2026-12-19` (production avant la Phase 03).
+- Restauration testée le 19/12/2026 : branche temporaire restaurée à H-1 depuis `main`, identique à la production (5 migrations, 79 produits, 9 familles, 0 demande), puis supprimée.
+- Journaux : Vercel, onglet Logs du projet (aucun contenu de demande n'y est écrit) ; Neon, onglet Monitoring. Toute restauration ou bascule se fait sur décision du propriétaire.
 
 ## Dépannage
 

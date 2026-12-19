@@ -19,6 +19,8 @@ export type QuoteInput = {
   selection: Selection
   context: number[]
   source: string | null
+  entryPage: string | null
+  referrerHost: string | null
 }
 
 export type QuoteErrors = Partial<Record<keyof QuoteInput | 'form', string>>
@@ -28,6 +30,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/
 const PHONE = /^[0-9+().\s-]{6,30}$/
 const PATH = /^\/[a-z0-9\-/]{0,199}$/
+const HOST = /^(?=.{1,253}$)[a-z0-9-]+(?:\.[a-z0-9-]+)+$/
 
 const text = (value: unknown): string =>
   typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : ''
@@ -112,6 +115,10 @@ export const validateQuote = (
   const source = text(raw.source)
   if (source && !PATH.test(source)) errors.form = 'Envoi invalide. Rechargez la page.'
 
+  // Origine du lead (décision D, Phase 04) : facultative, ignorée si malformée, jamais bloquante.
+  const entryPage = text(raw.entryPage)
+  const referrerHost = text(raw.referrerHost).toLowerCase()
+
   if (Object.keys(errors).length > 0) return { ok: false, errors }
   return {
     ok: true,
@@ -126,6 +133,8 @@ export const validateQuote = (
       selection,
       context,
       source: source || null,
+      entryPage: PATH.test(entryPage) ? entryPage : null,
+      referrerHost: HOST.test(referrerHost) ? referrerHost : null,
     },
   }
 }
