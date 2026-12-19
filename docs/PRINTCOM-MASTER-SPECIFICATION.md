@@ -327,7 +327,6 @@ MUST : performance, sécurité, rate limiting distribué, SEO technique, accessi
 | MOD-012/013 | Prépresse et opérations à développer avec ressources SEO obligatoires |
 | MOD-014 | Français, MAD, fiscalité et conformité marocaine ; textes et obligations à valider |
 | MOD-015 | Bouton WhatsApp fixe bas droite ; attribution des messages réellement envoyés exigée |
-
 | MOD-016 | Headless Content Architecture, Taxonomy & Metadata, Semantic Content Knowledge Graph (T8) |
 
 ### T3. Périmètre de construction
