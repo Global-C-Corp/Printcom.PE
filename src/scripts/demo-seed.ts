@@ -69,7 +69,8 @@ const media = async (payload: Payload, index: number, name: string, alt: string)
   const filename = `demo-${name}.png`
   const found = await payload.find({
     collection: 'media',
-    where: { filename: { equals: filename } },
+    // « like » : retrouve aussi un fichier renvoyé sous un nom suffixé (demo-visuel-b-1.png).
+    where: { filename: { like: `demo-${name}` } },
     limit: 1,
     depth: 0,
     // L'URL Blob est calculée à partir du nom de fichier : lire la fiche entière.
