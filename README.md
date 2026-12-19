@@ -33,14 +33,20 @@ L'application refuse de démarrer si une variable obligatoire manque. Aucun secr
 
 ## Déploiement Vercel (mise en place unique, par le propriétaire)
 
-1. Vercel : **Add New > Project**, importer le dépôt GitHub. Le build utilise `vercel.json` (`pnpm run ci` = migrations puis build, région `fra1`) et Node 24 (`engines`).
+1. Vercel : **Add New > Project**, importer le dépôt GitHub. Le build utilise `vercel.json` (`pnpm run ci` = migrations puis build, région `fra1`) et Node 24 (`engines`). Dans **Settings > Git**, régler **Production Branch** sur `main`.
 2. **Storage > Neon** : créer la base (région Frankfurt `aws-eu-central-1`), la relier au projet, activer une branche de base par preview.
 3. **Storage > Blob** : créer un store en accès **public** (médias éditoriaux uniquement), le relier au projet.
 4. **Settings > Environment Variables** : `PAYLOAD_SECRET` (une valeur différente pour Preview et pour Production) et `SITE_URL` (Production uniquement).
 5. **Settings > Deployment Protection** : vérifier que les previews exigent une connexion Vercel.
-6. Ouvrir `/admin` sur la preview et créer le premier compte administrateur.
+6. Dès le premier déploiement, ouvrir `/admin` sur l'URL de production et créer le compte administrateur. Tant qu'aucun compte n'existe, le premier visiteur de cette URL peut le créer : l'URL de production n'est pas protégée sur le forfait Hobby.
 
 Le forfait Hobby est réservé à un usage non commercial : passer au forfait Pro avant toute mise en production (décision du propriétaire, payante).
+
+## Branches et mise en production
+
+- `main` est la branche de production. Personne n'y pousse directement.
+- Tout changement se fait sur une branche de travail. Chaque envoi crée une preview Vercel protégée, avec sa propre branche de base Neon.
+- Le propriétaire valide la preview. Ensuite seulement, la branche de travail est fusionnée dans `main` (pull request), ce qui déploie la production.
 
 ## Migrations de base de données
 

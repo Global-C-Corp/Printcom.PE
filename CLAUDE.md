@@ -63,7 +63,9 @@ Fichiers clés : `src/payload.config.ts`, `src/lib/env.ts` (variables), `src/lib
 
 ## Workflow
 
-Demande, changement limité, `pnpm typecheck` et `pnpm build`, preview Vercel, validation du propriétaire, production.
+Demande, changement limité, `pnpm typecheck` et `pnpm build`, envoi sur une branche de travail (preview Vercel protégée), validation du propriétaire, fusion dans `main` (production).
+
+- `main` est la branche de production : ne jamais y pousser directement. La fusion dans `main` exige l'accord explicite du propriétaire.
 
 Ne jamais déclarer un contrôle réussi sans l'avoir exécuté. Ne jamais demander au propriétaire d'exécuter une opération destructive.
 
