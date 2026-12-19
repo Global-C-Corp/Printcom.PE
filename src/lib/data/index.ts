@@ -5,6 +5,7 @@ import { getPayload, type Where } from 'payload'
 import { QUOTE_CONTEXT_GROUPS } from '../../collections/QuoteRequests'
 import { collectionTag, documentTag, globalTag } from '../cache-tags'
 import { fromProduct, toImage, type ConfigImage, type Configurator } from '../configurator/index.ts'
+import { normalizeQuery } from '../search'
 import { paths } from '../urls'
 
 /**
@@ -151,7 +152,8 @@ export async function searchProducts(query: CatalogueQuery): Promise<CataloguePa
   cacheLife('hours')
   cacheTag(collectionTag('products'), collectionTag('categories'), collectionTag('materials'), collectionTag('finishes'), collectionTag('tags'), collectionTag('media'))
   const and: Where[] = []
-  if (query.q) and.push({ or: [{ title: { like: query.q } }, { 'synonyms.value': { like: query.q } }] })
+  const terms = normalizeQuery(query.q)
+  if (terms) and.push({ searchText: { like: terms } })
   if (query.famille) and.push({ 'category.slug': { equals: query.famille } })
   if (query.supports.length) and.push({ 'materials.slug': { in: query.supports } })
   if (query.finitions.length) and.push({ 'finishes.slug': { in: query.finitions } })

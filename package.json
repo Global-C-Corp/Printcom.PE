@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node --test 'src/**/*.test.ts'",
+    "seo:check": "node src/scripts/seo-check.ts",
     "verify:content": "NODE_OPTIONS=--no-deprecation payload run src/scripts/verify-content.ts",
     "payload": "NODE_OPTIONS=--no-deprecation payload",
     "generate:types": "NODE_OPTIONS=--no-deprecation payload generate:types",
@@ -30,7 +31,7 @@
     "payload": "3.97.0",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "sharp": "0.35.4"
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
@@ -48,6 +49,9 @@
   },
   "packageManager": "pnpm@10.28.0",
   "pnpm": {
+    "overrides": {
+      "dompurify": "^3.5.1"
+    },
     "onlyBuiltDependencies": [
       "sharp",
       "esbuild",

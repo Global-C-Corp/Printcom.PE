@@ -9,8 +9,9 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 /**
- * CSP en mode observation (Report-Only) : les violations s'affichent dans la console
- * du navigateur sans rien bloquer. Passage en mode bloquant après tests admin + médias (Phase 4).
+ * CSP bloquante depuis la Phase 04, après tests du site public et de l'admin (connexion, édition,
+ * upload Blob, champ JSON, médias). 'unsafe-inline' reste nécessaire aux scripts en ligne de
+ * Next.js sans nonce (pages statiques). Toute nouvelle origine doit être ajoutée ici et testée.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -25,6 +26,16 @@ const contentSecurityPolicy = [
   "frame-ancestors 'self'",
 ].join('; ')
 
+/**
+ * Admin seulement : le champ JSON de Payload (éditeur Monaco) se charge depuis le CDN jsDelivr.
+ * Origine limitée à /admin ; le site public garde la politique stricte ci-dessus.
+ */
+const adminContentSecurityPolicy = contentSecurityPolicy
+  .replace("script-src 'self'", "script-src 'self' https://cdn.jsdelivr.net")
+  .replace("style-src 'self'", "style-src 'self' https://cdn.jsdelivr.net")
+  .replace("font-src 'self'", "font-src 'self' https://cdn.jsdelivr.net")
+  .concat("; worker-src 'self' blob:")
+
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
@@ -33,7 +44,7 @@ const securityHeaders = [
     key: 'Permissions-Policy',
     value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
   },
-  { key: 'Content-Security-Policy-Report-Only', value: contentSecurityPolicy },
+  { key: 'Content-Security-Policy', value: contentSecurityPolicy },
 ]
 
 // Aucune indexation tant que l'interrupteur de lancement (src/lib/launch.ts) n'est pas activé.
@@ -61,8 +72,11 @@ const nextConfig: NextConfig = {
         source: '/:path*',
         headers: indexingEnabled() ? securityHeaders : [...securityHeaders, noindex],
       },
-      // Admin et API : jamais indexés, même après le lancement.
-      { source: '/admin/:path*', headers: [noindex] },
+      // Admin et API : jamais indexés, même après le lancement. La règle la plus tardive l'emporte.
+      {
+        source: '/admin/:path*',
+        headers: [noindex, { key: 'Content-Security-Policy', value: adminContentSecurityPolicy }],
+      },
       { source: '/api/:path*', headers: [noindex] },
     ]
   },

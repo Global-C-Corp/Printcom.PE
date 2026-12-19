@@ -342,6 +342,7 @@ export interface Product {
      */
     noindex?: boolean | null;
   };
+  searchText?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -596,6 +597,11 @@ export interface QuoteRequest {
     | boolean
     | null;
   source?: string | null;
+  entryPage?: string | null;
+  /**
+   * Vide : accès direct ou origine non transmise par le navigateur.
+   */
+  referrerHost?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -817,6 +823,7 @@ export interface ProductsSelect<T extends boolean = true> {
         image?: T;
         noindex?: T;
       };
+  searchText?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -890,6 +897,8 @@ export interface QuoteRequestsSelect<T extends boolean = true> {
   product?: T;
   configuration?: T;
   source?: T;
+  entryPage?: T;
+  referrerHost?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -1,6 +1,7 @@
 import { ValidationError, type CollectionBeforeValidateHook, type CollectionConfig } from 'payload'
 
 import { configurationField, validateConfiguration } from '../fields/configuration'
+import { buildSearchText } from '../lib/search'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { synonymsField } from '../fields/synonyms'
@@ -134,5 +135,17 @@ export const Products: CollectionConfig = {
     configurationField(),
     synonymsField(),
     seoField(),
+    {
+      // Recherche du catalogue sans accents ni casse (T14) : recalculé à chaque enregistrement.
+      name: 'searchText',
+      type: 'text',
+      admin: { hidden: true },
+      hooks: {
+        beforeChange: [
+          ({ data, originalDoc }) =>
+            buildSearchText(data?.title ?? originalDoc?.title, data?.synonyms ?? originalDoc?.synonyms),
+        ],
+      },
+    },
   ],
 }

@@ -13,6 +13,8 @@ import {
 } from '@/lib/configurator/index.ts'
 import type { QuoteContextOption } from '@/lib/data'
 
+import { trackOnce } from '@/lib/analytics'
+
 import { QuoteForm } from './QuoteForm'
 
 type Props = {
@@ -52,7 +54,14 @@ export function ProductQuote({ configurator, productSlug, productTitle, quotesOp
     setPhase('configure')
     focusHeading()
   }
+  const showSummary = () => {
+    setPhase('summary')
+    focusHeading()
+    // Événements T15 (slug produit seulement) : récapitulatif atteint après au moins un choix.
+    if (Object.keys(selection).length > 0) trackOnce('configurator_completed', { product: productSlug })
+  }
   const pick = (stepKey: string, option: string | null) => {
+    trackOnce('configurator_started', { product: productSlug })
     const result = choose(configurator, selection, stepKey, option)
     setSelection(result.selection)
     setNotice(result.resets.map((reset) => reset.message).join(' '))
@@ -89,10 +98,7 @@ export function ProductQuote({ configurator, productSlug, productTitle, quotesOp
           <li>
             <button
               type="button"
-              onClick={() => {
-                setPhase('summary')
-                focusHeading()
-              }}
+              onClick={showSummary}
               aria-current={phase === 'summary' ? 'step' : undefined}
               className="inline-flex min-h-44 items-center rounded-full border border-border px-12 text-14 aria-[current=step]:border-action aria-[current=step]:bg-action aria-[current=step]:text-on-action"
             >
@@ -181,10 +187,7 @@ export function ProductQuote({ configurator, productSlug, productTitle, quotesOp
                 type="button"
                 onClick={() => {
                   if (current < steps.length - 1) goTo(current + 1)
-                  else {
-                    setPhase('summary')
-                    focusHeading()
-                  }
+                  else showSummary()
                 }}
                 className="inline-flex min-h-48 items-center rounded-full bg-action px-24 text-17 text-on-action hover:bg-action-hover"
               >

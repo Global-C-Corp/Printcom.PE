@@ -101,6 +101,8 @@ export async function POST(request: Request): Promise<Response> {
             }
           : null,
         source: input.source,
+        entryPage: input.entryPage,
+        referrerHost: input.referrerHost,
       },
       depth: 0,
       select: { reference: true },

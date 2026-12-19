@@ -64,3 +64,24 @@ test('validateQuote : champ piège rempli = robot', () => {
   assert.equal(result.ok, false)
   if (!result.ok) assert.equal(result.spam, true)
 })
+
+test('validateQuote : origine du lead conservée si valide, ignorée sinon, jamais bloquante', () => {
+  const ok = validateQuote({ ...valid, entryPage: '/catalogue/demo-famille', referrerHost: 'WWW.Example.com' })
+  assert.equal(ok.ok, true)
+  if (ok.ok) {
+    assert.equal(ok.value.entryPage, '/catalogue/demo-famille')
+    assert.equal(ok.value.referrerHost, 'www.example.com')
+  }
+  for (const origin of [
+    { entryPage: 'https://ailleurs.example/x', referrerHost: 'https://example.com/page' },
+    { entryPage: '/a?email=x@y.z', referrerHost: 'localhost' },
+    { entryPage: 42, referrerHost: 'a'.repeat(300) + '.com' },
+  ]) {
+    const result = validateQuote({ ...valid, ...origin })
+    assert.equal(result.ok, true)
+    if (result.ok) {
+      assert.equal(result.value.entryPage, null)
+      assert.equal(result.value.referrerHost, null)
+    }
+  }
+})

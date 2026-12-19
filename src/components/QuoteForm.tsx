@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from 'react'
 
+import { readOrigin, track } from '@/lib/analytics'
 import type { Selection } from '@/lib/configurator/index.ts'
 import type { QuoteContextOption } from '@/lib/data'
 
@@ -90,10 +91,12 @@ export function QuoteForm({ quotesOpen, contextOptions, source, productSlug = nu
             return Number.isInteger(value) && value > 0 ? [value] : []
           }),
           source,
+          ...readOrigin(),
         }),
       })
       const body = (await response.json().catch(() => ({}))) as { reference?: string; errors?: Errors }
       if (response.ok && body.reference) {
+        if (response.status === 201) track('quote_submitted', productSlug ? { product: productSlug } : undefined)
         submissionId.current = null
         setReference(body.reference)
         requestAnimationFrame(() => doneRef.current?.focus())

@@ -142,5 +142,22 @@ export const QuoteRequests: CollectionConfig = {
       type: 'text',
       admin: { readOnly: true, position: 'sidebar' },
     },
+    // Origine du lead (décision D, Phase 04) : premier chemin visité et domaine du site référent.
+    {
+      name: 'entryPage',
+      label: 'Page d’arrivée sur le site',
+      type: 'text',
+      admin: { readOnly: true, position: 'sidebar' },
+    },
+    {
+      name: 'referrerHost',
+      label: 'Site d’origine',
+      type: 'text',
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+        description: 'Vide : accès direct ou origine non transmise par le navigateur.',
+      },
+    },
   ],
 }
