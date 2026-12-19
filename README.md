@@ -4,7 +4,7 @@ Plateforme B2B Print et Expo : Next.js (App Router) + Payload CMS 3, PostgreSQL 
 
 - Source normative : `docs/PRINTCOM-MASTER-SPECIFICATION.md`.
 - Règles pour les agents IA : `CLAUDE.md`.
-- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 (site public, configurateur, devis) en production depuis le 19/12/2026. Phase 04 (préparation au lancement) en cours sur la preview. En production, `noindex` et devis fermé jusqu'au lancement commercial. Aucun contenu commercial publié.
+- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 (site public, configurateur, devis) en production depuis le 19/12/2026. Phase 04 (préparation au lancement) en production depuis le 19/12/2026. En production, `noindex` et devis fermé jusqu'au lancement commercial. Aucun contenu commercial publié.
 
 ## Démarrage local
 
@@ -252,7 +252,7 @@ Nettoyage des données de test, à faire avant le lancement commercial :
 ## Sauvegarde et restauration
 
 - Code : retour arrière par **Instant Rollback** Vercel, si le schéma de base reste compatible.
-- Données : restauration Neon (point-in-time) vers une nouvelle branche, vérification, puis bascule après décision du propriétaire uniquement. Fenêtre de restauration actuelle : 6 heures (forfait gratuit Neon). Avant toute migration de production : créer une branche de sauvegarde de `main`. Sauvegardes conservées, sans machine attachée : `backup/main-avant-phase02-2026-12-19` (production avant la Phase 02), `backup/main-avant-cloture-phase02-2026-12-19` (production avant la clôture R2) et `backup/main-avant-phase03-2026-12-19` (production avant la Phase 03).
+- Données : restauration Neon (point-in-time) vers une nouvelle branche, vérification, puis bascule après décision du propriétaire uniquement. Fenêtre de restauration actuelle : 6 heures (forfait gratuit Neon). Avant toute migration de production : créer une branche de sauvegarde de `main`. Sauvegardes conservées, sans machine attachée : `backup/main-avant-phase02-2026-12-19` (production avant la Phase 02), `backup/main-avant-cloture-phase02-2026-12-19` (production avant la clôture R2), `backup/main-avant-phase03-2026-12-19` (production avant la Phase 03) et `backup/main-avant-phase04-2026-12-19` (production avant la Phase 04).
 - Restauration testée le 19/12/2026 : branche temporaire restaurée à H-1 depuis `main`, identique à la production (5 migrations, 79 produits, 9 familles, 0 demande), puis supprimée.
 - Journaux : Vercel, onglet Logs du projet (aucun contenu de demande n'y est écrit) ; Neon, onglet Monitoring. Toute restauration ou bascule se fait sur décision du propriétaire.
 
