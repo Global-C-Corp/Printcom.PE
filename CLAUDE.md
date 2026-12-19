@@ -3,12 +3,16 @@
 ## Source normative
 
 - `docs/PRINTCOM-MASTER-SPECIFICATION.md` (CDC maître) est la source de vérité unique. Lire les sections concernées avant toute modification. Ne pas recopier le CDC ici.
-- Sections clés : T1–T19 (construction), Partie V (décisions humaines), T18 (phases et gates).
+- Sections clés : T1–T19 (construction), T8 MOD-016 (architecture de contenu obligatoire), Partie V (décisions humaines), T18 (phases et gates).
 - L'exigence validée la plus récente prévaut. Contradiction ou donnée manquante : la signaler au propriétaire. Ne jamais la trancher seul.
 
 ## Phase courante
 
-Phase 01 — Fondation technique (T18 §1). Ne pas développer les phases suivantes sans validation explicite.
+Phase 01 — clôture documentaire ; Phase 02 en attente d’autorisation explicite. Avant tout démarrage de Phase 02, lire Partie III, T8 (MOD-016), T14 et T18 du CDC maître. Présenter le mapping des modèles, relations, permissions, seed, migrations et Schema.org. Ne pas implémenter avant validation du propriétaire.
+
+## MOD-016 — Préconditions Phase 02
+
+Appliquer les trois layers normatifs de T8 : Headless Content Architecture, Taxonomy & Metadata, Semantic Content Knowledge Graph. Réutiliser les relations Payload, préserver les taxonomies validées et ne pas inventer de termes ou compatibilités. Aucun moteur graphe, service externe ou CMS supplémentaire. Le CDC maître reste la référence détaillée.
 
 ## Stack verrouillée
 
