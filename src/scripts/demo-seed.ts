@@ -1,0 +1,240 @@
+/**
+ * Contenus de démonstration « [DÉMO] » (autorisation du propriétaire, 19/12/2026) : en local et sur
+ * les previews protégées uniquement, jamais en production. Exécuté par `pnpm run demo` (étape du
+ * build Vercel, après les migrations). Idempotent : un document déjà présent (même slug) est
+ * laissé tel quel. Ne modifie aucun terme réel de la taxonomie : crée seulement des fiches
+ * préfixées [DÉMO], des visuels géométriques sans texte (illustratifs) et, si elle est vide,
+ * l'introduction de la page Expertises. Aucun prix, délai, capacité ni texte commercial.
+ */
+import sharp from 'sharp'
+import { getPayload, type CollectionSlug, type Payload } from 'payload'
+
+import config from '../payload.config'
+
+const onVercel = Boolean(process.env.VERCEL)
+if (onVercel && process.env.VERCEL_ENV !== 'preview') {
+  console.log('Démo ignorée : réservée au local et aux previews.')
+  process.exit(0)
+}
+if (!onVercel) {
+  // Même choix de connexion que src/lib/env.ts.
+  const url =
+    (process.env.PAYLOAD_DB_DIRECT === '1' && process.env.DATABASE_URL_UNPOOLED) || process.env.DATABASE_URL
+  const host = url ? new URL(url).hostname : ''
+  if (!['localhost', '127.0.0.1'].includes(host)) {
+    console.error('Refusé : hors Vercel, la démo ne s’exécute que sur une base locale.')
+    process.exit(1)
+  }
+}
+
+const context = { skipRevalidate: true }
+const system = { overrideAccess: true, context } as const
+
+/** Texte riche Lexical minimal : un paragraphe. */
+const paragraph = (text: string) => ({
+  root: {
+    type: 'root',
+    format: '' as const,
+    indent: 0,
+    version: 1,
+    direction: null,
+    children: [
+      {
+        type: 'paragraph',
+        format: '',
+        indent: 0,
+        version: 1,
+        direction: null,
+        textFormat: 0,
+        textStyle: '',
+        children: [{ type: 'text', text, format: 0, style: '', mode: 'normal', detail: 0, version: 1 }],
+      },
+    ],
+  },
+})
+
+const NOTE = '[DÉMO] Contenu de démonstration, non contractuel. Absent de la production.'
+
+/** Visuel neutre sans texte : formes géométriques en niveaux de gris. */
+const SHAPES = [
+  '<circle cx="600" cy="450" r="260" fill="#9a9a9a"/>',
+  '<rect x="300" y="200" width="600" height="500" rx="24" fill="#8a8a8a"/>',
+  '<polygon points="600,150 950,750 250,750" fill="#7a7a7a"/>',
+  '<rect x="250" y="250" width="320" height="400" fill="#909090"/><rect x="630" y="250" width="320" height="400" fill="#b0b0b0"/>',
+  '<circle cx="450" cy="450" r="200" fill="#8c8c8c"/><circle cx="750" cy="450" r="200" fill="#a8a8a8"/>',
+  '<polygon points="600,180 870,450 600,720 330,450" fill="#858585"/>',
+]
+
+const media = async (payload: Payload, index: number, name: string, alt: string): Promise<number> => {
+  const filename = `demo-${name}.png`
+  const found = await payload.find({
+    collection: 'media',
+    where: { filename: { equals: filename } },
+    limit: 1,
+    depth: 0,
+    select: {},
+    ...system,
+  })
+  if (found.docs[0]) return found.docs[0].id
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="1200" height="900" fill="#e6e6e6"/>${SHAPES[index % SHAPES.length]}</svg>`
+  const data = await sharp(Buffer.from(svg)).png().toBuffer()
+  const doc = await payload.create({
+    collection: 'media',
+    data: { alt: `[DÉMO] ${alt}`, illustrative: true, credit: 'Visuel de démonstration généré' },
+    file: { data, mimetype: 'image/png', name: filename, size: data.length },
+    ...system,
+  })
+  return doc.id
+}
+
+/** Crée et publie une fiche [DÉMO] si son slug est absent. */
+const ensure = async (
+  payload: Payload,
+  collection: CollectionSlug,
+  slug: string,
+  data: Record<string, unknown>,
+): Promise<number> => {
+  const found = await payload.find({
+    collection,
+    where: { slug: { equals: slug } },
+    draft: true,
+    limit: 1,
+    depth: 0,
+    select: {},
+    ...system,
+  })
+  if (found.docs[0]) return found.docs[0].id as number
+  const doc = await payload.create({
+    collection,
+    data: { ...data, slug, _status: 'published' } as never,
+    ...system,
+  })
+  return doc.id as number
+}
+
+const payload = await getPayload({ config })
+
+const images = {
+  a: await media(payload, 0, 'visuel-a', 'Visuel géométrique A'),
+  b: await media(payload, 1, 'visuel-b', 'Visuel géométrique B'),
+  c: await media(payload, 2, 'visuel-c', 'Visuel géométrique C'),
+  d: await media(payload, 3, 'visuel-d', 'Visuel géométrique D'),
+  e: await media(payload, 4, 'visuel-e', 'Visuel géométrique E'),
+  f: await media(payload, 5, 'visuel-f', 'Visuel géométrique F'),
+}
+
+const supportA = await ensure(payload, 'materials', 'demo-support-a', {
+  title: '[DÉMO] Support A',
+  group: 'papier',
+  description: NOTE,
+  image: images.a,
+})
+const supportB = await ensure(payload, 'materials', 'demo-support-b', {
+  title: '[DÉMO] Support B',
+  group: 'supports_rigides',
+  description: NOTE,
+  image: images.b,
+})
+const finitionA = await ensure(payload, 'finishes', 'demo-finition-a', {
+  title: '[DÉMO] Finition A',
+  group: 'pelliculage',
+  description: NOTE,
+  image: images.c,
+})
+const finitionB = await ensure(payload, 'finishes', 'demo-finition-b', {
+  title: '[DÉMO] Finition B',
+  group: 'vernis',
+  description: NOTE,
+  image: images.d,
+})
+const technologie = await ensure(payload, 'technologies', 'demo-technologie-a', {
+  title: '[DÉMO] Technologie A',
+  description: NOTE,
+})
+
+const famille = await ensure(payload, 'categories', 'demo-famille-de-demonstration', {
+  title: '[DÉMO] Famille de démonstration',
+  order: 999,
+  description: NOTE,
+  image: images.e,
+})
+
+const configurable = await ensure(payload, 'products', 'demo-produit-configurable', {
+  title: '[DÉMO] Produit configurable',
+  order: 1,
+  category: famille,
+  images: [images.a, images.f],
+  content: paragraph(NOTE),
+  materials: [supportA, supportB],
+  finishes: [finitionA, finitionB],
+  technologies: [technologie],
+  configurationSteps: [
+    {
+      dimension: 'format',
+      image: images.f,
+      options: [
+        { label: '[DÉMO] Format A', image: images.a },
+        { label: '[DÉMO] Format B', image: images.b },
+      ],
+    },
+    { dimension: 'support', image: images.a },
+    { dimension: 'finition', image: images.c },
+    {
+      dimension: 'quantite',
+      options: [{ label: '[DÉMO] Palier 1' }, { label: '[DÉMO] Palier 2' }],
+    },
+  ],
+  // Combinaison impossible de démonstration : montre la réinitialisation expliquée.
+  configurationExclusions: [{ first: 'finition:demo-finition-b', second: 'support:demo-support-b' }],
+})
+
+const etude = await ensure(payload, 'products', 'demo-produit-sur-etude', {
+  title: '[DÉMO] Produit sur étude',
+  order: 2,
+  category: famille,
+  images: [images.d],
+  content: paragraph(NOTE),
+  materials: [supportA],
+  technologies: [technologie],
+  relatedProducts: [configurable],
+})
+
+await ensure(payload, 'campaigns', 'demo-collection-de-demonstration', {
+  title: '[DÉMO] Collection de démonstration',
+  heroImage: images.e,
+  content: paragraph(NOTE),
+  products: [configurable, etude],
+  offers: [
+    {
+      title: '[DÉMO] Offre A',
+      need: NOTE,
+      bundles: [
+        {
+          title: '[DÉMO] Ensemble A',
+          description: NOTE,
+          items: [
+            { product: configurable, note: '[DÉMO] Précision' },
+            { product: etude },
+          ],
+        },
+      ],
+    },
+  ],
+  faq: [{ question: '[DÉMO] Question de démonstration ?', answer: NOTE }],
+})
+
+const expertise = await payload.findGlobal({ slug: 'expertise', draft: true, depth: 0, ...system })
+const sections = ['solutions', 'services', 'supports', 'finitions', 'technologies'] as const
+if (sections.every((name) => !expertise[name])) {
+  await payload.updateGlobal({
+    slug: 'expertise',
+    data: {
+      ...Object.fromEntries(sections.map((name) => [name, paragraph(NOTE)])),
+      _status: 'published',
+    } as never,
+    ...system,
+  })
+}
+
+console.log('Démo [DÉMO] prête (idempotent).')
+process.exit(0)

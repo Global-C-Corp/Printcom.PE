@@ -1,0 +1,55 @@
+import Link from 'next/link'
+
+import { getNavigation } from '@/lib/data'
+import { paths } from '@/lib/urls'
+
+import { CategoryNav } from './CategoryNav'
+import { MobileNav, type NavLink } from './MobileNav'
+import { SearchForm } from './SearchForm'
+
+const LINKS: NavLink[] = [
+  { label: 'Catalogue', href: paths.catalogue() },
+  { label: 'Expertises', href: paths.expertises() },
+  { label: 'Collections', href: paths.campaigns() },
+]
+
+/**
+ * En-tête (T7) : barre globale fixe (identité ; accès Print/Expo et liens corporate ajoutés quand
+ * ces pages existeront), barre contextuelle Print, barre des familles avec mega menu.
+ */
+export async function SiteHeader() {
+  const families = await getNavigation()
+  return (
+    <header className="sticky top-0 z-(--z-header) border-b border-border bg-surface">
+      <div className="mx-auto flex h-56 max-w-wide items-center gap-16 px-16 md:px-24">
+        <Link href={paths.home()} className="text-19 font-semibold">
+          Printcom
+        </Link>
+        <nav aria-label="Print" className="hidden lg:block">
+          <ul className="flex items-center gap-4">
+            {LINKS.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="inline-flex min-h-44 items-center px-12 text-14 hover:underline">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="ml-auto flex items-center gap-12">
+          <div className="hidden w-360 lg:block">
+            <SearchForm id="recherche" />
+          </div>
+          <Link
+            href={paths.quote()}
+            className="hidden min-h-44 shrink-0 items-center rounded-full bg-action px-20 text-14 text-on-action hover:bg-action-hover md:inline-flex"
+          >
+            Demande de devis
+          </Link>
+          <MobileNav links={LINKS} families={families} quoteHref={paths.quote()} />
+        </div>
+      </div>
+      <CategoryNav families={families} />
+    </header>
+  )
+}

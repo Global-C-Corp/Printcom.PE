@@ -379,9 +379,13 @@ type SeedCollection =
   'categories' | 'products' | 'materials' | 'finishes' | 'technologies' | 'tags' | 'campaigns'
 
 export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
-  const context = { skipRevalidate: true }
-
-  /** Renvoie l'id du terme existant (publié ou brouillon), sinon le crée en brouillon. */
+  /**
+   * Renvoie l'id du terme existant (publié ou brouillon), sinon le crée en brouillon.
+   * Écriture et relecture par l'adaptateur de base, limitées aux champs fournis et à l'id : la migration
+   * reste exécutable sur une base vierge quand des champs sont ajoutés plus tard à ces collections
+   * (leurs tables n'existent pas encore à ce stade de la chaîne). Résultat identique à la création
+   * d'un brouillon par l'API locale : fiche principale en brouillon et version la plus récente.
+   */
   const ensure = async (
     collection: SeedCollection,
     data: Record<string, unknown>,
@@ -399,12 +403,18 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
       })
       if (found.docs[0]) return found.docs[0].id
     }
-    const doc = await payload.create({
-      collection,
-      data: { ...data, _status: 'draft' } as never,
-      draft: true,
+    const now = new Date().toISOString()
+    const fields = { ...data, _status: 'draft', createdAt: now, updatedAt: now }
+    const doc = await payload.db.create({ collection, data: fields, req, select: { id: true } })
+    await payload.db.createVersion({
+      collectionSlug: collection,
+      parent: doc.id,
+      versionData: fields as never,
+      autosave: false,
+      createdAt: now,
+      updatedAt: now,
       req,
-      context,
+      returning: false,
     })
     return doc.id
   }

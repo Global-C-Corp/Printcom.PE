@@ -1,6 +1,73 @@
 @import 'tailwindcss';
+@import '../../styles/tokens.css';
 
 /*
- * Tokens design Printcom : à intégrer depuis printcom.tokens.figma.dtcg.json (non fourni).
- * Ne pas inventer de couleurs ou valeurs de marque ici (CDC T11).
+ * Styles de base. Toutes les valeurs viennent des tokens (src/styles/tokens.css).
  */
+@layer base {
+  html {
+    color: var(--color-text);
+    background: var(--color-surface);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: var(--text-17);
+    line-height: var(--text-17--line-height);
+  }
+
+  /* Focus visible, jamais masqué (WCAG 2.4.7, 2.4.11). */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Texte riche Payload (titres h2/h3, listes, liens) : hiérarchie sobre. */
+  .prose-pc {
+    max-width: var(--container-reading);
+  }
+  .prose-pc > * + * {
+    margin-top: calc(var(--spacing) * 16);
+  }
+  .prose-pc h2 {
+    font-size: var(--text-28);
+    line-height: var(--text-28--line-height);
+    font-weight: 600;
+    margin-top: calc(var(--spacing) * 40);
+  }
+  .prose-pc h3 {
+    font-size: var(--text-21);
+    line-height: var(--text-21--line-height);
+    font-weight: 600;
+    margin-top: calc(var(--spacing) * 28);
+  }
+  .prose-pc ul {
+    list-style: disc;
+    padding-left: calc(var(--spacing) * 24);
+  }
+  .prose-pc ol {
+    list-style: decimal;
+    padding-left: calc(var(--spacing) * 24);
+  }
+  .prose-pc a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

@@ -70,6 +70,7 @@ export interface Config {
     categories: Category;
     products: Product;
     campaigns: Campaign;
+    'quote-requests': QuoteRequest;
     materials: Material;
     finishes: Finish;
     technologies: Technology;
@@ -102,6 +103,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
     campaigns: CampaignsSelect<false> | CampaignsSelect<true>;
+    'quote-requests': QuoteRequestsSelect<false> | QuoteRequestsSelect<true>;
     materials: MaterialsSelect<false> | MaterialsSelect<true>;
     finishes: FinishesSelect<false> | FinishesSelect<true>;
     technologies: TechnologiesSelect<false> | TechnologiesSelect<true>;
@@ -117,8 +119,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    expertise: Expertise;
+  };
+  globalsSelect: {
+    expertise: ExpertiseSelect<false> | ExpertiseSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -273,6 +279,42 @@ export interface Product {
   technologies?: (number | Technology)[] | null;
   tags?: (number | Tag)[] | null;
   relatedProducts?: (number | Product)[] | null;
+  configurationSteps?:
+    | {
+        dimension:
+          'format' | 'orientation' | 'support' | 'grammage' | 'impression' | 'finition' | 'quantite' | 'option';
+        /**
+         * Vide : nom de la dimension. Obligatoire pour une option spécifique.
+         */
+        label?: string | null;
+        image?: (number | null) | Media;
+        /**
+         * Uniquement les choix confirmés pour ce produit.
+         */
+        options?:
+          | {
+              label: string;
+              /**
+               * Générée depuis le libellé.
+               */
+              key?: string | null;
+              image?: (number | null) | Media;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Deux choix qui ne peuvent pas aller ensemble, au format « étape:clé » (ex. finition:vernis-selectif). Les clés disponibles s’affichent en cas d’erreur.
+   */
+  configurationExclusions?:
+    | {
+        first: string;
+        second: string;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Autres façons de nommer ce terme. Ne crée aucune page.
    */
@@ -488,6 +530,16 @@ export interface Campaign {
       }[]
     | null;
   /**
+   * Réponses vérifiées uniquement.
+   */
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Vide : des valeurs par défaut sont calculées depuis la fiche.
    */
   seo?: {
@@ -508,6 +560,44 @@ export interface Campaign {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Demandes reçues depuis le site. Données personnelles : accès réservé à l’équipe. Aucun prix ni engagement de délai.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quote-requests".
+ */
+export interface QuoteRequest {
+  id: number;
+  reference?: string | null;
+  status:
+    'nouveau' | 'qualifie' | 'devis-envoye' | 'negociation' | 'gagne' | 'perdu' | 'differe' | 'non-qualifie' | 'annule';
+  submissionId?: string | null;
+  name: string;
+  company: string;
+  email: string;
+  phone?: string | null;
+  message?: string | null;
+  /**
+   * Décrit la demande. Ne constitue pas une promesse de délai.
+   */
+  context?: (number | Tag)[] | null;
+  product?: (number | null) | Product;
+  /**
+   * Choix du visiteur au moment de l’envoi, avec la version de la fiche produit.
+   */
+  configuration?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  source?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -574,6 +664,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'campaigns';
         value: number | Campaign;
+      } | null)
+    | ({
+        relationTo: 'quote-requests';
+        value: number | QuoteRequest;
       } | null)
     | ({
         relationTo: 'materials';
@@ -686,6 +780,29 @@ export interface ProductsSelect<T extends boolean = true> {
   technologies?: T;
   tags?: T;
   relatedProducts?: T;
+  configurationSteps?:
+    | T
+    | {
+        dimension?: T;
+        label?: T;
+        image?: T;
+        options?:
+          | T
+          | {
+              label?: T;
+              key?: T;
+              image?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  configurationExclusions?:
+    | T
+    | {
+        first?: T;
+        second?: T;
+        id?: T;
+      };
   synonyms?:
     | T
     | {
@@ -737,6 +854,13 @@ export interface CampaignsSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   seo?:
     | T
     | {
@@ -748,6 +872,26 @@ export interface CampaignsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quote-requests_select".
+ */
+export interface QuoteRequestsSelect<T extends boolean = true> {
+  reference?: T;
+  status?: T;
+  submissionId?: T;
+  name?: T;
+  company?: T;
+  email?: T;
+  phone?: T;
+  message?: T;
+  context?: T;
+  product?: T;
+  configuration?: T;
+  source?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -909,6 +1053,108 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Textes des cinq sections. Les listes viennent des référentiels publiés.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "expertise".
+ */
+export interface Expertise {
+  id: number;
+  solutions?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  services?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  supports?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  finitions?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  technologies?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "expertise_select".
+ */
+export interface ExpertiseSelect<T extends boolean = true> {
+  solutions?: T;
+  services?: T;
+  supports?: T;
+  finitions?: T;
+  technologies?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

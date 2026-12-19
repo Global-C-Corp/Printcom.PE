@@ -1,0 +1,115 @@
+/*
+ * Tokens design — SOURCE UNIQUE des valeurs visuelles du site (CDC T11).
+ *
+ * VALEURS DE TRAVAIL, NON PRINTCOM. Le fichier officiel printcom.tokens.figma.dtcg.json n'a pas
+ * été fourni. Les valeurs ci-dessous reprennent les références provisoires du tableau T11 et des
+ * gris neutres, sans aucune couleur de marque. La validation visuelle finale exige les tokens
+ * Printcom exacts.
+ *
+ * Remplacement par les tokens DTCG : modifier uniquement le bloc « Primitifs » (et, si besoin,
+ * le mapping « Rôles »). Les composants n'utilisent que les rôles exposés à Tailwind
+ * (bg-surface, text-muted, rounded-md, text-17, max-w-standard…), jamais une valeur en dur.
+ */
+
+/* --- Primitifs (à remplacer par les tokens DTCG Printcom) ------------------------------------ */
+:root {
+  --pc-gray-0: #ffffff;
+  --pc-gray-50: #f5f5f5;
+  --pc-gray-100: #ebebeb;
+  --pc-gray-200: #d9d9d9;
+  --pc-gray-400: #8f8f8f;
+  --pc-gray-600: #5c5c5c;
+  --pc-gray-800: #2e2e2e;
+  --pc-gray-900: #1a1a1a;
+  --pc-green-700: #1e6b38;
+  --pc-green-50: #edf7f0;
+  --pc-red-700: #b42318;
+  --pc-red-50: #fdf0ef;
+}
+
+/* --- Rôles exposés à Tailwind ----------------------------------------------------------------- */
+@theme {
+  /* Aucune palette Tailwind par défaut : seuls les rôles ci-dessous existent. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-surface: var(--pc-gray-0);
+  --color-surface-alt: var(--pc-gray-50);
+  --color-surface-strong: var(--pc-gray-100);
+  --color-text: var(--pc-gray-900);
+  --color-muted: var(--pc-gray-600);
+  --color-subtle: var(--pc-gray-400);
+  --color-border: var(--pc-gray-200);
+  --color-border-strong: var(--pc-gray-400);
+  --color-action: var(--pc-gray-900);
+  --color-action-hover: var(--pc-gray-800);
+  --color-on-action: var(--pc-gray-0);
+  --color-focus: var(--pc-gray-900);
+  --color-success: var(--pc-green-700);
+  --color-success-surface: var(--pc-green-50);
+  --color-error: var(--pc-red-700);
+  --color-error-surface: var(--pc-red-50);
+
+  /* Espacement : 1 unité = 1 px, utiliser les valeurs T11 (p-16, gap-24, mt-48…). */
+  --spacing: 1px;
+
+  /* Points de rupture T11 (à valider avec le catalogue). */
+  --breakpoint-*: initial;
+  --breakpoint-md: 735px;
+  --breakpoint-lg: 1069px;
+  --breakpoint-xl: 1440px;
+
+  /* Largeurs T11. */
+  --container-reading: 760px;
+  --container-standard: 980px;
+  --container-wide: 1200px;
+  --container-ultra: 1440px;
+
+  /* Rayons T11. */
+  --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Typographie T11 (px) ; interlignes 1.47 corps, 1.14 titre, 1.05 display. */
+  --text-*: initial;
+  --text-12: 12px;
+  --text-12--line-height: 1.33;
+  --text-14: 14px;
+  --text-14--line-height: 1.43;
+  --text-17: 17px;
+  --text-17--line-height: 1.47;
+  --text-19: 19px;
+  --text-19--line-height: 1.42;
+  --text-21: 21px;
+  --text-21--line-height: 1.19;
+  --text-24: 24px;
+  --text-24--line-height: 1.17;
+  --text-28: 28px;
+  --text-28--line-height: 1.14;
+  --text-32: 32px;
+  --text-32--line-height: 1.13;
+  --text-40: 40px;
+  --text-40--line-height: 1.1;
+  --text-48: 48px;
+  --text-48--line-height: 1.08;
+  --text-56: 56px;
+  --text-56--line-height: 1.07;
+
+  /* Ombres, mouvement, plans. */
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --z-header: 40;
+  --z-menu: 50;
+}
+
+/* Police : Rubik chargée par next/font (layout), repli système. */
+@theme inline {
+  --font-sans: var(--font-rubik), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}

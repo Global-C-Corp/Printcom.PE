@@ -4,7 +4,7 @@ Plateforme B2B Print et Expo : Next.js (App Router) + Payload CMS 3, PostgreSQL 
 
 - Source normative : `docs/PRINTCOM-MASTER-SPECIFICATION.md`.
 - Règles pour les agents IA : `CLAUDE.md`.
-- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 non autorisée. Aucun contenu commercial publié.
+- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 (site public, configurateur, devis) validée sur la preview le 19/12/2026, pas encore fusionnée. Aucun contenu commercial publié.
 
 ## Démarrage local
 
@@ -55,6 +55,7 @@ Le forfait Hobby est réservé à un usage non commercial : passer au forfait Pr
 - Payload est la source de vérité du schéma. Après une modification de collection : `pnpm payload migrate:create <nom>`, relire le fichier dans `src/migrations/`, le versionner.
 - Sur Vercel, chaque build exécute `pnpm migrate` (connexion directe Neon), puis `next build`. Une preview migre sa propre branche Neon, jamais la production.
 - Jamais de `push` en production.
+- La migration de seed `phase02_seed_taxonomy` crée ses fiches par l'adaptateur de base (et non l'API complète), pour rester valable quand des champs sont ajoutés plus tard. Changement sans effet sur les bases où elle est déjà passée.
 - Migration avec perte de données : arrêt, création d'une branche de sauvegarde Neon, accord écrit du propriétaire avant fusion.
 
 ## Contenu (Phase 02)
@@ -73,7 +74,7 @@ Collections dans l'admin :
 - Slug (adresse) : généré depuis le titre, sans accents. Modifiable par l'admin seul après publication. `goodies` est réservé (famille). Les doublons de slug, de titre ou de synonyme sont refusés.
 - Suppression : refusée tant qu'un élément est utilisé (ex. un support lié à un produit, une image utilisée). Le message indique combien de fiches l'utilisent.
 - Lecture : les visiteurs ne voient que le contenu publié, via les pages du site (API locale). L'API REST `/api/<collection>` est refusée aux visiteurs non connectés, sauf `/api/media` (images publiques).
-- Cache : chaque enregistrement ou suppression invalide les tags `<collection>` et `<collection>:<slug>` (`revalidateTag`, `src/hooks/revalidate.ts`). Les pages qui liront ce contenu (Phase 03) utiliseront `'use cache'` + `cacheTag` (`cacheComponents` activé dans `next.config.ts`). En cas de régression de l'admin avec `cacheComponents`, repli prévu : le désactiver et utiliser `unstable_cache` avec les mêmes tags.
+- Cache : chaque enregistrement ou suppression invalide les tags `<collection>` et `<collection>:<slug>` (`revalidateTag`, `src/hooks/revalidate.ts`). Les pages lisent ce contenu par `'use cache'` + `cacheTag` (`src/lib/data/`, `cacheComponents` activé dans `next.config.ts`). En cas de régression de l'admin avec `cacheComponents`, repli prévu : le désactiver et utiliser `unstable_cache` avec les mêmes tags.
 - Données structurées : fonctions pures dans `src/lib/seo/jsonld.ts` (rendu en Phase 03/04). Jamais d'`Offer`, de prix, d'avis ni de capacités.
 
 Limites connues :
@@ -81,6 +82,34 @@ Limites connues :
 - Les images d'un brouillon sont accessibles par leur adresse Blob (store public, choix Phase 01). Ne pas téléverser de visuel confidentiel ou sous embargo.
 - Le contrôle avant suppression ne couvre pas les liens placés dans le texte riche (Lexical). Vérifier les textes avant de supprimer un produit, une famille ou une collection.
 - Migration de seed figée : si un champ seedé est renommé plus tard, prévoir une migration de correction.
+
+## Site public et devis (Phase 03)
+
+Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]` (dont `/produits/goodies`, famille Goodies ; `/catalogue/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/expertises`, `/demande-de-devis`. Elles n'affichent que le contenu publié. La homepage reste un shell technique ; `/print`, `/expo`, contact et pages légales restent à faire.
+
+Dans l'admin :
+
+- **Produits > Configurateur** : étapes (format, orientation, support, grammage, impression, finition, quantité, option spécifique), chacune avec son image. Les choix de chaque étape ont leur propre image, choisie dans la médiathèque (aucune copie de fichier). Les étapes Support et Finition reprennent les supports et finitions liés au produit, avec leur image. « Combinaisons impossibles » : paires `étape:clé` (ex. `finition:vernis-selectif`) ; l'admin refuse une clé inconnue et affiche les clés disponibles. Sans étape : le produit propose une demande d'étude.
+- **Collections > FAQ** : questions et réponses affichées sur la landing.
+- **Pages > Page Expertises** : textes d'introduction des 5 sections, en brouillon jusqu'à publication par l'admin. Supports, finitions et technologies publiés s'affichent depuis leurs fiches.
+- **Commercial > Demandes de devis** : demandes reçues, référence `DV-AAAAMMJJ-XXXXXX`, statut de suivi (nouveau → qualifié → devis envoyé → négociation → gagné ou perdu ; différé, non qualifié, annulé). Lecture et suivi : équipe. Suppression : admin. Notification dans l'admin seulement (décision D8), pas d'email.
+- Contexte d'une demande (statut fichier, quantité, délai) : listes proposées au visiteur dès que l'admin publie les tags correspondants.
+
+Envoi d'un devis : `POST /demande-de-devis/envoyer`.
+
+- Fermé en production jusqu'au gate de lancement commercial (décision D7, réponse 503, rien n'est enregistré). Ouvert en local et sur les previews.
+- Contrôles serveur : origine du site, JSON, 16 Ko au plus, champ piège anti-robot, validation stricte, configuration revalidée contre le produit publié, tags de contexte publiés seulement. Un double clic ne crée qu'une demande. Aucun contenu de demande dans les logs. Réponse jamais mise en cache.
+- Mention sur les données personnelles : emplacement marqué `[À VALIDER]` dans le formulaire, texte à fournir par Printcom.
+
+Design : toutes les valeurs visuelles sont dans `src/styles/tokens.css` (valeurs de travail T11, gris neutres, aucune couleur de marque). Les tokens DTCG Printcom remplaceront le bloc « Primitifs » sans toucher aux composants. Police Rubik auto-hébergée. Icônes Streamline en attente (licence et jeu exact).
+
+Démonstration `[DÉMO]` (accord du propriétaire, 19/12/2026) : `pnpm demo` crée et publie une famille, deux produits (un configurable, un sur étude), deux supports, deux finitions, une technologie, une collection avec offre, ensemble et FAQ, l'introduction Expertises si elle est vide, et six visuels géométriques sans texte (`demo-*.png`, marqués illustratifs). Le build Vercel l'exécute après les migrations : sur une preview seulement, jamais en production (le script s'arrête). Hors Vercel, il refuse une base non locale. Idempotent, ne touche à aucune fiche réelle. Aucun prix, délai ni texte commercial.
+
+Limites connues :
+
+- Une adresse inconnue sous `/produits/`, `/catalogue/` ou `/collections/` affiche la page introuvable avec `noindex`, mais répond `200` (rendu en flux de Next.js). Vrai `404` à traiter en Phase 04 avec le sitemap et le canonical définitifs.
+- La recherche porte sur le nom et les synonymes, et distingue les accents (« etude » ne trouve pas « étude »). En attendant mieux (Phase 04), ajouter la forme sans accent dans les synonymes si besoin.
+- Retirer un support ou une finition d'un produit est refusé tant qu'une combinaison impossible du configurateur le cite : supprimer d'abord la combinaison.
 
 ## Sécurité
 
@@ -109,7 +138,15 @@ Forfait Hobby : une seule règle possible. À créer dans **Firewall > Configure
 
 | Nom | Conditions (OU) | Méthode | Limite | Action |
 |---|---|---|---|---|
-| `auth` | chemin égal à `/api/users/login`, `/api/users/forgot-password`, `/api/users/reset-password`, `/api/users/first-register`, `/api/users/unlock` | POST | 5 requêtes / 300 s / IP | 429 |
+| `auth` | chemin égal à `/api/users/login`, `/api/users/forgot-password`, `/api/users/reset-password`, `/api/users/first-register`, `/api/users/unlock`, `/demande-de-devis/envoyer` (cible ; voir l'état constaté ci-dessous) | POST | 5 requêtes / 300 s / IP | 429 |
+
+Décision D6 (19/12/2026) : l'envoi de devis partage cette règle unique, compteur commun avec la connexion. Ajout du chemin `/demande-de-devis/envoyer` : modification de production, faite par le propriétaire.
+
+État constaté le 19/12/2026 (tests en rafale sur la production) :
+
+- `/api/users/login` et `/demande-de-devis/envoyer` sont couverts : 13 réponses `429` sur 100 envois de devis, et compteur partagé (la connexion répond `429` juste après une rafale sur le devis).
+- `/api/users/first-register` et `/api/users/reset-password` ne sont pas couverts : aucun `429` sur 60 essais, au moment même où la connexion était bloquée. `forgot-password` et `unlock` n'ont pas été testés. Leur ajout reste à décider par le propriétaire (point ouvert).
+- Sur les previews, la protection Vercel répond `401` avant la règle : la limite n'y est pas observable de l'extérieur, et seule l'équipe connectée atteint le formulaire.
 
 La connexion de l'admin passe par `/api/users/login`. Les fonctions serveur de l'admin exigent une session : elles ne permettent pas de contourner cette règle.
 
@@ -119,7 +156,8 @@ Règles à ajouter au passage au forfait Pro (seuils initiaux du CDC T13, à aju
 |---|---|---|
 | Upload (jeton d'envoi) | POST `/api/vercel-blob-client-upload-route`, POST `/api/media` | 5 / min |
 | API publique dynamique | `/api/*` | 120 / min |
-| Devis, recherche | à créer en Phase 03 | 5 / min, 60 / min |
+| Devis (règle propre) | POST `/demande-de-devis/envoyer` | 5 / min |
+| Recherche | GET `/catalogue` avec `q` | 60 / min (réserve D6 : aucune limite dédiée avant la Phase 04 ; requête bornée à 80 caractères, résultats paginés) |
 
 Vérification sur une preview : envoyer 6 requêtes POST sur `/api/users/login` en moins de 5 minutes. La 6e doit répondre `429`, puis l'accès doit revenir après la fenêtre. Non testable en local.
 
@@ -134,7 +172,8 @@ Nettoyage des données de test, à faire avant le lancement commercial :
 
 - supprimer les branches Neon de preview obsolètes (copies des comptes), dont `preview/claude/kind-archimedes-y7ffds` et `preview/docs/mod-016-content-architecture` ;
 - supprimer les comptes et fiches de test créés pendant les validations (production et previews), puis vérifier qu'aucune fiche « ZZ » ou de démonstration n'est publiée ;
-- supprimer les médias de test du store Blob ;
+- supprimer les médias de test du store Blob, dont les visuels `demo-*.png` de la démonstration (store partagé entre production et previews ; jamais référencés par la production) ;
+- supprimer les demandes de devis de test des previews ;
 - décider du sort des branches `backup/*`, qui contiennent les comptes de l'équipe ;
 - révoquer les clés AI Gateway et stockage objet que l'intégration crée pour chaque nouvelle preview (voir R2) ;
 - supprimer le schéma `neon_auth` de `main`, puis vérifier que le service Neon Auth ne répond plus (voir R2) ;

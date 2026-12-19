@@ -1,5 +1,6 @@
 import { ValidationError, type CollectionBeforeValidateHook, type CollectionConfig } from 'payload'
 
+import { configurationField, validateConfiguration } from '../fields/configuration'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { synonymsField } from '../fields/synonyms'
@@ -52,7 +53,10 @@ export const Products: CollectionConfig = {
   defaultSort: 'order',
   access: editorialAccess,
   versions: drafts,
-  hooks: { ...hooks, beforeValidate: [...(hooks?.beforeValidate ?? []), preventSelfRelation] },
+  hooks: {
+    ...hooks,
+    beforeValidate: [...(hooks?.beforeValidate ?? []), preventSelfRelation, validateConfiguration],
+  },
   fields: [
     { name: 'title', label: 'Nom', type: 'text', required: true },
     // « goodies » : famille simple servie à /produits/goodies (décision D2), jamais un produit.
@@ -127,6 +131,7 @@ export const Products: CollectionConfig = {
       hasMany: true,
       filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
     },
+    configurationField(),
     synonymsField(),
     seoField(),
   ],
