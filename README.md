@@ -152,7 +152,7 @@ Mesure Lighthouse 12 du 19/12/2026 sur la preview (contenus `[DÉMO]`), mobile a
 
 - Demande de devis : référence, statut, page d'origine, page d'arrivée sur le site et site d'origine (nom de domaine seul, vide en accès direct). L'origine n'est enregistrée qu'avec une demande envoyée ; une valeur malformée est ignorée sans bloquer l'envoi.
 - Événements, slug produit seulement, aucune donnée personnelle : `configurator_started`, `configurator_completed`, `quote_submitted` (après enregistrement). Vercel ne les enregistre qu'avec le forfait Pro ; sur Hobby, les pages vues suffisent.
-- Web Analytics et Speed Insights : scripts natifs Vercel, sans paquet ni cookie tiers. Actifs sur les previews ; en production après le lancement et la validation légale. À activer dans les onglets Analytics et Speed Insights du projet Vercel (action du propriétaire, gratuit).
+- Web Analytics et Speed Insights : scripts natifs Vercel, sans paquet ni cookie tiers. Actifs sur les previews ; en production après le lancement et la validation légale. Activés dans le projet Vercel par le propriétaire le 19/12/2026 (gratuit).
 - Consolidation mensuelle, sans CRM :
   - trafic organique : Google Search Console, après le lancement ;
   - leads et closing : admin, Demandes de devis, filtrées par date et par statut ;
@@ -192,14 +192,15 @@ Forfait Hobby : une seule règle possible. À créer dans **Firewall > Configure
 
 | Nom | Conditions (OU) | Méthode | Limite | Action |
 |---|---|---|---|---|
-| `auth` | chemin égal à `/api/users/login`, `/api/users/forgot-password`, `/api/users/reset-password`, `/api/users/first-register`, `/api/users/unlock`, `/demande-de-devis/envoyer` (cible ; voir l'état constaté ci-dessous) | POST | 5 requêtes / 300 s / IP | 429 |
+| `auth` | chemin égal à `/api/users/login`, `/api/users/forgot-password`, `/api/users/reset-password`, `/api/users/first-register`, `/api/users/unlock`, `/demande-de-devis/envoyer` | POST | 5 requêtes / 300 s / IP | 429 |
 
 Décision D6 (19/12/2026) : l'envoi de devis partage cette règle unique, compteur commun avec la connexion. Ajout du chemin `/demande-de-devis/envoyer` : modification de production, faite par le propriétaire.
 
 État constaté le 19/12/2026 (tests en rafale sur la production) :
 
 - `/api/users/login` et `/demande-de-devis/envoyer` sont couverts : 13 réponses `429` sur 100 envois de devis, et compteur partagé (la connexion répond `429` juste après une rafale sur le devis).
-- `/api/users/first-register` et `/api/users/reset-password` ne sont pas couverts : aucun `429` sur 60 essais, au moment même où la connexion était bloquée. `forgot-password` et `unlock` n'ont pas été testés. Leur ajout reste à décider par le propriétaire (point ouvert).
+- Chemins annexes de connexion (`forgot-password`, `reset-password`, `first-register`, `unlock`) : ajoutés par le propriétaire le 19/12/2026 (Phase 04), puis testés en production avec des requêtes sans effet (email inexistant, jeton invalide, aucun compte créé). Les quatre répondent `429` en rafale, avec le compteur commun à la connexion et au devis.
+- Le blocage n'est pas immédiat : le pare-feu laisse d'abord passer une rafale (jusqu'à une trentaine d'essais), puis répond `429`. C'est un comptage approximatif de Vercel, suffisant contre la force brute ; les limites seront revues avec les règles Pro au lancement.
 - Sur les previews, la protection Vercel répond `401` avant la règle : la limite n'y est pas observable de l'extérieur, et seule l'équipe connectée atteint le formulaire.
 
 La connexion de l'admin passe par `/api/users/login`. Les fonctions serveur de l'admin exigent une session : elles ne permettent pas de contourner cette règle.
