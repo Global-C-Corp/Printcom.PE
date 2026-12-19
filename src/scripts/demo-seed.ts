@@ -72,7 +72,7 @@ const media = async (payload: Payload, index: number, name: string, alt: string)
     where: { filename: { equals: filename } },
     limit: 1,
     depth: 0,
-    select: { url: true },
+    // L'URL Blob est calculée à partir du nom de fichier : lire la fiche entière.
     ...system,
   })
   const existing = found.docs[0]

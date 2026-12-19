@@ -60,9 +60,10 @@ const nextConfig: NextConfig = {
   // Cache Components : lectures publiées mises en cache par 'use cache' + cacheTag,
   // invalidées par les hooks Payload (src/hooks/revalidate.ts). Supporté par Payload 3.97.
   cacheComponents: true,
-  // partialPrefetching retiré (Phase 04) : avec cette option, une URL non prérendue reçoit d'abord le
-  // shell statique en 200, donc un slug inconnu devenait une soft 404 (T14). Sans elle, les pages
+  // partialPrefetching désactivé (Phase 04) : activé, une URL non prérendue reçoit d'abord le shell
+  // statique en 200, donc un slug inconnu devenait une soft 404 (T14). Désactivé, les pages
   // dynamiques lisent leurs paramètres avant tout envoi et notFound() répond une vraie 404.
+  partialPrefetching: false,
   images: {
     localPatterns: [{ pathname: '/api/media/file/**' }],
     remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],

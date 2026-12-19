@@ -10,7 +10,9 @@
 
 Phase 02 — CMS, clôturée : validée par le propriétaire sur la preview, en production depuis le 19/12/2026 (PR #3). Décisions du propriétaire (19/12/2026) : taxonomie Partie III définitive, seedée en brouillon partout ; Goodies = famille seule, slug `goodies` réservé côté produits ; publication réservée à l'admin ; `@payloadcms/richtext-lexical` autorisé, fonctions réduites.
 
-Phase 03 — Frontend, clôturée : validée par le propriétaire sur la preview, en production depuis le 19/12/2026 (PR #5, sauvegarde Neon `backup/main-avant-phase03-2026-12-19`). Phase 04 non autorisée. Décisions : route famille `/catalogue/[categorie]` définitive ; Goodies à `/produits/goodies`, `/catalogue/goodies` en 308 (D5) ; règle WAF unique élargie au devis, limite de la recherche reportée en Phase 04 (D6) ; devis fermé en production jusqu'au gate de lancement (D7) ; notification dans l'admin seulement (D8) ; configurateur visuel, une image par étape et par choix depuis la médiathèque ; contenus `[DÉMO]` en local et previews uniquement ; tokens provisoires centralisés dans `src/styles/tokens.css`. Détail : README, « Site public et devis ».
+Phase 03 — Frontend, clôturée : validée par le propriétaire sur la preview, en production depuis le 19/12/2026 (PR #5, sauvegarde Neon `backup/main-avant-phase03-2026-12-19`). Décisions : route famille `/catalogue/[categorie]` définitive ; Goodies à `/produits/goodies`, `/catalogue/goodies` en 308 (D5) ; règle WAF unique élargie au devis, limite de la recherche reportée en Phase 04 (D6) ; devis fermé en production jusqu'au gate de lancement (D7) ; notification dans l'admin seulement (D8) ; configurateur visuel, une image par étape et par choix depuis la médiathèque ; contenus `[DÉMO]` en local et previews uniquement ; tokens provisoires centralisés dans `src/styles/tokens.css`. Détail : README, « Site public et devis ».
+
+Phase 04 — Readiness, autorisée, en cours sur la branche de travail (preview). `noindex` et devis fermés en production jusqu'à l'autorisation de lancement, par l'interrupteur unique `src/lib/launch.ts` (une PR avec accord du propriétaire pour l'activer). Décisions (19/12/2026) : A forfait Pro au lancement, règles WAF supplémentaires et événements personnalisés activés à ce moment ; B accès temporaire à la preview pour les contrôles automatiques, révoqué ou expiré à la clôture, jamais écrit dans Git ; C Vercel Web Analytics et Speed Insights par scripts natifs, actifs sur les previews, en production après lancement et validation légale ; D origine du lead minimale (page d'arrivée, domaine d'origine). Détail : README, « Lancement, SEO et mesure ».
 
 R1 : dérogation temporaire à T5 acceptée par le propriétaire (previews copiées depuis la production), à lever au gate de lancement commercial, avant toute collecte de données clients réelles ; nettoyage des données de test à faire avant ce gate. R2 : services Neon inutilisés coupés ; Neon Auth répond encore sans compte ni accès au site, schéma `neon_auth` à supprimer au nettoyage avec accord du propriétaire. Doublon Vercel `printcom.pe` supprimé. Détail : README, « Dérogation T5 et points ouverts ».
 
@@ -60,6 +62,7 @@ pnpm generate:types            # après toute modification de collection
 pnpm generate:importmap        # après ajout d'un composant admin
 pnpm test                      # règles du configurateur, validation du devis
 pnpm demo                      # contenus [DÉMO] (local, previews ; ignoré en production)
+pnpm seo:check <url>           # contrôle SEO (sitemap, canonical, robots, JSON-LD, 404)
 ```
 
 Fichiers clés : `src/payload.config.ts`, `src/lib/env.ts` (variables), `src/lib/access.ts` (règles d'accès), `src/collections/`, `next.config.ts` (en-têtes de sécurité), `vercel.json`.
