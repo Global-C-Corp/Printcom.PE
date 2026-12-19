@@ -1,0 +1,579 @@
+# PRINTCOM — MASTER BUSINESS & PLATFORM SPECIFICATION
+
+Version 1.0 — CDC maître consolidé — 19 décembre 2026
+
+**Statut :** référence normative de construction greenfield. Les décisions validées sont distinguées des propositions d'implémentation et des arbitrages humains différés. Ce document ne certifie aucun résultat de développement, de conformité ou de performance.
+
+## Sommaire
+
+- Partie I — Doctrine business, modèle économique et croissance
+- Partie II — Architecture commerciale, Collections et gouvernance des décisions
+- Partie III — Taxonomie produit exhaustive disponible et taxonomies techniques
+- Partie IV — Spécification de construction : architecture, CMS, UX, SEO, sécurité, exploitation
+- Partie V — Décisions humaines, critères de lancement et réserves
+
+## Partie I — Doctrine business
+
+### 1. Vision et mission
+
+Printcom.ma est une entreprise B2B en ligne de communication physique de marque. Le site n'est ni un simple portfolio ni un laboratoire technique : il constitue un moteur d'acquisition et de ventes rentables. Deux univers commerciaux sous une marque et un domaine : Print (produits imprimés) et Expo (projets de stands). Collections est une couche commerciale transversale, non un troisième univers.
+
+### 2. Doctrine normative
+
+| Principe | Conséquence opérationnelle |
+|---|---|
+| Business First | Prioriser la contribution économique et la qualité des demandes plutôt que le volume de fonctionnalités. |
+| SEO First | Acquisition organique comme moteur de croissance ; architecture indexable et contenu utile aux intentions réelles. |
+| Sales First | Chaque page commerciale a une action pertinente et un chemin vers la demande de devis. |
+| Lean Engineering | Une seule application, complexité justifiée par valeur, sécurité ou performance. |
+| Performance & Security | Exigences non négociables dès la fondation. |
+| No-Code Owner First | Administration autonome dans Payload ; évolution par agents IA et validation en preview. |
+| Design Excellence | Clarté, confiance, qualité visuelle et conversion ; pas de décoration au détriment de l'usage. |
+
+### 3. Modèle économique et transactionnel
+
+Acquisition organique → entrée produit/catégorie/collection/ressource/Expo → découverte et qualification → demande de devis → traitement commercial → vente → production/livraison → réachat et expansion. Les revenus proviennent des produits, projets, bundles, ventes complémentaires et réachats. Aucun prix public au lancement. Aucun panier, paiement en ligne ni moteur tarifaire à construire maintenant. La vente se conclut hors du parcours web initial. La politique tarifaire, fiscalité, conditions de paiement et minimums restent des décisions humaines. Ne pas confondre demande, devis accepté, commande et chiffre d'affaires.
+
+### 4. Unit Economics (MOD-005.C)
+
+Les indicateurs sont calculés à partir de données réelles, sur périodes et cohortes cohérentes. L'acquisition organique n'est pas gratuite : inclure les coûts SEO, contenu et acquisition attribuables selon une convention explicite. Aucun objectif numérique ni marge réelle n'est fourni.
+
+| Indicateur | Définition de travail |
+|---|---|
+| CPL | Coûts d'acquisition / leads uniques |
+| CAC | Coûts d'acquisition / nouveaux clients acquis |
+| Closing rate | Leads gagnés / leads de la cohorte arrivée à maturité ; préciser le dénominateur |
+| AOV | CA net / commandes |
+| RPV | CA attribuable / visites de la même période ou cohorte |
+| Marge contributive | CA net moins coûts variables de production, sous-traitance, livraison supportée et autres coûts variables pertinents |
+| Taux de contribution | Marge contributive / CA net |
+| LTV contribution | Contribution cumulée par client sur horizon explicite, nette des coûts variables ; ne pas extrapoler sans historique |
+| LTV/CAC | LTV contribution / CAC comparable |
+| Payback | Temps nécessaire pour récupérer le CAC par contribution cumulée |
+| Réachat | Clients ayant renouvelé / clients éligibles sur période définie |
+
+North Star proposée : contribution après coûts d'acquisition, sans double comptage. Les coûts fixes et la fiscalité doivent être pris en compte séparément pour apprécier le bénéfice réel. Aucun simulateur public ni module financier à développer. Consolidation manuelle mensuelle initiale ; les cinq KPI prioritaires sont trafic organique, leads, closing, CA, contribution. CAC, AOV et LTV progressivement selon disponibilité des données.
+
+### 5. Sales Funnel Engineering (MOD-005.B)
+
+Adapter le parcours à l'intention : recherche informationnelle → ressource et produit pertinent ; recherche commerciale → catégorie ou collection ; intention produit → configuration et devis ; projet Expo → contact qualifié. Le configurateur réduit les allers-retours en capturant les choix connus, sans obliger le prospect à connaître tous les paramètres techniques. Prévoir un chemin de demande d'étude. Réassurance uniquement vérifiée : aucun faux avis, délai, capacité ou garantie. Les offres doivent rendre explicites le résultat attendu, les contraintes, les éléments inclus et le prochain pas. Les lead magnets complexes et estimateurs sont différés.
+
+Qualification progressive : coordonnées utiles, entreprise, produit ou projet, quantité si connue, contexte, échéance souhaitée, état des fichiers. Ne pas demander des données sans usage. Pipeline métier proposé (manuel au départ) : nouveau → qualifié → devis envoyé → négociation → gagné/perdu ; différé, non qualifié ou annulé selon cas. Identifier les causes de perte et objections. Pas de CRM propriétaire ; Dolibarr dédié ultérieurement.
+
+### 6. Growth & Retention (MOD-005.E)
+
+Réduire les frictions de conversion : offre, titre, visuel, CTA, configurateur, formulaire, preuve, FAQ. Mesurer la qualité des leads et la contribution, pas uniquement les clics. Cycle manuel : observer → identifier une friction → prioriser impact/confiance/effort → modifier → mesurer sur période comparable → conserver ou annuler. Aucun moteur d'expérimentation propriétaire. Réachat : conserver les références commerciales nécessaires, proposer renouvellement et produits complémentaires selon besoin, respecter consentement et règles de conservation. Pas d'espace client ni programme de fidélité au lancement. Les campagnes saisonnières servent aussi à réactiver les clients lorsque cela est autorisé.
+
+## Partie II — Architecture commerciale et décisions
+
+### 7. Trois parcours commerciaux
+
+Print = product-led : catalogue, catégories, produits, configurateur unique et devis. Collections = campaign-led : vendre un résultat de campagne via bundles prédéfinis. Expo = project-led : landing commerciale et contact, contenu et navigation à définir en dernier. Expertises = page éditoriale unique, cinq sections Solutions, Services, Supports, Finitions, Technologies. Les ressources utiles au prépresse et aux opérations sont obligatoires dans le périmètre futur SEO ; leur architecture est à définir, sans restaurer automatiquement toutes les anciennes pages.
+
+### 8. Collections (MOD-008 amendé)
+
+Collection → Offre (besoin/segment) → Bundle prédéfini (composition) → références produits existants. Aucun produit dupliqué pour une campagne, aucun configurateur de campagne, aucune tarification dynamique. Collections initiales : Coupe du monde, Ramadan, Nouvel An amazigh, Brand Activation (prochainement). Territoires proposés : saisonnier, événementiel, besoins business, activation de marque future. Brand Activation ne devient pas un troisième univers. Les segments et compositions doivent être approuvés ; exemples non validés : fan zone café, retail, entreprise, hôtel, agence ; niveaux Essential/Business/Signature éventuels. Ne pas inventer de remise ou prix.
+
+Landing : hero orienté résultat, opportunité, visuels contextuels, offres, composition, personnalisation sur étude, réassurance vérifiée, FAQ, CTA devis. Pas de grille catalogue comme structure principale. URL stable par campagne, actualisation des dates réelles, contenu hors saison utile, pas de duplication annuelle. Vérifier droits de marques et visuels. Calendrier indicatif proposé : J-120 préparation, J-90 publication, J-60 acquisition, J-30 conversion, après événement bilan. Adapter aux dates et capacités réelles ; aucune garantie de classement. Mesurer leads, ventes et contribution par collection lorsque les données permettent le rapprochement.
+
+### 9. Gouvernance
+
+Les modifications validées les plus récentes prévalent. MOD-009 simplifie MOD-005 et MOD-008 : cinq KPI initiaux, bundles prédéfinis, un seul configurateur produit, pas de CRM propriétaire ni attribution complexe. MOD-010 fixe le socle technique. MOD-011 exclut les prix publics pour le moment. MOD-012/013 réintroduisent les ressources SEO nécessaires. MOD-014 fixe français et MAD, conformité à valider. MOD-015 exige tracking des messages WhatsApp réellement envoyés. Homepage et Expo sont traitées en dernier. Les agents IA n'arbitrent pas les décisions commerciales, légales ou éditoriales à la place du propriétaire.
+
+## Partie III — Taxonomie complète disponible
+
+### 10. Taxonomie produit — 9 familles, 79 produits détaillés + Goodies
+
+Source : `PRINTCOM-MASTER-WEBSITE-CONTENT-FR (1).md`, section 8. Les 79 entrées ci-dessous sont extraites avec leurs parents et routes exactes. Elles constituent le référentiel disponible, non une preuve de disponibilité commerciale. La neuvième famille Goodies est ajoutée selon la décision validée, sans sous-catégories inventées. La taxonomie détaillée plus récente éventuellement distincte n'a pas été retrouvée ; confirmer avant seed définitif.
+
+#### Papeterie d’entreprise
+
+| Produit | Route |
+|---|---|
+| Cartes de visite | `/produits/cartes-de-visite` |
+| Papier à en-tête | `/produits/papier-a-en-tete` |
+| Enveloppes | `/produits/enveloppes` |
+| Chemises à rabats | `/produits/chemises-a-rabats` |
+| Blocs-notes | `/produits/blocs-notes` |
+| Carnets personnalisés | `/produits/carnets-personnalises` |
+| Factures et bons | `/produits/factures-et-bons` |
+| Formulaires autocopiants | `/produits/formulaires-autocopiants` |
+| Calendriers | `/produits/calendriers` |
+| Agendas | `/produits/agendas` |
+
+#### Supports marketing
+
+| Produit | Route |
+|---|---|
+| Flyers | `/produits/flyers` |
+| Dépliants | `/produits/depliants` |
+| Plaquettes commerciales | `/produits/plaquettes-commerciales` |
+| Brochures | `/produits/brochures` |
+| Catalogues | `/produits/catalogues` |
+| Fiches produits | `/produits/fiches-produits` |
+| Prospectus | `/produits/prospectus` |
+| Coupons | `/produits/coupons` |
+| Cartes promotionnelles | `/produits/cartes-promotionnelles` |
+| Mailings imprimés | `/produits/mailings-imprimes` |
+
+#### Édition et documents
+
+| Produit | Route |
+|---|---|
+| Livres | `/produits/livres` |
+| Magazines | `/produits/magazines` |
+| Rapports annuels | `/produits/rapports-annuels` |
+| Rapports institutionnels | `/produits/rapports-institutionnels` |
+| Manuels | `/produits/manuels` |
+| Guides | `/produits/guides` |
+| Livrets | `/produits/livrets` |
+| Journaux | `/produits/journaux` |
+| Thèses et mémoires | `/produits/theses-et-memoires` |
+| Documents de formation | `/produits/documents-de-formation` |
+
+#### Packaging
+
+| Produit | Route |
+|---|---|
+| Boîtes pliantes | `/produits/boites-pliantes` |
+| Étuis produits | `/produits/etuis-produits` |
+| Boîtes alimentaires | `/produits/boites-alimentaires` |
+| Boîtes cosmétiques | `/produits/boites-cosmetiques` |
+| Boîtes pharmaceutiques | `/produits/boites-pharmaceutiques` |
+| Fourreaux | `/produits/fourreaux` |
+| Pochettes | `/produits/pochettes` |
+| Sacs en papier | `/produits/sacs-en-papier` |
+| Papier d’emballage | `/produits/papier-d-emballage` |
+| Packaging sur mesure | `/produits/packaging-sur-mesure` |
+
+#### Étiquettes et stickers
+
+| Produit | Route |
+|---|---|
+| Étiquettes produits | `/produits/etiquettes-produits` |
+| Étiquettes alimentaires | `/produits/etiquettes-alimentaires` |
+| Étiquettes cosmétiques | `/produits/etiquettes-cosmetiques` |
+| Étiquettes pharmaceutiques | `/produits/etiquettes-pharmaceutiques` |
+| Étiquettes en rouleau | `/produits/etiquettes-en-rouleau` |
+| Étiquettes en planche | `/produits/etiquettes-en-planche` |
+| Stickers personnalisés | `/produits/stickers-personnalises` |
+| Stickers vitrine | `/produits/stickers-vitrine` |
+| Étiquettes transparentes | `/produits/etiquettes-transparentes` |
+| Étiquettes de sécurité | `/produits/etiquettes-de-securite` |
+
+#### PLV et supports de vente
+
+| Produit | Route |
+|---|---|
+| Présentoirs de comptoir | `/produits/presentoirs-de-comptoir` |
+| Présentoirs de sol | `/produits/presentoirs-de-sol` |
+| Stop-rayons | `/produits/stop-rayons` |
+| Frontons | `/produits/frontons` |
+| Totems | `/produits/totems` |
+| Chevalets | `/produits/chevalets` |
+| Kakémonos | `/produits/kakemonos` |
+| Roll-ups | `/produits/roll-ups` |
+| Displays | `/produits/displays` |
+| Habillage de linéaires | `/produits/habillage-de-lineaires` |
+
+#### Affichage et grand format
+
+| Produit | Route |
+|---|---|
+| Affiches | `/produits/affiches` |
+| Posters | `/produits/posters` |
+| Bâches | `/produits/baches` |
+| Banderoles | `/produits/banderoles` |
+| Panneaux publicitaires | `/produits/panneaux-publicitaires` |
+| Vinyles adhésifs | `/produits/vinyles-adhesifs` |
+| Habillage de vitrines | `/produits/habillage-de-vitrines` |
+| Habillage mural | `/produits/habillage-mural` |
+| Habillage de véhicules | `/produits/habillage-de-vehicules` |
+| Impression événementielle | `/produits/impression-evenementielle` |
+
+#### Signalétique
+
+| Produit | Route |
+|---|---|
+| Enseignes | `/produits/enseignes` |
+| Plaques professionnelles | `/produits/plaques-professionnelles` |
+| Signalétique intérieure | `/produits/signaletique-interieure` |
+| Signalétique extérieure | `/produits/signaletique-exterieure` |
+| Signalétique directionnelle | `/produits/signaletique-directionnelle` |
+| Signalétique de sécurité | `/produits/signaletique-de-securite` |
+| Panneaux de chantier | `/produits/panneaux-de-chantier` |
+| Marquage au sol | `/produits/marquage-au-sol` |
+| Signalétique sur mesure | `/produits/signaletique-sur-mesure` |
+
+#### Goodies et objets publicitaires
+
+Famille simple : `/produits/goodies`. Aucun sous-produit ni sous-arbre à créer sans validation. Ne pas importer de catalogue concurrent.
+
+### 11. Taxonomies techniques
+
+Source : même document, sections 12 à 15. Conserver comme données CMS, pas comme pages publiques autonomes. Compatibilités et valeurs techniques à valider par produit.
+
+#### Technologies
+
+Impression offset, Impression numérique, Impression grand format, Impression sur supports rigides, Sérigraphie, Flexographie, Impression UV, Sublimation.
+
+#### Supports et matériaux
+
+- **Papier** : Couché mat, Couché brillant, Offset, Bristol, Kraft, Recyclé, Texturé, Autocollant, Papier synthétique.
+- **Carton** : Carton compact, Carton ondulé, Microcannelure, Carton gris, Carton kraft.
+- **Supports souples** : Vinyle, Bâche, Toile, Textile, Film transparent.
+- **Supports rigides** : PVC Forex, Plexiglas, Dibond, Akilux, Carton plume, Bois, Métal.
+
+#### Finitions
+
+- **Pelliculage** : Pelliculage mat, Pelliculage brillant, Pelliculage soft touch, Pelliculage anti-rayures.
+- **Vernis** : Vernis machine, Vernis UV, Vernis sélectif, Vernis sélectif 3D.
+- **Ennoblissement** : Dorure à chaud, Dorure argent, Gaufrage, Débossage, Marquage holographique.
+- **Découpe** : Coupe droite, Coins arrondis, Forme personnalisée, Découpe laser, Mi-chair.
+- **Reliure** : Agrafage, Dos carré collé, Spirale, Couture, Wire-O, Couverture rigide.
+
+#### Tags contrôlés
+
+##### Principe
+
+Les tags ne remplacent pas les catégories, supports ou finitions. Ils servent uniquement à relier les contenus selon une intention transversale.
+
+Ne pas permettre la création libre de tags depuis les fiches produits.
+
+##### Tags d’objectif
+
+| Label | Slug | Description |
+|---|---|---|
+| Présenter | `presenter` | Expliquer une entreprise, une offre, un produit ou un contenu. |
+| Promouvoir | `promouvoir` | Attirer l’attention sur une offre, une opération ou un événement. |
+| Informer | `informer` | Transmettre des données, consignes ou éléments de référence. |
+| Identifier | `identifier` | Nommer une marque, un produit, un lieu ou un équipement. |
+| Orienter | `orienter` | Aider une personne à se déplacer ou prendre une décision. |
+| Protéger | `proteger` | Préserver un produit ou un document pendant son usage ou son transport. |
+| Emballer | `emballer` | Contenir, présenter ou remettre un produit. |
+| Organiser | `organiser` | Regrouper des documents, pages, produits ou informations. |
+| Déployer | `deployer` | Distribuer plusieurs supports, versions ou kits sur différents sites. |
+
+##### Tags de contexte
+
+| Label | Slug | Description |
+|---|---|---|
+| Usage intérieur | `usage-interieur` | Support destiné principalement à un environnement intérieur. |
+| Usage extérieur | `usage-exterieur` | Support exposé à des conditions extérieures à préciser. |
+| Usage temporaire | `usage-temporaire` | Installation ou campagne de courte durée. |
+| Usage durable | `usage-durable` | Support destiné à une utilisation prolongée, selon matière confirmée. |
+| Manipulation fréquente | `manipulation-frequente` | Produit souvent touché, ouvert, transporté ou consulté. |
+| Lecture à distance | `lecture-distance` | Message vu à plusieurs mètres. |
+| Lecture rapprochée | `lecture-rapprochee` | Contenu lu en main ou à courte distance. |
+| Multi-sites | `multi-sites` | Projet réparti sur plusieurs destinations. |
+| Personnalisation variable | `personnalisation-variable` | Contenu qui change selon le destinataire, le site ou la version. |
+
+##### Tags de statut fichier
+
+| Label | Slug | Description |
+|---|---|---|
+| Fichier prêt | `fichier-pret` | Fichier annoncé comme final par le demandeur, sous réserve de contrôle. |
+| Fichier à contrôler | `fichier-a-controler` | Fichier existant nécessitant une vérification. |
+| Adaptation nécessaire | `adaptation-necessaire` | Fichier à redimensionner ou décliner. |
+| Création nécessaire | `creation-necessaire` | Aucun fichier final n’est disponible. |
+| Gabarit requis | `gabarit-requis` | Le produit nécessite un gabarit validé avant exécution. |
+| BAT requis | `bat-requis` | Une validation formelle doit précéder la production. |
+
+##### Tags de quantité
+
+Ne pas encoder des quantités arbitraires en tags. Utiliser des plages configurables :
+
+- petite série ;
+- série intermédiaire ;
+- volume important.
+
+Les seuils numériques restent `[À CONFIRMER]`.
+
+##### Tags de délai
+
+- standard ;
+- prioritaire ;
+- urgent ;
+- date impérative.
+
+Ces tags décrivent la demande. Ils ne constituent pas une promesse de délai.
+
+
+## Partie IV — Spécification de construction
+
+### T1. Mission et règles de décision
+
+Construire une plateforme B2B française, sur printcom.ma, qui transforme l'acquisition organique en demandes commerciales rentables. Print vend des produits configurables, Collections vend des campagnes par bundles prédéfinis, Expo vend des projets. Le propriétaire est no-codeur : administration quotidienne dans Payload, changements techniques par agent IA et validation visuelle en preview.
+
+MUST : performance, sécurité, rate limiting distribué, SEO technique, accessibilité, simplicité. SHOULD : solutions natives et managées. AVOID : abstractions anticipées, microservices, dépendances non nécessaires, CRM propriétaire, automatisation sans valeur démontrée. Une décision non validée ne doit pas devenir une promesse publique. Les exigences les plus récentes prévalent.
+
+### T2. Registre normatif
+
+| Modification | Application |
+|---|---|
+| MOD-001.R1 | Domaine unique, Print et Expo, navigation globale et contextuelle |
+| MOD-002.A | Catalogue B2B, filtres et cartes |
+| MOD-002.B | Expertises sur une seule page, cinq ancres |
+| MOD-002.C | Amendé : ressources SEO prépresse et opérations réintroduites ; architecture éditoriale à arbitrer |
+| MOD-002.D | Homepage suspendue jusqu'à la fin |
+| MOD-003 | Navigation produits Streamline, mega menu |
+| MOD-004 | Expo landing suspendue jusqu'à la fin ; aucun configurateur Expo |
+| MOD-005 | SEO, funnel, unit economics, suivi commercial simple, rétention |
+| MOD-007 | SEO engineering et contrôles de lancement |
+| MOD-008 | Collections commerciales, bundles prédéfinis, aucun configurateur de campagne |
+| MOD-009 | Simplification ; un seul configurateur produit ; CRM différé |
+| MOD-010 | Architecture, sécurité, performance, QA minimale, gestion no-code |
+| MOD-011 | Aucun prix affiché actuellement ; devis comme parcours initial |
+| MOD-012/013 | Prépresse et opérations à développer avec ressources SEO obligatoires |
+| MOD-014 | Français, MAD, fiscalité et conformité marocaine ; textes et obligations à valider |
+| MOD-015 | Bouton WhatsApp fixe bas droite ; attribution des messages réellement envoyés exigée |
+
+### T3. Périmètre de construction
+
+Construire d'abord infrastructure, CMS, taxonomie, composants, templates, parcours devis et protections. Ne pas attendre la rédaction finale. Les contenus non approuvés restent en brouillon et les previews protégées. Aucun prix, panier, paiement, compte client, préflight automatisé, ERP, synchronisation Dolibarr ou configurateur supplémentaire au lancement. Les règles commerciales, prépresse, fiscalité, livraison, BAT, contenu, homepage et Expo sont réservées à la validation humaine. Le lancement public est distinct de la fin de construction technique.
+
+### T4. Architecture et stack
+
+```text
+Visiteur → Vercel CDN / WAF → Next.js (App Router)
+                              ├─ pages publiques pré-rendues / cache
+                              ├─ Payload admin et API (même application)
+                              └─ Neon PostgreSQL (données)
+                                 Vercel Blob (médias)
+GitHub → Vercel Preview → validation → Production
+Dolibarr : ultérieur, indépendant au lancement
+```
+
+Next.js, React, TypeScript, Tailwind CSS, Payload CMS avec adaptateur PostgreSQL, Neon, Vercel Blob, GitHub. Proposition : pnpm et lockfile unique. Choisir les versions stables mutuellement compatibles d'après documentation officielle au démarrage ; ne pas inventer de versions. Un projet Vercel, un projet Neon, une application, un dépôt. Pas de Redis, Elasticsearch, backend séparé, Kubernetes, worker permanent ni CI parallèle sans justification. Vérifier les forfaits WAF, rate limiting, stockage privé, limites de fonctions et restauration avant engagement.
+
+#### Structure proposée (non imposée si le starter officiel diffère)
+
+```text
+src/app/(frontend)/
+src/app/(payload)/
+src/collections/
+src/globals/
+src/components/
+src/lib/          # accès données, validation, SEO, cache
+src/styles/       # tokens et styles
+src/migrations/   # uniquement migrations nécessaires
+public/icons/
+README.md
+AGENTS.md
+SPECIFICATION.md
+.env.example
+```
+
+Préférer l'intégration officielle Payload/Next.js. Utiliser l'API locale Payload côté serveur pour éviter des appels HTTP internes ; attention aux contrôles d'accès de l'API locale, expliciter les permissions pour les opérations déclenchées par un visiteur. Ne jamais importer les secrets ou l'adaptateur DB dans un composant client.
+
+### T5. Environnements et données
+
+Dev et preview isolés de production (branches Neon ou bases séparées dans le même projet selon forfait). Aucun clonage de données personnelles vers preview sans anonymisation. Secrets distincts par environnement. URL canonique de production configurée explicitement. Variables proposées : DATABASE_URL, PAYLOAD_SECRET, BLOB_READ_WRITE_TOKEN, SITE_URL ; ajouter uniquement celles exigées par les adaptateurs retenus. Les noms exacts sont à vérifier. Aucun secret dans NEXT_PUBLIC_*, Git, logs ou captures.
+
+Connexion Neon mutualisée pour runtime si compatible avec l'adaptateur ; connexion directe pour opérations de schéma si nécessaire. Région Vercel proche de Neon, choix après mesure. Limiter concurrence et profondeur de relations, sélectionner les champs nécessaires. Index sur slugs uniques, relations et filtres réellement utilisés. Pas de connexion DB par carte produit.
+
+Payload est la source de vérité du schéma. Synchronisation en dev seulement. En production, migration versionnée uniquement si nécessaire ; exécuter une fois, vérifier sur preview, sauvegarder avant changement destructif, approbation humaine pour perte de données. Pas de schema push automatique en production. Rollback du code distinct de la restauration DB ; privilégier changements compatibles et documenter restauration dans README. Vérifier la capacité de restauration réelle du forfait.
+
+### T6. Architecture de l'information
+
+| Route | Fonction / statut |
+|---|---|
+| `/` | Shell technique ; contenu final suspendu |
+| `/print` | Entrée Print ; contenu à valider |
+| `/catalogue` | Catalogue B2B |
+| `/catalogue/[categorie]` | Proposition de route catégorie canonique, à confirmer avant indexation |
+| `/produits/[slug]` | Produit canonique et configurateur |
+| `/produits/goodies` | Famille simple Goodies, sans sous-taxonomie inventée |
+| `/expertises` | Page unique : #solutions, #services, #supports, #finitions, #technologies |
+| `/collections` | Hub commercial |
+| `/collections/coupe-du-monde` | Landing campagne |
+| `/collections/ramadan` | Landing campagne |
+| `/collections/nouvel-an-amazigh` | Landing campagne |
+| `/collections/brand-activation` | Future offre, brouillon tant que non validée |
+| `/demande-de-devis` | Capture commerciale |
+| `/expo` | Shell privé/preview ; contenu et navigation suspendus |
+| `/contact`, pages corporate et légales | Templates, contenu à valider |
+| Ressources | Architecture URL à arbitrer avec MOD-012/013 ; ne pas publier de pages vides |
+| `/admin`, API | Non indexables, accès contrôlé |
+
+Pas de préfixe /print pour les produits, pas de sous-domaines commerciaux. Une seule URL canonique par entité. Les routes proposées sont des décisions d'implémentation à confirmer ; éviter de générer des doublons catégorie/produit pour Goodies. Slugs ASCII stables, uniques dans leur collection. Changement d'URL publié : redirection permanente vers équivalent pertinent.
+
+### T7. Navigation et catalogue
+
+Barre globale fixe : identité Printcom, accès Print/Expo et éléments corporate validés. Barre contextuelle Print : Catalogue, Expertises, Collections, recherche, devis. Barre catégories : neuf familles, icônes Streamline Core Line proposées, registre SVG local par iconKey ; vérifier licence et sélectionner les icônes exactes. Mega menu desktop au survol et clic, noms et icônes produits uniquement ; pas de prix, photos ni descriptions. Escape, clic extérieur, focus visible, navigation clavier, retour du focus. Mobile : accordéons et accès équivalent. Collections : entrée éditoriale distincte, miniatures possibles. Expo : navigation finale différée.
+
+Catalogue : catégories en haut, filtres latéraux desktop, tiroir mobile, 4 cartes desktop / 3 tablette / 2 mobile. Cartes image, nom, lien, CTA sans prix. Recherche simple via PostgreSQL/Payload, pagination serveur, tri pertinent sans tri prix. Filtres sur relations validées (famille, support, finition, usage, selon données). URL partageable pour filtres utiles, état vide, reset, résultats accessibles. Pas de requête par carte ; charger une projection paginée. Catégories et liens rendus en HTML. Pas d'indexation automatique de toutes les combinaisons de filtres.
+
+### T8. Modèle CMS minimal (proposition de schéma)
+
+Les champs ci-dessous constituent un contrat logique, pas une migration SQL. Utiliser les relations Payload et ses fonctionnalités natives. N'ajouter un champ que s'il sert un template ou un besoin validé.
+
+| Collection / global | Champs essentiels | Accès |
+|---|---|---|
+| Users | email, rôle admin/éditeur si nécessaire | admin uniquement ; pas d'inscription publique |
+| Categories | title, slug, order, iconKey, image, description, seo, status | lecture publiée |
+| Products | title, slug, category, iconKey, images, content, materials, finishes, technologies, attributes, configuration, relatedProducts, seo, status | lecture publiée |
+| Materials | title, slug, group, description, image | lecture publiée |
+| Finishes | title, slug, group, description, image | lecture publiée |
+| Technologies | title, slug, description | lecture publiée |
+| Attributes | key, label, type, unit, options contrôlées | lecture publiée si nécessaire |
+| Collections | title, slug, type, status, start/end, hero, content, offers/bundles, products, seo | lecture publiée |
+| Media | fichier, alt, dimensions, crédit/droits si applicable | lecture publique uniquement pour médias publics |
+| QuoteRequests | reference, createdAt, contact, company, context, configuration snapshot, message, source, status | lecture/édition interne ; création via endpoint contrôlé |
+| Resources | titre, slug, contenu, liens produits, seo, status | modèle à finaliser avec MOD-012/013 |
+| Expertise / SiteSettings (globals) | contenu des cinq sections ; coordonnées vérifiées, liens, paramètres publics | lecture publiée filtrée |
+
+Services, solutions et tags peuvent être des listes contrôlées ou relations si nécessaires ; pas de collections supplémentaires par principe. Bundles et offres : tableaux imbriqués dans Collections au lancement, références produits ; extraire seulement si besoin réel de réutilisation. SEO commun : title, description, image OG, contrôle indexation ; canonical calculée, override réservé aux cas justifiés. Statuts draft/published ; ne pas exposer brouillons, versions, champs privés ou données de leads. Les permissions sont appliquées sur toutes les interfaces (REST, GraphQL si activé, API locale). Désactiver les surfaces inutilisées si supporté.
+
+#### Seed et administration
+
+Seed idempotent par slug, uniquement taxonomie et données de démonstration explicitement identifiées en dev. Aucun écrasement des contenus édités ; aucun produit commercial publié automatiquement. Admin : groupes lisibles en français, libellés métier, aides contextuelles, ordre, champs conditionnels, validation et preview. Une modification de contenu ne nécessite pas de changement de code. Les règles de sécurité, navigation structurelle et composants restent dans le code.
+
+### T9. Configurateur unique et devis
+
+Un seul composant de configuration produit, piloté par les données du produit. Étapes visuelles avec image pertinente, libellé, choix accessibles, progression, retour et récapitulatif. Dimensions possibles : format, orientation, support, grammage/épaisseur, impression recto-verso, finition, quantité et options spécifiques. Ne pas inventer de valeurs disponibles, quantités minimales, délais ou compatibilités. Afficher uniquement les choix validés ; si une donnée manque, permettre une demande d'étude sans prétendre à une configuration complète.
+
+Règles simples déclaratives (options autorisées et dépendances explicites), pas de moteur générique de règles. Validation serveur de chaque option et de la combinaison, indépendamment du client. Réinitialiser les choix devenus incompatibles avec explication. Snapshot de configuration et version/référence du produit dans le devis pour préserver le contexte. Aucun calcul ou affichage de prix, aucun panier, paiement ou commande directe. CTA : demander un devis. Les bundles et Expo utilisent des CTA de contact/devis, pas de configurateur.
+
+Endpoint de devis : validation stricte, taille bornée, rate limiting, anti-spam proportionné, identifiant unique, protection contre double soumission, persistance avant confirmation. Ne pas compter un clic comme un lead. Afficher confirmation uniquement après succès ; conserver les choix en cas d'erreur. Collecter seulement les coordonnées nécessaires. Notification email et fournisseur à arbitrer ; l'admin doit permettre de retrouver chaque demande même si notification indisponible. Aucun fichier client dans un bucket public ; upload client différé jusqu'à validation du workflow prépresse et du stockage privé.
+
+### T10. Collections et ressources
+
+Collection → Offre → Bundle prédéfini → références produits. Landing orientée résultat : hero, contexte, visuels, offres, composition, personnalisation étudiée, réassurance vérifiée, FAQ et CTA. Pas de grille catalogue comme structure principale, pas de prix ni remises inventés. URL saisonnière stable, dates réelles validées, contenu hors saison utile, pas de duplication annuelle automatique. Brand Activation future, pas un troisième univers. Vérifier droits de marque et visuels événementiels avant publication.
+
+Ressources prépresse et opérations obligatoires dans le futur périmètre SEO : préparation fichiers, formats, fonds perdus, résolution, couleurs, gabarits, BAT, délais et livraison lorsque validés. Les thèmes sont des candidats éditoriaux, pas des spécifications de production. Préparer des composants article/FAQ/gabarit et liens contextuels vers produits et expertises. Ne pas imposer une architecture publique définitive avant arbitrage ; pas de contenu générique massif ni de seuil technique universel inventé.
+
+### T11. Design system
+
+Normatif : Rubik, design tokens Printcom, Streamline, approche premium sobre centrée sur le produit, responsive, hiérarchie claire, images matière et finitions, divulgation progressive. Le fichier exact `printcom.tokens.figma.dtcg.json` n'a pas été retrouvé dans les sources accessibles. Ne pas substituer les couleurs Apple à la marque Printcom ni prétendre disposer des valeurs officielles. L'intégration fidèle des tokens est un prérequis à la validation visuelle finale, pas à l'initialisation du backend.
+
+Référence disponible : `APPLE-COM-DESIGN-SYSTEM-TOKENS.md`, sections 4–18, système reconstruit (non officiel). Principes repris : neutralité du shell, produit comme héros, espace négatif, typographie structurante, géométrie cohérente, couleurs locales aux campagnes, interactions discrètes, alternatives accessibles. `Precision_in_Print (1).md` est une référence éditoriale, non une preuve de capacités commerciales.
+
+#### Implémentation proposée
+
+Tokens primitifs → sémantiques → composants. CSS variables et mapping Tailwind centralisés ; aucun hex ou espacement dispersé dans les composants. Rubik via chargement optimisé, sous-ensemble utile, fallback système. Prévoir tokens couleur surface/texte/bordure/action/focus/succès/erreur, typographie, espace, rayon, ombre, mouvement, largeur, z-index. Les valeurs ci-dessous sont des valeurs de travail issues de la référence Apple, pas des tokens Printcom validés :
+
+| Dimension | Référence provisoire |
+|---|---|
+| Espacement px | 0, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 96, 120, 144, 160 |
+| Rayon px | 0, 4, 8, 12, 18, 24, 28, 32, pill |
+| Typographie px | 11, 12, 14, 17, 19, 21, 24, 28, 32, 40, 48, 56, 64, 72, 80, 96, 120 |
+| Interligne | 1.05 display, 1.14 titre, 1.47 corps (adapter à Rubik) |
+| Breakpoints | 735 / 1069 px ; large 1440 px, à valider avec le catalogue |
+| Largeurs | lecture 760 px, standard 980 px, large 1200 px, ultra 1440 px |
+
+Composants : GlobalHeader, ContextNav, CategoryNav, MegaMenu, MobileNav, Search, ProductCard, CategoryCard, FilterSidebar/Drawer, Pagination, ProductGallery, ProductConfigurator, QuoteForm, CollectionHero, BundleCard, ExpertiseSections, ResourceArticle, FAQ, Breadcrumb, Footer, WhatsAppButton. États loading, empty, error, disabled, focus, success. WCAG 2.2 AA cible : contraste, labels, clavier, focus non masqué, reflow, alt, reduced motion, annonces d'erreur, cibles tactiles suffisantes. Ne pas charger une bibliothèque d'animation lourde pour des effets décoratifs. Visuels illustratifs identifiés, pas de faux portfolio.
+
+### T12. Performance engineering
+
+Objectifs CWV p75 en conditions réelles : LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1. Ce sont des critères cibles, pas des mesures obtenues. Static-first et Server Components par défaut ; client uniquement pour interactions. Pré-rendu/cache des pages publiées, invalidation ciblée après publication/dépublication (produit, catégorie, catalogue, navigation, sitemap et relations affectées). Ne jamais mettre en cache public admin, devis, preview ou réponses personnalisées. Vérifier le comportement du cache de la version Next.js retenue, y compris données Payload locales. Prévenir les pages périmées après suppression.
+
+Images optimisées avec dimensions explicites, srcset/sizes, formats modernes, priorité uniquement pour image LCP, lazy hors écran. Fonts limitées, scripts tiers différés et soumis aux règles de consentement. Éviter waterfall DB, N+1, relations profondes, JS global et hydratation du contenu éditorial. Mesurer sur preview mobile et desktop : Lighthouse, waterfall, taille JS, requêtes, cache hit/miss ; après lancement données terrain via GSC et outil natif si disponible. Un score Lighthouse ne remplace pas CWV terrain. Aucun seuil de bundle arbitraire imposé ; établir baseline puis refuser régressions significatives non justifiées.
+
+### T13. Sécurité et rate limiting
+
+HTTPS, headers de sécurité adaptés (CSP testée avec admin et médias, HSTS en production après validation, nosniff, referrer policy, protection framing), cookies de session sécurisés, protection CSRF selon mécanismes du framework, CORS restrictif. Auth Payload native, aucun compte admin partagé, mots de passe forts, MFA fournisseur si disponible, accès minimal. Contrôler permissions serveur et accès par identifiant, éviter mass assignment, injection, XSS (rendu rich text sûr), SSRF (sources média autorisées). Logs sans secrets ni contenu de devis ; erreurs publiques génériques. Vérifier dépendances et mises à jour de sécurité. Sauvegarde/restauration Neon vérifiée. Les fichiers publics éditoriaux sont séparés des éventuels fichiers clients privés ; contrôler MIME réel, extension, taille et autorisation ; ne pas accepter d'exécutables ni SVG non assainis.
+
+Rate limiting distribué obligatoire en amont via Vercel WAF si forfait compatible ; pas de compteur mémoire serverless. Couvrir toutes les routes équivalentes et méthodes, notamment login Payload, reset, devis, uploads, recherche et API dynamique. Seuils initiaux indicatifs (à tester, non validés comme définitifs) :
+
+| Surface | Seuil initial |
+|---|---|
+| Login | 5 / 5 min |
+| Devis | 5 / min |
+| Upload | 5 / min |
+| Recherche | 60 / min |
+| API publique dynamique | 120 / min |
+
+Clés IP fiables fournies par plateforme, compléter protection login par compte si mécanisme natif ; tenir compte NAT et IPv6. Réponse 429 et Retry-After lorsque disponible. Vérifier blocage avant accès DB, récupération après fenêtre, absence de contournement via autre route, trafic légitime et robots vérifiés (pas de confiance au seul User-Agent). Ne pas limiter indistinctement les pages publiques statiques. Si WAF ne couvre pas les besoins, signaler le blocage et faire valider une solution distribuée minimale avant production. Ne pas désactiver la protection pour simplifier.
+
+### T14. SEO engineering (MOD-007)
+
+#### Répartition code / CMS — décision proposée
+
+Le code possède les règles de rendu, canonical, robots, sitemap, pagination, redirections, indexation et JSON-LD. Payload possède les titres, descriptions, textes, FAQ, alt et images OG. Un contrôle éditorial d’indexation peut être exposé avec validation ; pas de canonical arbitraire ni injection de JSON-LD libre. Générer les métadonnées et le HTML à partir de la même projection publiée, mutualiser les lectures et mettre en cache le résultat. Invalider les pages et métadonnées concernées lors des modifications. Aucun appel CMS côté navigateur pour le SEO initial. Pas de plugin SEO obligatoire ; préférer champs natifs et fonction centralisée. Mesurer cache, requêtes et CWV avant de conclure à un impact négligeable.
+
+
+Référence : https://github.com/IbramDawwaGmbH/search-central-live-2026-knowledge-base et fichier `seo-scope.md` (source communautaire, pas documentation officielle Google). Le fichier insiste notamment sur l'audit HTML rendu et l'utilité humaine. Documentation officielle https://developers.google.com/search/docs prioritaire. Audit exhaustif du dev kit non réalisé ; ne pas déclarer conformité intégrale. Pas de dépendance logicielle à cette base.
+
+| Exigence P0 | Acceptation / contrôle |
+|---|---|
+| Crawl et rendu | contenu principal, liens href, titres et CTA visibles dans HTML rendu sans interaction ; comparer HTML initial/rendu |
+| Indexation | pages publiées utiles en 200, canonical cohérente, sitemap uniquement URLs canoniques indexables ; brouillons exclus |
+| Preview/admin | protection authentifiée des previews ; admin et API non indexables ; robots.txt n'est pas une protection d'accès |
+| Facettes | stratégie explicite : pages sélectionnées utiles indexables, combinaisons non destinées à indexation contrôlées ; noindex doit rester crawlable pour être lu |
+| Pagination | liens HTML vers pages suivantes, URL distincte et canonical propre ; pas d'infinite scroll seul |
+| Erreurs/redirections | 404/410 réelles, pas de soft 404 ; 301/308 vers équivalent pertinent |
+| Métadonnées | title/description uniques et utiles, OG, lang=fr, canonical absolue, pas de hreflang artificiel |
+| Maillage | breadcrumbs, catégories, produits associés, collections et ressources contextuelles ; pas de pages orphelines |
+| Schema | Organization/BreadcrumbList/Product ou autres seulement si éligibles et fidèles au contenu visible ; aucun Offer/prix/avis inventé |
+| Images | alt descriptif pertinent, src crawlable, dimensions, pas de texte essentiel uniquement dans image |
+| Qualité | intention distincte, contenu utile validé, pas de doorway, pages massives ou promesses non vérifiées |
+| Monitoring | GSC sitemap, inspection URL, couverture, CWV ; vérification après publication |
+
+P1 : visibilité dans recherches enrichies/IA par contenu utile et extractible, sans promesse de classement. Vidéo/international uniquement si besoin futur. Contrôles SEO ciblés dans la validation de déploiement, pas de pipeline complexe. Vérifier robots et sitemap sur domaine réel avant lancement.
+
+### T15. Commercial performance tracking
+
+Cinq KPI initiaux : trafic organique, leads, taux de closing, CA, marge contributive. GSC pour visibilité organique ; outil analytics léger à choisir, consentement selon obligations ; consolidation mensuelle manuelle. Identifiant lead unique pour rapprochement devis/vente ; source et page d'entrée si mesurables et autorisées. Ne pas attribuer un mot-clé précis à un acheteur à partir de GSC agrégé. CAC, AOV, LTV contribution calculés progressivement sur coûts et historique réels ; aucun objectif chiffré inventé. Pas de dashboard propriétaire ni attribution avancée.
+
+Événements minimaux proposés : product_viewed, configurator_started, configurator_completed, quote_submitted (succès serveur), whatsapp_clicked, whatsapp_message_received (uniquement preuve de réception et attribution). Pas de données personnelles, contenu de message ou coordonnées dans analytics. Mesurer leads qualifiés et ventes manuellement avant Dolibarr. CRO manuel : identifier friction, modifier, mesurer, éviter conclusions sans volume suffisant.
+
+#### WhatsApp (MOD-015)
+
+Bouton fixe bas droite, accessible, responsive, ne masquant pas CTA, formulaire, consentement ou navigation. Numéro officiel à fournir, lien wa.me et message prérempli neutre. Un clic ne prouve pas l'envoi. Exigence de messages réellement envoyés : solution proposée WhatsApp Business Platform, webhook de réception vérifié, déduplication par ID message, référence opaque dans le texte prérempli pour rapprochement avec clic (attribution perdue si référence supprimée). Aucun tracking de conversations non attribuables comme conversion du bouton. Vérifier accès compte, fournisseur, coûts, consentement et signature webhook avant implémentation. Construire le composant et événement clic en preview ; ne pas considérer MOD-015 satisfait ni activer publiquement le bouton sans validation du mécanisme de mesure demandé. Pas de CRM WhatsApp propriétaire.
+
+### T16. Localisation et conformité
+
+Français uniquement, devise MAD pour futurs usages commerciaux, aucun prix public. Locale fr-MA proposée, fuseau Africa/Casablanca pour affichage métier, dates stockées de manière non ambiguë. Préparer templates confidentialité, cookies, mentions légales et conditions commerciales. Validation humaine des obligations marocaines (notamment loi 09-08, formalités CNDP applicables, transferts internationaux, sous-traitants, conservation, droits des personnes, fiscalité). Ne pas prétendre conformité juridique sans revue. Bloquer scripts non essentiels avant consentement lorsque requis, permettre retrait, minimiser données et durée de conservation. Définir procédure d'accès/suppression et contacts avant lancement. Aucun texte légal fictif en production.
+
+### T17. QA minimale et exploitation
+
+Pas de suite E2E obligatoire, pas de couverture arbitraire, pas de pipeline bureaucratique. Typecheck et build production obligatoires ; lint ciblé si configuré. Tests automatisés simples pour règles configurateur et accès si utiles. Contrôles manuels ciblés sur preview :
+
+| Parcours | Critère |
+|---|---|
+| Catalogue | 4/3/2 cartes, filtres, pagination, recherche, liens et état vide |
+| Produit | options valides, retour, résumé, rejet serveur des combinaisons invalides |
+| Devis | succès persistant, erreur récupérable, double clic sans doublon, données privées |
+| CMS | édition, publication/dépublication, cache actualisé, brouillon inaccessible |
+| Sécurité | accès anonyme refusé aux données privées, rate limit réellement déclenché, secrets absents |
+| SEO | HTML rendu, canonical, sitemap, robots, 404, absence de prix/schema fictif |
+| UX | clavier, mobile, focus, contraste, bouton flottant sans obstruction |
+| Performance | Lighthouse et waterfall représentatifs, absence de régression injustifiée |
+
+Monitoring natif Vercel/Neon : erreurs, latence, consommation DB/stockage, limites et alertes disponibles. Configurer budget/alertes si forfait le permet. Incident : vérifier logs, isoler changement, rollback code si compatible DB, restaurer données uniquement après décision humaine. Pas de promesse de disponibilité chiffrée sans contrat.
+
+### T18. Roadmap et gates
+
+1. Foundation : starter compatible, GitHub, Vercel preview protégée, Neon isolé, Payload admin, Blob, secrets, build, WAF. Gate : admin fonctionnel et persistance vérifiée, protections testées.
+2. CMS : schéma minimal, taxonomie seed brouillon, relations, médias, publication et invalidation. Gate : propriétaire peut éditer sans code.
+3. Frontend : tokens, navigation, catalogue, templates produit/collections/expertises, configurateur unique, devis. Gate : parcours complet en preview sans prix. Tokens exacts requis pour validation visuelle.
+4. Readiness : SEO, performance, sécurité, tracking, contrôles ciblés. Gate : critères techniques vérifiés, réserves explicites.
+5. Business & editorial : pricing futur, opérations/prépresse et ressources, copywriting, légal, WhatsApp réel, homepage et Expo en dernier. Gate : validation humaine avant mise en production commerciale.
+
+Pas de calendrier contractuel. Commencer par phase 1 ; ne pas développer Dolibarr ni les modules différés. Les phases 1–4 peuvent avancer avec données de test privées, sans inventer de contenu commercial. Le lancement ne doit pas exposer des pages incomplètes.
+
+### T19. Contrat agent IA et documentation
+
+README : démarrage, variables, déploiement, restauration et dépannage minimal. AGENTS.md : respecter ce CDC, ne pas ajouter de dépendance sans besoin, ne pas inventer de données, ne pas toucher production sans approbation, signaler décisions et blocages. SPECIFICATION.md : le CDC maître comme source normative unique. .env.example : noms de variables, aucun secret. Workflow : demande en langage naturel → changement limité → build/contrôles → preview → validation propriétaire → production. Ne pas déclarer un test passé sans l'avoir exécuté. Ne pas demander au propriétaire d'exécuter des opérations destructives. Pas de rapports répétitifs.
+
+## Partie V — Arbitrages humains et lancement
+
+| Domaine | Déjà décidé | À décider après construction |
+|---|---|---|
+| Pricing & Transaction | Aucun prix public | Politique tarifaire, minimums, paiement, fiscalité, éventuel modèle futur |
+| Commercial Operations | Devis, Dolibarr différé | Délais, livraison, zones, traitement, réclamations, BAT, fichiers, capacités |
+| Content & Copywriting | Français, ressources SEO nécessaires | Textes, offres, preuves, gabarits, architecture ressources, homepage et Expo en dernier |
+| Legal & Localization | Français, MAD, conformité marocaine | Textes, fiscalité, formalités, cookies, sous-traitants, conservation et droits |
+
+Le socle peut être construit avec données de test privées. Le lancement commercial nécessite validation humaine des contenus, capacités, règles métier et conformité. Ne pas publier de pages vides ou de fausses offres. Vérifier le numéro WhatsApp et le mécanisme d'attribution des messages avant activation publique. Les clics ne sont pas des messages.
+
+### Sources et limites
+
+- `PRINTCOM-MASTER-WEBSITE-CONTENT-FR (1).md` : extraction limitée à la taxonomie, sections 8 et 12–15 ; aucun ancien contenu commercial repris comme norme.
+- `APPLE-COM-DESIGN-SYSTEM-TOKENS.md` : référence reconstruite, pas les tokens Printcom. Fichier DTCG exact manquant ; fournir avant validation graphique.
+- `Precision_in_Print (1).md` : référence éditoriale disponible, rédaction finale différée.
+- `seo-scope.md` : référence communautaire SEO ; audit complet du dev kit et vérification documentation officielle à réaliser à l'implémentation.
+- Décisions MOD validées dans la conversation : autorité pour le périmètre. Les routes catégorie, champs physiques, structure fichiers, événements, seuils WAF, valeurs graphiques provisoires et choix de fournisseurs non verrouillés sont des propositions d'implémentation.
+
+Bloquants avant lancement : tokens exacts et éventuelle taxonomie actualisée, validation des données commerciales, conformité légale, contenu public, numéro WhatsApp et attribution réelle, vérification forfaits et versions, tests effectifs. Aucun de ces points n'interdit de démarrer le socle technique isolé. Aucun compte, dépôt, base ou déploiement n'a été créé par la rédaction de ce CDC.

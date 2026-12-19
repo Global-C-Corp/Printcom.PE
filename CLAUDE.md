@@ -1,0 +1,69 @@
+# Printcom.ma — règles projet pour agents IA
+
+## Source normative
+
+- `docs/PRINTCOM-MASTER-SPECIFICATION.md` (CDC maître) est la source de vérité unique. Lire les sections concernées avant toute modification. Ne pas recopier le CDC ici.
+- Sections clés : T1–T19 (construction), Partie V (décisions humaines), T18 (phases et gates).
+- L'exigence validée la plus récente prévaut. Contradiction ou donnée manquante : la signaler au propriétaire. Ne jamais la trancher seul.
+
+## Phase courante
+
+Phase 01 — Fondation technique (T18 §1). Ne pas développer les phases suivantes sans validation explicite.
+
+## Stack verrouillée
+
+Next.js App Router, React, TypeScript, Tailwind CSS, Payload CMS 3 intégré à Next.js, `@payloadcms/db-postgres` sur Neon, Vercel, Vercel Blob (`@payloadcms/storage-vercel-blob`), GitHub, pnpm.
+
+- Versions : celles du lockfile. Un changement de version majeure exige une vérification de la doc officielle et de la compatibilité Payload, puis l'accord du propriétaire.
+- Interdits : microservices, Redis, moteur de recherche externe, auth maison, CRM, CI complexe, suite E2E complète, intégration Dolibarr, compteur de rate limiting en mémoire.
+
+## Limites de décision
+
+Ne jamais inventer ni finaliser : prix, offres, capacités de production, délais et livraison, textes légaux, copywriting commercial, contenu homepage, contenu Expo, tokens design Printcom, entrées de taxonomie absentes du CDC.
+
+Aucun prix public, panier, paiement ni compte client. Toute donnée de démonstration est identifiée comme telle, reste en dev et n'est jamais publiée.
+
+## Règles d'ingénierie
+
+- Server Components par défaut. `"use client"` uniquement pour une interaction réelle.
+- Static-first. Cache public uniquement pour du contenu publié. Invalidation ciblée par tags depuis les hooks Payload.
+- Côté serveur, utiliser l'API locale Payload, jamais un appel HTTP interne. Pour une action déclenchée par un visiteur : `overrideAccess: false` et `user` explicite.
+- Chaque collection déclare un `access` explicite. Brouillons, leads et champs privés ne sont jamais exposés.
+- Valider côté serveur toute entrée externe.
+- Secrets : jamais dans `NEXT_PUBLIC_*`, Git, logs ou captures. Ne jamais importer la config Payload ou l'adaptateur DB dans un composant client.
+- Schéma : Payload est la source de vérité. `push` en dev uniquement. Production : migrations versionnées, relues avant fusion, connexion directe (non poolée).
+- Métadonnées SEO générées côté serveur à partir de la même lecture que la page. Aucun plugin SEO.
+- Aucune dépendance ni abstraction sans besoin démontré. Préférer le natif Next.js / Payload / Vercel.
+
+## Commandes
+
+Disponibles après l'initialisation Phase 01 :
+
+```bash
+pnpm install
+pnpm dev                       # http://localhost:3000, admin sur /admin
+pnpm typecheck                 # tsc --noEmit
+pnpm build
+pnpm lint
+pnpm payload migrate:create <nom>
+pnpm payload migrate
+pnpm generate:types
+pnpm generate:importmap
+```
+
+## Accord explicite du propriétaire obligatoire avant
+
+- Toute opération DB destructive ou migration avec perte de données (créer d'abord une branche de sauvegarde Neon).
+- Tout changement d'infrastructure payant (forfait Vercel ou Neon, options).
+- Tout déploiement en production ou modification des variables de production.
+- Toute dépendance non prévue par le CDC.
+
+## Workflow
+
+Demande, changement limité, `pnpm typecheck` et `pnpm build`, preview Vercel, validation du propriétaire, production.
+
+Ne jamais déclarer un contrôle réussi sans l'avoir exécuté. Ne jamais demander au propriétaire d'exécuter une opération destructive.
+
+## Communication
+
+Le propriétaire n'est pas développeur. Lui parler en français, en langage simple. Rapport par phase, uniquement : ce qui marche, ce qui a changé, ce qui reste, blocages, prochaine action.
