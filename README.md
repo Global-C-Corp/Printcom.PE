@@ -123,18 +123,35 @@ Règles à ajouter au passage au forfait Pro (seuils initiaux du CDC T13, à aju
 
 Vérification sur une preview : envoyer 6 requêtes POST sur `/api/users/login` en moins de 5 minutes. La 6e doit répondre `429`, puis l'accès doit revenir après la fenêtre. Non testable en local.
 
-## Points ouverts (clôture Phase 02)
+## Dérogation T5 et points ouverts (clôture Phase 02)
 
-Les corrections ci-dessous attendent l'accord du propriétaire :
+**R1, dérogation temporaire à T5** (accord du propriétaire, 19/12/2026). Les branches Neon de preview restent copiées depuis la production par l'intégration Vercel, comptes de l'équipe compris (email, empreinte du mot de passe, session). Elles ne contiennent aucune donnée client à ce jour. Le projet Neon et le mécanisme de branches restent inchangés.
 
-- **R1, écart T5** : chaque branche Neon de preview est copiée depuis la production, comptes administrateurs compris (email, empreinte du mot de passe, session). Aucune donnée client pour l'instant. À corriger avant la collecte de demandes de devis (Phase 03).
-- **R2** : l'intégration Neon a activé des services que le site n'utilise pas : Neon Auth (inscription publique ouverte), Realtime, AI Gateway, stockage objet. Les variables et identifiants associés sont présents dans Vercel.
-- **Projet Vercel en double `printcom.pe`** : sans variables, il échoue à chaque envoi et occupe la file de build. Aucun lien avec `printcom-pe`.
+- Échéance : la résolution définitive est obligatoire au gate de lancement commercial, avant toute collecte de données clients réelles (demandes de devis, contacts).
+- D'ici là, aucune donnée client réelle ne doit entrer en production.
+
+Nettoyage des données de test, à faire avant le lancement commercial :
+
+- supprimer les branches Neon de preview obsolètes (copies des comptes), dont `preview/claude/kind-archimedes-y7ffds` et `preview/docs/mod-016-content-architecture` ;
+- supprimer les comptes et fiches de test créés pendant les validations (production et previews), puis vérifier qu'aucune fiche « ZZ » ou de démonstration n'est publiée ;
+- supprimer les médias de test du store Blob ;
+- décider du sort des branches `backup/*`, qui contiennent les comptes de l'équipe ;
+- révoquer les clés AI Gateway et stockage objet que l'intégration crée pour chaque nouvelle preview (voir R2).
+
+**R2, services Neon inutilisés** (corrigé le 19/12/2026, sauf mention) :
+
+- Neon Auth : désactivé sur `main` et sur les deux previews. Ses tables vides (schéma `neon_auth`, 0 compte) restent présentes et son point d'accès répond encore. Leur suppression attend l'accord du propriétaire ; une sauvegarde a été créée avant (`backup/main-avant-cloture-phase02-2026-12-19`).
+- Realtime : désactivé sur les trois branches.
+- AI Gateway et stockage objet : services de plateforme Neon, non désactivables. Les 8 clés transmises à Vercel sont révoquées. Neon recrée automatiquement 2 clés internes par défaut, jamais exportées vers Vercel.
+- Variables Vercel des services coupés (`NEON_AUTH_*`, `VITE_NEON_AUTH_URL`, `NEON_REALTIME_*`, `NEON_AI_GATEWAY_*`, `AWS_*`, `NEON_DATA_API_URL`) : inertes, toujours listées, à retirer dans Vercel lors du nettoyage.
+- Version de Node du projet Vercel alignée sur 24.x.
+
+**Projet Vercel en double `printcom.pe`** : sans variables ni base, jamais en ligne, aucun lien avec `printcom-pe`. Sa suppression se confirme dans le tableau de bord Vercel (Settings > General > Delete Project).
 
 ## Sauvegarde et restauration
 
 - Code : retour arrière par **Instant Rollback** Vercel, si le schéma de base reste compatible.
-- Données : restauration Neon (point-in-time) vers une nouvelle branche, vérification, puis bascule après décision du propriétaire uniquement. Fenêtre de restauration actuelle : 6 heures (forfait gratuit Neon). Avant toute migration de production : créer une branche de sauvegarde de `main`. Sauvegarde conservée : `backup/main-avant-phase02-2026-12-19` (état de la production avant la Phase 02, sans machine attachée).
+- Données : restauration Neon (point-in-time) vers une nouvelle branche, vérification, puis bascule après décision du propriétaire uniquement. Fenêtre de restauration actuelle : 6 heures (forfait gratuit Neon). Avant toute migration de production : créer une branche de sauvegarde de `main`. Sauvegardes conservées, sans machine attachée : `backup/main-avant-phase02-2026-12-19` (production avant la Phase 02) et `backup/main-avant-cloture-phase02-2026-12-19` (production avant la clôture R2).
 
 ## Dépannage
 

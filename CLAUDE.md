@@ -10,7 +10,7 @@
 
 Phase 02 — CMS, clôturée : validée par le propriétaire sur la preview, en production depuis le 19/12/2026 (PR #3). Décisions du propriétaire (19/12/2026) : taxonomie Partie III définitive, seedée en brouillon partout ; Goodies = famille seule, slug `goodies` réservé côté produits ; publication réservée à l'admin ; `@payloadcms/richtext-lexical` autorisé, fonctions réduites.
 
-Phase 03 verrouillée : aucune planification ni implémentation sans autorisation explicite du propriétaire. Points ouverts à traiter avec son accord : R1 (previews copiées depuis la production, écart T5), R2 (services Neon inutilisés), projet Vercel en double `printcom.pe` (README, « Points ouverts »).
+Phase 03 verrouillée : aucune planification ni implémentation sans autorisation explicite du propriétaire. R1 : dérogation temporaire à T5 acceptée par le propriétaire (previews copiées depuis la production), à lever au gate de lancement commercial, avant toute collecte de données clients réelles ; nettoyage des données de test à faire avant ce gate. Détail, R2 et doublon Vercel : README, « Dérogation T5 et points ouverts ».
 
 ## MOD-016 — Préconditions Phase 02
 
