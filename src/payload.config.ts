@@ -52,6 +52,8 @@ export default buildConfig({
     vercelBlobStorage({
       // Sans jeton (développement local uniquement) : stockage disque local.
       enabled: Boolean(env.blobToken),
+      // Schéma identique avec ou sans jeton : les migrations générées en local valent en ligne.
+      alwaysInsertFields: true,
       token: env.blobToken,
       collections: {
         // Médias publics : URL directe Blob/CDN, sans passer par le serveur.
