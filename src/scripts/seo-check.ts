@@ -5,7 +5,8 @@
  * Vérifie : robots.txt, sitemap, et pour chaque URL du sitemap : statut 200, canonical = URL,
  * robots, un seul h1, JSON-LD valide sans offre, prix ni avis. Détecte les pages orphelines
  * (non atteintes en suivant les liens depuis l'accueil) et contrôle qu'un slug inconnu répond 404.
- * Preview protégée : variable SEO_CHECK_BYPASS (clé Vercel temporaire), jamais affichée.
+ * Preview protégée : variable SEO_CHECK_BYPASS (clé Vercel temporaire) ou SEO_CHECK_COOKIE
+ * (cookie d'un lien de partage Vercel), jamais affichées.
  */
 
 const args = process.argv.slice(2)
@@ -18,6 +19,7 @@ if (!base || !/^https?:\/\//.test(base)) {
 const origin = new URL(base).origin
 const headers: Record<string, string> = { 'user-agent': 'printcom-seo-check' }
 if (process.env.SEO_CHECK_BYPASS) headers['x-vercel-protection-bypass'] = process.env.SEO_CHECK_BYPASS
+if (process.env.SEO_CHECK_COOKIE) headers.cookie = process.env.SEO_CHECK_COOKIE
 
 const problems: string[] = []
 const fail = (message: string) => problems.push(message)

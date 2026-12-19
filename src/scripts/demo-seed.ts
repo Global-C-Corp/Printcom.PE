@@ -72,12 +72,28 @@ const media = async (payload: Payload, index: number, name: string, alt: string)
     where: { filename: { equals: filename } },
     limit: 1,
     depth: 0,
-    select: {},
+    select: { url: true },
     ...system,
   })
-  if (found.docs[0]) return found.docs[0].id
+  const existing = found.docs[0]
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="1200" height="900" fill="#e6e6e6"/>${SHAPES[index % SHAPES.length]}</svg>`
   const data = await sharp(Buffer.from(svg)).png().toBuffer()
+  if (existing) {
+    // Store Blob partagé : si le fichier a disparu, il est renvoyé et la fiche est conservée.
+    const url = typeof existing.url === 'string' && existing.url.startsWith('https://') ? existing.url : null
+    const response = url ? await fetch(url, { method: 'HEAD' }).catch(() => null) : null
+    if (response?.status === 404) {
+      await payload.update({
+        collection: 'media',
+        id: existing.id,
+        data: {},
+        file: { data, mimetype: 'image/png', name: filename, size: data.length },
+        ...system,
+      })
+      payload.logger.info(`Démo : fichier ${filename} absent du store, renvoyé.`)
+    }
+    return existing.id
+  }
   const doc = await payload.create({
     collection: 'media',
     data: { alt: `[DÉMO] ${alt}`, illustrative: true, credit: 'Visuel de démonstration généré' },

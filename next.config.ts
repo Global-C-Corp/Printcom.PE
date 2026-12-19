@@ -13,13 +13,18 @@ const dirname = path.dirname(__filename)
  * upload Blob, champ JSON, médias). 'unsafe-inline' reste nécessaire aux scripts en ligne de
  * Next.js sans nonce (pages statiques). Toute nouvelle origine doit être ajoutée ici et testée.
  */
+// Previews seulement : barre d'outils Vercel (commentaires de validation), origines de la doc Vercel.
+const previewToolbar = process.env.VERCEL_ENV === 'preview'
+const toolbar = (sources: string) => (previewToolbar ? ` ${sources}` : '')
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com",
-  "font-src 'self' data:",
-  "connect-src 'self' https://vercel.com/api/blob https://*.blob.vercel-storage.com",
+  `script-src 'self' 'unsafe-inline'${toolbar('https://vercel.live')}`,
+  `style-src 'self' 'unsafe-inline'${toolbar('https://vercel.live')}`,
+  `img-src 'self' data: blob: https://*.public.blob.vercel-storage.com${toolbar('https://vercel.live https://vercel.com')}`,
+  `font-src 'self' data:${toolbar('https://vercel.live https://assets.vercel.com')}`,
+  `connect-src 'self' https://vercel.com/api/blob https://*.blob.vercel-storage.com${toolbar('https://vercel.live wss://ws-us3.pusher.com')}`,
+  ...(previewToolbar ? ['frame-src https://vercel.live'] : []),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
