@@ -153,7 +153,8 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
   const [facets, results] = await Promise.all([getCatalogueFacets(), searchProducts(query)])
   const active = [query.q ? 1 : 0, query.famille ? 1 : 0, query.supports.length, query.finitions.length, query.usages.length].reduce((a, b) => a + b, 0)
   return (
-    <div className="mt-32 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-40">
+    // Hauteur minimale identique à l'attente : le pied de page ne remonte ni ne saute (CLS mesuré en Phase 04).
+    <div className="mt-32 min-h-screen lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-40">
       <aside aria-label="Filtres" className="hidden lg:block">
         <Filters facets={facets} query={query} prefix="filtres" />
       </aside>
@@ -221,7 +222,7 @@ export default function CataloguePage({ searchParams }: { searchParams: SearchPa
       />
       <h1 className="mt-24 text-40 font-semibold">Catalogue</h1>
       <Families />
-      <Suspense fallback={<div className="mt-32"><Skeleton lines={6} /></div>}>
+      <Suspense fallback={<div className="mt-32 min-h-screen"><Skeleton lines={6} /></div>}>
         <Results searchParams={searchParams} />
       </Suspense>
     </Container>
