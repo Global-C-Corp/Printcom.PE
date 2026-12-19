@@ -4,7 +4,7 @@ Plateforme B2B Print et Expo : Next.js (App Router) + Payload CMS 3, PostgreSQL 
 
 - Source normative : `docs/PRINTCOM-MASTER-SPECIFICATION.md`.
 - Règles pour les agents IA : `CLAUDE.md`.
-- État : Phase 02 (modèle de contenu, taxonomie en brouillon). Aucun contenu commercial publié.
+- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 non autorisée. Aucun contenu commercial publié.
 
 ## Démarrage local
 
@@ -31,7 +31,7 @@ Contrôle du modèle de contenu, sur une base **locale** migrée uniquement (le 
 | `BLOB_READ_WRITE_TOKEN` | stockage des médias | vide | store Blob | store Blob |
 | `SITE_URL` | URL du site (CORS, CSRF, canonical) | `http://localhost:3000` | vide (déduite) | `https://printcom.ma` |
 
-L'application refuse de démarrer si une variable obligatoire manque. Aucun secret dans `NEXT_PUBLIC_*`, Git ou les logs. Les noms exacts fournis par l'intégration Neon sont à vérifier à la connexion.
+L'application refuse de démarrer si une variable obligatoire manque. Aucun secret dans `NEXT_PUBLIC_*`, Git ou les logs. L'intégration Neon injecte aussi des variables que le code n'utilise pas (`PG*`, `POSTGRES_*`, `NEON_*`, `AWS_*`, `VITE_NEON_AUTH_URL`), et le store Blob ajoute `BLOB_STORE_ID` et `BLOB_WEBHOOK_PUBLIC_KEY`. Seules les variables du tableau sont lues (`src/lib/env.ts`).
 
 ## Déploiement Vercel (mise en place unique, par le propriétaire)
 
@@ -123,10 +123,18 @@ Règles à ajouter au passage au forfait Pro (seuils initiaux du CDC T13, à aju
 
 Vérification sur une preview : envoyer 6 requêtes POST sur `/api/users/login` en moins de 5 minutes. La 6e doit répondre `429`, puis l'accès doit revenir après la fenêtre. Non testable en local.
 
+## Points ouverts (clôture Phase 02)
+
+Les corrections ci-dessous attendent l'accord du propriétaire :
+
+- **R1, écart T5** : chaque branche Neon de preview est copiée depuis la production, comptes administrateurs compris (email, empreinte du mot de passe, session). Aucune donnée client pour l'instant. À corriger avant la collecte de demandes de devis (Phase 03).
+- **R2** : l'intégration Neon a activé des services que le site n'utilise pas : Neon Auth (inscription publique ouverte), Realtime, AI Gateway, stockage objet. Les variables et identifiants associés sont présents dans Vercel.
+- **Projet Vercel en double `printcom.pe`** : sans variables, il échoue à chaque envoi et occupe la file de build. Aucun lien avec `printcom-pe`.
+
 ## Sauvegarde et restauration
 
 - Code : retour arrière par **Instant Rollback** Vercel, si le schéma de base reste compatible.
-- Données : restauration Neon (point-in-time) vers une nouvelle branche, vérification, puis bascule après décision du propriétaire uniquement. Fenêtre de restauration actuelle : 6 heures (forfait gratuit Neon). Avant toute migration de production : créer une branche de sauvegarde de `main`.
+- Données : restauration Neon (point-in-time) vers une nouvelle branche, vérification, puis bascule après décision du propriétaire uniquement. Fenêtre de restauration actuelle : 6 heures (forfait gratuit Neon). Avant toute migration de production : créer une branche de sauvegarde de `main`. Sauvegarde conservée : `backup/main-avant-phase02-2026-12-19` (état de la production avant la Phase 02, sans machine attachée).
 
 ## Dépannage
 

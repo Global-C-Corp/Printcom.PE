@@ -8,7 +8,9 @@
 
 ## Phase courante
 
-Phase 02 — CMS, implémentée sur la branche de travail, en attente de validation du propriétaire sur la preview (gate T18 §2 + gate MOD-016). Décisions du propriétaire (19/12/2026) : taxonomie Partie III définitive, seedée en brouillon partout ; Goodies = famille seule, slug `goodies` réservé côté produits ; publication réservée à l'admin ; `@payloadcms/richtext-lexical` autorisé, fonctions réduites. Phase 03 non autorisée.
+Phase 02 — CMS, clôturée : validée par le propriétaire sur la preview, en production depuis le 19/12/2026 (PR #3). Décisions du propriétaire (19/12/2026) : taxonomie Partie III définitive, seedée en brouillon partout ; Goodies = famille seule, slug `goodies` réservé côté produits ; publication réservée à l'admin ; `@payloadcms/richtext-lexical` autorisé, fonctions réduites.
+
+Phase 03 verrouillée : aucune planification ni implémentation sans autorisation explicite du propriétaire. Points ouverts à traiter avec son accord : R1 (previews copiées depuis la production, écart T5), R2 (services Neon inutilisés), projet Vercel en double `printcom.pe` (README, « Points ouverts »).
 
 ## MOD-016 — Préconditions Phase 02
 
