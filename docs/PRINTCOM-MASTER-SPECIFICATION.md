@@ -1,6 +1,6 @@
 # PRINTCOM — MASTER BUSINESS & PLATFORM SPECIFICATION
 
-Version 1.0 — CDC maître consolidé — 19 décembre 2026
+Version 1.1 — CDC maître consolidé — 19 décembre 2026
 
 **Statut :** référence normative de construction greenfield. Les décisions validées sont distinguées des propositions d'implémentation et des arbitrages humains différés. Ce document ne certifie aucun résultat de développement, de conformité ou de performance.
 
@@ -328,6 +328,8 @@ MUST : performance, sécurité, rate limiting distribué, SEO technique, accessi
 | MOD-014 | Français, MAD, fiscalité et conformité marocaine ; textes et obligations à valider |
 | MOD-015 | Bouton WhatsApp fixe bas droite ; attribution des messages réellement envoyés exigée |
 
+| MOD-016 | Headless Content Architecture, Taxonomy & Metadata, Semantic Content Knowledge Graph (T8) |
+
 ### T3. Périmètre de construction
 
 Construire d'abord infrastructure, CMS, taxonomie, composants, templates, parcours devis et protections. Ne pas attendre la rédaction finale. Les contenus non approuvés restent en brouillon et les previews protégées. Aucun prix, panier, paiement, compte client, préflight automatisé, ERP, synchronisation Dolibarr ou configurateur supplémentaire au lancement. Les règles commerciales, prépresse, fiscalité, livraison, BAT, contenu, homepage et Expo sont réservées à la validation humaine. Le lancement public est distinct de la fin de construction technique.
@@ -428,6 +430,23 @@ Services, solutions et tags peuvent être des listes contrôlées ou relations s
 #### Seed et administration
 
 Seed idempotent par slug, uniquement taxonomie et données de démonstration explicitement identifiées en dev. Aucun écrasement des contenus édités ; aucun produit commercial publié automatiquement. Admin : groupes lisibles en français, libellés métier, aides contextuelles, ordre, champs conditionnels, validation et preview. Une modification de contenu ne nécessite pas de changement de code. Les règles de sécurité, navigation structurelle et composants restent dans le code.
+
+#### MOD-016 — Content Architecture & Semantic Intelligence (validé)
+
+Les trois layers sont normatifs dès la Phase 02. Ils complètent MOD-007, MOD-009 et MOD-010 sans remplacer les taxonomies validées de la Partie III ni modifier le périmètre commercial.
+
+**A — Headless Content Architecture.** Payload est la source unique des contenus structurés ; Neon assure leur persistance. Séparer données métier et présentation Next.js. Modèles typés, relations réutilisables, médias référencés plutôt que dupliqués, contenu indépendant du canal. API locale Payload côté serveur ; REST uniquement pour les besoins identifiés, GraphQL reste désactivé. Respecter permissions, publication, cache et invalidation ciblée. Pas de page builder universel ni de CMS supplémentaire.
+
+**B — Taxonomy, Tagging & Metadata.** Conserver les familles, produits et taxonomies techniques de la Partie III, dont Goodies sans sous-taxonomie inventée. Distinguer catégorie hiérarchique, entité métier, attribut typé, relation de compatibilité, tag contrôlé, synonyme, métadonnée formelle et collection commerciale. Les tags complètent les catégories et métadonnées sans les dupliquer. Identifiants stables, slugs uniques dans leur périmètre, libellés français, synonymes rattachés au terme canonique, validation des doublons et des cycles hiérarchiques si applicable. Gouvernance admin/éditeur explicite : création, modification, application, archivage et contrôle des références avant suppression. Appliquer aux médias les métadonnées utiles (alt, droits/crédit si applicable, classification réutilisable), sans dupliquer les fichiers. Tenir compte du cycle de vie et de la conformité. Secteurs, usages, audiences, occasions et thématiques sont des axes candidats : réutiliser les tags déjà validés ; aucune nouvelle entrée ni collection sans besoin démontré et validation humaine. Pas de Smart Tagging IA obligatoire.
+
+**C — Semantic Content Knowledge Graph.** Modéliser les entités et relations explicites dans Payload/PostgreSQL : produit–catégorie, produit–support/finition/technologie, collection–produit, ressource–entité lorsque pertinent. Ne jamais déduire une compatibilité non validée. Identifiants internes stables ; identifiants publics JSON-LD @id cohérents avec les URL canoniques et réutilisés entre pages. Next.js génère côté serveur un JSON-LD Schema.org cohérent avec le contenu visible publié ; sélectionner les types et propriétés valides selon le contexte, sans prix, avis, offres ou capacités inventés. Les liens externes d'identité ne sont ajoutés que si vérifiés et pertinents. Exploiter les relations pour le maillage interne, la recherche et les audits de couverture éditoriale ; pas de promesse de classement ni de visibilité IA. Les facettes et tags ne créent pas automatiquement de pages indexables. Aucun graphe DB, serveur RDF/SPARQL, service IA ou dépendance externe obligatoire : représentation sémantique des données relationnelles, non moteur graphe complet.
+
+**Gate Phase 02 complémentaire.** Avant implémentation, présenter le mapping des modèles et relations, les règles d'accès, la stratégie de seed et de migration, les identifiants et le mapping Schema.org prévu. Vérifier sur environnement isolé : intégrité des références, absence de doublons/cycles applicables, seed idempotent, édition et réutilisation sans code, exclusion des brouillons et données privées, permissions, publication et invalidation ciblée. Préparer le contrat JSON-LD et des tests ciblés ; valider le rendu public et le maillage lors des phases frontend/SEO. Ne pas démarrer Phase 02 sans accord explicite du propriétaire.
+
+Références méthodologiques (sans dépendance Adobe ni garantie de résultats) :
+- Tina Ngo, Adobe, [Qu’est-ce qu’un CMS headless et comment fonctionne-t-il ?](https://business.adobe.com/fr/blog/basics/a-brief-overview-of-headless-cms).
+- Katie Junge, Adobe, [Bonnes pratiques en matière de taxonomie et de balisage pour AEM Assets](https://experienceleague.adobe.com/fr/perspectives/taxonomy-and-tagging-best-practices-for-aem-assets), principes adaptés au CMS et à la médiathèque Printcom.
+- Martha van Berkel, [How To Leverage Your Content Knowledge Graph To Support Your Marketing Strategy](https://www.searchenginejournal.com/how-to-leverage-your-content-knowledge-graph/533082/), 16 janvier 2025.
 
 ### T9. Configurateur unique et devis
 
@@ -546,12 +565,12 @@ Monitoring natif Vercel/Neon : erreurs, latence, consommation DB/stockage, limit
 ### T18. Roadmap et gates
 
 1. Foundation : starter compatible, GitHub, Vercel preview protégée, Neon isolé, Payload admin, Blob, secrets, build, WAF. Gate : admin fonctionnel et persistance vérifiée, protections testées.
-2. CMS : schéma minimal, taxonomie seed brouillon, relations, médias, publication et invalidation. Gate : propriétaire peut éditer sans code.
+2. CMS : schéma minimal, taxonomie seed brouillon, relations, médias, publication et invalidation. Gate : propriétaire peut éditer sans code ; satisfaire également le gate MOD-016 de T8.
 3. Frontend : tokens, navigation, catalogue, templates produit/collections/expertises, configurateur unique, devis. Gate : parcours complet en preview sans prix. Tokens exacts requis pour validation visuelle.
 4. Readiness : SEO, performance, sécurité, tracking, contrôles ciblés. Gate : critères techniques vérifiés, réserves explicites.
 5. Business & editorial : pricing futur, opérations/prépresse et ressources, copywriting, légal, WhatsApp réel, homepage et Expo en dernier. Gate : validation humaine avant mise en production commerciale.
 
-Pas de calendrier contractuel. Commencer par phase 1 ; ne pas développer Dolibarr ni les modules différés. Les phases 1–4 peuvent avancer avec données de test privées, sans inventer de contenu commercial. Le lancement ne doit pas exposer des pages incomplètes.
+Pas de calendrier contractuel. Respecter les gates et l’autorisation explicite avant chaque phase ; ne pas développer Dolibarr ni les modules différés. Les phases 1–4 peuvent avancer avec données de test privées, sans inventer de contenu commercial. Le lancement ne doit pas exposer des pages incomplètes.
 
 ### T19. Contrat agent IA et documentation
 
