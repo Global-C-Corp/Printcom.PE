@@ -10,6 +10,12 @@ const usages: Reference[] = [
   { collection: 'categories', path: 'seo.image', label: 'famille(s) (partage)' },
   { collection: 'products', path: 'images', label: 'produit(s)' },
   { collection: 'products', path: 'seo.image', label: 'produit(s) (partage)' },
+  { collection: 'products', path: 'configurationSteps.image', label: 'étape(s) de configurateur' },
+  {
+    collection: 'products',
+    path: 'configurationSteps.options.image',
+    label: 'choix de configurateur',
+  },
   { collection: 'materials', path: 'image', label: 'support(s)' },
   { collection: 'finishes', path: 'image', label: 'finition(s)' },
   { collection: 'campaigns', path: 'heroImage', label: 'collection(s)' },

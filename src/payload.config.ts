@@ -24,9 +24,11 @@ import { Finishes } from './collections/Finishes'
 import { Materials } from './collections/Materials'
 import { Media } from './collections/Media'
 import { Products } from './collections/Products'
+import { QuoteRequests } from './collections/QuoteRequests'
 import { Tags } from './collections/Tags'
 import { Technologies } from './collections/Technologies'
 import { Users } from './collections/Users'
+import { Expertise } from './globals/Expertise'
 import { env } from './lib/env'
 
 const filename = fileURLToPath(import.meta.url)
@@ -52,6 +54,7 @@ export default buildConfig({
     Categories,
     Products,
     Campaigns,
+    QuoteRequests,
     Materials,
     Finishes,
     Technologies,
@@ -59,6 +62,7 @@ export default buildConfig({
     Media,
     Users,
   ],
+  globals: [Expertise],
   // Texte riche minimal (décision D4) : ni upload, ni blocs, ni HTML libre.
   editor: lexicalEditor({
     features: () => [

@@ -96,6 +96,17 @@ export const Campaigns: CollectionConfig = {
         },
       ],
     },
+    {
+      name: 'faq',
+      label: 'Questions fréquentes',
+      labels: { singular: 'Question', plural: 'Questions' },
+      type: 'array',
+      admin: { initCollapsed: true, description: 'Réponses vérifiées uniquement.' },
+      fields: [
+        { name: 'question', label: 'Question', type: 'text', required: true },
+        { name: 'answer', label: 'Réponse', type: 'textarea', required: true },
+      ],
+    },
     seoField(),
   ],
 }

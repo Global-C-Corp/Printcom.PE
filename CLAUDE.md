@@ -10,7 +10,9 @@
 
 Phase 02 — CMS, clôturée : validée par le propriétaire sur la preview, en production depuis le 19/12/2026 (PR #3). Décisions du propriétaire (19/12/2026) : taxonomie Partie III définitive, seedée en brouillon partout ; Goodies = famille seule, slug `goodies` réservé côté produits ; publication réservée à l'admin ; `@payloadcms/richtext-lexical` autorisé, fonctions réduites.
 
-Phase 03 verrouillée : aucune planification ni implémentation sans autorisation explicite du propriétaire. R1 : dérogation temporaire à T5 acceptée par le propriétaire (previews copiées depuis la production), à lever au gate de lancement commercial, avant toute collecte de données clients réelles ; nettoyage des données de test à faire avant ce gate. R2 : services Neon inutilisés coupés ; Neon Auth répond encore sans compte ni accès au site, schéma `neon_auth` à supprimer au nettoyage avec accord du propriétaire. Doublon Vercel `printcom.pe` supprimé. Détail : README, « Dérogation T5 et points ouverts ».
+Phase 03 — Frontend, autorisée le 19/12/2026, en cours (preview, pas de fusion ni de Phase 04 sans accord). Décisions : route famille `/catalogue/[categorie]` définitive ; Goodies à `/produits/goodies`, `/catalogue/goodies` en 308 (D5) ; règle WAF unique élargie au devis, limite de la recherche reportée en Phase 04 (D6) ; devis fermé en production jusqu'au gate de lancement (D7) ; notification dans l'admin seulement (D8) ; configurateur visuel, une image par étape et par choix depuis la médiathèque ; contenus `[DÉMO]` en local et previews uniquement ; tokens provisoires centralisés dans `src/styles/tokens.css`. Détail : README, « Site public et devis ».
+
+R1 : dérogation temporaire à T5 acceptée par le propriétaire (previews copiées depuis la production), à lever au gate de lancement commercial, avant toute collecte de données clients réelles ; nettoyage des données de test à faire avant ce gate. R2 : services Neon inutilisés coupés ; Neon Auth répond encore sans compte ni accès au site, schéma `neon_auth` à supprimer au nettoyage avec accord du propriétaire. Doublon Vercel `printcom.pe` supprimé. Détail : README, « Dérogation T5 et points ouverts ».
 
 ## MOD-016 — Préconditions Phase 02
 
@@ -27,7 +29,7 @@ Next.js App Router, React, TypeScript, Tailwind CSS, Payload CMS 3 intégré à 
 
 Ne jamais inventer ni finaliser : prix, offres, capacités de production, délais et livraison, textes légaux, copywriting commercial, contenu homepage, contenu Expo, tokens design Printcom, entrées de taxonomie absentes du CDC.
 
-Aucun prix public, panier, paiement ni compte client. Toute donnée de démonstration est identifiée comme telle, reste en dev et n'est jamais publiée.
+Aucun prix public, panier, paiement ni compte client. Toute donnée de démonstration est identifiée `[DÉMO]`, reste en local ou sur les previews protégées et n'atteint jamais la production.
 
 ## Règles d'ingénierie
 
@@ -56,6 +58,8 @@ pnpm payload migrate:create <nom>   # après toute modification de collection
 pnpm migrate                   # applique les migrations (connexion directe)
 pnpm generate:types            # après toute modification de collection
 pnpm generate:importmap        # après ajout d'un composant admin
+pnpm test                      # règles du configurateur, validation du devis
+pnpm demo                      # contenus [DÉMO] (local, previews ; ignoré en production)
 ```
 
 Fichiers clés : `src/payload.config.ts`, `src/lib/env.ts` (variables), `src/lib/access.ts` (règles d'accès), `src/collections/`, `next.config.ts` (en-têtes de sécurité), `vercel.json`.

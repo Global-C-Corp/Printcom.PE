@@ -1,5 +1,6 @@
 /**
- * Contrôles ciblés du gate Phase 02 / MOD-016, sur une base locale fraîchement migrée.
+ * Contrôles ciblés des gates Phase 02 / MOD-016 et Phase 03 (configurateur, devis), sur une base
+ * locale fraîchement migrée, sans démo.
  * Usage : pnpm verify:content (DATABASE_URL doit pointer vers une base locale).
  * Crée des documents temporaires préfixés « zz-verif » puis les supprime.
  */
@@ -286,17 +287,89 @@ try {
     })
     assert.equal(totalDocs, 0)
   })
+
+  await check('configurateur : combinaison visant une clé inconnue refusée', async () => {
+    const message = await rejects(() =>
+      payload.update({
+        collection: 'products',
+        id: product.id,
+        data: {
+          configurationSteps: [{ dimension: 'format', options: [{ label: 'Format X' }] }, { dimension: 'support' }],
+          configurationExclusions: [{ first: 'format:inconnu', second: 'support:zz-verif-matiere' }],
+        },
+        draft: true,
+        ...asAdmin,
+      }),
+    )
+    assert.match(message, /format:format-x/)
+  })
+
+  await check('configurateur : option spécifique sans libellé refusée', async () => {
+    const message = await rejects(() =>
+      payload.update({
+        collection: 'products',
+        id: product.id,
+        data: { configurationSteps: [{ dimension: 'option', options: [{ label: 'Choix' }] }] },
+        draft: true,
+        ...asAdmin,
+      }),
+    )
+    assert.match(message, /libellé/i)
+  })
+
+  await check('configurateur : configuration valide acceptée, clés générées', async () => {
+    const updated = await payload.update({
+      collection: 'products',
+      id: product.id,
+      data: {
+        configurationSteps: [{ dimension: 'format', options: [{ label: 'Format X' }] }, { dimension: 'support' }],
+        configurationExclusions: [{ first: 'format:format-x', second: 'support:zz-verif-matiere' }],
+      },
+      draft: true,
+      ...asAdmin,
+    })
+    assert.equal(updated.configurationSteps?.[0]?.options?.[0]?.key, 'format-x')
+  })
+
+  const submissionId = crypto.randomUUID()
+  const quote = track(
+    'quote-requests',
+    await payload.create({
+      collection: 'quote-requests',
+      data: { name: 'ZZ Vérif', company: 'ZZ Vérif', email: 'zz@example.invalid', status: 'gagne', submissionId },
+      ...anonymous,
+      user: null,
+    }),
+  )
+
+  await check('devis : création par l’endpoint (API locale), référence serveur, statut imposé', async () => {
+    assert.match(quote.reference ?? '', /^DV-\d{8}-[A-Z2-9]{6}$/)
+    assert.equal(quote.status, 'nouveau')
+  })
+
+  await check('devis : lecture refusée à l’anonyme, réservée à l’équipe', async () => {
+    await rejects(() => payload.find({ collection: 'quote-requests', limit: 1, ...anonymous }))
+    const { totalDocs } = await payload.find({ collection: 'quote-requests', limit: 0, ...asEditor })
+    assert.ok(totalDocs >= 1)
+  })
+
+  await check('devis : suppression réservée à l’admin, identifiant d’envoi unique', async () => {
+    await rejects(() => payload.delete({ collection: 'quote-requests', id: quote.id, ...asEditor }))
+    await rejects(() =>
+      payload.create({
+        collection: 'quote-requests',
+        data: { name: 'ZZ Vérif', company: 'ZZ Vérif', email: 'zz@example.invalid', status: 'nouveau', submissionId },
+        overrideAccess: true,
+      }),
+    )
+  })
 } finally {
   for (const { collection, id } of created) {
     if (collection === 'products') {
-      await payload.update({
-        collection,
-        id,
-        data: { materials: [] },
-        overrideAccess: true,
-        draft: true,
-      })
-      await payload.update({ collection, id, data: { materials: [] }, overrideAccess: true })
+      // Les combinaisons du configurateur référencent les supports : retirées en même temps.
+      const data = { materials: [], configurationSteps: [], configurationExclusions: [] }
+      await payload.update({ collection, id, data, overrideAccess: true, draft: true })
+      await payload.update({ collection, id, data, overrideAccess: true })
     }
     await payload.delete({ collection, id, overrideAccess: true }).catch((error: Error) => {
       console.error(`Nettoyage ${collection}#${id} : ${error.message}`)
