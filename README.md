@@ -201,7 +201,7 @@ Décision D6 (19/12/2026) : l'envoi de devis partage cette règle unique, compte
 - `/api/users/login` et `/demande-de-devis/envoyer` sont couverts : 13 réponses `429` sur 100 envois de devis, et compteur partagé (la connexion répond `429` juste après une rafale sur le devis).
 - Chemins annexes de connexion (`forgot-password`, `reset-password`, `first-register`, `unlock`) : ajoutés par le propriétaire le 19/12/2026 (Phase 04), puis testés en production avec des requêtes sans effet (email inexistant, jeton invalide, aucun compte créé). Les quatre répondent `429` en rafale, avec le compteur commun à la connexion et au devis.
 - Le blocage n'est pas immédiat : le pare-feu laisse d'abord passer une rafale (jusqu'à une trentaine d'essais), puis répond `429`. C'est un comptage approximatif de Vercel, suffisant contre la force brute ; les limites seront revues avec les règles Pro au lancement.
-- Sur les previews, la protection Vercel répond `401` avant la règle : la limite n'y est pas observable de l'extérieur, et seule l'équipe connectée atteint le formulaire.
+- Sur les previews, la protection Vercel répond `401` aux visiteurs anonymes avant la règle. Pour l'équipe connectée, la règle s'applique aussi : après les tests en production, l'envoi d'un devis sur la preview depuis la même adresse a reçu `429` (compteur commun à la production et aux previews).
 
 La connexion de l'admin passe par `/api/users/login`. Les fonctions serveur de l'admin exigent une session : elles ne permettent pas de contourner cette règle.
 
