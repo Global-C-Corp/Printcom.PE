@@ -23,7 +23,8 @@ const contentSecurityPolicy = [
   `style-src 'self' 'unsafe-inline'${toolbar('https://vercel.live')}`,
   `img-src 'self' data: blob: https://*.public.blob.vercel-storage.com${toolbar('https://vercel.live https://vercel.com')}`,
   `font-src 'self' data:${toolbar('https://vercel.live https://assets.vercel.com')}`,
-  `connect-src 'self' https://vercel.com/api/blob https://*.blob.vercel-storage.com${toolbar('https://vercel.live wss://ws-us3.pusher.com')}`,
+  // Upload direct de l'admin vers Blob : `/` final obligatoire, le navigateur appelle /api/blob/?… et /api/blob/mpu.
+  `connect-src 'self' https://vercel.com/api/blob/ https://*.blob.vercel-storage.com${toolbar('https://vercel.live wss://ws-us3.pusher.com')}`,
   ...(previewToolbar ? ['frame-src https://vercel.live'] : []),
   "object-src 'none'",
   "base-uri 'self'",
