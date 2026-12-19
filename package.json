@@ -1,0 +1,53 @@
+{
+  "name": "printcom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Printcom.ma — plateforme B2B Print et Expo (Next.js + Payload CMS)",
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_OPTIONS=--no-deprecation next dev",
+    "build": "NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
+    "start": "NODE_OPTIONS=--no-deprecation next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "payload": "NODE_OPTIONS=--no-deprecation payload",
+    "generate:types": "NODE_OPTIONS=--no-deprecation payload generate:types",
+    "generate:importmap": "NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "migrate": "PAYLOAD_DB_DIRECT=1 NODE_OPTIONS=--no-deprecation payload migrate",
+    "ci": "pnpm run migrate && pnpm run build"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/storage-vercel-blob": "3.97.0",
+    "@payloadcms/translations": "3.97.0",
+    "graphql": "^16.8.1",
+    "next": "16.4.6",
+    "payload": "3.97.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sharp": "0.35.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "^9.16.0",
+    "eslint-config-next": "16.4.6",
+    "prettier": "^3.4.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.7.3"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "esbuild",
+      "unrs-resolver"
+    ]
+  }
+}

@@ -34,22 +34,25 @@ Aucun prix public, panier, paiement ni compte client. Toute donnée de démonstr
 - Schéma : Payload est la source de vérité. `push` en dev uniquement. Production : migrations versionnées, relues avant fusion, connexion directe (non poolée).
 - Métadonnées SEO générées côté serveur à partir de la même lecture que la page. Aucun plugin SEO.
 - Aucune dépendance ni abstraction sans besoin démontré. Préférer le natif Next.js / Payload / Vercel.
+- Ne pas modifier à la main les fichiers générés : `src/app/(payload)/`, `src/payload-types.ts`, `src/migrations/*.json`.
 
 ## Commandes
 
-Disponibles après l'initialisation Phase 01 :
+Node 24, pnpm 10. Démarrage, variables et déploiement : `README.md`.
 
 ```bash
 pnpm install
 pnpm dev                       # http://localhost:3000, admin sur /admin
 pnpm typecheck                 # tsc --noEmit
-pnpm build
 pnpm lint
-pnpm payload migrate:create <nom>
-pnpm payload migrate
-pnpm generate:types
-pnpm generate:importmap
+pnpm build
+pnpm payload migrate:create <nom>   # après toute modification de collection
+pnpm migrate                   # applique les migrations (connexion directe)
+pnpm generate:types            # après toute modification de collection
+pnpm generate:importmap        # après ajout d'un composant admin
 ```
+
+Fichiers clés : `src/payload.config.ts`, `src/lib/env.ts` (variables), `src/lib/access.ts` (règles d'accès), `src/collections/`, `next.config.ts` (en-têtes de sécurité), `vercel.json`.
 
 ## Accord explicite du propriétaire obligatoire avant
 

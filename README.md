@@ -1,0 +1,103 @@
+# Printcom.ma
+
+Plateforme B2B Print et Expo : Next.js (App Router) + Payload CMS 3, PostgreSQL Neon, Vercel, Vercel Blob.
+
+- Source normative : `docs/PRINTCOM-MASTER-SPECIFICATION.md`.
+- Règles pour les agents IA : `CLAUDE.md`.
+- État : Phase 01 (fondation technique). Aucun contenu commercial.
+
+## Démarrage local
+
+Prérequis : Node 24 (`.nvmrc`), pnpm 10 (`corepack enable`), PostgreSQL 16 local.
+
+1. `cp .env.example .env`, puis renseigner `DATABASE_URL` (base locale) et `PAYLOAD_SECRET` (`openssl rand -hex 32`).
+2. `pnpm install`
+3. `pnpm dev`, puis ouvrir http://localhost:3000/admin.
+4. Au premier accès, l'admin demande de créer un compte : il devient administrateur.
+
+En local, le schéma est synchronisé automatiquement (`push` Payload, dev uniquement). Sans `BLOB_READ_WRITE_TOKEN`, les médias sont stockés dans `/media` (ignoré par Git).
+
+Contrôles avant toute livraison : `pnpm typecheck`, `pnpm lint`, `pnpm build`.
+
+## Variables d'environnement
+
+| Variable | Rôle | Local | Preview Vercel | Production |
+|---|---|---|---|---|
+| `DATABASE_URL` | Neon, URL poolée (site) | base locale | intégration Neon | intégration Neon |
+| `DATABASE_URL_UNPOOLED` | Neon, URL directe (migrations) | optionnelle | intégration Neon | intégration Neon |
+| `PAYLOAD_SECRET` | signature des sessions, 32+ caractères | oui | oui, valeur propre | oui, valeur propre |
+| `BLOB_READ_WRITE_TOKEN` | stockage des médias | vide | store Blob | store Blob |
+| `SITE_URL` | URL du site (CORS, CSRF, canonical) | `http://localhost:3000` | vide (déduite) | `https://printcom.ma` |
+
+L'application refuse de démarrer si une variable obligatoire manque. Aucun secret dans `NEXT_PUBLIC_*`, Git ou les logs. Les noms exacts fournis par l'intégration Neon sont à vérifier à la connexion.
+
+## Déploiement Vercel (mise en place unique, par le propriétaire)
+
+1. Vercel : **Add New > Project**, importer le dépôt GitHub. Le build utilise `vercel.json` (`pnpm run ci` = migrations puis build, région `fra1`) et Node 24 (`engines`).
+2. **Storage > Neon** : créer la base (région Frankfurt `aws-eu-central-1`), la relier au projet, activer une branche de base par preview.
+3. **Storage > Blob** : créer un store en accès **public** (médias éditoriaux uniquement), le relier au projet.
+4. **Settings > Environment Variables** : `PAYLOAD_SECRET` (une valeur différente pour Preview et pour Production) et `SITE_URL` (Production uniquement).
+5. **Settings > Deployment Protection** : vérifier que les previews exigent une connexion Vercel.
+6. Ouvrir `/admin` sur la preview et créer le premier compte administrateur.
+
+Le forfait Hobby est réservé à un usage non commercial : passer au forfait Pro avant toute mise en production (décision du propriétaire, payante).
+
+## Migrations de base de données
+
+- Payload est la source de vérité du schéma. Après une modification de collection : `pnpm payload migrate:create <nom>`, relire le fichier dans `src/migrations/`, le versionner.
+- Sur Vercel, chaque build exécute `pnpm migrate` (connexion directe Neon), puis `next build`. Une preview migre sa propre branche Neon, jamais la production.
+- Jamais de `push` en production.
+- Migration avec perte de données : arrêt, création d'une branche de sauvegarde Neon, accord écrit du propriétaire avant fusion.
+
+## Sécurité
+
+En place :
+
+- Authentification native Payload. Aucune inscription publique : seul un administrateur crée des comptes.
+- Rôles `admin` et `editor`. Un éditeur ne peut pas changer son rôle. Il ne voit que son propre compte.
+- Verrouillage d'un compte pendant 10 minutes après 5 échecs de connexion.
+- Cookies `Secure` en production, `SameSite=Lax`. CORS et CSRF limités aux origines du site.
+- GraphQL désactivé. Télémétrie Payload désactivée.
+- Médias : JPEG, PNG, WebP, AVIF uniquement. Le type réel du fichier est contrôlé. SVG refusé. Texte alternatif obligatoire. Écriture réservée à l'équipe.
+- En-têtes : `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`. CSP en mode observation (`Report-Only`), à rendre bloquante en Phase 4.
+- `X-Robots-Tag: noindex, nofollow` sur tout le site jusqu'au gate de lancement.
+
+Limites connues :
+
+- Pas de double authentification native dans Payload. Un plugin serait une décision à prendre plus tard.
+- Pas de fournisseur email : « mot de passe oublié » n'envoie rien (seuls destinataire et sujet sont journalisés). Un administrateur réinitialise le mot de passe d'un autre compte.
+- Les envois directs navigateur → Blob (réservés à l'équipe connectée) ne sont pas limités en taille par Payload.
+
+## Rate limiting (Vercel WAF)
+
+Le rate limiting est fait par le pare-feu Vercel, en amont de l'application (jamais de compteur en mémoire). Algorithme fenêtre fixe, comptage par IP, réponse `429`.
+
+Forfait Hobby : une seule règle possible. À créer dans **Firewall > Configure > New Rule** :
+
+| Nom | Conditions (OU) | Méthode | Limite | Action |
+|---|---|---|---|---|
+| `auth` | chemin égal à `/api/users/login`, `/api/users/forgot-password`, `/api/users/reset-password`, `/api/users/first-register`, `/api/users/unlock` | POST | 5 requêtes / 300 s / IP | 429 |
+
+La connexion de l'admin passe par `/api/users/login`. Les fonctions serveur de l'admin exigent une session : elles ne permettent pas de contourner cette règle.
+
+Règles à ajouter au passage au forfait Pro (seuils initiaux du CDC T13, à ajuster après mesure) :
+
+| Surface | Chemin | Limite |
+|---|---|---|
+| Upload (jeton d'envoi) | POST `/api/vercel-blob-client-upload-route`, POST `/api/media` | 5 / min |
+| API publique dynamique | `/api/*` | 120 / min |
+| Devis, recherche | à créer en Phase 03 | 5 / min, 60 / min |
+
+Vérification sur une preview : envoyer 6 requêtes POST sur `/api/users/login` en moins de 5 minutes. La 6e doit répondre `429`, puis l'accès doit revenir après la fenêtre. Non testable en local.
+
+## Sauvegarde et restauration
+
+- Code : retour arrière par **Instant Rollback** Vercel, si le schéma de base reste compatible.
+- Données : restauration Neon (point-in-time) vers une nouvelle branche, vérification, puis bascule après décision du propriétaire uniquement. La fenêtre de restauration dépend du forfait Neon : à vérifier avant d'y mettre des données réelles.
+
+## Dépannage
+
+- `Variable d'environnement manquante` au démarrage : comparer avec `.env.example`.
+- Connexion admin refusée sur une preview : vérifier que `SITE_URL` n'est pas définie pour l'environnement Preview.
+- Build Vercel en échec à l'étape migration : lire le log, vérifier `DATABASE_URL_UNPOOLED`. Ne jamais forcer un `push`.
+- Après ajout d'un composant admin personnalisé : `pnpm generate:importmap`. Après modification d'une collection : `pnpm generate:types`.
