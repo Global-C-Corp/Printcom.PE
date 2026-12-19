@@ -4,7 +4,7 @@ Plateforme B2B Print et Expo : Next.js (App Router) + Payload CMS 3, PostgreSQL 
 
 - Source normative : `docs/PRINTCOM-MASTER-SPECIFICATION.md`.
 - Règles pour les agents IA : `CLAUDE.md`.
-- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 (site public, configurateur, devis) validée sur la preview le 19/12/2026, pas encore fusionnée. Aucun contenu commercial publié.
+- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 (site public, configurateur, devis) en production depuis le 19/12/2026, devis fermé jusqu'au lancement. Phase 04 non autorisée. Aucun contenu commercial publié.
 
 ## Démarrage local
 
