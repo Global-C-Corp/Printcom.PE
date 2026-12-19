@@ -138,9 +138,15 @@ Forfait Hobby : une seule règle possible. À créer dans **Firewall > Configure
 
 | Nom | Conditions (OU) | Méthode | Limite | Action |
 |---|---|---|---|---|
-| `auth` | chemin égal à `/api/users/login`, `/api/users/forgot-password`, `/api/users/reset-password`, `/api/users/first-register`, `/api/users/unlock`, `/demande-de-devis/envoyer` | POST | 5 requêtes / 300 s / IP | 429 |
+| `auth` | chemin égal à `/api/users/login`, `/api/users/forgot-password`, `/api/users/reset-password`, `/api/users/first-register`, `/api/users/unlock`, `/demande-de-devis/envoyer` (cible ; voir l'état constaté ci-dessous) | POST | 5 requêtes / 300 s / IP | 429 |
 
-Décision D6 (19/12/2026) : l'envoi de devis partage cette règle unique, compteur commun avec la connexion. Ajout du chemin `/demande-de-devis/envoyer` : modification de production, faite avec l'accord du propriétaire.
+Décision D6 (19/12/2026) : l'envoi de devis partage cette règle unique, compteur commun avec la connexion. Ajout du chemin `/demande-de-devis/envoyer` : modification de production, faite par le propriétaire.
+
+État constaté le 19/12/2026 (tests en rafale sur la production) :
+
+- `/api/users/login` et `/demande-de-devis/envoyer` sont couverts : 13 réponses `429` sur 100 envois de devis, et compteur partagé (la connexion répond `429` juste après une rafale sur le devis).
+- `/api/users/first-register` et `/api/users/reset-password` ne sont pas couverts : aucun `429` sur 60 essais, au moment même où la connexion était bloquée. `forgot-password` et `unlock` n'ont pas été testés. Leur ajout reste à décider par le propriétaire (point ouvert).
+- Sur les previews, la protection Vercel répond `401` avant la règle : la limite n'y est pas observable de l'extérieur, et seule l'équipe connectée atteint le formulaire.
 
 La connexion de l'admin passe par `/api/users/login`. Les fonctions serveur de l'admin exigent une session : elles ne permettent pas de contourner cette règle.
 
