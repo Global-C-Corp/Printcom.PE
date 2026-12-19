@@ -4,7 +4,7 @@ Plateforme B2B Print et Expo : Next.js (App Router) + Payload CMS 3, PostgreSQL 
 
 - Source normative : `docs/PRINTCOM-MASTER-SPECIFICATION.md`.
 - Règles pour les agents IA : `CLAUDE.md`.
-- État : Phase 01 (fondation technique). Aucun contenu commercial.
+- État : Phase 02 (modèle de contenu, taxonomie en brouillon). Aucun contenu commercial publié.
 
 ## Démarrage local
 
@@ -17,7 +17,9 @@ Prérequis : Node 24 (`.nvmrc`), pnpm 10 (`corepack enable`), PostgreSQL 16 loca
 
 En local, le schéma est synchronisé automatiquement (`push` Payload, dev uniquement). Sans `BLOB_READ_WRITE_TOKEN`, les médias sont stockés dans `/media` (ignoré par Git).
 
-Contrôles avant toute livraison : `pnpm typecheck`, `pnpm lint`, `pnpm build`.
+Contrôles avant toute livraison : `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`.
+
+Contrôle du modèle de contenu, sur une base **locale** migrée uniquement (le script refuse toute autre base) : `pnpm verify:content`. Il crée puis supprime des fiches temporaires « ZZ Vérif ».
 
 ## Variables d'environnement
 
@@ -54,6 +56,31 @@ Le forfait Hobby est réservé à un usage non commercial : passer au forfait Pr
 - Sur Vercel, chaque build exécute `pnpm migrate` (connexion directe Neon), puis `next build`. Une preview migre sa propre branche Neon, jamais la production.
 - Jamais de `push` en production.
 - Migration avec perte de données : arrêt, création d'une branche de sauvegarde Neon, accord écrit du propriétaire avant fusion.
+
+## Contenu (Phase 02)
+
+Collections dans l'admin :
+
+| Groupe | Collection | Qui modifie | Qui publie |
+|---|---|---|---|
+| Catalogue | Familles, Produits | équipe (admin, éditeur) | admin seul |
+| Commercial | Collections (Ramadan, Rentrée…) | équipe | admin seul |
+| Référentiels | Supports et matériaux, Finitions, Technologies, Tags contrôlés | admin seul | admin seul |
+| Contenu | Médias | équipe | (pas de brouillon) |
+
+- Brouillons natifs : « Enregistrer le brouillon » ne change rien sur le site. « Publier les modifications » est réservé à l'admin ; un éditeur qui tente de publier reçoit un refus. La publication groupée se fait depuis la liste (cases à cocher).
+- La taxonomie de la Partie III du CDC (9 familles, 79 produits, 26 supports, 24 finitions, 8 technologies, 31 tags, 4 collections) est créée **en brouillon** par la migration `phase02_seed_taxonomy`, dans tous les environnements. Elle ne crée que ce qui manque et ne modifie jamais une fiche existante. Aucune relation technique (support, finition, technologie) n'est saisie : à compléter par l'équipe.
+- Slug (adresse) : généré depuis le titre, sans accents. Modifiable par l'admin seul après publication. `goodies` est réservé (famille). Les doublons de slug, de titre ou de synonyme sont refusés.
+- Suppression : refusée tant qu'un élément est utilisé (ex. un support lié à un produit, une image utilisée). Le message indique combien de fiches l'utilisent.
+- Lecture : les visiteurs ne voient que le contenu publié, via les pages du site (API locale). L'API REST `/api/<collection>` est refusée aux visiteurs non connectés, sauf `/api/media` (images publiques).
+- Cache : chaque enregistrement ou suppression invalide les tags `<collection>` et `<collection>:<slug>` (`revalidateTag`, `src/hooks/revalidate.ts`). Les pages qui liront ce contenu (Phase 03) utiliseront `'use cache'` + `cacheTag` (`cacheComponents` activé dans `next.config.ts`). En cas de régression de l'admin avec `cacheComponents`, repli prévu : le désactiver et utiliser `unstable_cache` avec les mêmes tags.
+- Données structurées : fonctions pures dans `src/lib/seo/jsonld.ts` (rendu en Phase 03/04). Jamais d'`Offer`, de prix, d'avis ni de capacités.
+
+Limites connues :
+
+- Les images d'un brouillon sont accessibles par leur adresse Blob (store public, choix Phase 01). Ne pas téléverser de visuel confidentiel ou sous embargo.
+- Le contrôle avant suppression ne couvre pas les liens placés dans le texte riche (Lexical). Vérifier les textes avant de supprimer un produit, une famille ou une collection.
+- Migration de seed figée : si un champ seedé est renommé plus tard, prévoir une migration de correction.
 
 ## Sécurité
 
@@ -99,7 +126,7 @@ Vérification sur une preview : envoyer 6 requêtes POST sur `/api/users/login` 
 ## Sauvegarde et restauration
 
 - Code : retour arrière par **Instant Rollback** Vercel, si le schéma de base reste compatible.
-- Données : restauration Neon (point-in-time) vers une nouvelle branche, vérification, puis bascule après décision du propriétaire uniquement. La fenêtre de restauration dépend du forfait Neon : à vérifier avant d'y mettre des données réelles.
+- Données : restauration Neon (point-in-time) vers une nouvelle branche, vérification, puis bascule après décision du propriétaire uniquement. Fenêtre de restauration actuelle : 6 heures (forfait gratuit Neon). Avant toute migration de production : créer une branche de sauvegarde de `main`.
 
 ## Dépannage
 

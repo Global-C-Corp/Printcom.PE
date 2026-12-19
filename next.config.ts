@@ -38,6 +38,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Cache Components : lectures publiées mises en cache par 'use cache' + cacheTag,
+  // invalidées par les hooks Payload (src/hooks/revalidate.ts). Supporté par Payload 3.97.
+  cacheComponents: true,
+  // Recommandé pour un nouveau projet Cache Components : <Link> prérécupère le shell statique.
+  partialPrefetching: true,
   images: {
     localPatterns: [{ pathname: '/api/media/file/**' }],
     remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
