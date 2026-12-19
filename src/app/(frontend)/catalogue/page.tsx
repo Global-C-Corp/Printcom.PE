@@ -172,9 +172,10 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
         </p>
         {results.cards.length > 0 ? (
           <CardGrid>
-            {results.cards.map((card) => (
+            {results.cards.map((card, index) => (
               <li key={card.slug}>
-                <ProductCard card={card} headingLevel="h2" />
+                {/* Première carte : image LCP du catalogue (mesure Lighthouse Phase 04). */}
+                <ProductCard card={card} headingLevel="h2" priority={index === 0} />
               </li>
             ))}
           </CardGrid>
