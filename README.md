@@ -133,7 +133,20 @@ Avant de l'activer : domaine `printcom.ma` relié au projet, `SITE_URL` de produ
 
 **Performance** (référence à ne pas dégrader) :
 
-PERF_TABLE
+Mesure Lighthouse 12 du 19/12/2026 sur la preview (contenus `[DÉMO]`), mobile avec réseau lent simulé.
+
+| Page | Mobile : score, LCP, CLS, TBT | Desktop : score, LCP, CLS, TBT |
+|---|---|---|
+| Catalogue | 95, 2,8 s, 0, 30 ms | 96, 1,3 s, 0, 10 ms |
+| Famille | 97, 2,3 s, 0, 134 ms | 100, 0,7 s, 0, 0 ms |
+| Collection | 93, 3,0 s, 0, 138 ms | 100, 0,7 s, 0, 0 ms |
+| Produit et configurateur | 94, 3,0 s, 0, 65 ms | 100, 0,8 s, 0, 3 ms |
+| Demande de devis | 93, 2,8 s, 0,081, 74 ms | 100, 0,7 s, 0,004, 0 ms |
+
+- JavaScript transféré : 165 à 172 Ko par page en mobile, 194 Ko en desktop.
+- Corrigé en Phase 04 : image de la première carte du catalogue chargée en priorité (LCP mobile observé : 1,9 s avant, 0,5 s après) ; hauteur minimale commune à l'attente et aux résultats du catalogue (CLS desktop : 0,102 avant, 0 après).
+- LCP mobile : le chiffre du tableau est l'estimation de Lighthouse avec réseau lent simulé, de 2,3 à 3,0 s, au-dessus du seuil « bon » de 2,5 s sur quatre pages. Le chargement réellement observé pendant la mesure reste entre 0,4 et 0,5 s. Après le lancement, les données réelles de Speed Insights font référence.
+- Cache : `x-vercel-cache: HIT` sur le catalogue et les familles ; fiche produit `PRERENDER` au premier appel, puis `HIT`.
 
 **Mesure commerciale** :
 
