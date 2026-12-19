@@ -8,7 +8,7 @@
 
 ## Phase courante
 
-Phase 01 — clôture documentaire ; Phase 02 en attente d’autorisation explicite. Avant tout démarrage de Phase 02, lire Partie III, T8 (MOD-016), T14 et T18 du CDC maître. Présenter le mapping des modèles, relations, permissions, seed, migrations et Schema.org. Ne pas implémenter avant validation du propriétaire.
+Phase 02 — CMS, implémentée sur la branche de travail, en attente de validation du propriétaire sur la preview (gate T18 §2 + gate MOD-016). Décisions du propriétaire (19/12/2026) : taxonomie Partie III définitive, seedée en brouillon partout ; Goodies = famille seule, slug `goodies` réservé côté produits ; publication réservée à l'admin ; `@payloadcms/richtext-lexical` autorisé, fonctions réduites. Phase 03 non autorisée.
 
 ## MOD-016 — Préconditions Phase 02
 

@@ -67,17 +67,47 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    categories: Category;
+    products: Product;
+    campaigns: Campaign;
+    materials: Material;
+    finishes: Finish;
+    technologies: Technology;
+    tags: Tag;
     media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    categories: {
+      products: 'products';
+    };
+    materials: {
+      products: 'products';
+    };
+    finishes: {
+      products: 'products';
+    };
+    technologies: {
+      products: 'products';
+    };
+    tags: {
+      products: 'products';
+    };
+  };
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
+    campaigns: CampaignsSelect<false> | CampaignsSelect<true>;
+    materials: MaterialsSelect<false> | MaterialsSelect<true>;
+    finishes: FinishesSelect<false> | FinishesSelect<true>;
+    technologies: TechnologiesSelect<false> | TechnologiesSelect<true>;
+    tags: TagsSelect<false> | TagsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -118,6 +148,368 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Les familles du catalogue. Goodies est une famille sans produit détaillé.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  title: string;
+  /**
+   * Partie de l’adresse web. Laisser vide : généré depuis le titre. Ne pas modifier après publication sans redirection.
+   */
+  slug: string;
+  /**
+   * Ordre d’affichage (petit nombre = en premier).
+   */
+  order?: number | null;
+  description?: string | null;
+  image?: (number | null) | Media;
+  /**
+   * Autres façons de nommer ce terme. Ne crée aucune page.
+   */
+  synonyms?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Vide : des valeurs par défaut sont calculées depuis la fiche.
+   */
+  seo?: {
+    /**
+     * Environ 60 caractères. Unique et descriptif.
+     */
+    title?: string | null;
+    /**
+     * Environ 155 caractères. Résume l’utilité de la page.
+     */
+    description?: string | null;
+    image?: (number | null) | Media;
+    /**
+     * Réservé à l’administrateur.
+     */
+    noindex?: boolean | null;
+  };
+  products?: {
+    docs?: (number | Product)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Décrit l'image pour les personnes malvoyantes et les moteurs de recherche.
+   */
+  alt: string;
+  /**
+   * Auteur, source ou licence, si applicable.
+   */
+  credit?: string | null;
+  /**
+   * À cocher si l’image illustre sans montrer une réalisation Printcom réelle.
+   */
+  illustrative?: boolean | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Fiches produits. Aucun prix, délai ni capacité non validés.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  title: string;
+  /**
+   * Partie de l’adresse web. Laisser vide : généré depuis le titre. Ne pas modifier après publication sans redirection.
+   */
+  slug: string;
+  /**
+   * Ordre d’affichage (petit nombre = en premier).
+   */
+  order?: number | null;
+  category: number | Category;
+  images?: (number | Media)[] | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  materials?: (number | Material)[] | null;
+  finishes?: (number | Finish)[] | null;
+  technologies?: (number | Technology)[] | null;
+  tags?: (number | Tag)[] | null;
+  relatedProducts?: (number | Product)[] | null;
+  /**
+   * Autres façons de nommer ce terme. Ne crée aucune page.
+   */
+  synonyms?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Vide : des valeurs par défaut sont calculées depuis la fiche.
+   */
+  seo?: {
+    /**
+     * Environ 60 caractères. Unique et descriptif.
+     */
+    title?: string | null;
+    /**
+     * Environ 155 caractères. Résume l’utilité de la page.
+     */
+    description?: string | null;
+    image?: (number | null) | Media;
+    /**
+     * Réservé à l’administrateur.
+     */
+    noindex?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Référentiel géré par l’administrateur, appliqué dans les fiches produits.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "materials".
+ */
+export interface Material {
+  id: number;
+  title: string;
+  /**
+   * Partie de l’adresse web. Laisser vide : généré depuis le titre. Ne pas modifier après publication sans redirection.
+   */
+  slug: string;
+  group: 'papier' | 'carton' | 'supports_souples' | 'supports_rigides';
+  description?: string | null;
+  image?: (number | null) | Media;
+  /**
+   * Autres façons de nommer ce terme. Ne crée aucune page.
+   */
+  synonyms?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  products?: {
+    docs?: (number | Product)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Référentiel géré par l’administrateur, appliqué dans les fiches produits.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "finishes".
+ */
+export interface Finish {
+  id: number;
+  title: string;
+  /**
+   * Partie de l’adresse web. Laisser vide : généré depuis le titre. Ne pas modifier après publication sans redirection.
+   */
+  slug: string;
+  group: 'pelliculage' | 'vernis' | 'ennoblissement' | 'decoupe' | 'reliure';
+  description?: string | null;
+  image?: (number | null) | Media;
+  /**
+   * Autres façons de nommer ce terme. Ne crée aucune page.
+   */
+  synonyms?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  products?: {
+    docs?: (number | Product)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Référentiel géré par l’administrateur, appliqué dans les fiches produits.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "technologies".
+ */
+export interface Technology {
+  id: number;
+  title: string;
+  /**
+   * Partie de l’adresse web. Laisser vide : généré depuis le titre. Ne pas modifier après publication sans redirection.
+   */
+  slug: string;
+  description?: string | null;
+  /**
+   * Autres façons de nommer ce terme. Ne crée aucune page.
+   */
+  synonyms?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  products?: {
+    docs?: (number | Product)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Intentions transversales. Seuils de quantité : à confirmer.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
+  id: number;
+  title: string;
+  /**
+   * Partie de l’adresse web. Laisser vide : généré depuis le titre. Ne pas modifier après publication sans redirection.
+   */
+  slug: string;
+  group: 'objectif' | 'contexte' | 'statut_fichier' | 'quantite' | 'delai';
+  description?: string | null;
+  products?: {
+    docs?: (number | Product)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Campagnes vendues par bundles prédéfinis. Segments et compositions à faire valider.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campaigns".
+ */
+export interface Campaign {
+  id: number;
+  title: string;
+  /**
+   * Partie de l’adresse web. Laisser vide : généré depuis le titre. Ne pas modifier après publication sans redirection.
+   */
+  slug: string;
+  /**
+   * Dates réelles validées.
+   */
+  startDate?: string | null;
+  endDate?: string | null;
+  heroImage?: (number | null) | Media;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  products?: (number | Product)[] | null;
+  /**
+   * Une offre répond à un besoin ou un segment validé.
+   */
+  offers?:
+    | {
+        title: string;
+        need?: string | null;
+        bundles?:
+          | {
+              title: string;
+              description?: string | null;
+              items?:
+                | {
+                    product: number | Product;
+                    note?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Vide : des valeurs par défaut sont calculées depuis la fiche.
+   */
+  seo?: {
+    /**
+     * Environ 60 caractères. Unique et descriptif.
+     */
+    title?: string | null;
+    /**
+     * Environ 155 caractères. Résume l’utilité de la page.
+     */
+    description?: string | null;
+    image?: (number | null) | Media;
+    /**
+     * Réservé à l’administrateur.
+     */
+    noindex?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -149,30 +541,6 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  /**
-   * Décrit l'image pour les personnes malvoyantes et les moteurs de recherche.
-   */
-  alt: string;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -196,12 +564,40 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'categories';
+        value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'products';
+        value: number | Product;
+      } | null)
+    | ({
+        relationTo: 'campaigns';
+        value: number | Campaign;
+      } | null)
+    | ({
+        relationTo: 'materials';
+        value: number | Material;
+      } | null)
+    | ({
+        relationTo: 'finishes';
+        value: number | Finish;
+      } | null)
+    | ({
+        relationTo: 'technologies';
+        value: number | Technology;
+      } | null)
+    | ({
+        relationTo: 'tags';
+        value: number | Tag;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -247,6 +643,211 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  order?: T;
+  description?: T;
+  image?: T;
+  synonyms?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noindex?: T;
+      };
+  products?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  order?: T;
+  category?: T;
+  images?: T;
+  content?: T;
+  materials?: T;
+  finishes?: T;
+  technologies?: T;
+  tags?: T;
+  relatedProducts?: T;
+  synonyms?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campaigns_select".
+ */
+export interface CampaignsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  startDate?: T;
+  endDate?: T;
+  heroImage?: T;
+  content?: T;
+  products?: T;
+  offers?:
+    | T
+    | {
+        title?: T;
+        need?: T;
+        bundles?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    product?: T;
+                    note?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "materials_select".
+ */
+export interface MaterialsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  group?: T;
+  description?: T;
+  image?: T;
+  synonyms?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  products?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "finishes_select".
+ */
+export interface FinishesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  group?: T;
+  description?: T;
+  image?: T;
+  synonyms?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  products?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "technologies_select".
+ */
+export interface TechnologiesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  description?: T;
+  synonyms?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  products?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags_select".
+ */
+export interface TagsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  group?: T;
+  description?: T;
+  products?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  credit?: T;
+  illustrative?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -268,26 +869,6 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  prefix?: T;
-  _objectKey?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

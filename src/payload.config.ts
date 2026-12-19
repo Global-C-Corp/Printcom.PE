@@ -1,4 +1,16 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import {
+  BoldFeature,
+  FixedToolbarFeature,
+  HeadingFeature,
+  InlineToolbarFeature,
+  ItalicFeature,
+  LinkFeature,
+  OrderedListFeature,
+  ParagraphFeature,
+  UnorderedListFeature,
+  lexicalEditor,
+} from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { fr } from '@payloadcms/translations/languages/fr'
 import path from 'path'
@@ -6,7 +18,14 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { Campaigns } from './collections/Campaigns'
+import { Categories } from './collections/Categories'
+import { Finishes } from './collections/Finishes'
+import { Materials } from './collections/Materials'
 import { Media } from './collections/Media'
+import { Products } from './collections/Products'
+import { Tags } from './collections/Tags'
+import { Technologies } from './collections/Technologies'
 import { Users } from './collections/Users'
 import { env } from './lib/env'
 
@@ -29,7 +48,31 @@ export default buildConfig({
     supportedLanguages: { fr },
     fallbackLanguage: 'fr',
   },
-  collections: [Users, Media],
+  collections: [
+    Categories,
+    Products,
+    Campaigns,
+    Materials,
+    Finishes,
+    Technologies,
+    Tags,
+    Media,
+    Users,
+  ],
+  // Texte riche minimal (décision D4) : ni upload, ni blocs, ni HTML libre.
+  editor: lexicalEditor({
+    features: () => [
+      ParagraphFeature(),
+      HeadingFeature({ enabledHeadingSizes: ['h2', 'h3'] }),
+      BoldFeature(),
+      ItalicFeature(),
+      UnorderedListFeature(),
+      OrderedListFeature(),
+      LinkFeature({ enabledCollections: ['products', 'categories', 'campaigns'] }),
+      FixedToolbarFeature(),
+      InlineToolbarFeature(),
+    ],
+  }),
   db: postgresAdapter({
     pool: {
       connectionString: env.databaseUrl,
