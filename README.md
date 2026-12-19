@@ -169,7 +169,7 @@ En place :
 - GraphQL désactivé. Télémétrie Payload désactivée.
 - Médias : JPEG, PNG, WebP, AVIF uniquement. Le type réel du fichier est contrôlé. SVG refusé. Texte alternatif obligatoire. Écriture réservée à l'équipe.
 - En-têtes : `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, HSTS (envoyé par Vercel).
-- CSP bloquante depuis la Phase 04, testée sans aucune violation sur le site public et l'admin (connexion, édition, champ JSON, upload). Site public : origines du site et du store Blob seulement. Admin : en plus, le CDN jsDelivr, d'où Payload charge l'éditeur JSON. Previews : en plus, la barre d'outils Vercel. Toute nouvelle origine doit être ajoutée dans `next.config.ts` puis testée.
+- CSP bloquante depuis la Phase 04, testée sans aucune violation sur le site public et l'admin (connexion, édition, champ JSON, upload). Site public : origines du site et du store Blob seulement. Admin : en plus, le CDN jsDelivr, d'où Payload charge l'éditeur JSON. Previews : en plus, la barre d'outils Vercel. Upload direct de l'admin vers Blob : la source `https://vercel.com/api/blob/` garde sa barre oblique finale, sans laquelle le navigateur refuse l'envoi (corrigé avant la fusion de la Phase 04, vérifié sur la preview). Toute nouvelle origine doit être ajoutée dans `next.config.ts` puis testée.
 - `X-Robots-Tag: noindex, nofollow` sur tout le site tant que l'interrupteur de lancement est fermé, et toujours sur `/admin` et `/api`.
 - Admin : avatar intégré, aucune requête vers Gravatar.
 
