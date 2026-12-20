@@ -119,7 +119,7 @@ Limites connues :
 - l'ouverture des devis en production (toujours ouverts en local et sur les previews) ;
 - la mesure d'audience et l'origine des demandes en production.
 
-Avant de l'activer (Phase 05, axe 5) : nettoyage des données de test et previews isolées de la production (R1) ; pages légales publiées avec la mention du formulaire et texte du bandeau validé ; « À propos de nous » remplie ; forfait Pro (règles WAF) ; domaine `printcom.ma` relié au projet, `SITE_URL` de production mise à jour, redirections 301 des anciennes adresses du site actuel vers leur équivalent pertinent quand il existe (jamais de renvoi systématique vers l'accueil) ; puis `pnpm seo:check https://printcom.ma --expect-index`. WhatsApp et les ressources prépresse ne sont plus des prérequis (arbitrages du 20/12/2026).
+Avant de l'activer (Phase 05, axe 5) : charte Printcom et finitions UI/UX intégrées (axe 1, reporté jusque-là) ; nettoyage des données de test et previews isolées de la production (R1) ; pages légales publiées avec la mention du formulaire et texte du bandeau validé ; « À propos de nous » remplie ; forfait Pro (règles WAF) ; domaine `printcom.ma` relié au projet, `SITE_URL` de production mise à jour, redirections 301 des anciennes adresses du site actuel vers leur équivalent pertinent quand il existe (jamais de renvoi systématique vers l'accueil) ; puis `pnpm seo:check https://printcom.ma --expect-index`. WhatsApp et les ressources prépresse ne sont plus des prérequis (arbitrages du 20/12/2026).
 
 **SEO** :
 
@@ -210,8 +210,8 @@ Arbitrages du 20/12/2026 (détail : CDC, Partie V) :
 
 | Axe | Contenu | État |
 |---|---|---|
-| 1. Design system et UI/UX | Tokens Printcom (DTCG) dans `src/styles/tokens.css`, icônes Streamline dans le registre local par `iconKey`, finalisation visuelle des gabarits existants ; liste des éléments à fournir dans `docs/guide-preparation-contenus.md` | Attend les tokens et les icônes |
-| 2. Contenus commerciaux | Catalogue, familles, produits, options et images du configurateur, collections, saisis dans l'admin ; guide champ par champ et formats d'image dans `docs/guide-preparation-contenus.md` | Attend les contenus |
+| 1. Design system et UI/UX | Tokens Printcom (DTCG) dans `src/styles/tokens.css`, icônes Streamline dans le registre local par `iconKey`, finalisation visuelle des gabarits existants ; liste des éléments à fournir dans `docs/guide-preparation-contenus.md` | Reporté le 20/12/2026 : interface, composants et tokens provisoires conservés sans modification ; repris avant le lancement commercial |
+| 2. Contenus commerciaux | Catalogue, familles, produits, options et images du configurateur, collections, saisis dans l'admin ; guide champ par champ et formats d'image dans `docs/guide-preparation-contenus.md` | En cours : contenus du catalogue et des collections |
 | 3. Pages légales et conformité | En place : fiche de faits pour le juriste (`docs/fiche-donnees-personnelles.md`), quatre pages légales gérées dans l'admin, mention du formulaire liée à la page Confidentialité, retrait du consentement depuis le pied de page. Reste : textes du juriste, texte du bandeau | Attend le juriste |
 | 4. À propos, homepage, Expo | `/a-propos` en place (shell) ; homepage et `/expo` selon la structure éditoriale et les contenus fournis | Attend la structure et les contenus |
 | 5. Préparatifs techniques du lancement | Nettoyage des données de test ; previews isolées de la production (R1) avec un store Blob dédié ; forfait Pro et règles WAF ; réglages GA4 confirmés ; domaine, `SITE_URL`, redirections 301 des anciennes adresses vers leur équivalent pertinent ; recette ; PR de lancement ; contrôles après lancement | Accord à chaque point |
