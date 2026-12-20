@@ -75,6 +75,7 @@ export interface Config {
     finishes: Finish;
     technologies: Technology;
     tags: Tag;
+    'legal-pages': LegalPage;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -108,6 +109,7 @@ export interface Config {
     finishes: FinishesSelect<false> | FinishesSelect<true>;
     technologies: TechnologiesSelect<false> | TechnologiesSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
+    'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -606,6 +608,42 @@ export interface QuoteRequest {
   createdAt: string;
 }
 /**
+ * Mentions légales, confidentialité, cookies, conditions commerciales. Textes fournis et validés par le juriste avant publication.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages".
+ */
+export interface LegalPage {
+  id: number;
+  /**
+   * Une seule fiche par page. Adresses : /mentions-legales, /confidentialite, /cookies, /conditions-commerciales.
+   */
+  page: 'mentions-legales' | 'confidentialite' | 'cookies' | 'conditions-commerciales';
+  title: string;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Texte court validé par le juriste, affiché sous le formulaire de devis et suivi d’un lien vers cette page.
+   */
+  notice?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -690,6 +728,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'tags';
         value: number | Tag;
+      } | null)
+    | ({
+        relationTo: 'legal-pages';
+        value: number | LegalPage;
       } | null)
     | ({
         relationTo: 'media';
@@ -979,6 +1021,19 @@ export interface TagsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages_select".
+ */
+export interface LegalPagesSelect<T extends boolean = true> {
+  page?: T;
+  title?: T;
+  content?: T;
+  notice?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -1064,7 +1119,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Textes des cinq sections. Les listes viennent des référentiels publiés.
+ * Ancienne page Expertises, remplacée par « À propos de nous » le 20/12/2026. Elle n'est plus affichée sur le site ; son contenu est conservé.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "expertise".

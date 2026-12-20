@@ -9,13 +9,13 @@ import { SearchForm } from './SearchForm'
 
 const LINKS: NavLink[] = [
   { label: 'Catalogue', href: paths.catalogue() },
-  { label: 'Expertises', href: paths.expertises() },
   { label: 'Collections', href: paths.campaigns() },
+  { label: 'À propos de nous', href: paths.about() },
 ]
 
 /**
- * En-tête (T7) : barre globale fixe (identité ; accès Print/Expo et liens corporate ajoutés quand
- * ces pages existeront), barre contextuelle Print, barre des familles avec mega menu.
+ * En-tête (T7) : barre globale fixe (identité, « À propos de nous » ; accès Expo ajouté quand la page
+ * existera), barre contextuelle Print, barre des familles avec mega menu.
  */
 export async function SiteHeader() {
   const families = await getNavigation()
@@ -25,7 +25,7 @@ export async function SiteHeader() {
         <Link href={paths.home()} className="text-19 font-semibold">
           Printcom
         </Link>
-        <nav aria-label="Print" className="hidden lg:block">
+        <nav aria-label="Navigation principale" className="hidden lg:block">
           <ul className="flex items-center gap-4">
             {LINKS.map((link) => (
               <li key={link.href}>

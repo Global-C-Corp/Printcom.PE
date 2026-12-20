@@ -7,7 +7,7 @@ import { Container } from '@/components/Container'
 import { ProductQuote } from '@/components/ProductQuote'
 import { QuoteForm } from '@/components/QuoteForm'
 import { Skeleton } from '@/components/Skeleton'
-import { getCampaign, getProduct, getQuoteContext } from '@/lib/data'
+import { getCampaign, getPrivacyNotice, getProduct, getQuoteContext } from '@/lib/data'
 import { quotesOpen } from '@/lib/quote/open'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { SLUG_PATTERN } from '@/lib/slugify'
@@ -31,10 +31,11 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams
   const produit = slugParam(params.produit)
   const collection = slugParam(params.collection)
-  const [product, campaign, contextOptions] = await Promise.all([
+  const [product, campaign, contextOptions, notice] = await Promise.all([
     produit && produit !== GOODIES_SLUG ? getProduct(produit) : null,
     collection ? getCampaign(collection) : null,
     getQuoteContext(),
+    getPrivacyNotice(),
   ])
 
   if (product) {
@@ -53,6 +54,7 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
             productTitle={product.title}
             quotesOpen={quotesOpen()}
             contextOptions={contextOptions}
+            notice={notice}
             source={paths.quote()}
           />
         </div>
@@ -74,6 +76,7 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
         <QuoteForm
           quotesOpen={quotesOpen()}
           contextOptions={contextOptions}
+          notice={notice}
           source={campaign ? paths.campaign(campaign.slug) : paths.quote()}
         />
       </div>

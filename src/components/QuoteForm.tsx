@@ -1,10 +1,11 @@
 'use client'
 
+import Link from 'next/link'
 import { useId, useRef, useState } from 'react'
 
 import { readOrigin, track, trackLead } from '@/lib/analytics'
 import type { Selection } from '@/lib/configurator/index.ts'
-import type { QuoteContextOption } from '@/lib/data'
+import type { PrivacyNotice, QuoteContextOption } from '@/lib/data'
 
 /** Libellés des groupes de tags (Partie III), repris de la taxonomie. */
 const GROUP_LABELS: Record<QuoteContextOption['group'], string> = {
@@ -18,6 +19,8 @@ type Errors = Partial<Record<'name' | 'company' | 'email' | 'phone' | 'message' 
 type Props = {
   quotesOpen: boolean
   contextOptions: QuoteContextOption[]
+  /** Mention validée par le juriste (page Confidentialité publiée), sinon emplacement à valider. */
+  notice: PrivacyNotice | null
   source: string
   productSlug?: string | null
   selection?: Selection
@@ -28,7 +31,7 @@ type Props = {
  * affichée uniquement après enregistrement. En cas d'erreur, la saisie et les choix sont conservés.
  * Libellés provisoires (copywriting en Phase 05). Aucun prix ni engagement de délai.
  */
-export function QuoteForm({ quotesOpen, contextOptions, source, productSlug = null, selection = {} }: Props) {
+export function QuoteForm({ quotesOpen, contextOptions, notice, source, productSlug = null, selection = {} }: Props) {
   const id = useId()
   const [errors, setErrors] = useState<Errors>({})
   const [sending, setSending] = useState(false)
@@ -221,8 +224,17 @@ export function QuoteForm({ quotesOpen, contextOptions, source, productSlug = nu
       </div>
 
       <p className="text-12 text-muted">
-        <span aria-hidden="true">*</span> Champs obligatoires. [À VALIDER] Mention d’information sur les
-        données personnelles, à fournir par Printcom.
+        <span aria-hidden="true">*</span> Champs obligatoires.{' '}
+        {notice ? (
+          <>
+            {notice.text}{' '}
+            <Link href={notice.href} className="underline">
+              {notice.label}
+            </Link>
+          </>
+        ) : (
+          '[À VALIDER] Mention d’information sur les données personnelles, à publier avec la page Confidentialité.'
+        )}
       </p>
 
       <button

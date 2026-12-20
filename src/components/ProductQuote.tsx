@@ -11,7 +11,7 @@ import {
   type Configurator,
   type Selection,
 } from '@/lib/configurator/index.ts'
-import type { QuoteContextOption } from '@/lib/data'
+import type { PrivacyNotice, QuoteContextOption } from '@/lib/data'
 
 import { track } from '@/lib/analytics'
 
@@ -23,6 +23,7 @@ type Props = {
   productTitle: string
   quotesOpen: boolean
   contextOptions: QuoteContextOption[]
+  notice: PrivacyNotice | null
   source: string
 }
 
@@ -39,7 +40,15 @@ const Picture = ({ image, sizes }: { image: ConfigImage | null; sizes: string })
  * peut rester « à préciser ». Un choix incompatible retire l'autre avec une explication annoncée.
  * Sans configuration : demande d'étude directe. Les règles sont revalidées par le serveur.
  */
-export function ProductQuote({ configurator, productSlug, productTitle, quotesOpen, contextOptions, source }: Props) {
+export function ProductQuote({
+  configurator,
+  productSlug,
+  productTitle,
+  quotesOpen,
+  contextOptions,
+  notice: privacyNotice,
+  source,
+}: Props) {
   const id = useId()
   const steps = configurator.steps
   const [selection, setSelection] = useState<Selection>({})
@@ -237,6 +246,7 @@ export function ProductQuote({ configurator, productSlug, productTitle, quotesOp
             <QuoteForm
               quotesOpen={quotesOpen}
               contextOptions={contextOptions}
+              notice={privacyNotice}
               source={source}
               productSlug={productSlug}
               selection={selection}

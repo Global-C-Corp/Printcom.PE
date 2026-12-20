@@ -8,24 +8,21 @@ import { CardGrid, ProductCard } from '@/components/ProductCard'
 import { ProductQuote } from '@/components/ProductQuote'
 import { TrackViewItem } from '@/components/TrackViewItem'
 import { RichText } from '@/components/RichText'
-import { getProduct, getQuoteContext, type Term } from '@/lib/data'
+import { getPrivacyNotice, getProduct, getQuoteContext, type Term } from '@/lib/data'
 import { env } from '@/lib/env'
 import { quotesOpen } from '@/lib/quote/open'
-import { breadcrumbList, graph, productPage, type TermSection } from '@/lib/seo/jsonld'
+import { breadcrumbList, graph, productPage } from '@/lib/seo/jsonld'
 import { absoluteUrl, paths } from '@/lib/urls'
 
-const Specs = ({ label, section, terms }: { label: string; section: TermSection; terms: Term[] }) =>
+/** Supports, finitions et technologies liés au produit : libellés seuls (la page Expertises n'existe plus). */
+const Specs = ({ label, terms }: { label: string; terms: Term[] }) =>
   terms.length > 0 ? (
     <div className="flex flex-col gap-4 py-12 md:flex-row md:gap-16">
       <dt className="w-120 shrink-0 text-14 text-muted">{label}</dt>
       <dd>
         <ul className="flex flex-wrap gap-x-12 gap-y-4 text-14">
           {terms.map((term) => (
-            <li key={term.slug}>
-              <Link href={paths.term(section, term.slug)} className="underline underline-offset-2">
-                {term.title}
-              </Link>
-            </li>
+            <li key={term.slug}>{term.title}</li>
           ))}
         </ul>
       </dd>
@@ -34,7 +31,7 @@ const Specs = ({ label, section, terms }: { label: string; section: TermSection;
 
 /** Fiche produit (T6, T9) : galerie, caractéristiques validées, configurateur, devis, associés. */
 export async function ProductView({ slug }: { slug: string }) {
-  const [product, contextOptions] = await Promise.all([getProduct(slug), getQuoteContext()])
+  const [product, contextOptions, notice] = await Promise.all([getProduct(slug), getQuoteContext(), getPrivacyNotice()])
   if (!product) notFound()
   const path = paths.product(product.slug)
   const crumbs = [
@@ -87,9 +84,9 @@ export async function ProductView({ slug }: { slug: string }) {
           </header>
           {(product.materials.length > 0 || product.finishes.length > 0 || product.technologies.length > 0) && (
             <dl className="divide-y divide-border border-y border-border">
-              <Specs label="Supports" section="supports" terms={product.materials} />
-              <Specs label="Finitions" section="finitions" terms={product.finishes} />
-              <Specs label="Technologies" section="technologies" terms={product.technologies} />
+              <Specs label="Supports" terms={product.materials} />
+              <Specs label="Finitions" terms={product.finishes} />
+              <Specs label="Technologies" terms={product.technologies} />
             </dl>
           )}
           <TrackViewItem slug={product.slug} title={product.title} family={product.family?.title ?? null} />
@@ -99,6 +96,7 @@ export async function ProductView({ slug }: { slug: string }) {
             productTitle={product.title}
             quotesOpen={quotesOpen()}
             contextOptions={contextOptions}
+            notice={notice}
             source={path}
           />
         </div>

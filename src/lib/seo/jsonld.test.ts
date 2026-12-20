@@ -5,7 +5,6 @@ import {
   breadcrumbList,
   campaignPage,
   collectionPage,
-  definedTerm,
   graph,
   ids,
   organization,
@@ -43,10 +42,6 @@ test('@id stables, absolus et dérivés de l’URL canonique', () => {
   assert.equal(ids.organization(SITE), 'https://printcom.ma/#organization')
   assert.equal(ids.organization('https://printcom.ma'), ids.organization(SITE))
   assert.equal(ids.product(PRODUCT_URL), 'https://printcom.ma/produits/flyers#product')
-  assert.equal(
-    ids.term(SITE, 'finitions', 'dorure-a-chaud'),
-    'https://printcom.ma/expertises#finitions-dorure-a-chaud',
-  )
 })
 
 test('page produit : Service fourni par l’organisation, résultat Product, sans offre', () => {
@@ -78,7 +73,6 @@ test('aucune propriété commerciale interdite dans le graphe complet', () => {
       name: 'Ramadan',
       productUrls: [PRODUCT_URL],
     }),
-    definedTerm({ siteUrl: SITE, section: 'supports', slug: 'couche-mat', name: 'Couché mat' }),
     breadcrumbList([{ name: 'Accueil', url: 'https://printcom.ma/' }]),
   )
   const { keys, types } = collectKeys(doc)

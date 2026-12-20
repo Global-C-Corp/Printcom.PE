@@ -4,7 +4,7 @@ Plateforme B2B Print et Expo : Next.js (App Router) + Payload CMS 3, PostgreSQL 
 
 - Source normative : `docs/PRINTCOM-MASTER-SPECIFICATION.md`.
 - Règles pour les agents IA : `CLAUDE.md`.
-- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 (site public, configurateur, devis) en production depuis le 19/12/2026. Phase 04 (préparation au lancement) en production depuis le 19/12/2026. En production, `noindex` et devis fermé jusqu'au lancement commercial. Aucun contenu commercial publié.
+- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 (site public, configurateur, devis) en production depuis le 19/12/2026. Phase 04 (préparation au lancement) en production depuis le 19/12/2026. Phase 05 (activité commerciale et contenus) en cours depuis le 20/12/2026. En production, `noindex` et devis fermé jusqu'au lancement commercial. Aucun contenu commercial publié.
 
 ## Démarrage local
 
@@ -85,13 +85,14 @@ Limites connues :
 
 ## Site public et devis (Phase 03)
 
-Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]` (dont `/produits/goodies`, famille Goodies ; `/catalogue/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/expertises`, `/demande-de-devis`. Elles n'affichent que le contenu publié. La homepage reste un shell technique ; `/print`, `/expo`, contact et pages légales restent à faire.
+Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]` (dont `/produits/goodies`, famille Goodies ; `/catalogue/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/a-propos` (« À propos de nous » ; `/expertises` redirige en 308), `/demande-de-devis`, et les pages légales `/mentions-legales`, `/confidentialite`, `/cookies`, `/conditions-commerciales`. Elles n'affichent que le contenu publié. La homepage et « À propos de nous » restent des shells techniques ; `/print`, `/expo` et contact restent à faire.
 
 Dans l'admin :
 
 - **Produits > Configurateur** : étapes (format, orientation, support, grammage, impression, finition, quantité, option spécifique), chacune avec son image. Les choix de chaque étape ont leur propre image, choisie dans la médiathèque (aucune copie de fichier). Les étapes Support et Finition reprennent les supports et finitions liés au produit, avec leur image. « Combinaisons impossibles » : paires `étape:clé` (ex. `finition:vernis-selectif`) ; l'admin refuse une clé inconnue et affiche les clés disponibles. Sans étape : le produit propose une demande d'étude.
 - **Collections > FAQ** : questions et réponses affichées sur la landing.
-- **Pages > Page Expertises** : textes d'introduction des 5 sections, en brouillon jusqu'à publication par l'admin. Supports, finitions et technologies publiés s'affichent depuis leurs fiches.
+- **Pages > Pages légales** : une fiche par page (mentions légales, confidentialité, cookies, conditions commerciales), adresse fixe, publication par l'admin. Non publiée : « Contenu en cours de préparation », `noindex`, hors sitemap et hors pied de page. Publiée : texte affiché, lien dans le pied de page, page dans le sitemap. La fiche Confidentialité porte la mention affichée sous le formulaire de devis.
+- **Archives > Page Expertises (archivée)** : ancienne page, remplacée par « À propos de nous » le 20/12/2026. Plus affichée ni lisible publiquement ; contenu conservé. Supports, finitions et technologies restent affichés sur les fiches produits, sans lien.
 - **Commercial > Demandes de devis** : demandes reçues, référence `DV-AAAAMMJJ-XXXXXX`, statut de suivi (nouveau → qualifié → devis envoyé → négociation → gagné ou perdu ; différé, non qualifié, annulé). Lecture et suivi : équipe. Suppression : admin. Notification dans l'admin seulement (décision D8), pas d'email.
 - Contexte d'une demande (statut fichier, quantité, délai) : listes proposées au visiteur dès que l'admin publie les tags correspondants.
 
@@ -99,11 +100,11 @@ Envoi d'un devis : `POST /demande-de-devis/envoyer`.
 
 - Fermé en production jusqu'au gate de lancement commercial (décision D7, réponse 503, rien n'est enregistré). Ouvert en local et sur les previews.
 - Contrôles serveur : origine du site, JSON, 16 Ko au plus, champ piège anti-robot, validation stricte, configuration revalidée contre le produit publié, tags de contexte publiés seulement. Un double clic ne crée qu'une demande. Aucun contenu de demande dans les logs. Réponse jamais mise en cache.
-- Mention sur les données personnelles : emplacement marqué `[À VALIDER]` dans le formulaire, texte à fournir par Printcom.
+- Mention sur les données personnelles : champ « Mention sous le formulaire de devis » de la page légale Confidentialité, affiché avec un lien vers la page dès sa publication ; avant cela, emplacement marqué `[À VALIDER]`.
 
 Design : toutes les valeurs visuelles sont dans `src/styles/tokens.css` (valeurs de travail T11, gris neutres, aucune couleur de marque). Les tokens DTCG Printcom remplaceront le bloc « Primitifs » sans toucher aux composants. Police Rubik auto-hébergée. Icônes Streamline en attente (licence et jeu exact).
 
-Démonstration `[DÉMO]` (accord du propriétaire, 19/12/2026) : `pnpm demo` crée et publie une famille, deux produits (un configurable, un sur étude), deux supports, deux finitions, une technologie, une collection avec offre, ensemble et FAQ, l'introduction Expertises si elle est vide, et six visuels géométriques sans texte (`demo-*.png`, marqués illustratifs). Le build Vercel l'exécute après les migrations : sur une preview seulement, jamais en production (le script s'arrête). Hors Vercel, il refuse une base non locale. Idempotent, ne touche à aucune fiche réelle. Aucun prix, délai ni texte commercial.
+Démonstration `[DÉMO]` (accord du propriétaire, 19/12/2026) : `pnpm demo` crée et publie une famille, deux produits (un configurable, un sur étude), deux supports, deux finitions, une technologie, une collection avec offre, ensemble et FAQ, et six visuels géométriques sans texte (`demo-*.png`, marqués illustratifs). Le build Vercel l'exécute après les migrations : sur une preview seulement, jamais en production (le script s'arrête). Hors Vercel, il refuse une base non locale. Idempotent, ne touche à aucune fiche réelle. Aucun prix, délai ni texte commercial.
 
 Limites connues :
 
@@ -118,11 +119,11 @@ Limites connues :
 - l'ouverture des devis en production (toujours ouverts en local et sur les previews) ;
 - la mesure d'audience et l'origine des demandes en production.
 
-Avant de l'activer : domaine `printcom.ma` relié au projet, `SITE_URL` de production mise à jour, redirections 301 des anciennes adresses du site actuel, textes légaux et consentement validés (Phase 05), forfait Pro (règles WAF, événements), puis `pnpm seo:check https://printcom.ma --expect-index`.
+Avant de l'activer (Phase 05, étape 6) : nettoyage des données de test et previews isolées de la production (R1) ; pages légales publiées avec la mention du formulaire et texte du bandeau validé ; « À propos de nous » remplie ; forfait Pro (règles WAF) ; domaine `printcom.ma` relié au projet, `SITE_URL` de production mise à jour, redirections 301 des anciennes adresses du site actuel ; puis `pnpm seo:check https://printcom.ma --expect-index`. WhatsApp et les ressources prépresse ne sont plus des prérequis (arbitrages du 20/12/2026).
 
 **SEO** :
 
-- Pages indexables après lancement : produits, familles, collections, catalogue et ses pages (`?page=n`, canonical propre), expertises.
+- Pages indexables après lancement : produits, familles, collections, catalogue et ses pages (`?page=n`, canonical propre), pages légales publiées. « À propos de nous » reste en `noindex` et hors sitemap tant qu'elle n'a pas de contenu.
 - `noindex, follow` : catalogue filtré ou recherché, `/demande-de-devis`, page sans contenu publié, et case `noindex` du bloc SEO dans l'admin.
 - `robots.txt` : tout est autorisé sauf `/admin` et `/api`.
 - `sitemap.xml` : pages indexables seulement, avec la date de dernière modification ; mis à jour à chaque publication. Vide en production tant que rien n'est publié.
@@ -186,10 +187,44 @@ Réglages GTM et GA4 attendus (propriétaire, à conserver) :
 - GA4 : filtre de données « Trafic de développeur » à l'état « Actif » (exclut les sessions Tag Assistant des rapports), signaux Google désactivés, masquage des adresses e-mail activé dans le flux Web.
 - Validation sur la preview : Tag Assistant, adresse de la preview (session Vercel ouverte), accepter la bannière, puis vérifier les 5 événements dans Tag Assistant et dans DebugView. Faite par le propriétaire le 20/12/2026 : 5 événements, compteurs exacts, `generate_lead` reconnu comme événement clé. Conteneur `GTM-KSGKGPB6` publié le 20/12/2026.
 - Web Analytics et Speed Insights : scripts natifs Vercel, sans paquet ni cookie tiers. Actifs sur les previews ; en production après le lancement et la validation légale. Activés dans le projet Vercel par le propriétaire le 19/12/2026 (gratuit).
-- Consolidation mensuelle, sans CRM :
-  - trafic organique : Google Search Console, après le lancement ;
-  - leads et closing : admin, Demandes de devis, filtrées par date et par statut ;
-  - chiffre d'affaires et marge : tableur de l'équipe, rapproché par la référence `DV-…`.
+- Pilotage : deux KPI (arbitrage du propriétaire, 20/12/2026), consolidés chaque mois sans CRM :
+  - trafic organique : Google Search Console et GA4, après le lancement ;
+  - leads : admin, Demandes de devis filtrées par date, et événement `generate_lead` dans GA4.
+- Hors périmètre : taux de closing, chiffre d'affaires, marge, rapprochement des ventes, calcul de rentabilité, tableau de bord.
+
+## Phase 05 — Activité commerciale et contenus (en cours)
+
+Plan validé par le propriétaire le 20/12/2026. Gate : validation humaine avant la mise en production commerciale (CDC T18). Rien n'est activé en production avant la PR de lancement (`src/lib/launch.ts`). Sans accord du propriétaire : aucun merge dans `main`, aucune dépense, aucune suppression définitive, aucune activation commerciale.
+
+Arbitrages du 20/12/2026 (détail : CDC, Partie V) :
+
+- WhatsApp (MOD-015) : lancement sans WhatsApp. Bouton, WhatsApp Business, webhooks et tracking reportés ; plus un prérequis au lancement.
+- Ressources Artwork & Prepress et Commercial Operations (MOD-012/013) : reportées jusqu'à leur préparation éditoriale, hors Payload. Aucun modèle CMS, page, navigation, template ni migration.
+- « À propos de nous » (MOD-002.B) remplace la page Expertises : `/a-propos`, shell en attendant la structure éditoriale. Global Expertise archivé, données conservées. Taxonomies techniques et relations du catalogue et du configurateur inchangées.
+- Pilotage : deux KPI, trafic organique et leads (voir « Lancement, SEO et mesure »).
+
+| Étape | Contenu | État |
+|---|---|---|
+| 1. Préparation | Fiche de faits pour le juriste (`docs/fiche-donnees-personnelles.md`), structure des pages légales, page « À propos de nous » et navigation | Fait, sur la preview |
+| 2. Traitement des demandes | Statuts de suivi et message de confirmation selon les décisions 1 et 2 | Attend les décisions |
+| 3. Contenus | Catalogue, familles, produits, options du configurateur, photos, collections ; import en brouillon si tableur ; tokens et icônes | Attend les contenus |
+| 4. Juridique | Textes du juriste dans les pages légales, mention du formulaire, texte du bandeau, procédure d'accès et de suppression | Attend le juriste |
+| 5. À propos, homepage, Expo | Selon la structure éditoriale et les contenus fournis | En dernier |
+| 6. Pré-lancement | Nettoyage des données de test ; previews isolées de la production (R1) avec un store Blob dédié ; forfait Pro et règles WAF ; réglages GA4 confirmés ; domaine, `SITE_URL`, redirections 301 ; recette ; PR de lancement ; contrôles après lancement | Accord à chaque point |
+
+Store Blob dédié aux previews : regroupé avec la levée de R1 (étape 6). L'adaptateur Blob calcule l'adresse des médias à partir du store du jeton : changer le store d'une preview existante casserait ses images tant que sa base n'est pas recréée et la démo relancée.
+
+Décisions attendues du propriétaire :
+
+1. Modèle de vente : devis seul au lancement ; minimums, conditions de paiement, TVA et mentions fiscales, MAD (hors site).
+2. Traitement des demandes : responsable, délai de réponse annoncé ou non, statuts de suivi, critères de qualification, réception des fichiers hors site, BAT, délais, livraison, zones, réclamations ; alerte dans l'admin (D8) ou par e-mail.
+3. Produits, familles et collections visibles au lancement.
+4. Juridique : juriste, identité légale, formalités CNDP, durée de conservation des demandes, contact pour les droits (questions listées dans la fiche de faits).
+5. Mode de saisie : admin, ou tableur importé en brouillon.
+6. Charte : tokens Printcom (DTCG) et icônes Streamline.
+7. Abonnements : Vercel Pro au lancement ; Neon avant les premières données clients réelles.
+8. Domaine : accès DNS, sort de l'ancien site, export Search Console des anciennes adresses.
+9. Structure et contenus de « À propos de nous », de la homepage et de l'univers Expo.
 
 ## Sécurité
 

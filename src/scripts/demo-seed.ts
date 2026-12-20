@@ -3,8 +3,8 @@
  * les previews protégées uniquement, jamais en production. Exécuté par `pnpm run demo` (étape du
  * build Vercel, après les migrations). Idempotent : un document déjà présent (même slug) est
  * laissé tel quel. Ne modifie aucun terme réel de la taxonomie : crée seulement des fiches
- * préfixées [DÉMO], des visuels géométriques sans texte (illustratifs) et, si elle est vide,
- * l'introduction de la page Expertises. Aucun prix, délai, capacité ni texte commercial.
+ * préfixées [DÉMO] et des visuels géométriques sans texte (illustratifs). Aucun prix, délai,
+ * capacité ni texte commercial.
  */
 import sharp from 'sharp'
 import { getPayload, type CollectionSlug, type Payload } from 'payload'
@@ -240,19 +240,6 @@ await ensure(payload, 'campaigns', 'demo-collection-de-demonstration', {
   ],
   faq: [{ question: '[DÉMO] Question de démonstration ?', answer: NOTE }],
 })
-
-const expertise = await payload.findGlobal({ slug: 'expertise', draft: true, depth: 0, ...system() })
-const sections = ['solutions', 'services', 'supports', 'finitions', 'technologies'] as const
-if (sections.every((name) => !expertise[name])) {
-  await payload.updateGlobal({
-    slug: 'expertise',
-    data: {
-      ...Object.fromEntries(sections.map((name) => [name, paragraph(NOTE)])),
-      _status: 'published',
-    } as never,
-    ...system(),
-  })
-}
 
 console.log('Démo [DÉMO] prête (idempotent).')
 process.exit(0)

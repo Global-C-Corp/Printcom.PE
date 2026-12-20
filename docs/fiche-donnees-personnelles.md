@@ -1,0 +1,60 @@
+# Fiche de faits : données personnelles du site Printcom.ma
+
+Destinée au juriste (Phase 05, étape 1). Cette fiche décrit le fonctionnement technique du site au 20/12/2026. Ce n'est pas un texte juridique et elle n'affirme aucune conformité. Le site n'est pas encore lancé : en production, les devis sont fermés et la mesure d'audience est coupée. Aucune donnée client réelle n'a été collectée.
+
+## 1. Données collectées par le site
+
+| Donnée | Quand | Où | Accès | Conservation actuelle |
+|---|---|---|---|---|
+| Demande de devis : nom, entreprise, e-mail, téléphone (facultatif), message, contexte choisi (statut du fichier, quantité, délai), produit et configuration demandés | À l'envoi du formulaire | Base de données Neon | Équipe Printcom dans l'admin (lecture, suivi) ; suppression réservée à l'admin | Aucune suppression automatique : jusqu'à suppression manuelle |
+| Avec la demande : référence `DV-…`, date, statut de suivi, page d'origine, page d'arrivée sur le site (chemin sans paramètres), site d'origine (nom de domaine seul), identifiant technique anti-doublon | À l'envoi du formulaire | Idem | Idem | Idem |
+| Comptes de l'équipe : e-mail, rôle, empreinte du mot de passe (jamais le mot de passe), sessions, tentatives de connexion | Création par l'admin, connexion | Base de données Neon | Admin ; chacun voit son propre compte | Jusqu'à suppression du compte |
+
+Le site n'enregistre pas l'adresse IP des visiteurs, ne reçoit aucun fichier client (envoi de fichiers reporté), n'envoie aucun e-mail et n'a ni compte client, ni newsletter, ni paiement.
+
+## 2. Stockage dans le navigateur du visiteur
+
+| Élément | Rôle | Durée |
+|---|---|---|
+| `pc-consent` (stockage local) | Mémorise « accepter » ou « refuser » la mesure d'audience. Jamais envoyé au serveur | Jusqu'à un nouveau choix ou l'effacement du navigateur |
+| `pc-origin` (stockage de session) | Page d'arrivée et domaine d'origine, transmis seulement avec une demande de devis | Effacé à la fermeture de l'onglet |
+| Cookies Google Analytics `_ga`, `_ga_…` | Mesure d'audience, déposés par Google seulement après acceptation | Fixée par Google (jusqu'à 2 ans par défaut) ; supprimés par le site au retrait du consentement |
+| Cookie de session `payload-token` | Connexion à l'admin, équipe seulement | 2 heures (réglage par défaut) |
+
+## 3. Mesure d'audience
+
+- Google Analytics 4, chargé par Google Tag Manager (conteneur unique), en mode « consentement de base » : rien n'est chargé avant l'acceptation du bandeau. Refus ou retrait à tout moment depuis le pied de page (« Mesure d'audience »).
+- Événements envoyés : consultation d'un produit, configurateur commencé et terminé, formulaire commencé, demande envoyée. Seul le nom technique du produit est transmis : ni nom, ni e-mail, ni téléphone, ni message.
+- Réglages GA4 (propriétaire) : signaux Google désactivés, masquage des adresses e-mail actif, trafic de test exclu. Durée de conservation des données GA4 : à relever dans GA4 (Administration, collecte et conservation des données).
+- Vercel Web Analytics et Speed Insights : mesures de fréquentation et de vitesse, sans cookie. Actifs en production seulement après le lancement.
+
+## 4. Prestataires techniques et lieux d'hébergement
+
+| Prestataire | Rôle | Lieu |
+|---|---|---|
+| Vercel Inc. (États-Unis) | Hébergement du site, pare-feu et limitation de débit (traite l'adresse IP), journaux techniques, stockage des visuels publics, Web Analytics, Speed Insights | Fonctions en région Francfort (Allemagne) ; diffusion par un réseau mondial |
+| Neon (États-Unis) | Base de données | AWS Francfort (Allemagne) |
+| Google (États-Unis) | Google Analytics 4, Google Tag Manager, Search Console | Traitement mondial |
+| GitHub (États-Unis) | Code source du site, aucune donnée de visiteur | — |
+
+Toutes les données sont hébergées hors du Maroc. Le transfert international est à qualifier par le juriste (formalités CNDP).
+
+## 5. Copies et durées techniques
+
+- Restauration de la base : historique de 6 heures (forfait gratuit Neon).
+- Branches de sauvegarde (`backup/*`) : copies de la production à une date donnée, conservées jusqu'à leur suppression. Elles contiennent les comptes de l'équipe, aucune donnée client à ce jour.
+- Previews (copies privées de test) : copiées depuis la production, comptes de l'équipe compris (dérogation R1). À supprimer avant toute donnée client réelle : c'est une condition du lancement.
+- Journaux Vercel : aucun contenu de demande n'y est écrit. Durée de conservation selon le forfait Vercel, à confirmer au moment de la revue.
+
+## 6. Ce que l'admin permet aujourd'hui pour les droits des personnes
+
+- Retrouver une demande par référence, nom, entreprise ou e-mail.
+- La consulter, la corriger ou la supprimer (suppression : admin).
+- Pas d'export automatique ni d'e-mail envoyé à la personne.
+
+## 7. À fournir par le juriste ou le propriétaire
+
+- Durée de conservation des demandes de devis, et si une suppression automatique est nécessaire.
+- Adresse de contact pour les demandes d'accès, de rectification et de suppression.
+- Formalités CNDP et encadrement des transferts hors du Maroc.
+- Textes définitifs : mentions légales, confidentialité, cookies, conditions commerciales, mention sous le formulaire de devis, texte du bandeau de consentement.

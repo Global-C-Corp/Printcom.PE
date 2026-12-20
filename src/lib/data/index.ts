@@ -3,8 +3,9 @@ import { cacheLife, cacheTag } from 'next/cache'
 import { getPayload, type Where } from 'payload'
 
 import { QUOTE_CONTEXT_GROUPS } from '../../collections/QuoteRequests'
-import { collectionTag, documentTag, globalTag } from '../cache-tags'
+import { collectionTag, documentTag } from '../cache-tags'
 import { fromProduct, toImage, type ConfigImage, type Configurator } from '../configurator/index.ts'
+import { LEGAL_PAGES, type LegalPageKey } from '../legal'
 import { normalizeQuery } from '../search'
 import { paths } from '../urls'
 
@@ -419,68 +420,54 @@ export async function getCampaign(slug: string): Promise<CampaignPage | null> {
   }
 }
 
-// --- Expertises ---------------------------------------------------------------------------------
+// --- Pages légales ------------------------------------------------------------------------------
 
-export type ExpertisePage = {
-  intro: Record<'solutions' | 'services' | 'supports' | 'finitions' | 'technologies', unknown>
-  materials: Term[]
-  finishes: Term[]
-  technologies: Term[]
-  updatedAt: string | null
+export type LegalPage = {
+  page: LegalPageKey
+  title: string
+  content: unknown
+  notice: string | null
+  href: string
+  updatedAt: string
 }
 
-/** Aucune section à afficher : ni introduction publiée ni terme publié. */
-export const expertiseEmpty = (page: ExpertisePage): boolean =>
-  !Object.values(page.intro).some(Boolean) &&
-  page.materials.length + page.finishes.length + page.technologies.length === 0
-
-export async function getExpertise(): Promise<ExpertisePage> {
+/** Pages légales publiées (au plus quatre), dans l'ordre de la liste fermée : une seule lecture. */
+export async function getLegalPages(): Promise<LegalPage[]> {
   'use cache'
   cacheLife('hours')
-  cacheTag(globalTag('expertise'), collectionTag('materials'), collectionTag('finishes'), collectionTag('technologies'), collectionTag('products'), collectionTag('categories'), collectionTag('campaigns'))
+  cacheTag(collectionTag('legal-pages'))
   const client = await payload()
-  const list = async (collection: 'materials' | 'finishes' | 'technologies') =>
-    terms(
-      (
-        await client.find({
-          collection,
-          ...PUBLIC,
-          depth: 0,
-          pagination: false,
-          sort: 'title',
-          select: { title: true, slug: true, group: true, description: true } as never,
-        })
-      ).docs,
-    )
-  const [page, materials, finishes, technologies] = await Promise.all([
-    client.findGlobal({
-      slug: 'expertise',
-      ...PUBLIC,
-      depth: 1,
-      populate: {
-        products: { title: true, slug: true },
-        categories: { title: true, slug: true },
-        campaigns: { title: true, slug: true },
-      },
-    }),
-    list('materials'),
-    list('finishes'),
-    list('technologies'),
-  ])
-  const published = page._status === 'published'
-  return {
-    intro: {
-      solutions: published ? page.solutions : null,
-      services: published ? page.services : null,
-      supports: published ? page.supports : null,
-      finitions: published ? page.finitions : null,
-      technologies: published ? page.technologies : null,
+  const result = await client.find({
+    collection: 'legal-pages',
+    ...PUBLIC,
+    depth: 1,
+    pagination: false,
+    select: { page: true, title: true, content: true, notice: true, updatedAt: true },
+    populate: {
+      products: { title: true, slug: true },
+      categories: { title: true, slug: true },
+      campaigns: { title: true, slug: true },
     },
-    materials,
-    finishes,
-    technologies,
-    updatedAt: published ? (page.updatedAt ?? null) : null,
-  }
+  })
+  const order: string[] = LEGAL_PAGES.map((p) => p.value)
+  return result.docs
+    .map((doc) => ({
+      page: doc.page,
+      title: doc.title,
+      content: doc.content,
+      notice: doc.notice?.trim() || null,
+      href: paths.legal(doc.page),
+      updatedAt: doc.updatedAt,
+    }))
+    .sort((a, b) => order.indexOf(a.page) - order.indexOf(b.page))
+}
+
+export type PrivacyNotice = { text: string; label: string; href: string }
+
+/** Mention sous le formulaire de devis : page Confidentialité publiée avec sa mention, sinon rien. */
+export async function getPrivacyNotice(): Promise<PrivacyNotice | null> {
+  const page = (await getLegalPages()).find((p) => p.page === 'confidentialite')
+  return page?.notice ? { text: page.notice, label: page.title, href: page.href } : null
 }
 
 // --- Paramètres de routes et sitemap -------------------------------------------------------------
@@ -512,23 +499,21 @@ export type SitemapSource = {
   products: { slug: string; updatedAt: string; noindex: boolean }[]
   families: { slug: string; updatedAt: string; noindex: boolean; empty: boolean }[]
   campaigns: { slug: string; updatedAt: string; noindex: boolean }[]
-  expertise: { updatedAt: string | null; empty: boolean }
 }
 
 const noindexOf = (seo: unknown): boolean => Boolean((seo as { noindex?: boolean | null } | null)?.noindex)
 
-/** Contenus publiés pour le sitemap : trois requêtes, plus la page Expertises déjà mise en cache. */
+/** Contenus publiés pour le sitemap : trois requêtes. */
 export async function getSitemapSource(): Promise<SitemapSource> {
   'use cache'
   cacheLife('hours')
-  cacheTag(collectionTag('products'), collectionTag('categories'), collectionTag('campaigns'), globalTag('expertise'))
+  cacheTag(collectionTag('products'), collectionTag('categories'), collectionTag('campaigns'))
   const client = await payload()
   const list = { ...PUBLIC, depth: 0, pagination: false } as const
-  const [products, categories, campaigns, expertise] = await Promise.all([
+  const [products, categories, campaigns] = await Promise.all([
     client.find({ collection: 'products', ...list, select: { slug: true, updatedAt: true, seo: true, category: true } }),
     client.find({ collection: 'categories', ...list, select: { slug: true, updatedAt: true, seo: true } }),
     client.find({ collection: 'campaigns', ...list, select: { slug: true, updatedAt: true, seo: true } }),
-    getExpertise(),
   ])
   const filled = new Set(
     products.docs.map((doc) => (typeof doc.category === 'object' && doc.category ? doc.category.id : doc.category)),
@@ -542,7 +527,6 @@ export async function getSitemapSource(): Promise<SitemapSource> {
       empty: !filled.has(doc.id),
     })),
     campaigns: campaigns.docs.map((doc) => ({ slug: doc.slug, updatedAt: doc.updatedAt, noindex: noindexOf(doc.seo) })),
-    expertise: { updatedAt: expertise.updatedAt, empty: expertiseEmpty(expertise) },
   }
 }
 

@@ -8,5 +8,3 @@
 export const collectionTag = (collection: string): string => collection
 
 export const documentTag = (collection: string, slug: string): string => `${collection}:${slug}`
-
-export const globalTag = (global: string): string => `global:${global}`

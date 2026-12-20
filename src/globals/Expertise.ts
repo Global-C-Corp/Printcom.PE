@@ -1,13 +1,6 @@
-import { revalidateTag } from 'next/cache'
-import {
-  APIError,
-  type GlobalAfterChangeHook,
-  type GlobalBeforeChangeHook,
-  type GlobalConfig,
-} from 'payload'
+import { APIError, type GlobalBeforeChangeHook, type GlobalConfig } from 'payload'
 
 import { canPublish, isStaff } from '../lib/access'
-import { globalTag } from '../lib/cache-tags'
 
 /** Décision D3 : seul un administrateur publie, y compris cette page. */
 const adminPublishOnly: GlobalBeforeChangeHook = ({ data, req }) => {
@@ -17,16 +10,6 @@ const adminPublishOnly: GlobalBeforeChangeHook = ({ data, req }) => {
   return data
 }
 
-const revalidate: GlobalAfterChangeHook = ({ context, doc, global, req }) => {
-  if (context.skipRevalidate) return doc
-  try {
-    revalidateTag(globalTag(global.slug), { expire: 0 })
-  } catch {
-    req.payload.logger.warn(`Invalidation du cache ignorée hors requête Next (global « ${global.slug} »).`)
-  }
-  return doc
-}
-
 const section = (name: string, label: string) => ({
   name,
   label,
@@ -34,24 +17,26 @@ const section = (name: string, label: string) => ({
 })
 
 /**
- * Page Expertises (CDC T6, MOD-002.B) : une seule page, cinq sections. Ici, les textes
- * d'introduction ; les supports, finitions et technologies publiés s'affichent depuis leurs fiches.
+ * Ancienne page Expertises, archivée le 20/12/2026 : remplacée par « À propos de nous » (MOD-002.B
+ * amendé). Plus lue par le site. Le global reste déclaré pour conserver ses données (aucune suppression
+ * sans accord du propriétaire) : le retirer ferait supprimer ses tables par la prochaine migration.
  */
 export const Expertise: GlobalConfig = {
   slug: 'expertise',
-  label: 'Page Expertises',
+  label: 'Page Expertises (archivée)',
   admin: {
-    group: 'Pages',
-    description: 'Textes des cinq sections. Les listes viennent des référentiels publiés.',
+    group: 'Archives',
+    description:
+      "Ancienne page Expertises, remplacée par « À propos de nous » le 20/12/2026. Elle n'est plus affichée sur le site ; son contenu est conservé.",
   },
   access: {
-    // Pages du site via l'API locale (version publiée) ; REST anonyme refusé.
-    read: ({ req }) => isStaff({ req }) || req.payloadAPI === 'local',
+    // Plus aucune lecture publique : équipe seulement.
+    read: isStaff,
     readVersions: isStaff,
     update: isStaff,
   },
   versions: { drafts: { autosave: false }, max: 20 },
-  hooks: { beforeChange: [adminPublishOnly], afterChange: [revalidate] },
+  hooks: { beforeChange: [adminPublishOnly] },
   fields: [
     section('solutions', 'Solutions'),
     section('services', 'Services'),

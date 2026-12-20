@@ -1,16 +1,19 @@
 import Link from 'next/link'
 
+import { getLegalPages } from '@/lib/data'
 import { paths } from '@/lib/urls'
 
 import { ConsentSettings } from './Consent'
 
-/** Pied de page minimal : liens vers les pages existantes uniquement (textes légaux à valider). */
-export function SiteFooter() {
+/** Pied de page minimal : liens vers les pages existantes, pages légales publiées seulement. */
+export async function SiteFooter() {
+  const legal = await getLegalPages()
   const links = [
     { label: 'Catalogue', href: paths.catalogue() },
-    { label: 'Expertises', href: paths.expertises() },
     { label: 'Collections', href: paths.campaigns() },
+    { label: 'À propos de nous', href: paths.about() },
     { label: 'Demande de devis', href: paths.quote() },
+    ...legal.map((page) => ({ label: page.title, href: page.href })),
   ]
   return (
     <footer className="mt-96 border-t border-border bg-surface-alt">

@@ -21,6 +21,7 @@ import { fileURLToPath } from 'url'
 import { Campaigns } from './collections/Campaigns'
 import { Categories } from './collections/Categories'
 import { Finishes } from './collections/Finishes'
+import { LegalPages } from './collections/LegalPages'
 import { Materials } from './collections/Materials'
 import { Media } from './collections/Media'
 import { Products } from './collections/Products'
@@ -61,6 +62,7 @@ export default buildConfig({
     Finishes,
     Technologies,
     Tags,
+    LegalPages,
     Media,
     Users,
   ],

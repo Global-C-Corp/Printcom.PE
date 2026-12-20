@@ -21,13 +21,7 @@ export const ids = {
   website: (siteUrl: string) => `${base(siteUrl)}/#website`,
   service: (url: string) => `${url}#service`,
   product: (url: string) => `${url}#product`,
-  termSet: (siteUrl: string, section: TermSection) => `${base(siteUrl)}/expertises#${section}`,
-  term: (siteUrl: string, section: TermSection, slug: string) =>
-    `${base(siteUrl)}/expertises#${section}-${slug}`,
 }
-
-/** Sections de la page Expertises qui portent les référentiels (T6). */
-export type TermSection = 'supports' | 'finitions' | 'technologies'
 
 /** Retire les propriétés vides : aucune valeur inventée ou vide n'est émise. */
 const compact = (node: Node): Node =>
@@ -142,21 +136,6 @@ export const campaignPage = (args: {
     name: args.name,
     description: args.description,
     mentions: args.productUrls.map((url) => ({ '@id': ids.product(url) })),
-  })
-
-export const definedTerm = (args: {
-  siteUrl: string
-  section: TermSection
-  slug: string
-  name: string
-  description?: string
-}): Node =>
-  compact({
-    '@type': 'DefinedTerm',
-    '@id': ids.term(args.siteUrl, args.section, args.slug),
-    name: args.name,
-    description: args.description,
-    inDefinedTermSet: { '@id': ids.termSet(args.siteUrl, args.section) },
   })
 
 export const graph = (...nodes: Node[]): Node => ({

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-import { getSitemapSource } from '@/lib/data'
+import { getLegalPages, getSitemapSource } from '@/lib/data'
 import { env } from '@/lib/env'
 import { inSitemap } from '@/lib/seo/metadata'
 import { absoluteUrl, paths } from '@/lib/urls'
@@ -14,7 +14,7 @@ const latest = (dates: string[]): Date | undefined =>
  * brouillon ni page vide. Lecture mise en cache, invalidée par les hooks de publication.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const source = await getSitemapSource()
+  const [source, legal] = await Promise.all([getSitemapSource(), getLegalPages()])
   const url = (path: string) => absoluteUrl(env.siteUrl, path)
   const products = source.products.filter((p) => inSitemap(p))
   const families = source.families.filter((f) => inSitemap(f))
@@ -31,11 +31,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push({ url: url(paths.campaigns()), lastModified: latest(source.campaigns.map((c) => c.updatedAt)) })
   }
   entries.push(...campaigns.map((c) => ({ url: url(paths.campaign(c.slug)), lastModified: new Date(c.updatedAt) })))
-  if (inSitemap({ empty: source.expertise.empty })) {
-    entries.push({
-      url: url(paths.expertises()),
-      lastModified: source.expertise.updatedAt ? new Date(source.expertise.updatedAt) : undefined,
-    })
-  }
+  entries.push(...legal.map((page) => ({ url: url(page.href), lastModified: new Date(page.updatedAt) })))
   return entries
 }

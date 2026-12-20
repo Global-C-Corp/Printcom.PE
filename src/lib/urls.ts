@@ -1,4 +1,4 @@
-import type { TermSection } from './seo/jsonld'
+import type { LegalPageKey } from './legal'
 
 /**
  * Adresses publiques (CDC T6), seule source des URL du site : pages, liens internes du texte riche,
@@ -16,8 +16,10 @@ export const paths = {
   product: (slug: string) => `/produits/${slug}`,
   campaigns: () => '/collections',
   campaign: (slug: string) => `/collections/${slug}`,
-  expertises: (section?: string) => (section ? `/expertises#${section}` : '/expertises'),
-  term: (section: TermSection, slug: string) => `/expertises#${section}-${slug}`,
+  /** « À propos de nous », Institutional Layer (MOD-002.B amendé, 20/12/2026). */
+  about: () => '/a-propos',
+  /** Pages légales : la clé de la liste fermée est l'adresse (src/lib/legal.ts). */
+  legal: (page: LegalPageKey) => `/${page}`,
   quote: (params?: { produit?: string; collection?: string }) => {
     const query = new URLSearchParams(
       Object.entries(params ?? {}).filter((entry): entry is [string, string] => Boolean(entry[1])),

@@ -81,7 +81,11 @@ const nextConfig: NextConfig = {
   },
   // Décision D5 : Goodies est servie à /produits/goodies, une seule URL canonique.
   async redirects() {
-    return [{ source: '/catalogue/goodies', destination: '/produits/goodies', permanent: true }]
+    return [
+      { source: '/catalogue/goodies', destination: '/produits/goodies', permanent: true },
+      // Page Expertises remplacée par « À propos de nous » (MOD-002.B amendé, 20/12/2026).
+      { source: '/expertises', destination: '/a-propos', permanent: true },
+    ]
   },
   async headers() {
     return [
