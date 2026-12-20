@@ -152,7 +152,7 @@ Mesure Lighthouse 12 du 19/12/2026 sur la preview (contenus `[DÉMO]`), mobile a
 **Mesure commerciale** :
 
 - Demande de devis : référence, statut, page d'origine, page d'arrivée sur le site et site d'origine (nom de domaine seul, vide en accès direct). L'origine n'est enregistrée qu'avec une demande envoyée ; une valeur malformée est ignorée sans bloquer l'envoi.
-- GA4 par GTM (complément Phase 04, 20/12/2026) : conteneur unique `GTM-KSGKGPB6`, GA4 `G-QX5EQ4XHDV` configuré dans GTM seulement (aucune balise GA4 directe sur le site). Search Console : propriété Domain `printcom.ma`, associée à GA4. Événement clé : `generate_lead`. Les événements ne partent plus vers Vercel Web Analytics : GA4 les reçoit sans forfait Pro.
+- GA4 par GTM (complément Phase 04, volet technique clôturé le 20/12/2026) : conteneur unique `GTM-KSGKGPB6`, GA4 `G-QX5EQ4XHDV` configuré dans GTM seulement (aucune balise GA4 directe sur le site). Search Console : propriété Domain `printcom.ma`, associée à GA4. Événement clé : `generate_lead`. Les événements ne partent plus vers Vercel Web Analytics : GA4 les reçoit sans forfait Pro.
 - Consentement (Consent Mode v2, mode Basic, `src/components/Analytics.tsx`, `src/lib/analytics.ts`) :
   - par défaut, `analytics_storage`, `ad_storage`, `ad_user_data` et `ad_personalization` sont refusés ; les trois consentements publicitaires restent toujours refusés ;
   - GTM n'est chargé qu'après acceptation. Avant le choix, les événements de la page restent dans le navigateur : envoyés si le visiteur accepte, effacés s'il refuse ;
@@ -172,10 +172,11 @@ Mesure Lighthouse 12 du 19/12/2026 sur la preview (contenus `[DÉMO]`), mobile a
 
 - Doublons : un seul envoi de chaque événement par affichage de fiche ; une seule conversion par référence de devis (double clic, nouvel essai et renvoi reconnu compris). Jamais de `generate_lead` sur un clic ni sur une soumission refusée.
 - Aucune donnée personnelle, aucun prix, aucune valeur et aucune référence de devis dans le Data Layer. `product_slug` est toujours présent, vide sans produit : GTM ne garde pas celui d'un événement précédent.
-- UTM : rien n'est stocké par le site ; GA4 les lit dans l'adresse d'arrivée. Aucune attribution propre, aucun suivi WhatsApp.
+- UTM : stockage par le site reporté (décision du propriétaire, 20/12/2026) ; GA4 les lit dans l'adresse d'arrivée. Aucune attribution propre, aucun suivi WhatsApp.
+- Production : tracking désactivé jusqu'à la validation légale de la Phase 05, par l'interrupteur de lancement (`src/lib/launch.ts`) : ni bannière, ni GTM, ni origine Google dans la CSP.
 - CSP : origines de la doc Google « Google Analytics sans fonctions publicitaires » sur le site public, plus le mode Aperçu de GTM sur les previews. L'admin n'en reçoit aucune.
 
-Réglages GTM et GA4 (propriétaire) :
+Réglages GTM et GA4 attendus (propriétaire, à conserver) :
 
 - Balise Google GA4 sur `Initialization - All Pages` et consentement additionnel `analytics_storage` sur chaque balise GA4 : compatibles, à garder. Le site envoie lui-même `consent default` puis `consent update` avant de charger GTM : aucun modèle de consentement ni valeur par défaut à ajouter dans GTM.
 - Variable de couche de données `product_slug` (version 2), envoyée en paramètre de chaque balise d'événement.
@@ -183,7 +184,7 @@ Réglages GTM et GA4 (propriétaire) :
 - Déclencheurs « Événement personnalisé » : noms exacts du tableau.
 - Pages vues : laisser la mesure améliorée de GA4 compter les changements d'historique (navigation interne). Ne pas ajouter de balise `page_view` sur un déclencheur d'historique : doublon.
 - GA4 : filtre de données « Trafic de développeur » à l'état « Actif » (exclut les sessions Tag Assistant des rapports), signaux Google désactivés, masquage des adresses e-mail activé dans le flux Web.
-- Validation sur la preview : Tag Assistant, adresse de la preview (session Vercel ouverte), accepter la bannière, puis vérifier les 5 événements dans Tag Assistant et dans DebugView. Publication du conteneur : après validation du propriétaire.
+- Validation sur la preview : Tag Assistant, adresse de la preview (session Vercel ouverte), accepter la bannière, puis vérifier les 5 événements dans Tag Assistant et dans DebugView. Faite par le propriétaire le 20/12/2026 : 5 événements, compteurs exacts, `generate_lead` reconnu comme événement clé. Conteneur `GTM-KSGKGPB6` publié le 20/12/2026.
 - Web Analytics et Speed Insights : scripts natifs Vercel, sans paquet ni cookie tiers. Actifs sur les previews ; en production après le lancement et la validation légale. Activés dans le projet Vercel par le propriétaire le 19/12/2026 (gratuit).
 - Consolidation mensuelle, sans CRM :
   - trafic organique : Google Search Console, après le lancement ;
