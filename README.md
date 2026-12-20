@@ -152,7 +152,7 @@ Mesure Lighthouse 12 du 19/12/2026 sur la preview (contenus `[DÉMO]`), mobile a
 **Mesure commerciale** :
 
 - Demande de devis : référence, statut, page d'origine, page d'arrivée sur le site et site d'origine (nom de domaine seul, vide en accès direct). L'origine n'est enregistrée qu'avec une demande envoyée ; une valeur malformée est ignorée sans bloquer l'envoi.
-- GA4 par GTM (complément Phase 04, volet technique clôturé le 20/12/2026) : conteneur unique `GTM-KSGKGPB6`, GA4 `G-QX5EQ4XHDV` configuré dans GTM seulement (aucune balise GA4 directe sur le site). Search Console : propriété Domain `printcom.ma`, associée à GA4. Événement clé : `generate_lead`. Les événements ne partent plus vers Vercel Web Analytics : GA4 les reçoit sans forfait Pro.
+- GA4 par GTM (complément Phase 04, volet technique clôturé le 20/12/2026, en production depuis la PR #7, inactif jusqu'au lancement) : conteneur unique `GTM-KSGKGPB6`, GA4 `G-QX5EQ4XHDV` configuré dans GTM seulement (aucune balise GA4 directe sur le site). Search Console : propriété Domain `printcom.ma`, associée à GA4. Événement clé : `generate_lead`. Les événements ne partent plus vers Vercel Web Analytics : GA4 les reçoit sans forfait Pro.
 - Consentement (Consent Mode v2, mode Basic, `src/components/Analytics.tsx`, `src/lib/analytics.ts`) :
   - par défaut, `analytics_storage`, `ad_storage`, `ad_user_data` et `ad_personalization` sont refusés ; les trois consentements publicitaires restent toujours refusés ;
   - GTM n'est chargé qu'après acceptation. Avant le choix, les événements de la page restent dans le navigateur : envoyés si le visiteur accepte, effacés s'il refuse ;
