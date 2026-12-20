@@ -3,7 +3,7 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
-import { indexingEnabled } from './src/lib/launch'
+import { indexingEnabled, liveFeaturesEnabled } from './src/lib/launch'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
@@ -17,26 +17,36 @@ const dirname = path.dirname(__filename)
 const previewToolbar = process.env.VERCEL_ENV === 'preview'
 const toolbar = (sources: string) => (previewToolbar ? ` ${sources}` : '')
 
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${toolbar('https://vercel.live')}`,
-  `style-src 'self' 'unsafe-inline'${toolbar('https://vercel.live')}`,
-  `img-src 'self' data: blob: https://*.public.blob.vercel-storage.com${toolbar('https://vercel.live https://vercel.com')}`,
-  `font-src 'self' data:${toolbar('https://vercel.live https://assets.vercel.com')}`,
-  // Upload direct de l'admin vers Blob : `/` final obligatoire, le navigateur appelle /api/blob/?… et /api/blob/mpu.
-  `connect-src 'self' https://vercel.com/api/blob/ https://*.blob.vercel-storage.com${toolbar('https://vercel.live wss://ws-us3.pusher.com')}`,
-  ...(previewToolbar ? ['frame-src https://vercel.live'] : []),
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'self'",
-].join('; ')
+/**
+ * Site public seulement, quand la mesure est active (src/lib/launch.ts) : GA4 par GTM, origines de la doc
+ * Google « Google Analytics sans fonctions publicitaires », plus le mode Aperçu de GTM sur les previews.
+ */
+const policy = (site: boolean) => {
+  const ga = (sources: string) => (site && liveFeaturesEnabled() ? ` ${sources}` : '')
+  const tagAssistant = (sources: string) => (site && previewToolbar ? ` ${sources}` : '')
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${toolbar('https://vercel.live')}${ga('https://www.googletagmanager.com')}${tagAssistant('https://tagmanager.google.com')}`,
+    `style-src 'self' 'unsafe-inline'${toolbar('https://vercel.live')}${tagAssistant('https://www.googletagmanager.com https://tagmanager.google.com https://fonts.googleapis.com')}`,
+    `img-src 'self' data: blob: https://*.public.blob.vercel-storage.com${toolbar('https://vercel.live https://vercel.com')}${ga('https://www.googletagmanager.com https://*.google-analytics.com')}${tagAssistant('https://ssl.gstatic.com https://www.gstatic.com')}`,
+    `font-src 'self' data:${toolbar('https://vercel.live https://assets.vercel.com')}${tagAssistant('https://fonts.gstatic.com')}`,
+    // Upload direct de l'admin vers Blob : `/` final obligatoire, le navigateur appelle /api/blob/?… et /api/blob/mpu.
+    `connect-src 'self' https://vercel.com/api/blob/ https://*.blob.vercel-storage.com${toolbar('https://vercel.live wss://ws-us3.pusher.com')}${ga('https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com')}`,
+    ...(previewToolbar ? ['frame-src https://vercel.live'] : []),
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'self'",
+  ].join('; ')
+}
+
+const contentSecurityPolicy = policy(true)
 
 /**
  * Admin seulement : le champ JSON de Payload (éditeur Monaco) se charge depuis le CDN jsDelivr.
- * Origine limitée à /admin ; le site public garde la politique stricte ci-dessus.
+ * Origine limitée à /admin ; le site public garde la politique stricte ci-dessus. Jamais de GTM.
  */
-const adminContentSecurityPolicy = contentSecurityPolicy
+const adminContentSecurityPolicy = policy(false)
   .replace("script-src 'self'", "script-src 'self' https://cdn.jsdelivr.net")
   .replace("style-src 'self'", "style-src 'self' https://cdn.jsdelivr.net")
   .replace("font-src 'self'", "font-src 'self' https://cdn.jsdelivr.net")

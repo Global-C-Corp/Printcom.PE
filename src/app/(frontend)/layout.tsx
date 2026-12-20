@@ -3,6 +3,7 @@ import { Rubik } from 'next/font/google'
 import type { ReactNode } from 'react'
 
 import { Analytics } from '@/components/Analytics'
+import { ConsentBanner } from '@/components/Consent'
 import { JsonLd } from '@/components/JsonLd'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
@@ -28,6 +29,8 @@ export default function FrontendLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={rubik.variable}>
       <body className="flex min-h-dvh flex-col bg-surface font-sans text-text antialiased">
+        {/* Consentement et mesure en premier : initialisés avant tout événement de la page. */}
+        <Analytics />
         {/* Entités du site (MOD-016 C), référencées par @id depuis les pages. Sans logo ni profils non vérifiés. */}
         <JsonLd
           data={graph(
@@ -46,7 +49,7 @@ export default function FrontendLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <SiteFooter />
-        <Analytics />
+        <ConsentBanner />
       </body>
     </html>
   )

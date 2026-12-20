@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { MediaImage } from '@/components/MediaImage'
 import { CardGrid, ProductCard } from '@/components/ProductCard'
 import { ProductQuote } from '@/components/ProductQuote'
+import { TrackViewItem } from '@/components/TrackViewItem'
 import { RichText } from '@/components/RichText'
 import { getProduct, getQuoteContext, type Term } from '@/lib/data'
 import { env } from '@/lib/env'
@@ -91,6 +92,7 @@ export async function ProductView({ slug }: { slug: string }) {
               <Specs label="Technologies" section="technologies" terms={product.technologies} />
             </dl>
           )}
+          <TrackViewItem slug={product.slug} title={product.title} family={product.family?.title ?? null} />
           <ProductQuote
             configurator={product.configurator}
             productSlug={product.slug}

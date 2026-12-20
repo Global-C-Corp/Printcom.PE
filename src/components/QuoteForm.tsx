@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from 'react'
 
-import { readOrigin, track } from '@/lib/analytics'
+import { readOrigin, track, trackLead } from '@/lib/analytics'
 import type { Selection } from '@/lib/configurator/index.ts'
 import type { QuoteContextOption } from '@/lib/data'
 
@@ -37,6 +37,7 @@ export function QuoteForm({ quotesOpen, contextOptions, source, productSlug = nu
   const submissionId = useRef<string | null>(null)
   const summaryRef = useRef<HTMLDivElement>(null)
   const doneRef = useRef<HTMLHeadingElement>(null)
+  const started = useRef(false)
 
   if (!quotesOpen) {
     return (
@@ -96,7 +97,8 @@ export function QuoteForm({ quotesOpen, contextOptions, source, productSlug = nu
       })
       const body = (await response.json().catch(() => ({}))) as { reference?: string; errors?: Errors }
       if (response.ok && body.reference) {
-        if (response.status === 201) track('quote_submitted', productSlug ? { product: productSlug } : undefined)
+        // Conversion seulement après enregistrement dans Payload (201) ; un renvoi reconnu répond 200.
+        if (response.status === 201) trackLead(body.reference, productSlug)
         submissionId.current = null
         setReference(body.reference)
         requestAnimationFrame(() => doneRef.current?.focus())
@@ -129,7 +131,17 @@ export function QuoteForm({ quotesOpen, contextOptions, source, productSlug = nu
   const errorList = Object.entries(errors)
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-16">
+    <form
+      onSubmit={onSubmit}
+      // Début effectif de la demande : première saisie ou premier choix dans le formulaire.
+      onChange={() => {
+        if (started.current) return
+        started.current = true
+        track('quote_started', productSlug)
+      }}
+      noValidate
+      className="flex flex-col gap-16"
+    >
       <div ref={summaryRef} tabIndex={-1} aria-live="assertive">
         {errorList.length > 0 && (
           <div role="alert" className="rounded-md bg-error-surface p-16 text-14 text-error">

@@ -2,6 +2,8 @@ import Link from 'next/link'
 
 import { paths } from '@/lib/urls'
 
+import { ConsentSettings } from './Consent'
+
 /** Pied de page minimal : liens vers les pages existantes uniquement (textes légaux à valider). */
 export function SiteFooter() {
   const links = [
@@ -23,6 +25,9 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li className="empty:hidden">
+              <ConsentSettings />
+            </li>
           </ul>
         </nav>
       </div>
