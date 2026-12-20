@@ -211,7 +211,7 @@ Arbitrages du 20/12/2026 (détail : CDC, Partie V) :
 | Axe | Contenu | État |
 |---|---|---|
 | 1. Design system et UI/UX | Tokens Printcom (DTCG) dans `src/styles/tokens.css`, icônes Streamline dans le registre local par `iconKey`, finalisation visuelle des gabarits existants ; liste des éléments à fournir dans `docs/guide-preparation-contenus.md` | Reporté le 20/12/2026 : interface, composants et tokens provisoires conservés sans modification ; repris avant le lancement commercial |
-| 2. Contenus commerciaux | Catalogue, familles, produits, options et images du configurateur, collections, saisis dans l'admin ; guide champ par champ et formats d'image dans `docs/guide-preparation-contenus.md` | En cours : contenus du catalogue et des collections |
+| 2. Contenus commerciaux | Catalogue, familles, produits, options et images du configurateur, collections, saisis dans l'admin ; guide champ par champ et formats d'image dans `docs/guide-preparation-contenus.md` | En cours : préparation progressive hors site, famille par famille (familles, puis fiches produits, référentiels techniques, collections) ; aucune modification du code, du modèle CMS ni de la base ; aucune publication automatique |
 | 3. Pages légales et conformité | En place : fiche de faits pour le juriste (`docs/fiche-donnees-personnelles.md`), quatre pages légales gérées dans l'admin, mention du formulaire liée à la page Confidentialité, retrait du consentement depuis le pied de page. Reste : textes du juriste, texte du bandeau | Attend le juriste |
 | 4. À propos, homepage, Expo | `/a-propos` en place (shell) ; homepage et `/expo` selon la structure éditoriale et les contenus fournis | Attend la structure et les contenus |
 | 5. Préparatifs techniques du lancement | Nettoyage des données de test ; previews isolées de la production (R1) avec un store Blob dédié ; forfait Pro et règles WAF ; réglages GA4 confirmés ; domaine, `SITE_URL`, redirections 301 des anciennes adresses vers leur équivalent pertinent ; recette ; PR de lancement ; contrôles après lancement | Accord à chaque point |
@@ -223,10 +223,12 @@ Anciennes adresses du site printcom.ma actuel (relevé du 20/12/2026, par les li
 Éléments attendus du propriétaire, parce qu'ils conditionnent directement le site :
 
 1. Charte : tokens Printcom (DTCG) et icônes Streamline (sélection et licence).
-2. Contenus : produits, familles et collections visibles au lancement, avec leurs images et les options du configurateur.
+2. Contenus commerciaux et SEO des 9 familles, des 79 entrées produits, des référentiels techniques et des collections du CDC, offres, bundles, contenus de conversion et métadonnées SEO compris.
 3. Juridique : textes du juriste pour les quatre pages, la mention du formulaire et le bandeau ; réponses aux questions de la fiche de faits.
 4. Structure et contenus de « À propos de nous », de la homepage et de l'univers Expo.
 5. Au lancement : accord pour le forfait Vercel Pro, le forfait Neon avant les premières données clients réelles, l'accès DNS et l'export Search Console des anciennes adresses.
+
+Point ouvert (contenus) : Goodies n'a pas de fiche produit, par décision (D2). La règle « page sans produit publié : `noindex`, hors sitemap » exclut donc `/produits/goodies` de Google, même avec un texte publié. Correction de code à prévoir avec l'accord du propriétaire, en dehors de la préparation des contenus.
 
 Hors périmètre de développement : l'organisation interne, le personnel et les procédures commerciales de Printcom.
 
