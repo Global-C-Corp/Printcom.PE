@@ -371,7 +371,7 @@ Payload est la source de vérité du schéma. Synchronisation en dev seulement. 
 | `/catalogue/[categorie]` | Proposition de route catégorie canonique, à confirmer avant indexation |
 | `/produits/[slug]` | Produit canonique et configurateur |
 | `/produits/goodies` | Famille simple Goodies, sans sous-taxonomie inventée |
-| `/a-propos` | « À propos de nous », Institutional Layer ; structure et contenus définis séparément ; `/expertises` redirige en 308 |
+| `/a-propos` | « À propos de nous », Institutional Layer, adresse définitive ; structure et contenus définis séparément ; aucune redirection depuis `/expertises` |
 | `/collections` | Hub commercial |
 | `/collections/coupe-du-monde` | Landing campagne |
 | `/collections/ramadan` | Landing campagne |
@@ -582,6 +582,7 @@ Le socle peut être construit avec données de test privées. Le lancement comme
 | Ressources (MOD-012/013) | Artwork & Prepress et Commercial Operations reportées jusqu'à leur préparation éditoriale ; non gérées dans Payload ; aucun modèle CMS, page publique, navigation, template ni migration ; contenus fournis et intégrés plus tard par le propriétaire |
 | Institutional Layer (MOD-002.B) | « À propos de nous » remplace la page Expertises ; structure éditoriale et contenus définis séparément ; taxonomies techniques et relations du catalogue et du configurateur conservées ; aucune suppression de donnée CMS sans autorisation |
 | Pilotage (MOD-005/009, T15) | Deux KPI : trafic organique et leads. Closing, chiffre d'affaires et marge contributive retirés ; aucun suivi financier, rapprochement des ventes, calcul de rentabilité ni tableau de bord propriétaire ; intégration GA4/GTM et ses cinq événements validés conservées |
+| Architecture SEO (T6, T14), validation de l'étape 1 de la Phase 05 | Nouveau site sur une architecture SEO neuve, sans redirection historique : ni `/expertises`, ni anciennes adresses du site actuel. `/a-propos` est l'adresse définitive de l'Institutional Layer. Une URL publiée sur le nouveau site puis modifiée reste redirigée selon T6 |
 
 ### Sources et limites
 

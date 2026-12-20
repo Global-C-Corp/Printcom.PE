@@ -85,7 +85,7 @@ Limites connues :
 
 ## Site public et devis (Phase 03)
 
-Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]` (dont `/produits/goodies`, famille Goodies ; `/catalogue/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/a-propos` (« À propos de nous » ; `/expertises` redirige en 308), `/demande-de-devis`, et les pages légales `/mentions-legales`, `/confidentialite`, `/cookies`, `/conditions-commerciales`. Elles n'affichent que le contenu publié. La homepage et « À propos de nous » restent des shells techniques ; `/print`, `/expo` et contact restent à faire.
+Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]` (dont `/produits/goodies`, famille Goodies ; `/catalogue/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/a-propos` (« À propos de nous », adresse définitive), `/demande-de-devis`, et les pages légales `/mentions-legales`, `/confidentialite`, `/cookies`, `/conditions-commerciales`. Elles n'affichent que le contenu publié. La homepage et « À propos de nous » restent des shells techniques ; `/print`, `/expo` et contact restent à faire.
 
 Dans l'admin :
 
@@ -119,7 +119,7 @@ Limites connues :
 - l'ouverture des devis en production (toujours ouverts en local et sur les previews) ;
 - la mesure d'audience et l'origine des demandes en production.
 
-Avant de l'activer (Phase 05, étape 6) : nettoyage des données de test et previews isolées de la production (R1) ; pages légales publiées avec la mention du formulaire et texte du bandeau validé ; « À propos de nous » remplie ; forfait Pro (règles WAF) ; domaine `printcom.ma` relié au projet, `SITE_URL` de production mise à jour, redirections 301 des anciennes adresses du site actuel ; puis `pnpm seo:check https://printcom.ma --expect-index`. WhatsApp et les ressources prépresse ne sont plus des prérequis (arbitrages du 20/12/2026).
+Avant de l'activer (Phase 05, étape 6) : nettoyage des données de test et previews isolées de la production (R1) ; pages légales publiées avec la mention du formulaire et texte du bandeau validé ; « À propos de nous » remplie ; forfait Pro (règles WAF) ; domaine `printcom.ma` relié au projet, `SITE_URL` de production mise à jour (architecture SEO neuve, sans redirection depuis l'ancien site) ; puis `pnpm seo:check https://printcom.ma --expect-index`. WhatsApp et les ressources prépresse ne sont plus des prérequis (arbitrages du 20/12/2026).
 
 **SEO** :
 
@@ -200,17 +200,18 @@ Arbitrages du 20/12/2026 (détail : CDC, Partie V) :
 
 - WhatsApp (MOD-015) : lancement sans WhatsApp. Bouton, WhatsApp Business, webhooks et tracking reportés ; plus un prérequis au lancement.
 - Ressources Artwork & Prepress et Commercial Operations (MOD-012/013) : reportées jusqu'à leur préparation éditoriale, hors Payload. Aucun modèle CMS, page, navigation, template ni migration.
-- « À propos de nous » (MOD-002.B) remplace la page Expertises : `/a-propos`, shell en attendant la structure éditoriale. Global Expertise archivé, données conservées. Taxonomies techniques et relations du catalogue et du configurateur inchangées.
+- « À propos de nous » (MOD-002.B) remplace la page Expertises : `/a-propos`, adresse définitive, shell en attendant la structure éditoriale ; contenus institutionnels produits plus tard. Global Expertise archivé, données conservées. Taxonomies techniques et relations du catalogue et du configurateur inchangées.
 - Pilotage : deux KPI, trafic organique et leads (voir « Lancement, SEO et mesure »).
+- Architecture SEO neuve (validation de l'étape 1) : aucune redirection historique, ni depuis `/expertises`, ni depuis les anciennes adresses du site actuel.
 
 | Étape | Contenu | État |
 |---|---|---|
-| 1. Préparation | Fiche de faits pour le juriste (`docs/fiche-donnees-personnelles.md`), structure des pages légales, page « À propos de nous » et navigation | Fait, sur la preview |
-| 2. Traitement des demandes | Statuts de suivi et message de confirmation selon les décisions 1 et 2 | Attend les décisions |
+| 1. Préparation | Fiche de faits pour le juriste (`docs/fiche-donnees-personnelles.md`), structure des pages légales, page « À propos de nous » et navigation | Fait, validé le 20/12/2026 |
+| 2. Traitement des demandes | Statuts de suivi et message de confirmation selon les décisions 1 et 2 | Décisions en cours, une par une ; rien développé avant validation |
 | 3. Contenus | Catalogue, familles, produits, options du configurateur, photos, collections ; import en brouillon si tableur ; tokens et icônes | Attend les contenus |
 | 4. Juridique | Textes du juriste dans les pages légales, mention du formulaire, texte du bandeau, procédure d'accès et de suppression | Attend le juriste |
 | 5. À propos, homepage, Expo | Selon la structure éditoriale et les contenus fournis | En dernier |
-| 6. Pré-lancement | Nettoyage des données de test ; previews isolées de la production (R1) avec un store Blob dédié ; forfait Pro et règles WAF ; réglages GA4 confirmés ; domaine, `SITE_URL`, redirections 301 ; recette ; PR de lancement ; contrôles après lancement | Accord à chaque point |
+| 6. Pré-lancement | Nettoyage des données de test ; previews isolées de la production (R1) avec un store Blob dédié ; forfait Pro et règles WAF ; réglages GA4 confirmés ; domaine, `SITE_URL` ; recette ; PR de lancement ; contrôles après lancement | Accord à chaque point |
 
 Store Blob dédié aux previews : regroupé avec la levée de R1 (étape 6). L'adaptateur Blob calcule l'adresse des médias à partir du store du jeton : changer le store d'une preview existante casserait ses images tant que sa base n'est pas recréée et la démo relancée.
 
@@ -223,7 +224,7 @@ Décisions attendues du propriétaire :
 5. Mode de saisie : admin, ou tableur importé en brouillon.
 6. Charte : tokens Printcom (DTCG) et icônes Streamline.
 7. Abonnements : Vercel Pro au lancement ; Neon avant les premières données clients réelles.
-8. Domaine : accès DNS, sort de l'ancien site, export Search Console des anciennes adresses.
+8. Domaine : accès DNS, sort de l'ancien site (sans redirection vers le nouveau).
 9. Structure et contenus de « À propos de nous », de la homepage et de l'univers Expo.
 
 ## Sécurité
