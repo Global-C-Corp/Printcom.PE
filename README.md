@@ -147,6 +147,7 @@ Mesure Lighthouse 12 du 19/12/2026 sur la preview (contenus `[DÉMO]`), mobile a
 - Corrigé en Phase 04 : image de la première carte du catalogue chargée en priorité (LCP mobile observé : 1,9 s avant, 0,5 s après) ; hauteur minimale commune à l'attente et aux résultats du catalogue (CLS desktop : 0,102 avant, 0 après).
 - LCP mobile : le chiffre du tableau est l'estimation de Lighthouse avec réseau lent simulé, de 2,3 à 3,0 s, au-dessus du seuil « bon » de 2,5 s sur quatre pages. Le chargement réellement observé pendant la mesure reste entre 0,4 et 0,5 s. Après le lancement, les données réelles de Speed Insights font référence.
 - Cache : `x-vercel-cache: HIT` sur le catalogue et les familles ; fiche produit `PRERENDER` au premier appel, puis `HIT`.
+- Avec la bannière de consentement GA4 (20/12/2026, preview) : fiche produit 95 en mobile et 100 en desktop, catalogue 95 et 100, CLS 0. Sur le catalogue, le texte de la bannière devient l'élément LCP, sans changer sa durée.
 
 **Mesure commerciale** :
 
