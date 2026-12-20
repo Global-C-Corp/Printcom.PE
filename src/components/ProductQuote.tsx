@@ -13,7 +13,7 @@ import {
 } from '@/lib/configurator/index.ts'
 import type { QuoteContextOption } from '@/lib/data'
 
-import { trackOnce } from '@/lib/analytics'
+import { track } from '@/lib/analytics'
 
 import { QuoteForm } from './QuoteForm'
 
@@ -47,6 +47,8 @@ export function ProductQuote({ configurator, productSlug, productTitle, quotesOp
   const [phase, setPhase] = useState<'configure' | 'summary'>(steps.length > 0 ? 'configure' : 'summary')
   const [notice, setNotice] = useState('')
   const headingRef = useRef<HTMLHeadingElement>(null)
+  // Événements du contrat Analytics : un seul début et une seule fin par affichage de la fiche.
+  const [tracked, setTracked] = useState({ started: false, completed: false })
 
   const focusHeading = () => requestAnimationFrame(() => headingRef.current?.focus())
   const goTo = (index: number) => {
@@ -57,11 +59,18 @@ export function ProductQuote({ configurator, productSlug, productTitle, quotesOp
   const showSummary = () => {
     setPhase('summary')
     focusHeading()
-    // Événements T15 (slug produit seulement) : récapitulatif atteint après au moins un choix.
-    if (Object.keys(selection).length > 0) trackOnce('configurator_completed', { product: productSlug })
+    // Configuration terminée et valide : récapitulatif atteint avec au moins un choix ; les choix
+    // incompatibles sont retirés au fur et à mesure (choose), la sélection est donc toujours valide.
+    if (Object.keys(selection).length > 0 && !tracked.completed) {
+      setTracked((t) => ({ ...t, completed: true }))
+      track('configurator_completed', productSlug)
+    }
   }
   const pick = (stepKey: string, option: string | null) => {
-    trackOnce('configurator_started', { product: productSlug })
+    if (!tracked.started) {
+      setTracked((t) => ({ ...t, started: true }))
+      track('configurator_started', productSlug)
+    }
     const result = choose(configurator, selection, stepKey, option)
     setSelection(result.selection)
     setNotice(result.resets.map((reset) => reset.message).join(' '))
