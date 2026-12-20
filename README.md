@@ -119,7 +119,7 @@ Limites connues :
 - l'ouverture des devis en production (toujours ouverts en local et sur les previews) ;
 - la mesure d'audience et l'origine des demandes en production.
 
-Avant de l'activer (Phase 05, étape 6) : nettoyage des données de test et previews isolées de la production (R1) ; pages légales publiées avec la mention du formulaire et texte du bandeau validé ; « À propos de nous » remplie ; forfait Pro (règles WAF) ; domaine `printcom.ma` relié au projet, `SITE_URL` de production mise à jour, redirections 301 des anciennes adresses du site actuel vers leur équivalent pertinent quand il existe (jamais de renvoi systématique vers l'accueil) ; puis `pnpm seo:check https://printcom.ma --expect-index`. WhatsApp et les ressources prépresse ne sont plus des prérequis (arbitrages du 20/12/2026).
+Avant de l'activer (Phase 05, axe 5) : nettoyage des données de test et previews isolées de la production (R1) ; pages légales publiées avec la mention du formulaire et texte du bandeau validé ; « À propos de nous » remplie ; forfait Pro (règles WAF) ; domaine `printcom.ma` relié au projet, `SITE_URL` de production mise à jour, redirections 301 des anciennes adresses du site actuel vers leur équivalent pertinent quand il existe (jamais de renvoi systématique vers l'accueil) ; puis `pnpm seo:check https://printcom.ma --expect-index`. WhatsApp et les ressources prépresse ne sont plus des prérequis (arbitrages du 20/12/2026).
 
 **SEO** :
 
@@ -202,30 +202,33 @@ Arbitrages du 20/12/2026 (détail : CDC, Partie V) :
 - Ressources Artwork & Prepress et Commercial Operations (MOD-012/013) : reportées jusqu'à leur préparation éditoriale, hors Payload. Aucun modèle CMS, page, navigation, template ni migration.
 - « À propos de nous » (MOD-002.B) remplace la page Expertises : `/a-propos`, adresse définitive, shell en attendant la structure éditoriale ; contenus institutionnels produits plus tard. Global Expertise archivé, données conservées. Taxonomies techniques et relations du catalogue et du configurateur inchangées.
 - Pilotage : deux KPI, trafic organique et leads (voir « Lancement, SEO et mesure »).
-- Architecture SEO (validation de l'étape 1) : aucune redirection depuis l'ancienne route `/expertises` du nouveau projet. Anciennes adresses du site printcom.ma actuel traitées à l'étape 6 : redirection 301 uniquement vers un équivalent pertinent, jamais de renvoi systématique vers l'accueil, pour préserver le capital SEO.
+- Architecture SEO (validation de l'étape 1) : aucune redirection depuis l'ancienne route `/expertises` du nouveau projet. Anciennes adresses du site printcom.ma actuel traitées au lancement (axe 5) : redirection 301 uniquement vers un équivalent pertinent, jamais de renvoi systématique vers l'accueil, pour préserver le capital SEO.
+- Commercial Operations, au sens du traitement des demandes et distinct des ressources MOD-013 (étape 2) : modèle de vente devis seul, clientèle B2B, champ Entreprise obligatoire ; conditions commerciales hors site. Le système actuel de réception et de suivi des demandes est conservé tel quel : statuts, rôles et permissions inchangés sauf nécessité de sécurité ou de conformité démontrée. Aucun champ responsable, attribution, workflow d'approbation ni notification supplémentaire ; Payload n'est ni un CRM ni un ERP.
+- `/collections` et sa navigation conservées ; leur pertinence SEO sera évaluée plus tard. Aucune fonctionnalité sans nécessité démontrée.
 
-| Étape | Contenu | État |
+Étapes 1 (préparation) et 2 (modèle de vente, Commercial Operations) validées le 20/12/2026. La suite est organisée en cinq axes :
+
+| Axe | Contenu | État |
 |---|---|---|
-| 1. Préparation | Fiche de faits pour le juriste (`docs/fiche-donnees-personnelles.md`), structure des pages légales, page « À propos de nous » et navigation | Fait, validé le 20/12/2026 |
-| 2. Traitement des demandes | Statuts de suivi et message de confirmation selon les décisions 1 et 2 | Décision 1 validée ; décisions suivantes une par une, rien développé avant validation |
-| 3. Contenus | Catalogue, familles, produits, options du configurateur, photos, collections ; import en brouillon si tableur ; tokens et icônes | Attend les contenus |
-| 4. Juridique | Textes du juriste dans les pages légales, mention du formulaire, texte du bandeau, procédure d'accès et de suppression | Attend le juriste |
-| 5. À propos, homepage, Expo | Selon la structure éditoriale et les contenus fournis | En dernier |
-| 6. Pré-lancement | Nettoyage des données de test ; previews isolées de la production (R1) avec un store Blob dédié ; forfait Pro et règles WAF ; réglages GA4 confirmés ; domaine, `SITE_URL`, redirections 301 des anciennes adresses vers leur équivalent pertinent ; recette ; PR de lancement ; contrôles après lancement | Accord à chaque point |
+| 1. Design system et UI/UX | Tokens Printcom (DTCG) dans `src/styles/tokens.css`, icônes Streamline dans le registre local par `iconKey`, finalisation visuelle des gabarits existants | Attend les tokens et les icônes |
+| 2. Contenus commerciaux | Catalogue, familles, produits, options et images du configurateur, collections, saisis dans l'admin | Attend les contenus |
+| 3. Pages légales et conformité | En place : fiche de faits pour le juriste (`docs/fiche-donnees-personnelles.md`), quatre pages légales gérées dans l'admin, mention du formulaire liée à la page Confidentialité, retrait du consentement depuis le pied de page. Reste : textes du juriste, texte du bandeau | Attend le juriste |
+| 4. À propos, homepage, Expo | `/a-propos` en place (shell) ; homepage et `/expo` selon la structure éditoriale et les contenus fournis | Attend la structure et les contenus |
+| 5. Préparatifs techniques du lancement | Nettoyage des données de test ; previews isolées de la production (R1) avec un store Blob dédié ; forfait Pro et règles WAF ; réglages GA4 confirmés ; domaine, `SITE_URL`, redirections 301 des anciennes adresses vers leur équivalent pertinent ; recette ; PR de lancement ; contrôles après lancement | Accord à chaque point |
 
-Store Blob dédié aux previews : regroupé avec la levée de R1 (étape 6). L'adaptateur Blob calcule l'adresse des médias à partir du store du jeton : changer le store d'une preview existante casserait ses images tant que sa base n'est pas recréée et la démo relancée.
+Store Blob dédié aux previews : regroupé avec la levée de R1 (axe 5). L'adaptateur Blob calcule l'adresse des médias à partir du store du jeton : changer le store d'une preview existante casserait ses images tant que sa base n'est pas recréée et la démo relancée.
 
-Décisions attendues du propriétaire :
+Anciennes adresses du site printcom.ma actuel (relevé du 20/12/2026, par les liens du site ; il n'a ni sitemap ni robots.txt) : `/` (même adresse sur le nouveau site, aucune redirection) et `/politique-de-confidentialite` (`noindex, nofollow`), dont l'équivalent pertinent est `/confidentialite`. Les adresses plus anciennes encore connues de Google viendront de l'export Search Console. Les redirections sont ajoutées en une fois au lancement, dans `next.config.ts`, uniquement vers un équivalent pertinent.
 
-1. Modèle de vente : validé le 20/12/2026. Devis seul, clientèle B2B, champ Entreprise obligatoire ; aucun prix public, panier, paiement ni compte client. Minimums de commande, TVA et conditions de paiement traités dans le cadre commercial, hors site, sans développement.
-2. Traitement des demandes : responsable, délai de réponse annoncé ou non, statuts de suivi, critères de qualification, réception des fichiers hors site, BAT, délais, livraison, zones, réclamations ; alerte dans l'admin (D8) ou par e-mail.
-3. Produits, familles et collections visibles au lancement.
-4. Juridique : juriste, identité légale, formalités CNDP, durée de conservation des demandes, contact pour les droits (questions listées dans la fiche de faits).
-5. Mode de saisie : admin, ou tableur importé en brouillon.
-6. Charte : tokens Printcom (DTCG) et icônes Streamline.
-7. Abonnements : Vercel Pro au lancement ; Neon avant les premières données clients réelles.
-8. Domaine : accès DNS, sort de l'ancien site, export Search Console des anciennes adresses (redirections 301 vers un équivalent pertinent).
-9. Structure et contenus de « À propos de nous », de la homepage et de l'univers Expo.
+Éléments attendus du propriétaire, parce qu'ils conditionnent directement le site :
+
+1. Charte : tokens Printcom (DTCG) et icônes Streamline (sélection et licence).
+2. Contenus : produits, familles et collections visibles au lancement, avec leurs images et les options du configurateur.
+3. Juridique : textes du juriste pour les quatre pages, la mention du formulaire et le bandeau ; réponses aux questions de la fiche de faits.
+4. Structure et contenus de « À propos de nous », de la homepage et de l'univers Expo.
+5. Au lancement : accord pour le forfait Vercel Pro, le forfait Neon avant les premières données clients réelles, l'accès DNS et l'export Search Console des anciennes adresses.
+
+Hors périmètre de développement : l'organisation interne, le personnel et les procédures commerciales de Printcom.
 
 ## Sécurité
 
