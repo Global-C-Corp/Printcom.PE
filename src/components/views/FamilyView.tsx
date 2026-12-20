@@ -7,9 +7,12 @@ import { CardGrid, ProductCard } from '@/components/ProductCard'
 import { getFamily } from '@/lib/data'
 import { env } from '@/lib/env'
 import { breadcrumbList, collectionPage, graph } from '@/lib/seo/jsonld'
-import { absoluteUrl, paths } from '@/lib/urls'
+import { absoluteUrl, GOODIES_SLUG, paths } from '@/lib/urls'
 
-/** Page famille (T6) : produits publiés de la famille, rendus en HTML. Sert aussi Goodies (D5). */
+/**
+ * Page famille (T6) : produits publiés de la famille, rendus en HTML. Goodies, famille simple sans
+ * fiche produit (D2), propose la demande sur étude, sans configurateur.
+ */
 export async function FamilyView({ slug }: { slug: string }) {
   const family = await getFamily(slug)
   if (!family) notFound()
@@ -48,10 +51,18 @@ export async function FamilyView({ slug }: { slug: string }) {
           </CardGrid>
         ) : (
           <div className="rounded-lg bg-surface-alt p-24">
-            <p>Aucun produit n’est encore présenté dans cette famille.</p>
-            <Link href={paths.quote()} className="mt-12 inline-block underline">
-              Faire une demande de devis
-            </Link>
+            {family.slug === GOODIES_SLUG ? (
+              <Link href={paths.quote()} className="inline-block underline">
+                Demander une étude
+              </Link>
+            ) : (
+              <>
+                <p>Aucun produit n’est encore présenté dans cette famille.</p>
+                <Link href={paths.quote()} className="mt-12 inline-block underline">
+                  Faire une demande de devis
+                </Link>
+              </>
+            )}
           </div>
         )}
       </section>

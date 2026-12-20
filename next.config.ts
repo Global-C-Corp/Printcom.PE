@@ -79,10 +79,10 @@ const nextConfig: NextConfig = {
     localPatterns: [{ pathname: '/api/media/file/**' }],
     remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
   },
-  // Décision D5 : Goodies est servie à /produits/goodies, une seule URL canonique.
+  // Décision D5 amendée (20/12/2026) : Goodies est servie à /catalogue/goodies, une seule URL canonique.
   async redirects() {
     return [
-      { source: '/catalogue/goodies', destination: '/produits/goodies', permanent: true },
+      { source: '/produits/goodies', destination: '/catalogue/goodies', permanent: true },
     ]
   },
   async headers() {

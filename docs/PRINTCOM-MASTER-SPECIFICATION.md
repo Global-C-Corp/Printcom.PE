@@ -193,7 +193,7 @@ Source : `PRINTCOM-MASTER-WEBSITE-CONTENT-FR (1).md`, section 8. Les 79 entrées
 
 #### Goodies et objets publicitaires
 
-Famille simple : `/produits/goodies`. Aucun sous-produit ni sous-arbre à créer sans validation. Ne pas importer de catalogue concurrent.
+Famille simple : `/catalogue/goodies` (D5 amendée le 20/12/2026 ; `/produits/goodies` redirige). Aucun sous-produit ni sous-arbre à créer sans validation. Ne pas importer de catalogue concurrent.
 
 ### 11. Taxonomies techniques
 
@@ -370,7 +370,7 @@ Payload est la source de vérité du schéma. Synchronisation en dev seulement. 
 | `/catalogue` | Catalogue B2B |
 | `/catalogue/[categorie]` | Proposition de route catégorie canonique, à confirmer avant indexation |
 | `/produits/[slug]` | Produit canonique et configurateur |
-| `/produits/goodies` | Famille simple Goodies, sans sous-taxonomie inventée |
+| `/catalogue/goodies` | Famille simple Goodies, sans sous-taxonomie inventée ni fiche produit ; indexable après publication de son texte et lancement, indépendamment des fiches produits ; demande sur étude ; `/produits/goodies` redirige en 301/308 |
 | `/a-propos` | « À propos de nous », Institutional Layer, adresse définitive ; structure et contenus définis séparément ; aucune redirection depuis `/expertises` |
 | `/collections` | Hub commercial |
 | `/collections/coupe-du-monde` | Landing campagne |
@@ -587,6 +587,7 @@ Le socle peut être construit avec données de test privées. Le lancement comme
 | Commercial Operations (traitement des demandes, distinct des ressources MOD-013), étape 2 | Système actuel de réception et de suivi des demandes conservé : statuts, rôles et permissions inchangés sauf nécessité de sécurité ou de conformité démontrée ; aucun champ responsable, système d'attribution, workflow d'approbation ni notification supplémentaire ; Payload n'est ni CRM ni ERP ; procédures commerciales internes définies et gérées hors du site ; décisions organisationnelles hors périmètre de développement |
 | Design system et UI/UX (20/12/2026) | Intégration reportée : interface actuelle, composants et tokens provisoires conservés sans modification ; repris avant le lancement commercial, dont il devient un prérequis. Priorité aux contenus commerciaux du catalogue et des collections, sans contenu fictif ni fonctionnalité supplémentaire |
 | Contenus commerciaux (20/12/2026) | Périmètre de préparation : 9 familles, 79 entrées produits et collections du CDC. Offres, bundles, contenus de conversion et métadonnées SEO restent dans le périmètre stratégique ; le minimum technique de fonctionnement ne fixe pas le niveau d'exigence commercial et SEO. Préparation progressive, famille par famille, indépendante du développement : familles, puis fiches produits, référentiels techniques et collections. Pendant cette préparation : aucune modification du code, du modèle CMS ni de la base ; aucune publication automatique |
+| Goodies (D5 amendée, 20/12/2026) | Adresse canonique `/catalogue/goodies`, redirection permanente depuis `/produits/goodies`. Page indexable après publication de son contenu et activation commerciale, indépendamment de l'existence de fiches produits, et alors incluse au sitemap. Demande de devis sur étude, sans configurateur. La règle d'exclusion des familles vides reste applicable aux huit autres familles |
 | Périmètre de la Phase 05 | Cinq axes : design system Printcom et finalisation UI/UX ; contenus commerciaux ; pages légales et conformité ; Institutional Layer, homepage et univers Expo ; préparatifs techniques du lancement. `/collections` et sa navigation conservées, pertinence SEO évaluée ultérieurement. Aucune fonctionnalité sans nécessité démontrée |
 
 ### Sources et limites

@@ -60,7 +60,7 @@ export const Products: CollectionConfig = {
   },
   fields: [
     { name: 'title', label: 'Nom', type: 'text', required: true },
-    // « goodies » : famille simple servie à /produits/goodies (décision D2), jamais un produit.
+    // « goodies » : famille simple (décision D2), servie à /catalogue/goodies ; jamais un produit.
     slugField({ reserved: ['goodies'] }),
     {
       name: 'order',

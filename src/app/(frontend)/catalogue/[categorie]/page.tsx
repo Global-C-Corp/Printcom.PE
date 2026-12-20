@@ -4,16 +4,16 @@ import { notFound } from 'next/navigation'
 import { Container } from '@/components/Container'
 import { FamilyView } from '@/components/views/FamilyView'
 import { getFamily, getPublishedSlugs, RESERVED_PARAM } from '@/lib/data'
-import { pageMetadata } from '@/lib/seo/metadata'
+import { familyEmpty, pageMetadata } from '@/lib/seo/metadata'
 import { SLUG_PATTERN } from '@/lib/slugify'
-import { GOODIES_SLUG, paths } from '@/lib/urls'
+import { paths } from '@/lib/urls'
 
 /** Route famille définitive (/catalogue/[categorie], validée par le propriétaire le 19/12/2026). */
 type Props = { params: Promise<{ categorie: string }> }
 
-/** Familles publiées, hors Goodies (redirigée vers /produits/goodies, D5). Voir RESERVED_PARAM. */
+/** Familles publiées, Goodies comprise (D5 amendée). Voir RESERVED_PARAM. */
 export async function generateStaticParams() {
-  const slugs = (await getPublishedSlugs('categories')).filter((slug) => slug !== GOODIES_SLUG)
+  const slugs = await getPublishedSlugs('categories')
   return (slugs.length ? slugs : [RESERVED_PARAM]).map((categorie) => ({ categorie }))
 }
 
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: paths.category(family.slug),
     image: family.seo.image ?? family.image,
     noindex: family.seo.noindex,
-    empty: family.products.length === 0,
+    empty: familyEmpty({ ...family, hasProducts: family.products.length > 0 }),
   })
 }
 

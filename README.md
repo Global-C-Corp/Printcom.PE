@@ -85,7 +85,7 @@ Limites connues :
 
 ## Site public et devis (Phase 03)
 
-Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]` (dont `/produits/goodies`, famille Goodies ; `/catalogue/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/a-propos` (« À propos de nous », adresse définitive), `/demande-de-devis`, et les pages légales `/mentions-legales`, `/confidentialite`, `/cookies`, `/conditions-commerciales`. Elles n'affichent que le contenu publié. La homepage et « À propos de nous » restent des shells techniques ; `/print`, `/expo` et contact restent à faire.
+Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]`, `/catalogue/goodies` (famille Goodies, sans fiche produit, demande sur étude ; `/produits/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/a-propos` (« À propos de nous », adresse définitive), `/demande-de-devis`, et les pages légales `/mentions-legales`, `/confidentialite`, `/cookies`, `/conditions-commerciales`. Elles n'affichent que le contenu publié. La homepage et « À propos de nous » restent des shells techniques ; `/print`, `/expo` et contact restent à faire.
 
 Dans l'admin :
 
@@ -228,7 +228,7 @@ Anciennes adresses du site printcom.ma actuel (relevé du 20/12/2026, par les li
 4. Structure et contenus de « À propos de nous », de la homepage et de l'univers Expo.
 5. Au lancement : accord pour le forfait Vercel Pro, le forfait Neon avant les premières données clients réelles, l'accès DNS et l'export Search Console des anciennes adresses.
 
-Point ouvert (contenus) : Goodies n'a pas de fiche produit, par décision (D2). La règle « page sans produit publié : `noindex`, hors sitemap » exclut donc `/produits/goodies` de Google, même avec un texte publié. Correction de code à prévoir avec l'accord du propriétaire, en dehors de la préparation des contenus.
+Goodies (correction validée et faite le 20/12/2026) : famille simple sans fiche produit (D2), servie à `/catalogue/goodies`, adresse canonique ; `/produits/goodies` y redirige en 308. Une famille sans produit publié reste vide (`noindex`, hors sitemap), sauf Goodies : elle devient indexable dès que sa fiche est publiée avec un texte de présentation, après le lancement commercial, et figure alors au sitemap. Règle unique `familyEmpty` (`src/lib/seo/metadata.ts`), partagée par la page et le sitemap. Demande sur étude conservée, sans configurateur.
 
 Hors périmètre de développement : l'organisation interne, le personnel et les procédures commerciales de Printcom.
 
