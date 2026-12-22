@@ -1,6 +1,6 @@
 # PRINTCOM — MASTER BUSINESS & PLATFORM SPECIFICATION
 
-Version 1.2 — CDC maître consolidé — 20 décembre 2026 (arbitrages du propriétaire du 20/12/2026, Partie V)
+Version 1.3 — CDC maître consolidé — 20 décembre 2026 (arbitrages du propriétaire du 20/12/2026, Partie V)
 
 **Statut :** référence normative de construction greenfield. Les décisions validées sont distinguées des propositions d'implémentation et des arbitrages humains différés. Ce document ne certifie aucun résultat de développement, de conformité ou de performance.
 
@@ -32,7 +32,7 @@ Printcom.ma est une entreprise B2B en ligne de communication physique de marque.
 
 ### 3. Modèle économique et transactionnel
 
-Acquisition organique → entrée produit/catégorie/collection/Expo → découverte et qualification → demande de devis → traitement commercial → vente → production/livraison → réachat et expansion. Les revenus proviennent des produits, projets, bundles, ventes complémentaires et réachats. Aucun prix public au lancement. Aucun panier, paiement en ligne ni moteur tarifaire à construire maintenant. La vente se conclut hors du parcours web initial. La politique tarifaire, fiscalité, conditions de paiement et minimums restent des décisions humaines. Ne pas confondre demande, devis accepté, commande et chiffre d'affaires.
+Acquisition organique → entrée produit/catégorie/collection/Expo → découverte et qualification → demande de devis → traitement commercial → vente → production/livraison → réachat et expansion. Les revenus proviennent des produits, projets, bundles, ventes complémentaires et réachats. Aucun prix public au lancement. Aucun panier transactionnel, paiement en ligne ni moteur tarifaire. Une liste de demande de devis non transactionnelle est autorisée (T9). La vente se conclut hors du parcours web initial. La politique tarifaire, fiscalité, conditions de paiement et minimums restent des décisions humaines. Ne pas confondre demande, devis accepté, commande et chiffre d'affaires.
 
 ### 4. Pilotage de la performance (MOD-005.C, amendé le 20/12/2026)
 
@@ -42,19 +42,19 @@ Hors périmètre (arbitrage du propriétaire, 20/12/2026) : taux de closing, chi
 
 ### 5. Sales Funnel Engineering (MOD-005.B)
 
-Adapter le parcours à l'intention : recherche informationnelle → produit pertinent (ressources différées, MOD-012/013) ; recherche commerciale → catégorie ou collection ; intention produit → configuration et devis ; projet Expo → contact qualifié. Le configurateur réduit les allers-retours en capturant les choix connus, sans obliger le prospect à connaître tous les paramètres techniques. Prévoir un chemin de demande d'étude. Réassurance uniquement vérifiée : aucun faux avis, délai, capacité ou garantie. Les offres doivent rendre explicites le résultat attendu, les contraintes, les éléments inclus et le prochain pas. Les lead magnets complexes et estimateurs sont différés.
+Acquisition organique → découverte et évaluation → expression du besoin → demande de devis unifiée → qualification humaine → devis → vente → réachat. Trois entrées : produit individuel, sélection multiproduit dans le catalogue interactif, demande générale sans sélection obligatoire. Le configurateur public est supprimé ; Printcom prend en charge la qualification technique. Réassurance uniquement vérifiée ; aucun faux avis, délai, capacité ou garantie. Les estimateurs et lead magnets complexes restent différés.
 
 Qualification progressive : coordonnées utiles, entreprise, produit ou projet, quantité si connue, contexte, échéance souhaitée, état des fichiers. Ne pas demander des données sans usage. Pipeline métier proposé (manuel au départ) : nouveau → qualifié → devis envoyé → négociation → gagné/perdu ; différé, non qualifié ou annulé selon cas. Identifier les causes de perte et objections. Pas de CRM propriétaire ; Dolibarr dédié ultérieurement.
 
 ### 6. Growth & Retention (MOD-005.E)
 
-Réduire les frictions de conversion : offre, titre, visuel, CTA, configurateur, formulaire, preuve, FAQ. Mesurer les leads réellement enregistrés, pas uniquement les clics. Cycle manuel : observer → identifier une friction → prioriser impact/confiance/effort → modifier → mesurer sur période comparable → conserver ou annuler. Aucun moteur d'expérimentation propriétaire. Réachat : conserver les références commerciales nécessaires, proposer renouvellement et produits complémentaires selon besoin, respecter consentement et règles de conservation. Pas d'espace client ni programme de fidélité au lancement. Les campagnes saisonnières servent aussi à réactiver les clients lorsque cela est autorisé.
+Réduire les frictions de conversion : offre, titre, visuel, CTA, sélection, formulaire, preuve, FAQ. Mesurer les leads réellement enregistrés, pas uniquement les clics. Cycle manuel : observer → identifier une friction → prioriser impact/confiance/effort → modifier → mesurer sur période comparable → conserver ou annuler. Aucun moteur d'expérimentation propriétaire. Réachat : conserver les références commerciales nécessaires, proposer renouvellement et produits complémentaires selon besoin, respecter consentement et règles de conservation. Pas d'espace client ni programme de fidélité au lancement. Les campagnes saisonnières servent aussi à réactiver les clients lorsque cela est autorisé.
 
 ## Partie II — Architecture commerciale et décisions
 
 ### 7. Trois parcours commerciaux
 
-Print = product-led : catalogue, catégories, produits, configurateur unique et devis. Collections = campaign-led : vendre un résultat de campagne via bundles prédéfinis. Expo = project-led : landing commerciale et contact, contenu et navigation à définir en dernier. À propos de nous = Institutional Layer (MOD-002.B amendé le 20/12/2026) : page institutionnelle qui remplace la page Expertises ; structure éditoriale et contenus définis séparément. Les taxonomies techniques (supports, finitions, technologies) restent des données du catalogue et du configurateur. Les ressources prépresse et opérations sont différées jusqu'à leur préparation éditoriale (MOD-012/013) et ne sont pas gérées dans Payload.
+Print = product-led : catalogue interactif, catégories, produits et devis unifié. Collections = campaign-led : vendre un résultat de campagne via bundles prédéfinis. Expo = project-led : landing commerciale et contact, contenu et navigation à définir en dernier. À propos de nous = Institutional Layer (MOD-002.B amendé le 20/12/2026) : page institutionnelle qui remplace la page Expertises ; structure éditoriale et contenus définis séparément. Les taxonomies techniques (supports, finitions, technologies) restent des données du catalogue et de qualification. Les ressources prépresse et opérations sont différées jusqu'à leur préparation éditoriale (MOD-012/013) et ne sont pas gérées dans Payload.
 
 ### 8. Collections (MOD-008 amendé)
 
@@ -64,7 +64,7 @@ Landing : hero orienté résultat, opportunité, visuels contextuels, offres, co
 
 ### 9. Gouvernance
 
-Les modifications validées les plus récentes prévalent. MOD-009 simplifie MOD-005 et MOD-008 : deux KPI, trafic organique et leads (arbitrage du 20/12/2026), bundles prédéfinis, un seul configurateur produit, pas de CRM propriétaire ni attribution complexe. MOD-010 fixe le socle technique. MOD-011 exclut les prix publics pour le moment. MOD-012/013 (ressources prépresse et opérations) sont différés jusqu'à leur préparation éditoriale, hors Payload. MOD-014 fixe français et MAD, conformité à valider. MOD-015 (WhatsApp) est différé intégralement et n'est pas un prérequis au lancement. Homepage et Expo sont traitées en dernier. Les agents IA n'arbitrent pas les décisions commerciales, légales ou éditoriales à la place du propriétaire.
+Les modifications validées les plus récentes prévalent. MOD-009 simplifie MOD-005 et MOD-008 : deux KPI, trafic organique et leads (arbitrage du 20/12/2026), bundles prédéfinis, un moteur de demande de devis unifié, pas de CRM propriétaire ni attribution complexe. MOD-010 fixe le socle technique. MOD-011 exclut les prix publics pour le moment. MOD-012/013 (ressources prépresse et opérations) sont différés jusqu'à leur préparation éditoriale, hors Payload. MOD-014 fixe français et MAD, conformité à valider. MOD-015 (WhatsApp) est différé intégralement et n'est pas un prérequis au lancement. Homepage et Expo sont traitées en dernier. Les agents IA n'arbitrent pas les décisions commerciales, légales ou éditoriales à la place du propriétaire.
 
 ## Partie III — Taxonomie complète disponible
 
@@ -305,7 +305,7 @@ Ces tags décrivent la demande. Ils ne constituent pas une promesse de délai.
 
 ### T1. Mission et règles de décision
 
-Construire une plateforme B2B française, sur printcom.ma, qui transforme l'acquisition organique en demandes commerciales rentables. Print vend des produits configurables, Collections vend des campagnes par bundles prédéfinis, Expo vend des projets. Le propriétaire est no-codeur : administration quotidienne dans Payload, changements techniques par agent IA et validation visuelle en preview.
+Construire une plateforme B2B française, sur printcom.ma, qui transforme l'acquisition organique en demandes commerciales rentables. Print vend des produits imprimés, Collections vend des campagnes par bundles prédéfinis, Expo vend des projets. Le propriétaire est no-codeur : administration quotidienne dans Payload, changements techniques par agent IA et validation visuelle en preview.
 
 MUST : performance, sécurité, rate limiting distribué, SEO technique, accessibilité, simplicité. SHOULD : solutions natives et managées. AVOID : abstractions anticipées, microservices, dépendances non nécessaires, CRM propriétaire, automatisation sans valeur démontrée. Une décision non validée ne doit pas devenir une promesse publique. Les exigences les plus récentes prévalent.
 
@@ -314,7 +314,7 @@ MUST : performance, sécurité, rate limiting distribué, SEO technique, accessi
 | Modification | Application |
 |---|---|
 | MOD-001.R1 | Domaine unique, Print et Expo, navigation globale et contextuelle |
-| MOD-002.A | Catalogue B2B, filtres et cartes |
+| MOD-002.A | Catalogue interactif B2B, filtres, sélection et liste RFQ (T7) |
 | MOD-002.A.R1 (R3, 22/12/2026) | Neuf landing pages catégories V5 hard-coded Next.js, produits dynamiques Payload ; aucune exception Goodies (T7) |
 | MOD-002.B | Amendé le 20/12/2026 : page « À propos de nous » (Institutional Layer) à la place de la page Expertises ; structure et contenus définis séparément |
 | MOD-002.C | Amendé : ressources prépresse et opérations différées (voir MOD-012/013) |
@@ -324,7 +324,7 @@ MUST : performance, sécurité, rate limiting distribué, SEO technique, accessi
 | MOD-005 | SEO, funnel, suivi commercial simple, rétention ; pilotage réduit à deux KPI, trafic organique et leads (20/12/2026) |
 | MOD-007 | SEO engineering et contrôles de lancement |
 | MOD-008 | Collections commerciales, bundles prédéfinis, aucun configurateur de campagne |
-| MOD-009 | Simplification ; un seul configurateur produit ; CRM différé |
+| MOD-009 | Simplification ; un moteur de demande de devis unifié ; CRM différé |
 | MOD-010 | Architecture, sécurité, performance, QA minimale, gestion no-code |
 | MOD-011 | Aucun prix affiché actuellement ; devis comme parcours initial |
 | MOD-012/013 | Différé le 20/12/2026 : ressources Artwork & Prepress et Commercial Operations reportées jusqu'à leur préparation éditoriale ; hors Payload ; aucun modèle CMS, page publique, navigation, template ni migration ; contenus fournis et intégrés plus tard |
@@ -334,7 +334,7 @@ MUST : performance, sécurité, rate limiting distribué, SEO technique, accessi
 
 ### T3. Périmètre de construction
 
-Construire d'abord infrastructure, CMS, taxonomie, composants, templates, parcours devis et protections. Ne pas attendre la rédaction finale. Les contenus non approuvés restent en brouillon et les previews protégées. Aucun prix, panier, paiement, compte client, préflight automatisé, ERP, synchronisation Dolibarr ou configurateur supplémentaire au lancement. Les règles commerciales, prépresse, fiscalité, livraison, BAT, contenu, homepage et Expo sont réservées à la validation humaine. Le lancement public est distinct de la fin de construction technique.
+Construire d'abord infrastructure, CMS, taxonomie, composants, templates, parcours devis et protections. Ne pas attendre la rédaction finale. Les contenus non approuvés restent en brouillon et les previews protégées. Aucun prix, panier transactionnel, paiement, compte client, préflight automatisé, ERP, synchronisation Dolibarr ou configurateur public au lancement. Les règles commerciales, prépresse, fiscalité, livraison, BAT, contenu, homepage et Expo sont réservées à la validation humaine. Le lancement public est distinct de la fin de construction technique.
 
 ### T4. Architecture et stack
 
@@ -386,7 +386,7 @@ Payload est la source de vérité du schéma. Synchronisation en dev seulement. 
 | `/print` | Entrée Print ; contenu à valider |
 | `/catalogue` | Catalogue B2B |
 | `/catalogue/[categorie]` | Proposition de route catégorie canonique, à confirmer avant indexation |
-| `/produits/[slug]` | Produit canonique et configurateur |
+| `/produits/[slug]` | Produit canonique et demande de devis |
 | `/catalogue/goodies` | Famille standard, fiches produits individuelles et règles communes de disponibilité, indexation et devis ; `/produits/goodies` redirige en 308 |
 | `/a-propos` | « À propos de nous », Institutional Layer, adresse définitive ; structure et contenus définis séparément ; aucune redirection depuis `/expertises` |
 | `/collections` | Hub commercial |
@@ -407,7 +407,9 @@ Pas de préfixe /print pour les produits, pas de sous-domaines commerciaux. Une 
 
 Barre globale fixe : identité Printcom, accès Print/Expo et éléments corporate validés, dont « À propos de nous ». Barre contextuelle Print : Catalogue, Collections, recherche, devis. Barre catégories : neuf familles, icônes Streamline Core Line proposées, registre SVG local par iconKey ; vérifier licence et sélectionner les icônes exactes. Mega menu desktop au survol et clic, noms et icônes produits uniquement ; pas de prix, photos ni descriptions. Escape, clic extérieur, focus visible, navigation clavier, retour du focus. Mobile : accordéons et accès équivalent. Collections : entrée éditoriale distincte, miniatures possibles. Expo : navigation finale différée.
 
-Catalogue général (/catalogue) : catégories en haut, filtres latéraux desktop, tiroir mobile, 4 cartes desktop / 3 tablette / 2 mobile. Cartes image, nom, lien, CTA sans prix. Recherche simple via PostgreSQL/Payload, pagination serveur, tri pertinent sans tri prix. Filtres sur relations validées (famille, support, finition, usage, selon données). URL partageable pour filtres utiles, état vide, reset, résultats accessibles. Pas de requête par carte ; charger une projection paginée. Catégories et liens rendus en HTML. Pas d'indexation automatique de toutes les combinaisons de filtres.
+Catalogue général (/catalogue) — Interactive Procurement Catalogue (IPC), décision du 22/12/2026 : trois zones desktop (filtres, produits, liste « Ma demande » persistante), proportions indicatives 20/55/25 à valider en preview. Mobile : grille, tiroir de filtres et barre RFQ persistante accessible. Recherche, filtres, tri sans prix et pagination serveur existants conservés. Les cartes permettent la sélection immédiate sans navigation ; action principale « Ajouter à ma demande », état sélectionné et retrait explicite. Nom et lien « Découvrir le produit » restent des liens HTML natifs vers /produits/[slug], distincts du bouton de sélection ; pas de contrôles imbriqués. La sélection survit aux filtres, pagination et navigation ; aucun prix ni engagement d'achat. Projection publiée paginée, aucune requête par carte. Les pages catégories V5 restent distinctes, sans obligation de reproduire les trois zones.
+
+Hiérarchie CTA : homepage et navigation globale « Obtenir mon devis » ; catalogue « Ajouter à ma demande » / « Découvrir le produit » ; catégorie « Découvrir les produits » / « Obtenir mon devis » ; fiche produit « Obtenir mon devis » / « Ajouter à ma demande » ; liste RFQ « Obtenir mon devis » / « Continuer ma sélection » ; formulaire « Envoyer ma demande ».
 
 #### MOD-002.A.R1 — Architecture des pages catégories produits (R3, 22/12/2026)
 
@@ -417,22 +419,22 @@ Catalogue général (/catalogue) : catégories en haut, filtres latéraux deskto
 
 **Six sections obligatoires, dans cet ordre :**
 
-1. **Hero** — H1 descriptif, introduction commerciale propre à la famille, proposition de valeur, CTA « Découvrir les produits » et « Demander un devis » ; visuel facultatif selon UI/UX.
+1. **Hero** — H1 descriptif, introduction commerciale propre à la famille, proposition de valeur, CTA « Découvrir les produits » et « Obtenir mon devis » ; visuel facultatif selon UI/UX.
 2. **Product Discovery** — H2 et introduction hard-coded ; produits publiés de la famille récupérés dynamiquement via la couche d'accès existante, image principale, nom, description concise si disponible, lien natif vers la fiche canonique. Présenter la gamme complète si les performances le permettent ; pagination explorable uniquement si nécessaire. Aucun filtre latéral, tiroir mobile, recherche propre à la catégorie ou prix public.
 3. **Benefits & Business Applications** — H2/H3, besoins professionnels, applications, bénéfices, personnalisation et caractéristiques validées, liens contextuels vers produits existants publiés ; visuels facultatifs. Pas de guide d'achat autonome ni longueur ou densité de mots-clés artificielle.
 4. **Brand Value & Trust** — composant éditorial partagé, marketing angle de réduction des frictions d'achat : « Vous connaissez votre besoin. Nous connaissons l’impression. » et « Simplifiez vos achats d’impression avec Printcom. » Trois piliers : Moins de complexité, Une expertise à vos côtés, Vos exigences au centre. Valeurs : Précision · Expertise · Simplicité · Performance. Positionnement maître : « Tout ce dont votre entreprise a besoin d’imprimer. » Les produits restent l'offre principale ; accompagnement et promesses limités aux capacités validées, efficacité commerciale à mesurer.
-5. **Conversion CTA** — titre et texte spécifiques à la famille, CTA « Demander un devis » avant la FAQ, parcours existant ; contexte catégorie transmis si déjà supporté. Aucun nouveau formulaire ou processus commercial.
+5. **Conversion CTA** — titre et texte spécifiques à la famille, CTA « Obtenir mon devis » avant la FAQ, parcours existant ; contexte catégorie transmis si déjà supporté. Aucun nouveau formulaire ou processus commercial.
 6. **FAQ** — questions/réponses hard-coded propres à la famille : usages, personnalisation, caractéristiques, préparation du devis, besoins récurrents. Réponses factuelles présentes dans le HTML, accordéon accessible si retenu ; éviter les duplications génériques.
 
-**Réutilisation.** Un template partagé et composants réutilisables (responsabilités indicatives : CategoryPageTemplate, CategoryHero, ProductShowcase, BusinessApplications, BrandValue, CategoryCTA, CategoryFAQ). Réutiliser l'existant ; aucun nom de fichier imposé. Pas de section autonome de cross-selling ou guide d'achat ; maillage intégré au contenu, navigation, fil d'Ariane et fiches. Aucun panier, paiement ou prix public.
+**Réutilisation.** Un template partagé et composants réutilisables (responsabilités indicatives : CategoryPageTemplate, CategoryHero, ProductShowcase, BusinessApplications, BrandValue, CategoryCTA, CategoryFAQ). Réutiliser l'existant ; aucun nom de fichier imposé. Pas de section autonome de cross-selling ou guide d'achat ; maillage intégré au contenu, navigation, fil d'Ariane et fiches. Aucun panier transactionnel, paiement ou prix public.
 
-**Données et publication.** Identifier la famille par les références existantes ; projection publiée minimale, permissions, cache et invalidation ciblée après ajout/modification/dépublication ; aucune requête par carte. Les neuf familles ont les mêmes règles de disponibilité, publication, indexation, sitemap et devis. L'éligibilité éditoriale repose sur le contenu hard-coded validé plutôt que la description CMS ; maintenir les conditions de publication de la famille, présence de produits publiés et gate de lancement. Goodies utilise Products, /produits/[slug] et configuration standard si données validées ; conserver /catalogue/goodies et la redirection 308 de /produits/goodies. Aucune exception statique ou indexation sans produits. La création des 13 entrées est une opération distincte, sans publication automatique ni migration de schéma.
+**Données et publication.** Identifier la famille par les références existantes ; projection publiée minimale, permissions, cache et invalidation ciblée après ajout/modification/dépublication ; aucune requête par carte. Les neuf familles ont les mêmes règles de disponibilité, publication, indexation, sitemap et devis. L'éligibilité éditoriale repose sur le contenu hard-coded validé plutôt que la description CMS ; maintenir les conditions de publication de la famille, présence de produits publiés et gate de lancement. Goodies utilise Products, /produits/[slug] et demande de devis standard ; conserver /catalogue/goodies et la redirection 308 de /produits/goodies. Aucune exception statique ou indexation sans produits. La création des 13 entrées est une opération distincte, sans publication automatique ni migration de schéma.
 
 **SEO et performance.** Recherche de mots-clés et intentions commerciales distinctes, terminologie professionnelle, contenu utile sans cannibalisation inutile. H1 unique, H2/H3, HTML sémantique, breadcrumbs, liens natifs, FAQ rendue côté serveur, title/description/OG spécifiques, canonical et robots cohérents, langue existante. HTTP 200 pour pages éligibles, vraies 404 selon règles existantes, sitemap canonique éligible, pagination crawlable si nécessaire. JSON-LD CollectionPage, BreadcrumbList et ItemList si liste réelle visible ; aucun prix, stock, avis, offre ou capacité inventés. Images optimisées, alt, dimensions, droits et transparence. Server Components/static-first, cache ciblé, pas d'hydratation éditoriale inutile. CWV cibles T12, à mesurer. Pas de promesse de classement ou résultat enrichi.
 
 **Préparation et workflow.** Pour chaque famille : recherche intention/mots-clés/questions ; rédaction des six sections, liens produits vérifiés, CTA et réassurance ; title/description/OG, visuels et alt/droits ; validation de la correspondance taxonomique. Contenu validé → code → Git → Preview Vercel → validation → production. Les données produits suivent le workflow Payload. Une modification éditoriale de landing page nécessite un déploiement. Pas de publication automatique.
 
-**Périmètre et acceptation.** Neuf pages V5 sans exception, 13 produits Goodies selon modèle standard, composants partagés, données publiées dynamiques, SEO/accessibilité/performance vérifiés. Aucune extension CMS (content/faq de catégorie, blocs, collection landing), migration de schéma, dépendance ou infrastructure nouvelle. Ne pas supprimer les champs existants utilisés ailleurs. UI/UX définitive et choix grille/carrousel reportés ; Rubik et tokens Printcom, responsive et accessibilité T11. Catalogue général, collections, procédures commerciales, configurateur public et gate de lancement inchangés. La suppression éventuelle du configurateur est une décision distincte. Implémentation et création des entrées autorisées et réalisées le 22/12/2026 sur la branche de travail (contenus dans `src/lib/category-content/`, migration de données `phase05_goodies_products`), à valider sur la preview avant toute fusion.
+**Périmètre et acceptation.** Neuf pages V5 sans exception, 13 produits Goodies selon modèle standard, composants partagés, données publiées dynamiques, SEO/accessibilité/performance vérifiés. Aucune extension CMS (content/faq de catégorie, blocs, collection landing), migration de schéma, dépendance ou infrastructure nouvelle. Ne pas supprimer les champs existants utilisés ailleurs. UI/UX définitive et choix grille/carrousel reportés ; Rubik et tokens Printcom, responsive et accessibilité T11. Collections, procédures commerciales et gate de lancement inchangés. Le catalogue général et le parcours de devis sont amendés par T7/T9 ; le configurateur public est supprimé. Implémentation et création des entrées autorisées et réalisées le 22/12/2026 sur la branche de travail (contenus dans `src/lib/category-content/`, migration de données `phase05_goodies_products`), à valider sur la preview avant toute fusion.
 
 ### T8. Modèle CMS minimal (proposition de schéma)
 
@@ -449,7 +451,7 @@ Les champs ci-dessous constituent un contrat logique, pas une migration SQL. Uti
 | Attributes | key, label, type, unit, options contrôlées | lecture publiée si nécessaire |
 | Collections | title, slug, type, status, start/end, hero, content, offers/bundles, products, seo | lecture publiée |
 | Media | fichier, alt, dimensions, crédit/droits si applicable | lecture publique uniquement pour médias publics |
-| QuoteRequests | reference, createdAt, contact, company, context, configuration snapshot, message, source, status | lecture/édition interne ; création via endpoint contrôlé |
+| QuoteRequests | reference, createdAt, contact, company, context, lignes produits et contexte, snapshot historique conservé, message, source, status | lecture/édition interne ; création via endpoint contrôlé |
 | LegalPages | page (liste fermée de quatre), title, content, notice (mention sous le formulaire de devis, page confidentialité), status | lecture publiée |
 | Expertise (global archivé) | ancienne page Expertises : données conservées, plus affichées (20/12/2026) | interne |
 | SiteSettings (global, si nécessaire) | coordonnées vérifiées, liens, paramètres publics | lecture publiée filtrée |
@@ -477,11 +479,9 @@ Références méthodologiques (sans dépendance Adobe ni garantie de résultats)
 - Katie Junge, Adobe, [Bonnes pratiques en matière de taxonomie et de balisage pour AEM Assets](https://experienceleague.adobe.com/fr/perspectives/taxonomy-and-tagging-best-practices-for-aem-assets), principes adaptés au CMS et à la médiathèque Printcom.
 - Martha van Berkel, [How To Leverage Your Content Knowledge Graph To Support Your Marketing Strategy](https://www.searchenginejournal.com/how-to-leverage-your-content-knowledge-graph/533082/), 16 janvier 2025.
 
-### T9. Configurateur unique et devis
+### T9. Unified RFQ Engine — demande de devis unifiée (22/12/2026)
 
-Un seul composant de configuration produit, piloté par les données du produit. Étapes visuelles avec image pertinente, libellé, choix accessibles, progression, retour et récapitulatif. Dimensions possibles : format, orientation, support, grammage/épaisseur, impression recto-verso, finition, quantité et options spécifiques. Ne pas inventer de valeurs disponibles, quantités minimales, délais ou compatibilités. Afficher uniquement les choix validés ; si une donnée manque, permettre une demande d'étude sans prétendre à une configuration complète.
-
-Règles simples déclaratives (options autorisées et dépendances explicites), pas de moteur générique de règles. Validation serveur de chaque option et de la combinaison, indépendamment du client. Réinitialiser les choix devenus incompatibles avec explication. Snapshot de configuration et version/référence du produit dans le devis pour préserver le contexte. Aucun calcul ou affichage de prix, aucun panier, paiement ou commande directe. CTA : demander un devis. Les bundles et Expo utilisent des CTA de contact/devis, pas de configurateur.
+Suppression du configurateur public, sans suppression destructive des données techniques ou historiques. Les fiches produits restent des landing pages commerciales utiles et indexables. Trois parcours convergent vers /demande-de-devis : produit présélectionné, liste multiproduit, demande générale sans produit obligatoire. La liste RFQ est non transactionnelle, modifiable, sans compte, prix, paiement ni commande. Quantité facultative par ligne, besoin libre et coordonnées professionnelles nécessaires (Entreprise obligatoire). Ne pas imposer de choix techniques ; qualification humaine selon procédures existantes. Préserver le contexte produit, les références et les demandes historiques. Une soumission persistée = une demande et un lead, indépendamment du nombre de produits. Modèle de lignes multiproduit à implémenter par migration additive compatible, après vérification du schéma réel ; aucun effacement de données ni changement des rôles, statuts ou procédures internes. Les pièces jointes restent différées conformément aux règles de stockage privé existantes.
 
 Endpoint de devis : validation stricte, taille bornée, rate limiting, anti-spam proportionné, identifiant unique, protection contre double soumission, persistance avant confirmation. Ne pas compter un clic comme un lead. Afficher confirmation uniquement après succès ; conserver les choix en cas d'erreur. Collecter seulement les coordonnées nécessaires. Notification dans l'admin seulement (D8, confirmé le 20/12/2026), sans e-mail ni fournisseur ; l'admin permet de retrouver chaque demande. Aucun fichier client dans un bucket public ; upload client différé jusqu'à validation du workflow prépresse et du stockage privé.
 
@@ -510,7 +510,7 @@ Tokens primitifs → sémantiques → composants. CSS variables et mapping Tailw
 | Breakpoints | 735 / 1069 px ; large 1440 px, à valider avec le catalogue |
 | Largeurs | lecture 760 px, standard 980 px, large 1200 px, ultra 1440 px |
 
-Composants : GlobalHeader, ContextNav, CategoryNav, MegaMenu, MobileNav, Search, ProductCard, CategoryCard, FilterSidebar/Drawer, Pagination, ProductGallery, ProductConfigurator, QuoteForm, CollectionHero, BundleCard, FAQ, Breadcrumb, Footer (ResourceArticle et WhatsAppButton différés). États loading, empty, error, disabled, focus, success. WCAG 2.2 AA cible : contraste, labels, clavier, focus non masqué, reflow, alt, reduced motion, annonces d'erreur, cibles tactiles suffisantes. Ne pas charger une bibliothèque d'animation lourde pour des effets décoratifs. Visuels illustratifs identifiés, pas de faux portfolio.
+Composants : GlobalHeader, ContextNav, CategoryNav, MegaMenu, MobileNav, Search, ProductCard, CategoryCard, FilterSidebar/Drawer, Pagination, ProductGallery, RFQBasket, QuoteForm, CollectionHero, BundleCard, FAQ, Breadcrumb, Footer (ResourceArticle et WhatsAppButton différés). États loading, empty, error, disabled, focus, success. WCAG 2.2 AA cible : contraste, labels, clavier, focus non masqué, reflow, alt, reduced motion, annonces d'erreur, cibles tactiles suffisantes. Ne pas charger une bibliothèque d'animation lourde pour des effets décoratifs. Visuels illustratifs identifiés, pas de faux portfolio.
 
 Les pages catégories V5 réutilisent les composants et tokens existants ; composition visuelle définitive reportée, sans imposer grille ou carrousel (MOD-002.A.R1).
 
@@ -552,6 +552,7 @@ Référence : https://github.com/IbramDawwaGmbH/search-central-live-2026-knowled
 | Crawl et rendu | contenu principal, liens href, titres et CTA visibles dans HTML rendu sans interaction ; comparer HTML initial/rendu |
 | Indexation | pages publiées utiles en 200, canonical cohérente, sitemap uniquement URLs canoniques indexables ; brouillons exclus |
 | Preview/admin | protection authentifiée des previews ; admin et API non indexables ; robots.txt n'est pas une protection d'accès |
+| RFQ et catalogue interactif | HTML initial avec liens produits natifs, contenu utile et pagination crawlable ; sélection client sans URL indexable ni duplication de pages ; /demande-de-devis non indexable et exclue du sitemap ; préserver les canonicals, gate de lancement et objectifs CWV. |
 | Facettes | stratégie explicite : pages sélectionnées utiles indexables, combinaisons non destinées à indexation contrôlées ; noindex doit rester crawlable pour être lu |
 | Pagination | liens HTML vers pages suivantes, URL distincte et canonical propre ; pas d'infinite scroll seul |
 | Erreurs/redirections | 404/410 réelles, pas de soft 404 ; 301/308 vers équivalent pertinent |
@@ -568,7 +569,7 @@ P1 : visibilité dans recherches enrichies/IA par contenu utile et extractible, 
 
 Deux KPI prioritaires (arbitrage du 20/12/2026) : trafic organique et leads. Trafic organique : Google Search Console et GA4. Leads : demandes de devis enregistrées dans l'admin (référence unique `DV-…`, page d'arrivée et domaine d'origine) et événement `generate_lead`. Consentement selon obligations ; consolidation mensuelle manuelle. Ne pas attribuer un mot-clé précis à un acheteur à partir de GSC agrégé. Hors périmètre : taux de closing, chiffre d'affaires, marge contributive, rapprochement des ventes, calcul de rentabilité, tableau de bord propriétaire et attribution avancée.
 
-Événements GA4 validés (GTM unique, Consent Mode v2), intégration conservée telle quelle : view_item, configurator_started, configurator_completed, quote_started, generate_lead (après succès serveur). Pas de données personnelles, contenu de message ou coordonnées dans analytics. CRO manuel : identifier friction, modifier, mesurer, éviter conclusions sans volume suffisant.
+GA4/GTM unique et Consent Mode v2 conservés. Conserver view_item, quote_started et generate_lead (une fois après succès serveur). Retirer les événements du configurateur du nouveau parcours sans effacer l'historique. Événements RFQ de sélection et consultation à spécifier et valider séparément avant publication GTM. Aucun PII ni contenu de demande dans analytics. CRO manuel sur données réelles.
 
 #### WhatsApp (MOD-015) — différé
 
@@ -580,7 +581,7 @@ Français uniquement, devise MAD pour futurs usages commerciaux, aucun prix publ
 
 ### T17. QA minimale et exploitation
 
-Pas de suite E2E obligatoire, pas de couverture arbitraire, pas de pipeline bureaucratique. Typecheck et build production obligatoires ; lint ciblé si configuré. Tests automatisés simples pour règles configurateur et accès si utiles. Contrôles manuels ciblés sur preview :
+Pas de suite E2E obligatoire, pas de couverture arbitraire, pas de pipeline bureaucratique. Typecheck et build production obligatoires ; lint ciblé si configuré. Tests automatisés simples pour règles RFQ et accès si utiles. Contrôles manuels ciblés sur preview :
 
 | Parcours | Critère |
 |---|---|
@@ -599,7 +600,7 @@ Monitoring natif Vercel/Neon : erreurs, latence, consommation DB/stockage, limit
 
 1. Foundation : starter compatible, GitHub, Vercel preview protégée, Neon isolé, Payload admin, Blob, secrets, build, WAF. Gate : admin fonctionnel et persistance vérifiée, protections testées.
 2. CMS : schéma minimal, taxonomie seed brouillon, relations, médias, publication et invalidation. Gate : propriétaire peut éditer sans code ; satisfaire également le gate MOD-016 de T8.
-3. Frontend : tokens, navigation, catalogue, templates produit/collections/expertises, configurateur unique, devis. Gate : parcours complet en preview sans prix. Tokens exacts requis pour validation visuelle.
+3. Frontend : tokens, navigation, catalogue, templates produit/collections/expertises, catalogue interactif et devis unifié. Gate : parcours complet en preview sans prix. Tokens exacts requis pour validation visuelle.
 4. Readiness : SEO, performance, sécurité, tracking, contrôles ciblés. Gate : critères techniques vérifiés, réserves explicites.
 5. Business & editorial (recentrée le 20/12/2026) : design system et UI/UX, contenus commerciaux, légal et conformité, « À propos de nous », homepage et Expo, préparatifs techniques du lancement ; Commercial Operations conservé tel quel ; ressources (MOD-012/013) et WhatsApp (MOD-015) différés le 20/12/2026. Gate : validation humaine avant mise en production commerciale.
 
@@ -626,14 +627,14 @@ Le socle peut être construit avec données de test privées. Le lancement comme
 |---|---|
 | WhatsApp (MOD-015) | Lancement sans WhatsApp. Bouton, intégration WhatsApp Business, webhooks et tracking associé reportés intégralement ; plus un prérequis au lancement |
 | Ressources (MOD-012/013) | Artwork & Prepress et Commercial Operations reportées jusqu'à leur préparation éditoriale ; non gérées dans Payload ; aucun modèle CMS, page publique, navigation, template ni migration ; contenus fournis et intégrés plus tard par le propriétaire |
-| Institutional Layer (MOD-002.B) | « À propos de nous » remplace la page Expertises ; structure éditoriale et contenus définis séparément ; taxonomies techniques et relations du catalogue et du configurateur conservées ; aucune suppression de donnée CMS sans autorisation |
-| Pilotage (MOD-005/009, T15) | Deux KPI : trafic organique et leads. Closing, chiffre d'affaires et marge contributive retirés ; aucun suivi financier, rapprochement des ventes, calcul de rentabilité ni tableau de bord propriétaire ; intégration GA4/GTM et ses cinq événements validés conservées |
+| Institutional Layer (MOD-002.B) | « À propos de nous » remplace la page Expertises ; structure éditoriale et contenus définis séparément ; taxonomies techniques et relations techniques du catalogue conservées ; aucune suppression de donnée CMS sans autorisation |
+| Pilotage (MOD-005/009, T15) | Deux KPI : trafic organique et leads. Closing, chiffre d'affaires et marge contributive retirés ; aucun suivi financier, rapprochement des ventes, calcul de rentabilité ni tableau de bord propriétaire ; intégration GA4/GTM conservée, événements adaptés selon T15 |
 | Architecture SEO (T6, T14), validation de l'étape 1 de la Phase 05 | `/a-propos` est l'adresse définitive de l'Institutional Layer ; aucune redirection depuis l'ancienne route `/expertises` du nouveau projet. Anciennes adresses du site printcom.ma actuel : redirection 301 uniquement vers un équivalent pertinent, jamais de renvoi systématique vers l'accueil, pour préserver le capital SEO existant (Phase 05, préparatifs du lancement). Une URL publiée sur le nouveau site puis modifiée reste redirigée selon T6 |
-| Modèle de vente (MOD-005), décision 1 de l'étape 2 | Devis seul ; clientèle B2B, champ Entreprise obligatoire ; aucun prix public, panier, paiement ni compte client. Minimums de commande, TVA et conditions de paiement traités dans le cadre commercial, hors site, sans développement |
+| Modèle de vente (MOD-005), décision 1 de l'étape 2 | Devis seul ; clientèle B2B, champ Entreprise obligatoire ; aucun prix public, panier transactionnel, paiement ni compte client. Minimums de commande, TVA et conditions de paiement traités dans le cadre commercial, hors site, sans développement |
 | Commercial Operations (traitement des demandes, distinct des ressources MOD-013), étape 2 | Système actuel de réception et de suivi des demandes conservé : statuts, rôles et permissions inchangés sauf nécessité de sécurité ou de conformité démontrée ; aucun champ responsable, système d'attribution, workflow d'approbation ni notification supplémentaire ; Payload n'est ni CRM ni ERP ; procédures commerciales internes définies et gérées hors du site ; décisions organisationnelles hors périmètre de développement |
 | Design system et UI/UX (20/12/2026) | Intégration reportée : interface actuelle, composants et tokens provisoires conservés sans modification ; repris avant le lancement commercial, dont il devient un prérequis. Priorité aux contenus commerciaux du catalogue et des collections, sans contenu fictif ni fonctionnalité supplémentaire |
 | Contenus commerciaux (20/12/2026) | Périmètre de préparation : 9 familles, 92 entrées produits et collections du CDC. Offres, bundles, contenus de conversion et métadonnées SEO restent dans le périmètre stratégique ; le minimum technique de fonctionnement ne fixe pas le niveau d'exigence commercial et SEO. Préparation progressive, famille par famille, indépendante du développement : familles, puis fiches produits, référentiels techniques et collections. Pendant cette préparation : aucune modification du code, du modèle CMS ni de la base ; aucune publication automatique |
-| Goodies (D2 et D5 révisées, 22/12/2026) | Famille standard de treize produits individuels. Adresse canonique `/catalogue/goodies`, redirection permanente depuis `/produits/goodies`. Mêmes règles de publication, disponibilité, indexation, sitemap, configuration et demande de devis que les autres familles ; exclusion des familles vides applicable aux neuf familles. Les treize entrées sont créées en brouillon le 22/12/2026 (migration de données `phase05_goodies_products`, idempotente), sans migration de schéma ni publication automatique. |
+| Goodies (D2 et D5 révisées, 22/12/2026) | Famille standard de treize produits individuels. Adresse canonique `/catalogue/goodies`, redirection permanente depuis `/produits/goodies`. Mêmes règles de publication, disponibilité, indexation, sitemap et demande de devis que les autres familles ; exclusion des familles vides applicable aux neuf familles. Les treize entrées sont créées en brouillon le 22/12/2026 (migration de données `phase05_goodies_products`, idempotente), sans migration de schéma ni publication automatique. |
 | Périmètre de la Phase 05 | Cinq axes : design system Printcom et finalisation UI/UX ; contenus commerciaux ; pages légales et conformité ; Institutional Layer, homepage et univers Expo ; préparatifs techniques du lancement. `/collections` et sa navigation conservées, pertinence SEO évaluée ultérieurement. Aucune fonctionnalité sans nécessité démontrée |
 
 ### Sources et limites
@@ -645,3 +646,8 @@ Le socle peut être construit avec données de test privées. Le lancement comme
 - Décisions MOD validées dans la conversation : autorité pour le périmètre. Les routes catégorie, champs physiques, structure fichiers, événements, seuils WAF, valeurs graphiques provisoires et choix de fournisseurs non verrouillés sont des propositions d'implémentation.
 
 Bloquants avant lancement : tokens exacts et éventuelle taxonomie actualisée, validation des données commerciales, conformité légale, contenu public (dont « À propos de nous »), vérification forfaits et versions, tests effectifs. Aucun de ces points n'interdit de démarrer le socle technique isolé. Aucun compte, dépôt, base ou déploiement n'a été créé par la rédaction de ce CDC.
+
+
+### Amendement transversal — IPC et RFQ (22/12/2026)
+
+Décision propriétaire : catalogue interactif, suppression du configurateur public, CTA principal « Obtenir mon devis », maintien des fiches produits et de l'architecture SEO. T7 et T9 prévalent sur toute mention historique incompatible du configurateur ou de l'interdiction de panier : seule la liste RFQ non transactionnelle est autorisée. Les mentions de travaux antérieurs ne certifient pas la réalisation du nouvel amendement. Validation preview : sélection/retrait, navigation et filtres, mobile/clavier, trois entrées RFQ, validation serveur, idempotence, confidentialité, liens HTML, canonical/sitemap/robots, performance et analytics. Aucun déploiement production ni fusion automatique. Gains commerciaux à mesurer, non présumés.
