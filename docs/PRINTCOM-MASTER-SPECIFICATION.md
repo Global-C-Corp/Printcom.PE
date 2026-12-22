@@ -68,9 +68,9 @@ Les modifications validées les plus récentes prévalent. MOD-009 simplifie MOD
 
 ## Partie III — Taxonomie complète disponible
 
-### 10. Taxonomie produit — 9 familles, 79 produits détaillés + Goodies
+### 10. Taxonomie produit — 9 familles, 92 produits détaillés
 
-Source : `PRINTCOM-MASTER-WEBSITE-CONTENT-FR (1).md`, section 8. Les 79 entrées ci-dessous sont extraites avec leurs parents et routes exactes. Elles constituent le référentiel disponible, non une preuve de disponibilité commerciale. La neuvième famille Goodies est ajoutée selon la décision validée, sans sous-catégories inventées. La taxonomie détaillée plus récente éventuellement distincte n'a pas été retrouvée ; confirmer avant seed définitif.
+Sources : `PRINTCOM-MASTER-WEBSITE-CONTENT-FR (1).md`, section 8 (79 entrées historiques), et validation du propriétaire du 22/12/2026 (13 produits Goodies). Les 92 entrées constituent le référentiel cible, non une preuve de disponibilité commerciale. Aucune sous-catégorie supplémentaire.
 
 #### Papeterie d’entreprise
 
@@ -193,7 +193,23 @@ Source : `PRINTCOM-MASTER-WEBSITE-CONTENT-FR (1).md`, section 8. Les 79 entrées
 
 #### Goodies et objets publicitaires
 
-Famille simple : `/catalogue/goodies` (D5 amendée le 20/12/2026 ; `/produits/goodies` redirige). Aucun sous-produit ni sous-arbre à créer sans validation. Ne pas importer de catalogue concurrent.
+Famille standard : `/catalogue/goodies`. Les treize produits ci-dessous sont validés le 22/12/2026 et suivent le modèle Products existant, sans sous-catégorie. `/produits/goodies` redirige vers la catégorie.
+
+| Produit | Route |
+|---|---|
+| Coffrets cadeaux d’entreprise | `/produits/coffrets-cadeaux-d-entreprise` |
+| Batteries externes personnalisées | `/produits/batteries-externes-personnalisees` |
+| Parapluies personnalisés | `/produits/parapluies-personnalises` |
+| Lanyards et tours de cou | `/produits/lanyards-et-tours-de-cou` |
+| Clés USB personnalisées | `/produits/cles-usb-personnalisees` |
+| Porte-clés personnalisés | `/produits/porte-cles-personnalises` |
+| Casquettes personnalisées | `/produits/casquettes-personnalisees` |
+| Polos personnalisés | `/produits/polos-personnalises` |
+| T-shirts personnalisés | `/produits/t-shirts-personnalises` |
+| Tote bags personnalisés | `/produits/tote-bags-personnalises` |
+| Gourdes et bouteilles personnalisées | `/produits/gourdes-et-bouteilles-personnalisees` |
+| Mugs personnalisés | `/produits/mugs-personnalises` |
+| Stylos personnalisés | `/produits/stylos-personnalises` |
 
 ### 11. Taxonomies techniques
 
@@ -370,7 +386,7 @@ Payload est la source de vérité du schéma. Synchronisation en dev seulement. 
 | `/catalogue` | Catalogue B2B |
 | `/catalogue/[categorie]` | Proposition de route catégorie canonique, à confirmer avant indexation |
 | `/produits/[slug]` | Produit canonique et configurateur |
-| `/catalogue/goodies` | Famille simple Goodies, sans sous-taxonomie inventée ni fiche produit ; indexable après publication de son texte et lancement, indépendamment des fiches produits ; demande sur étude ; `/produits/goodies` redirige en 301/308 |
+| `/catalogue/goodies` | Famille standard, fiches produits individuelles et règles communes de disponibilité, indexation et devis ; `/produits/goodies` redirige en 308 |
 | `/a-propos` | « À propos de nous », Institutional Layer, adresse définitive ; structure et contenus définis séparément ; aucune redirection depuis `/expertises` |
 | `/collections` | Hub commercial |
 | `/collections/coupe-du-monde` | Landing campagne |
@@ -424,7 +440,7 @@ Les trois layers sont normatifs dès la Phase 02. Ils complètent MOD-007, MOD-0
 
 **A — Headless Content Architecture.** Payload est la source unique des contenus structurés ; Neon assure leur persistance. Séparer données métier et présentation Next.js. Modèles typés, relations réutilisables, médias référencés plutôt que dupliqués, contenu indépendant du canal. API locale Payload côté serveur ; REST uniquement pour les besoins identifiés, GraphQL reste désactivé. Respecter permissions, publication, cache et invalidation ciblée. Pas de page builder universel ni de CMS supplémentaire.
 
-**B — Taxonomy, Tagging & Metadata.** Conserver les familles, produits et taxonomies techniques de la Partie III, dont Goodies sans sous-taxonomie inventée. Distinguer catégorie hiérarchique, entité métier, attribut typé, relation de compatibilité, tag contrôlé, synonyme, métadonnée formelle et collection commerciale. Les tags complètent les catégories et métadonnées sans les dupliquer. Identifiants stables, slugs uniques dans leur périmètre, libellés français, synonymes rattachés au terme canonique, validation des doublons et des cycles hiérarchiques si applicable. Gouvernance admin/éditeur explicite : création, modification, application, archivage et contrôle des références avant suppression. Appliquer aux médias les métadonnées utiles (alt, droits/crédit si applicable, classification réutilisable), sans dupliquer les fichiers. Tenir compte du cycle de vie et de la conformité. Secteurs, usages, audiences, occasions et thématiques sont des axes candidats : réutiliser les tags déjà validés ; aucune nouvelle entrée ni collection sans besoin démontré et validation humaine. Pas de Smart Tagging IA obligatoire.
+**B — Taxonomy, Tagging & Metadata.** Conserver les familles, produits et taxonomies techniques de la Partie III, dont les treize produits Goodies validés, sans sous-catégorie supplémentaire. Distinguer catégorie hiérarchique, entité métier, attribut typé, relation de compatibilité, tag contrôlé, synonyme, métadonnée formelle et collection commerciale. Les tags complètent les catégories et métadonnées sans les dupliquer. Identifiants stables, slugs uniques dans leur périmètre, libellés français, synonymes rattachés au terme canonique, validation des doublons et des cycles hiérarchiques si applicable. Gouvernance admin/éditeur explicite : création, modification, application, archivage et contrôle des références avant suppression. Appliquer aux médias les métadonnées utiles (alt, droits/crédit si applicable, classification réutilisable), sans dupliquer les fichiers. Tenir compte du cycle de vie et de la conformité. Secteurs, usages, audiences, occasions et thématiques sont des axes candidats : réutiliser les tags déjà validés ; aucune nouvelle entrée ni collection sans besoin démontré et validation humaine. Pas de Smart Tagging IA obligatoire.
 
 **C — Semantic Content Knowledge Graph.** Modéliser les entités et relations explicites dans Payload/PostgreSQL : produit–catégorie, produit–support/finition/technologie, collection–produit (ressource–entité différé avec MOD-012/013). Ne jamais déduire une compatibilité non validée. Identifiants internes stables ; identifiants publics JSON-LD @id cohérents avec les URL canoniques et réutilisés entre pages. Next.js génère côté serveur un JSON-LD Schema.org cohérent avec le contenu visible publié ; sélectionner les types et propriétés valides selon le contexte, sans prix, avis, offres ou capacités inventés. Les liens externes d'identité ne sont ajoutés que si vérifiés et pertinents. Exploiter les relations pour le maillage interne, la recherche et les audits de couverture éditoriale ; pas de promesse de classement ni de visibilité IA. Les facettes et tags ne créent pas automatiquement de pages indexables. Aucun graphe DB, serveur RDF/SPARQL, service IA ou dépendance externe obligatoire : représentation sémantique des données relationnelles, non moteur graphe complet.
 
@@ -586,8 +602,8 @@ Le socle peut être construit avec données de test privées. Le lancement comme
 | Modèle de vente (MOD-005), décision 1 de l'étape 2 | Devis seul ; clientèle B2B, champ Entreprise obligatoire ; aucun prix public, panier, paiement ni compte client. Minimums de commande, TVA et conditions de paiement traités dans le cadre commercial, hors site, sans développement |
 | Commercial Operations (traitement des demandes, distinct des ressources MOD-013), étape 2 | Système actuel de réception et de suivi des demandes conservé : statuts, rôles et permissions inchangés sauf nécessité de sécurité ou de conformité démontrée ; aucun champ responsable, système d'attribution, workflow d'approbation ni notification supplémentaire ; Payload n'est ni CRM ni ERP ; procédures commerciales internes définies et gérées hors du site ; décisions organisationnelles hors périmètre de développement |
 | Design system et UI/UX (20/12/2026) | Intégration reportée : interface actuelle, composants et tokens provisoires conservés sans modification ; repris avant le lancement commercial, dont il devient un prérequis. Priorité aux contenus commerciaux du catalogue et des collections, sans contenu fictif ni fonctionnalité supplémentaire |
-| Contenus commerciaux (20/12/2026) | Périmètre de préparation : 9 familles, 79 entrées produits et collections du CDC. Offres, bundles, contenus de conversion et métadonnées SEO restent dans le périmètre stratégique ; le minimum technique de fonctionnement ne fixe pas le niveau d'exigence commercial et SEO. Préparation progressive, famille par famille, indépendante du développement : familles, puis fiches produits, référentiels techniques et collections. Pendant cette préparation : aucune modification du code, du modèle CMS ni de la base ; aucune publication automatique |
-| Goodies (D5 amendée, 20/12/2026) | Adresse canonique `/catalogue/goodies`, redirection permanente depuis `/produits/goodies`. Page indexable après publication de son contenu et activation commerciale, indépendamment de l'existence de fiches produits, et alors incluse au sitemap. Demande de devis sur étude, sans configurateur. La règle d'exclusion des familles vides reste applicable aux huit autres familles |
+| Contenus commerciaux (20/12/2026) | Périmètre de préparation : 9 familles, 92 entrées produits et collections du CDC. Offres, bundles, contenus de conversion et métadonnées SEO restent dans le périmètre stratégique ; le minimum technique de fonctionnement ne fixe pas le niveau d'exigence commercial et SEO. Préparation progressive, famille par famille, indépendante du développement : familles, puis fiches produits, référentiels techniques et collections. Pendant cette préparation : aucune modification du code, du modèle CMS ni de la base ; aucune publication automatique |
+| Goodies (D2 et D5 révisées, 22/12/2026) | Famille standard de treize produits individuels. Adresse canonique `/catalogue/goodies`, redirection permanente depuis `/produits/goodies`. Mêmes règles de publication, disponibilité, indexation, sitemap, configuration et demande de devis que les autres familles ; exclusion des familles vides applicable aux neuf familles. Les nouvelles entrées restent à créer après autorisation, sans migration de schéma ni publication automatique. |
 | Périmètre de la Phase 05 | Cinq axes : design system Printcom et finalisation UI/UX ; contenus commerciaux ; pages légales et conformité ; Institutional Layer, homepage et univers Expo ; préparatifs techniques du lancement. `/collections` et sa navigation conservées, pertinence SEO évaluée ultérieurement. Aucune fonctionnalité sans nécessité démontrée |
 
 ### Sources et limites
