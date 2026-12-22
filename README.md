@@ -70,7 +70,7 @@ Collections dans l'admin :
 | Contenu | Médias | équipe | (pas de brouillon) |
 
 - Brouillons natifs : « Enregistrer le brouillon » ne change rien sur le site. « Publier les modifications » est réservé à l'admin ; un éditeur qui tente de publier reçoit un refus. La publication groupée se fait depuis la liste (cases à cocher).
-- La taxonomie de la Partie III du CDC (9 familles, 79 produits, 26 supports, 24 finitions, 8 technologies, 31 tags, 4 collections) est créée **en brouillon** par la migration `phase02_seed_taxonomy`, dans tous les environnements. Elle ne crée que ce qui manque et ne modifie jamais une fiche existante. Aucune relation technique (support, finition, technologie) n'est saisie : à compléter par l'équipe.
+- La taxonomie initiale de la Partie III du CDC (9 familles, 79 produits, 26 supports, 24 finitions, 8 technologies, 31 tags, 4 collections) est créée **en brouillon** par la migration `phase02_seed_taxonomy`, dans tous les environnements. Elle ne crée que ce qui manque et ne modifie jamais une fiche existante. Aucune relation technique (support, finition, technologie) n'est saisie : à compléter par l'équipe.
 - Slug (adresse) : généré depuis le titre, sans accents. Modifiable par l'admin seul après publication. `goodies` est réservé (famille). Les doublons de slug, de titre ou de synonyme sont refusés.
 - Suppression : refusée tant qu'un élément est utilisé (ex. un support lié à un produit, une image utilisée). Le message indique combien de fiches l'utilisent.
 - Lecture : les visiteurs ne voient que le contenu publié, via les pages du site (API locale). L'API REST `/api/<collection>` est refusée aux visiteurs non connectés, sauf `/api/media` (images publiques).
@@ -85,7 +85,7 @@ Limites connues :
 
 ## Site public et devis (Phase 03)
 
-Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]`, `/catalogue/goodies` (famille Goodies, sans fiche produit, demande sur étude ; `/produits/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/a-propos` (« À propos de nous », adresse définitive), `/demande-de-devis`, et les pages légales `/mentions-legales`, `/confidentialite`, `/cookies`, `/conditions-commerciales`. Elles n'affichent que le contenu publié. La homepage et « À propos de nous » restent des shells techniques ; `/print`, `/expo` et contact restent à faire.
+Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]`, `/catalogue/goodies` (famille Goodies, comportement historique à normaliser selon le CDC du 22/12/2026 ; `/produits/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/a-propos` (« À propos de nous », adresse définitive), `/demande-de-devis`, et les pages légales `/mentions-legales`, `/confidentialite`, `/cookies`, `/conditions-commerciales`. Elles n'affichent que le contenu publié. La homepage et « À propos de nous » restent des shells techniques ; `/print`, `/expo` et contact restent à faire.
 
 Dans l'admin :
 
@@ -223,12 +223,12 @@ Anciennes adresses du site printcom.ma actuel (relevé du 20/12/2026, par les li
 Éléments attendus du propriétaire, parce qu'ils conditionnent directement le site :
 
 1. Charte : tokens Printcom (DTCG) et icônes Streamline (sélection et licence).
-2. Contenus commerciaux et SEO des 9 familles, des 79 entrées produits, des référentiels techniques et des collections du CDC, offres, bundles, contenus de conversion et métadonnées SEO compris.
+2. Contenus commerciaux et SEO des 9 familles, des 92 entrées produits cibles, des référentiels techniques et des collections du CDC, offres, bundles, contenus de conversion et métadonnées SEO compris.
 3. Juridique : textes du juriste pour les quatre pages, la mention du formulaire et le bandeau ; réponses aux questions de la fiche de faits.
 4. Structure et contenus de « À propos de nous », de la homepage et de l'univers Expo.
 5. Au lancement : accord pour le forfait Vercel Pro, le forfait Neon avant les premières données clients réelles, l'accès DNS et l'export Search Console des anciennes adresses.
 
-Goodies (correction validée et faite le 20/12/2026) : famille simple sans fiche produit (D2), servie à `/catalogue/goodies`, adresse canonique ; `/produits/goodies` y redirige en 308. Une famille sans produit publié reste vide (`noindex`, hors sitemap), sauf Goodies : elle devient indexable dès que sa fiche est publiée avec un texte de présentation, après le lancement commercial, et figure alors au sitemap. Règle unique `familyEmpty` (`src/lib/seo/metadata.ts`), partagée par la page et le sitemap. Demande sur étude conservée, sans configurateur.
+Goodies : décision du 22/12/2026 (CDC, Partie III et V) : famille standard de treize produits, mêmes règles que les autres familles, redirection 308 conservée. Le comportement historique du code (exception `familyEmpty`, demande sur étude) reste à mettre en conformité ; les treize entrées restent à créer après autorisation. Aucune modification du code ou de la base lors de cette révision documentaire.
 
 Hors périmètre de développement : l'organisation interne, le personnel et les procédures commerciales de Printcom.
 
