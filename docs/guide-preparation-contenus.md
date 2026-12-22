@@ -6,9 +6,9 @@ Règle générale : aucun prix, délai, capacité de production, garantie ni avi
 
 ## 1. Ce qui existe déjà
 
-La taxonomie du cahier des charges est déjà créée, en brouillon : 9 familles, 79 produits, 26 supports, 24 finitions, 8 technologies, 31 tags et 4 collections. Il s'agit de compléter ces fiches, pas de les recréer.
+La taxonomie initiale du cahier des charges comprend 9 familles, 79 produits, 26 supports, 24 finitions, 8 technologies, 31 tags et 4 collections. Le référentiel cible validé le 22/12/2026 comprend 92 produits, dont 13 nouveaux produits Goodies à créer après autorisation. Compléter les fiches existantes sans les recréer.
 
-Les 9 familles : Papeterie d'entreprise, Supports marketing, Édition et documents, Packaging, Étiquettes et stickers, PLV et supports de vente, Affichage et grand format, Signalétique, Goodies et objets publicitaires (famille seule, sans fiches produits détaillées).
+Les 9 familles : Papeterie d'entreprise, Supports marketing, Édition et documents, Packaging, Étiquettes et stickers, PLV et supports de vente, Affichage et grand format, Signalétique, Goodies et objets publicitaires (famille standard, treize produits validés dans la Partie III du CDC).
 
 Un produit ou une famille hors de cette liste peut être ajouté dans l'admin ; le signaler pour que le cahier des charges reste à jour.
 
