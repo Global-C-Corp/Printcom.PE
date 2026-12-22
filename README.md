@@ -55,7 +55,7 @@ Le forfait Hobby est réservé à un usage non commercial : passer au forfait Pr
 - Payload est la source de vérité du schéma. Après une modification de collection : `pnpm payload migrate:create <nom>`, relire le fichier dans `src/migrations/`, le versionner.
 - Sur Vercel, chaque build exécute `pnpm migrate` (connexion directe Neon), puis `next build`. Une preview migre sa propre branche Neon, jamais la production.
 - Jamais de `push` en production.
-- La migration de seed `phase02_seed_taxonomy` crée ses fiches par l'adaptateur de base (et non l'API complète), pour rester valable quand des champs sont ajoutés plus tard. Changement sans effet sur les bases où elle est déjà passée.
+- Les migrations de données `phase02_seed_taxonomy` et `phase05_goodies_products` créent leurs fiches en SQL, limité aux colonnes qu'elles renseignent, pour rester valables sur une base vierge quand des champs sont ajoutés plus tard. Correction du 22/12/2026 : le seed échouait sur une base vierge depuis l'ajout de `search_text` (Phase 04). Changement sans effet sur les bases où il est déjà passé (production, previews). Chaîne complète vérifiée sur base vierge (`pnpm migrate`, puis `pnpm verify:content`).
 - Migration avec perte de données : arrêt, création d'une branche de sauvegarde Neon, accord écrit du propriétaire avant fusion.
 
 ## Contenu (Phase 02)
@@ -71,6 +71,7 @@ Collections dans l'admin :
 
 - Brouillons natifs : « Enregistrer le brouillon » ne change rien sur le site. « Publier les modifications » est réservé à l'admin ; un éditeur qui tente de publier reçoit un refus. La publication groupée se fait depuis la liste (cases à cocher).
 - La taxonomie initiale de la Partie III du CDC (9 familles, 79 produits, 26 supports, 24 finitions, 8 technologies, 31 tags, 4 collections) est créée **en brouillon** par la migration `phase02_seed_taxonomy`, dans tous les environnements. Elle ne crée que ce qui manque et ne modifie jamais une fiche existante. Aucune relation technique (support, finition, technologie) n'est saisie : à compléter par l'équipe.
+- Les treize produits Goodies validés le 22/12/2026 sont créés **en brouillon** par la migration de données `phase05_goodies_products`, selon le même principe : idempotente par slug, aucune modification de fiche existante, aucun changement de schéma, aucune publication.
 - Slug (adresse) : généré depuis le titre, sans accents. Modifiable par l'admin seul après publication. `goodies` est réservé (famille). Les doublons de slug, de titre ou de synonyme sont refusés.
 - Suppression : refusée tant qu'un élément est utilisé (ex. un support lié à un produit, une image utilisée). Le message indique combien de fiches l'utilisent.
 - Lecture : les visiteurs ne voient que le contenu publié, via les pages du site (API locale). L'API REST `/api/<collection>` est refusée aux visiteurs non connectés, sauf `/api/media` (images publiques).
@@ -85,7 +86,7 @@ Limites connues :
 
 ## Site public et devis (Phase 03)
 
-Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]`, `/catalogue/goodies` (famille Goodies, comportement historique à normaliser selon le CDC du 22/12/2026 ; `/produits/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/a-propos` (« À propos de nous », adresse définitive), `/demande-de-devis`, et les pages légales `/mentions-legales`, `/confidentialite`, `/cookies`, `/conditions-commerciales`. Elles n'affichent que le contenu publié. La homepage et « À propos de nous » restent des shells techniques ; `/print`, `/expo` et contact restent à faire.
+Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]`, `/catalogue/goodies` (famille standard, mêmes règles que les autres ; `/produits/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/a-propos` (« À propos de nous », adresse définitive), `/demande-de-devis`, et les pages légales `/mentions-legales`, `/confidentialite`, `/cookies`, `/conditions-commerciales`. Elles n'affichent que le contenu publié. La homepage et « À propos de nous » restent des shells techniques ; `/print`, `/expo` et contact restent à faire.
 
 Dans l'admin :
 
@@ -228,7 +229,16 @@ Anciennes adresses du site printcom.ma actuel (relevé du 20/12/2026, par les li
 4. Structure et contenus de « À propos de nous », de la homepage et de l'univers Expo.
 5. Au lancement : accord pour le forfait Vercel Pro, le forfait Neon avant les premières données clients réelles, l'accès DNS et l'export Search Console des anciennes adresses.
 
-Goodies : décision du 22/12/2026 (CDC, Partie III et V) : famille standard de treize produits, mêmes règles que les autres familles, redirection 308 conservée. Le comportement historique du code (exception `familyEmpty`, demande sur étude) reste à mettre en conformité ; les treize entrées restent à créer après autorisation. Aucune modification du code ou de la base lors de cette révision documentaire.
+Goodies : décision du 22/12/2026 (CDC, Partie III et V), mise en œuvre le 22/12/2026 sur la branche de travail. Famille standard de treize produits, mêmes règles que les autres familles ; exceptions historiques retirées du code (règle `familyEmpty`, demande sur étude) ; `/catalogue/goodies` canonique et redirection 308 depuis `/produits/goodies` conservées ; treize produits créés en brouillon (migration `phase05_goodies_products`).
+
+Pages familles V5 (CDC MOD-002.A.R1, mise en œuvre le 22/12/2026) :
+
+- Gabarit unique des neuf familles (`src/components/views/FamilyView.tsx`, sections dans `src/components/category/`) : Hero, produits, bénéfices et usages, valeur de marque, appel au devis, FAQ.
+- Textes, FAQ, title et meta description propres à chaque famille dans `src/lib/category-content/` (un fichier par famille, versionné dans Git). Toute modification de ces textes passe par une PR et une preview, puis un déploiement.
+- Produits affichés depuis Payload : uniquement ceux publiés, dans l'ordre de l'admin. Un lien contextuel vers un produit ou une famille non publiés s'affiche en texte simple.
+- Indexation (après le lancement) et sitemap : famille publiée, avec au moins un produit publié et un contenu V5 dans le code. Une famille créée dans l'admin sans contenu V5 reste visible, en version réduite, mais non indexable.
+- Contrôles automatiques (`pnpm test`) : une page par famille de la Partie III, liens limités aux produits de la famille et couvrant toute la gamme, longueurs de title et description, absence de prix, délais, garanties et livraison.
+- La description et les champs de référencement des familles dans l'admin ne servent plus qu'aux familles sans contenu V5. Aucun champ supprimé.
 
 Hors périmètre de développement : l'organisation interne, le personnel et les procédures commerciales de Printcom.
 

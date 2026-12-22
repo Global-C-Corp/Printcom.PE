@@ -156,7 +156,7 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Les familles du catalogue. Goodies est une famille sans produit détaillé.
+ * Les familles du catalogue. Les textes, FAQ et métadonnées des neuf pages familles sont définis dans le site (MOD-002.A.R1) ; la description et le référencement ci-dessous ne servent qu’aux familles sans contenu éditorial.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories".

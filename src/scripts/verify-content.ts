@@ -9,6 +9,7 @@ import assert from 'node:assert/strict'
 import { getPayload, type CollectionSlug, type Payload } from 'payload'
 
 import { up as seedTaxonomy } from '../migrations/20261219_041546_phase02_seed_taxonomy'
+import { up as seedGoodies } from '../migrations/20261222_215729_phase05_goodies_products'
 import config from '../payload.config'
 
 const databaseUrl =
@@ -23,7 +24,8 @@ if (process.env.VERCEL || !['localhost', '127.0.0.1'].includes(host)) {
 
 const EXPECTED: Record<string, number> = {
   categories: 9,
-  products: 79,
+  // 79 produits du seed Phase 02 + 13 produits Goodies (migration phase05_goodies_products).
+  products: 92,
   materials: 26,
   finishes: 24,
   technologies: 8,
@@ -78,9 +80,11 @@ try {
     }
   })
 
-  await check('seed : rejoué sans doublon ni écrasement', async () => {
+  await check('seed : rejoué sans doublon ni écrasement (taxonomie et produits Goodies)', async () => {
     const req = { payload } as never
-    await seedTaxonomy({ payload, req } as never)
+    const db = (payload.db as unknown as { drizzle: unknown }).drizzle
+    await seedTaxonomy({ db, payload, req } as never)
+    await seedGoodies({ db, payload, req } as never)
     for (const [collection, expected] of Object.entries(EXPECTED)) {
       assert.equal(await countAll(payload, collection as CollectionSlug), expected, collection)
     }

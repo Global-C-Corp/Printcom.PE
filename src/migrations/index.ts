@@ -5,6 +5,7 @@ import * as migration_20261219_041546_phase02_seed_taxonomy from './20261219_041
 import * as migration_20261219_151943_phase03_frontend from './20261219_151943_phase03_frontend';
 import * as migration_20261219_174349_phase04_readiness from './20261219_174349_phase04_readiness';
 import * as migration_20261220_155553_phase05_legal_pages from './20261220_155553_phase05_legal_pages';
+import * as migration_20261222_215729_phase05_goodies_products from './20261222_215729_phase05_goodies_products';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261220_155553_phase05_legal_pages.up,
     down: migration_20261220_155553_phase05_legal_pages.down,
-    name: '20261220_155553_phase05_legal_pages'
+    name: '20261220_155553_phase05_legal_pages',
+  },
+  {
+    up: migration_20261222_215729_phase05_goodies_products.up,
+    down: migration_20261222_215729_phase05_goodies_products.down,
+    name: '20261222_215729_phase05_goodies_products'
   },
 ];

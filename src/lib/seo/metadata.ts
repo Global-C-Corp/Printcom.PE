@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 import type { ConfigImage } from '../configurator/index.ts'
 import { indexingEnabled } from '../launch.ts'
-import { GOODIES_SLUG } from '../urls.ts'
 
 export type RobotsInput = {
   /** Production lancée (src/lib/launch.ts). Avant : rien n'est indexable. */
@@ -27,11 +26,11 @@ export const robotsFor = ({ launched, noindex, empty, variant }: RobotsInput): R
 }
 
 /**
- * Famille vide (T14) : aucun produit publié. Goodies, famille simple sans fiche produit par décision
- * (D2), est vide tant que son texte de présentation n'est pas publié.
+ * Famille non éligible à l'index (T14, MOD-002.A.R1) : aucun produit publié, ou aucun contenu
+ * éditorial V5 validé dans le code. Règle unique des neuf familles, sans exception.
  */
-export const familyEmpty = (family: { slug: string; description?: string | null; hasProducts: boolean }): boolean =>
-  family.slug === GOODIES_SLUG ? !family.description?.trim() : !family.hasProducts
+export const familyEmpty = (family: { hasProducts: boolean; editorial: boolean }): boolean =>
+  !family.hasProducts || !family.editorial
 
 /** Une page figure au sitemap si et seulement si elle serait indexable après le lancement. */
 export const inSitemap = (input: Omit<RobotsInput, 'launched'>): boolean => robotsFor({ ...input, launched: true }).index

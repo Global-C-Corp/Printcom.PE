@@ -104,3 +104,10 @@ test('fil d’Ariane : positions continues à partir de 1', () => {
     [1, 2],
   )
 })
+
+test('page famille : ItemList seulement si des produits sont visibles', () => {
+  const url = 'https://printcom.ma/catalogue/goodies'
+  assert.ok(!('mainEntity' in collectionPage({ url, name: 'Goodies', itemUrls: [] })))
+  const node = collectionPage({ url, name: 'Goodies', itemUrls: [PRODUCT_URL] })
+  assert.equal((node.mainEntity as { '@type': string })['@type'], 'ItemList')
+})

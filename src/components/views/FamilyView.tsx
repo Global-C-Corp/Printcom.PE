@@ -1,21 +1,34 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Breadcrumb } from '@/components/Breadcrumb'
+import {
+  BrandValue,
+  BusinessApplications,
+  CategoryCTA,
+  CategoryHero,
+  ProductShowcase,
+} from '@/components/category/CategorySections'
+import { Faq } from '@/components/Faq'
 import { JsonLd } from '@/components/JsonLd'
-import { CardGrid, ProductCard } from '@/components/ProductCard'
-import { getFamily } from '@/lib/data'
+import { getCategoryContent } from '@/lib/category-content'
+import { getFamily, getNavigation } from '@/lib/data'
 import { env } from '@/lib/env'
 import { breadcrumbList, collectionPage, graph } from '@/lib/seo/jsonld'
-import { absoluteUrl, GOODIES_SLUG, paths } from '@/lib/urls'
+import { absoluteUrl, paths } from '@/lib/urls'
 
 /**
- * Page famille (T6) : produits publiés de la famille, rendus en HTML. Goodies, famille simple sans
- * fiche produit (D2), propose la demande sur étude, sans configurateur.
+ * Landing page famille V5 (CDC MOD-002.A.R1), template unique des neuf familles, sans exception :
+ * Hero, Product Discovery, Benefits & Business Applications, Brand Value & Trust, Conversion CTA,
+ * FAQ. Textes, FAQ et métadonnées dans src/lib/category-content ; produits publiés depuis Payload.
+ * Une famille ajoutée dans l'admin sans contenu V5 garde le même template, réduit, et n'est pas
+ * indexable (familyEmpty).
  */
 export async function FamilyView({ slug }: { slug: string }) {
-  const family = await getFamily(slug)
+  const [family, navigation] = await Promise.all([getFamily(slug), getNavigation()])
   if (!family) notFound()
+  const content = getCategoryContent(family.slug)
+  // Cibles publiées des liens contextuels : lecture partagée et mise en cache avec la navigation.
+  const published = new Set(navigation.flatMap((item) => [item.href, ...item.products.map((p) => p.href)]))
   const crumbs = [
     { name: 'Accueil', href: paths.home() },
     { name: 'Catalogue', href: paths.catalogue() },
@@ -29,43 +42,43 @@ export async function FamilyView({ slug }: { slug: string }) {
           breadcrumbList(crumbs.map((c) => ({ name: c.name, url: absoluteUrl(env.siteUrl, c.href) }))),
           collectionPage({
             url,
-            name: family.title,
-            description: family.description ?? undefined,
+            name: content?.hero.title ?? family.title,
+            description: content?.seo.description ?? family.description ?? undefined,
             itemUrls: family.products.map((p) => absoluteUrl(env.siteUrl, p.href)),
           }),
         )}
       />
       <Breadcrumb items={crumbs} />
-      <header className="mt-24 max-w-reading">
-        <h1 className="text-40 font-semibold">{family.title}</h1>
-        {family.description && <p className="mt-12 text-19 text-muted">{family.description}</p>}
-      </header>
-      <section aria-label="Produits" className="mt-40">
-        {family.products.length > 0 ? (
-          <CardGrid>
-            {family.products.map((card) => (
-              <li key={card.slug}>
-                <ProductCard card={card} headingLevel="h2" />
-              </li>
-            ))}
-          </CardGrid>
-        ) : (
-          <div className="rounded-lg bg-surface-alt p-24">
-            {family.slug === GOODIES_SLUG ? (
-              <Link href={paths.quote()} className="inline-block underline">
-                Demander une étude
-              </Link>
-            ) : (
-              <>
-                <p>Aucun produit n’est encore présenté dans cette famille.</p>
-                <Link href={paths.quote()} className="mt-12 inline-block underline">
-                  Faire une demande de devis
-                </Link>
-              </>
-            )}
-          </div>
-        )}
-      </section>
+      <CategoryHero
+        title={content?.hero.title ?? family.title}
+        intro={content ? content.hero.intro : family.description ? [family.description] : null}
+        value={content?.hero.value}
+        image={family.image}
+        published={published}
+      />
+      <ProductShowcase
+        title={content?.discovery.title ?? 'Produits'}
+        intro={content?.discovery.intro}
+        products={family.products}
+        published={published}
+      />
+      {content && (
+        <BusinessApplications
+          title={content.applications.title}
+          intro={content.applications.intro}
+          items={content.applications.items}
+          published={published}
+        />
+      )}
+      <BrandValue />
+      <CategoryCTA
+        title={content?.conversion.title ?? 'Parlons de votre projet'}
+        text={
+          content?.conversion.text ??
+          'Décrivez votre besoin dans une demande de devis : nous l’étudions et revenons vers vous avec une proposition adaptée.'
+        }
+      />
+      {content && <Faq id="faq" title={content.faq.title} items={content.faq.items} />}
     </>
   )
 }

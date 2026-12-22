@@ -11,7 +11,7 @@ import { getCampaign, getPrivacyNotice, getProduct, getQuoteContext } from '@/li
 import { quotesOpen } from '@/lib/quote/open'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { SLUG_PATTERN } from '@/lib/slugify'
-import { GOODIES_SLUG, paths } from '@/lib/urls'
+import { paths } from '@/lib/urls'
 
 // Page utilitaire (formulaire, variantes ?produit= et ?collection=) : jamais indexée, liens suivis.
 export const metadata: Metadata = pageMetadata({ title: 'Demande de devis', path: paths.quote(), variant: true })
@@ -32,7 +32,7 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
   const produit = slugParam(params.produit)
   const collection = slugParam(params.collection)
   const [product, campaign, contextOptions, notice] = await Promise.all([
-    produit && produit !== GOODIES_SLUG ? getProduct(produit) : null,
+    produit ? getProduct(produit) : null,
     collection ? getCampaign(collection) : null,
     getQuoteContext(),
     getPrivacyNotice(),

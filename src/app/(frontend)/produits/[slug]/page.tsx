@@ -10,7 +10,7 @@ import { paths } from '@/lib/urls'
 
 type Props = { params: Promise<{ slug: string }> }
 
-/** Produits publiés (/produits/goodies redirige vers la famille, D5 amendée). Voir RESERVED_PARAM. */
+/** Produits publiés (/produits/goodies redirige vers la famille Goodies). Voir RESERVED_PARAM. */
 export async function generateStaticParams() {
   const slugs = await getPublishedSlugs('products')
   return (slugs.length ? slugs : [RESERVED_PARAM]).map((slug) => ({ slug }))

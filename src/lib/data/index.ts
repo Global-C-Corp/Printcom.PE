@@ -7,6 +7,7 @@ import { collectionTag, documentTag } from '../cache-tags'
 import { fromProduct, toImage, type ConfigImage, type Configurator } from '../configurator/index.ts'
 import { LEGAL_PAGES, type LegalPageKey } from '../legal'
 import { normalizeQuery } from '../search'
+import { hasCategoryContent } from '../category-content/index.ts'
 import { familyEmpty } from '../seo/metadata.ts'
 import { paths } from '../urls'
 
@@ -513,7 +514,7 @@ export async function getSitemapSource(): Promise<SitemapSource> {
   const list = { ...PUBLIC, depth: 0, pagination: false } as const
   const [products, categories, campaigns] = await Promise.all([
     client.find({ collection: 'products', ...list, select: { slug: true, updatedAt: true, seo: true, category: true } }),
-    client.find({ collection: 'categories', ...list, select: { slug: true, updatedAt: true, seo: true, description: true } }),
+    client.find({ collection: 'categories', ...list, select: { slug: true, updatedAt: true, seo: true } }),
     client.find({ collection: 'campaigns', ...list, select: { slug: true, updatedAt: true, seo: true } }),
   ])
   const filled = new Set(
@@ -525,7 +526,7 @@ export async function getSitemapSource(): Promise<SitemapSource> {
       slug: doc.slug,
       updatedAt: doc.updatedAt,
       noindex: noindexOf(doc.seo),
-      empty: familyEmpty({ slug: doc.slug, description: doc.description, hasProducts: filled.has(doc.id) }),
+      empty: familyEmpty({ hasProducts: filled.has(doc.id), editorial: hasCategoryContent(doc.slug) }),
     })),
     campaigns: campaigns.docs.map((doc) => ({ slug: doc.slug, updatedAt: doc.updatedAt, noindex: noindexOf(doc.seo) })),
   }

@@ -25,14 +25,12 @@ test('inSitemap : mêmes règles que l’indexation après le lancement', () => 
   assert.equal(inSitemap({ variant: true }), false)
 })
 
-test('familyEmpty : une famille sans produit publié est vide, sauf Goodies dès que son texte est publié', () => {
-  assert.equal(familyEmpty({ slug: 'packaging', hasProducts: false }), true)
-  assert.equal(familyEmpty({ slug: 'packaging', description: 'Texte publié', hasProducts: false }), true)
-  assert.equal(familyEmpty({ slug: 'packaging', hasProducts: true }), false)
-  assert.equal(familyEmpty({ slug: 'goodies', hasProducts: false }), true)
-  assert.equal(familyEmpty({ slug: 'goodies', description: '   ', hasProducts: false }), true)
-  assert.equal(familyEmpty({ slug: 'goodies', description: 'Texte publié', hasProducts: false }), false)
-  // Après le lancement, Goodies avec son texte figure au sitemap ; une famille vide jamais.
-  assert.equal(inSitemap({ empty: familyEmpty({ slug: 'goodies', description: 'Texte publié', hasProducts: false }) }), true)
-  assert.equal(inSitemap({ empty: familyEmpty({ slug: 'packaging', description: 'Texte publié', hasProducts: false }) }), false)
+test('familyEmpty : mêmes règles pour les neuf familles, Goodies comprise (MOD-002.A.R1)', () => {
+  assert.equal(familyEmpty({ hasProducts: false, editorial: true }), true)
+  assert.equal(familyEmpty({ hasProducts: true, editorial: false }), true)
+  assert.equal(familyEmpty({ hasProducts: false, editorial: false }), true)
+  assert.equal(familyEmpty({ hasProducts: true, editorial: true }), false)
+  // Après le lancement : au sitemap seulement avec produits publiés et contenu éditorial validé.
+  assert.equal(inSitemap({ empty: familyEmpty({ hasProducts: true, editorial: true }) }), true)
+  assert.equal(inSitemap({ empty: familyEmpty({ hasProducts: false, editorial: true }) }), false)
 })

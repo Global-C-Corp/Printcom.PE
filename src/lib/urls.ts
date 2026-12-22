@@ -5,12 +5,6 @@ import type { LegalPageKey } from './legal'
  * fils d'Ariane et JSON-LD. Une seule URL canonique par entité.
  */
 
-/**
- * Goodies : famille simple, sans fiche produit (décision D2), servie à /catalogue/goodies comme les
- * autres familles ; /produits/goodies y redirige (D5 amendée le 20/12/2026).
- */
-export const GOODIES_SLUG = 'goodies'
-
 export const paths = {
   home: () => '/',
   catalogue: () => '/catalogue',

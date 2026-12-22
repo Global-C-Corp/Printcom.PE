@@ -1,4 +1,4 @@
-import type { MigrateDownArgs, MigrateUpArgs } from '@payloadcms/db-postgres'
+import { type MigrateDownArgs, type MigrateUpArgs, sql } from '@payloadcms/db-postgres'
 
 /**
  * Seed de la taxonomie validée (CDC v1.1, Partie III §10–11), décision propriétaire D1.
@@ -12,7 +12,7 @@ import type { MigrateDownArgs, MigrateUpArgs } from '@payloadcms/db-postgres'
 
 type Term = { slug: string; title: string; group?: string; description?: string }
 
-// Familles et produits : noms et routes exacts du CDC (§10). Goodies : famille simple, sans produit (D2).
+// Familles et produits : noms et routes exacts du CDC (§10). Produits Goodies : migration phase05_goodies_products.
 const FAMILIES: { slug: string; title: string; products: [slug: string, title: string][] }[] = [
   {
     slug: 'papeterie-d-entreprise',
@@ -378,50 +378,47 @@ function toSlug(value: string): string {
 type SeedCollection =
   'categories' | 'products' | 'materials' | 'finishes' | 'technologies' | 'tags' | 'campaigns'
 
-export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
+/** Colonne SQL d'un champ fourni (relation `category` stockée dans `category_id`). */
+const column = (key: string): string =>
+  key === 'category' ? 'category_id' : key.replace(/[A-Z]/g, (char) => `_${char.toLowerCase()}`)
+
+export async function up({ db, payload }: MigrateUpArgs): Promise<void> {
   /**
-   * Renvoie l'id du terme existant (publié ou brouillon), sinon le crée en brouillon.
-   * Écriture et relecture par l'adaptateur de base, limitées aux champs fournis et à l'id : la migration
-   * reste exécutable sur une base vierge quand des champs sont ajoutés plus tard à ces collections
-   * (leurs tables n'existent pas encore à ce stade de la chaîne). Résultat identique à la création
-   * d'un brouillon par l'API locale : fiche principale en brouillon et version la plus récente.
+   * Renvoie l'id du terme existant (publié ou brouillon), sinon le crée en brouillon, avec sa version
+   * la plus récente : résultat identique à un brouillon créé par l'API locale. Écriture SQL limitée
+   * aux colonnes fournies, qui existent à cette étape de la chaîne de migrations : la migration reste
+   * exécutable sur une base vierge quand des champs sont ajoutés plus tard à ces collections.
    */
   const ensure = async (
-    collection: SeedCollection,
-    data: Record<string, unknown>,
-  ): Promise<number | string> => {
-    const where = { slug: { equals: data.slug } }
-    for (const draft of [false, true]) {
-      const found = await payload.find({
-        collection,
-        where,
-        draft,
-        depth: 0,
-        limit: 1,
-        req,
-        select: {},
-      })
-      if (found.docs[0]) return found.docs[0].id
-    }
+    table: SeedCollection,
+    data: Record<string, string | number | undefined>,
+  ): Promise<{ id: number; created: boolean }> => {
+    const versions = sql.identifier(`_${table}_v`)
+    const existing = await db.execute(sql`
+      SELECT id FROM ${sql.identifier(table)} WHERE slug = ${data.slug}
+      UNION SELECT parent_id FROM ${versions} WHERE version_slug = ${data.slug} AND latest
+      LIMIT 1`)
+    const found = existing.rows[0] as { id: number } | undefined
+    if (found) return { id: found.id, created: false }
+    const keys = Object.keys(data).filter((key) => data[key] !== undefined)
+    const values = sql.join(keys.map((key) => sql`${data[key]}`), sql`, `)
     const now = new Date().toISOString()
-    const fields = { ...data, _status: 'draft', createdAt: now, updatedAt: now }
-    const doc = await payload.db.create({ collection, data: fields, req, select: { id: true } })
-    await payload.db.createVersion({
-      collectionSlug: collection,
-      parent: doc.id,
-      versionData: fields as never,
-      autosave: false,
-      createdAt: now,
-      updatedAt: now,
-      req,
-      returning: false,
-    })
-    return doc.id
+    const inserted = await db.execute(sql`
+      INSERT INTO ${sql.identifier(table)}
+        (${sql.join(keys.map((key) => sql.identifier(column(key))), sql`, `)}, "_status", "created_at", "updated_at")
+      VALUES (${values}, 'draft', ${now}, ${now}) RETURNING id`)
+    const id = (inserted.rows[0] as { id: number }).id
+    await db.execute(sql`
+      INSERT INTO ${versions}
+        ("parent_id", ${sql.join(keys.map((key) => sql.identifier(`version_${column(key)}`)), sql`, `)},
+         "version__status", "version_created_at", "version_updated_at", "created_at", "updated_at", "latest")
+      VALUES (${id}, ${values}, 'draft', ${now}, ${now}, ${now}, ${now}, true)`)
+    return { id, created: true }
   }
 
   let productOrder = 0
   for (const [index, family] of FAMILIES.entries()) {
-    const categoryId = await ensure('categories', {
+    const { id: categoryId } = await ensure('categories', {
       slug: family.slug,
       title: family.title,
       order: index + 1,

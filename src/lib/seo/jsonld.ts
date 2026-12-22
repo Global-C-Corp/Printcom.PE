@@ -112,14 +112,17 @@ export const collectionPage = (args: {
     url: args.url,
     name: args.name,
     description: args.description,
-    mainEntity: {
-      '@type': 'ItemList',
-      itemListElement: args.itemUrls.map((url, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        url,
-      })),
-    },
+    // ItemList seulement si une liste réelle est visible (MOD-002.A.R1).
+    mainEntity: args.itemUrls.length
+      ? {
+          '@type': 'ItemList',
+          itemListElement: args.itemUrls.map((url, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url,
+          })),
+        }
+      : undefined,
   })
 
 /** Landing de Collection commerciale : mentionne les produits réellement présentés, sans Offer. */
