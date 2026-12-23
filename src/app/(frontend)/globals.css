@@ -26,6 +26,13 @@
     cursor: pointer;
   }
 
+  /* Barre « Ma demande » mobile (catalogue) : le bas de page reste lisible au-dessus d'elle. */
+  body:has([data-rfq-bar]:not([hidden])) {
+    @variant max-lg {
+      padding-bottom: calc(var(--spacing) * 72);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

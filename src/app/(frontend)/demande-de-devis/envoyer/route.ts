@@ -1,20 +1,23 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
-import { summarize, validateSelection } from '@/lib/configurator/index.ts'
-import { getProduct, getQuoteContext } from '@/lib/data'
+import { getQuoteContext, getQuoteProducts } from '@/lib/data'
 import { env } from '@/lib/env'
 import { quotesOpen } from '@/lib/quote/open'
 import { MAX_BODY_BYTES, validateQuote, type QuoteErrors } from '@/lib/quote/validate.ts'
 
 /**
- * Enregistrement d'une demande de devis (CDC T9, T13). Chemin fixe, couvert par la règle WAF
- * (décision D6). Contrôles : origine du site, JSON, taille, champ piège, validation stricte,
- * configuration revalidée contre le produit publié, idempotence par identifiant d'envoi.
- * Rien du contenu de la demande n'est écrit dans les logs. Réponse jamais mise en cache.
+ * Enregistrement d'une demande de devis (CDC T9, T13), moteur unifié : produit présélectionné,
+ * liste multiproduit ou demande générale, une demande et un lead par envoi. Chemin fixe, couvert par
+ * la règle WAF (décision D6). Contrôles : origine du site, JSON, taille, champ piège, validation
+ * stricte, lignes revalidées contre les produits publiés, idempotence par identifiant d'envoi,
+ * enregistrement avant toute confirmation. Rien du contenu de la demande n'est écrit dans les logs.
+ * Réponse jamais mise en cache.
  */
 
-const reply = (status: number, body: { reference?: string; errors?: QuoteErrors }) =>
+type Body = { reference?: string; errors?: QuoteErrors; unavailable?: string[] }
+
+const reply = (status: number, body: Body) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 
 const failure = (status: number, form: string) => reply(status, { errors: { form } })
@@ -65,13 +68,24 @@ export async function POST(request: Request): Promise<Response> {
   const already = await existingReference(input.submissionId)
   if (already) return reply(200, { reference: already })
 
-  let product: Awaited<ReturnType<typeof getProduct>> = null
-  if (input.productSlug) {
-    product = await getProduct(input.productSlug)
-    if (!product) return failure(422, 'Ce produit n’est plus disponible. Rechargez la page.')
-    const valid = validateSelection(product.configurator, input.selection)
-    if (!valid.ok) return failure(422, valid.message)
+  // Chaque ligne doit viser un produit publié ; les autres sont signalées pour être retirées.
+  const published = new Map((await getQuoteProducts(input.items.map((item) => item.slug))).map((p) => [p.slug, p]))
+  const unavailable = input.items.filter((item) => !published.has(item.slug)).map((item) => item.slug)
+  if (unavailable.length > 0) {
+    return reply(422, {
+      unavailable,
+      errors: {
+        items:
+          unavailable.length > 1
+            ? 'Des produits de votre liste ne sont plus disponibles : ils en ont été retirés. Vérifiez votre demande, puis envoyez-la.'
+            : 'Un produit de votre liste n’est plus disponible : il en a été retiré. Vérifiez votre demande, puis envoyez-la.',
+      },
+    })
   }
+  const lines = input.items.map((item) => {
+    const product = published.get(item.slug) as { id: number; title: string }
+    return { product: product.id, title: product.title, quantity: item.quantity }
+  })
 
   // Seuls les tags publiés des groupes fichier, quantité et délai sont acceptés.
   const allowed = new Set((await getQuoteContext()).map((tag) => tag.id))
@@ -93,13 +107,8 @@ export async function POST(request: Request): Promise<Response> {
         phone: input.phone,
         message: input.message,
         context,
-        product: product?.id ?? null,
-        configuration: product
-          ? {
-              product: { slug: product.slug, title: product.title, updatedAt: product.updatedAt },
-              choices: summarize(product.configurator, input.selection),
-            }
-          : null,
+        items: lines,
+        product: lines[0]?.product ?? null,
         source: input.source,
         entryPage: input.entryPage,
         referrerHost: input.referrerHost,
@@ -113,6 +122,6 @@ export async function POST(request: Request): Promise<Response> {
     const raced = await existingReference(input.submissionId).catch(() => null)
     if (raced) return reply(200, { reference: raced })
     console.error('Demande de devis : enregistrement impossible', error instanceof Error ? error.name : 'inconnu')
-    return failure(500, 'L’envoi n’a pas abouti. Vos choix sont conservés : réessayez dans un instant.')
+    return failure(500, 'L’envoi n’a pas abouti. Votre demande est conservée : réessayez dans un instant.')
   }
 }

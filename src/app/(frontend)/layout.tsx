@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import { Analytics } from '@/components/Analytics'
 import { ConsentBanner } from '@/components/Consent'
 import { JsonLd } from '@/components/JsonLd'
+import { RfqAnnouncer } from '@/components/rfq/RfqStatus'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { env } from '@/lib/env'
@@ -50,6 +51,7 @@ export default function FrontendLayout({ children }: { children: ReactNode }) {
         </main>
         <SiteFooter />
         <ConsentBanner />
+        <RfqAnnouncer />
       </body>
     </html>
   )

@@ -1,12 +1,12 @@
 # Fiche de faits : données personnelles du site Printcom.ma
 
-Destinée au juriste (Phase 05, étape 1). Cette fiche décrit le fonctionnement technique du site au 20/12/2026. Ce n'est pas un texte juridique et elle n'affirme aucune conformité. Le site n'est pas encore lancé : en production, les devis sont fermés et la mesure d'audience est coupée. Aucune donnée client réelle n'a été collectée.
+Destinée au juriste (Phase 05, étape 1). Cette fiche décrit le fonctionnement technique du site au 20/12/2026, mise à jour le 22/12/2026 (catalogue interactif et demande de devis multiproduit, sur la branche de travail). Ce n'est pas un texte juridique et elle n'affirme aucune conformité. Le site n'est pas encore lancé : en production, les devis sont fermés et la mesure d'audience est coupée. Aucune donnée client réelle n'a été collectée.
 
 ## 1. Données collectées par le site
 
 | Donnée | Quand | Où | Accès | Conservation actuelle |
 |---|---|---|---|---|
-| Demande de devis : nom, entreprise, e-mail, téléphone (facultatif), message, contexte choisi (statut du fichier, quantité, délai), produit et configuration demandés | À l'envoi du formulaire | Base de données Neon | Équipe Printcom dans l'admin (lecture, suivi) ; suppression réservée à l'admin | Aucune suppression automatique : jusqu'à suppression manuelle |
+| Demande de devis : nom, entreprise, e-mail, téléphone (facultatif), besoin décrit (message), contexte choisi (statut du fichier, quantité, délai), produits demandés avec la quantité indiquée (depuis le 22/12/2026 ; les demandes antérieures gardent le produit et la configuration demandés) | À l'envoi du formulaire | Base de données Neon | Équipe Printcom dans l'admin (lecture, suivi) ; suppression réservée à l'admin | Aucune suppression automatique : jusqu'à suppression manuelle |
 | Avec la demande : référence `DV-…`, date, statut de suivi, page d'origine, page d'arrivée sur le site (chemin sans paramètres), site d'origine (nom de domaine seul), identifiant technique anti-doublon | À l'envoi du formulaire | Idem | Idem | Idem |
 | Comptes de l'équipe : e-mail, rôle, empreinte du mot de passe (jamais le mot de passe), sessions, tentatives de connexion | Création par l'admin, connexion | Base de données Neon | Admin ; chacun voit son propre compte | Jusqu'à suppression du compte |
 
@@ -17,6 +17,7 @@ Le site n'enregistre pas l'adresse IP des visiteurs, ne reçoit aucun fichier cl
 | Élément | Rôle | Durée |
 |---|---|---|
 | `pc-consent` (stockage local) | Mémorise « accepter » ou « refuser » la mesure d'audience. Jamais envoyé au serveur | Jusqu'à un nouveau choix ou l'effacement du navigateur |
+| `pc-rfq` (stockage local) | Liste « Ma demande » : identifiants, noms et quantités des produits sélectionnés, aucune donnée personnelle. Envoyée au serveur seulement avec une demande de devis, vidée après l'envoi | Jusqu'à l'envoi de la demande, au retrait des produits ou à l'effacement du navigateur |
 | `pc-origin` (stockage de session) | Page d'arrivée et domaine d'origine, transmis seulement avec une demande de devis | Effacé à la fermeture de l'onglet |
 | Cookies Google Analytics `_ga`, `_ga_…` | Mesure d'audience, déposés par Google seulement après acceptation | Fixée par Google (jusqu'à 2 ans par défaut) ; supprimés par le site au retrait du consentement |
 | Cookie de session `payload-token` | Connexion à l'admin, équipe seulement | 2 heures (réglage par défaut) |
@@ -24,7 +25,7 @@ Le site n'enregistre pas l'adresse IP des visiteurs, ne reçoit aucun fichier cl
 ## 3. Mesure d'audience
 
 - Google Analytics 4, chargé par Google Tag Manager (conteneur unique), en mode « consentement de base » : rien n'est chargé avant l'acceptation du bandeau. Refus ou retrait à tout moment depuis le pied de page (« Mesure d'audience »).
-- Événements envoyés : consultation d'un produit, configurateur commencé et terminé, formulaire commencé, demande envoyée. Seul le nom technique du produit est transmis : ni nom, ni e-mail, ni téléphone, ni message.
+- Événements envoyés : consultation d'un produit, formulaire commencé, demande envoyée (le configurateur et ses deux événements sont supprimés depuis le 22/12/2026). Seul le nom technique du produit est transmis, et seulement pour une demande portant sur un produit unique : ni nom, ni e-mail, ni téléphone, ni message, ni quantité.
 - Réglages GA4 (propriétaire) : signaux Google désactivés, masquage des adresses e-mail actif, trafic de test exclu. Durée de conservation des données GA4 : à relever dans GA4 (Administration, collecte et conservation des données).
 - Vercel Web Analytics et Speed Insights : mesures de fréquentation et de vitesse, sans cookie. Actifs en production seulement après le lancement.
 

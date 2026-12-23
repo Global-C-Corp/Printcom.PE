@@ -48,7 +48,9 @@ const assignReference: CollectionBeforeChangeHook = ({ data, operation, req }) =
 /**
  * Demandes de devis (CDC T8, T9). Données personnelles : lecture et suivi réservés à l'équipe,
  * jamais en cache, jamais exposées par REST. Un visiteur crée une demande uniquement par l'endpoint
- * contrôlé du site (API locale). Le snapshot conserve le contexte même si la fiche produit change.
+ * contrôlé du site (API locale). Moteur de demande unifié (T9, 22/12/2026) : une demande, un lead,
+ * avec zéro, un ou plusieurs produits ; chaque ligne garde le nom du produit au moment de l'envoi.
+ * Les demandes antérieures gardent leur produit et leur configuration (champ historique).
  */
 export const QuoteRequests: CollectionConfig = {
   slug: 'quote-requests',
@@ -121,19 +123,44 @@ export const QuoteRequests: CollectionConfig = {
       admin: { description: 'Décrit la demande. Ne constitue pas une promesse de délai.' },
     },
     {
+      name: 'items',
+      label: 'Produits demandés',
+      labels: { singular: 'Produit demandé', plural: 'Produits demandés' },
+      type: 'array',
+      admin: {
+        description:
+          'Liste envoyée par le visiteur, dans son ordre. Le nom est celui de la fiche au moment de l’envoi. Vide : demande générale.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'product', label: 'Produit', type: 'relationship', relationTo: 'products' },
+            { name: 'title', label: 'Nom au moment de l’envoi', type: 'text', admin: { readOnly: true } },
+            { name: 'quantity', label: 'Quantité indiquée', type: 'text', maxLength: 40 },
+          ],
+        },
+      ],
+    },
+    {
       name: 'product',
       label: 'Produit',
       type: 'relationship',
       relationTo: 'products',
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        description: 'Premier produit de la demande (liste complète : « Produits demandés »).',
+      },
     },
     {
+      // Historique : demandes envoyées avec l'ancien configurateur public (supprimé le 22/12/2026).
       name: 'configuration',
-      label: 'Configuration demandée (instantané)',
+      label: 'Configuration demandée (historique)',
       type: 'json',
       admin: {
         readOnly: true,
-        description: 'Choix du visiteur au moment de l’envoi, avec la version de la fiche produit.',
+        condition: (data) => Boolean(data?.configuration),
+        description: 'Choix envoyés avec l’ancien configurateur, avant le 22/12/2026. Conservés tels quels.',
       },
     },
     {

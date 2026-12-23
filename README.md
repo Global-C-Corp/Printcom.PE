@@ -4,7 +4,7 @@ Plateforme B2B Print et Expo : Next.js (App Router) + Payload CMS 3, PostgreSQL 
 
 - Source normative : `docs/PRINTCOM-MASTER-SPECIFICATION.md`.
 - Règles pour les agents IA : `CLAUDE.md`.
-- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 (site public, configurateur, devis) en production depuis le 19/12/2026. Phase 04 (préparation au lancement) en production depuis le 19/12/2026. Phase 05 (activité commerciale et contenus) en cours depuis le 20/12/2026. En production, `noindex` et devis fermé jusqu'au lancement commercial. Aucun contenu commercial publié.
+- État : Phase 02 clôturée (modèle de contenu en production depuis le 19/12/2026, taxonomie en brouillon). Phase 03 (site public, devis) en production depuis le 19/12/2026 ; configurateur public remplacé le 22/12/2026, sur la branche de travail, par le catalogue interactif et le moteur de devis unifié (voir Phase 05). Phase 04 (préparation au lancement) en production depuis le 19/12/2026. Phase 05 (activité commerciale et contenus) en cours depuis le 20/12/2026. En production, `noindex` et devis fermé jusqu'au lancement commercial. Aucun contenu commercial publié.
 
 ## Démarrage local
 
@@ -90,26 +90,26 @@ Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]`, `/catalogue/go
 
 Dans l'admin :
 
-- **Produits > Configurateur** : étapes (format, orientation, support, grammage, impression, finition, quantité, option spécifique), chacune avec son image. Les choix de chaque étape ont leur propre image, choisie dans la médiathèque (aucune copie de fichier). Les étapes Support et Finition reprennent les supports et finitions liés au produit, avec leur image. « Combinaisons impossibles » : paires `étape:clé` (ex. `finition:vernis-selectif`) ; l'admin refuse une clé inconnue et affiche les clés disponibles. Sans étape : le produit propose une demande d'étude.
+- **Produits > Configurateur (archivé)** : étapes de l'ancien configurateur public (format, orientation, support, grammage, impression, finition, quantité, option spécifique), avec leurs images et leurs combinaisons impossibles. Le configurateur public est supprimé depuis le 22/12/2026 (CDC T9) : ces données ne sont plus affichées sur le site, mais restent conservées et modifiables. L'admin continue de refuser une clé inconnue.
 - **Collections > FAQ** : questions et réponses affichées sur la landing.
 - **Pages > Pages légales** : une fiche par page (mentions légales, confidentialité, cookies, conditions commerciales), adresse fixe, publication par l'admin. Non publiée : « Contenu en cours de préparation », `noindex`, hors sitemap et hors pied de page. Publiée : texte affiché, lien dans le pied de page, page dans le sitemap. La fiche Confidentialité porte la mention affichée sous le formulaire de devis.
 - **Archives > Page Expertises (archivée)** : ancienne page, remplacée par « À propos de nous » le 20/12/2026. Plus affichée ni lisible publiquement ; contenu conservé. Supports, finitions et technologies restent affichés sur les fiches produits, sans lien.
-- **Commercial > Demandes de devis** : demandes reçues, référence `DV-AAAAMMJJ-XXXXXX`, statut de suivi (nouveau → qualifié → devis envoyé → négociation → gagné ou perdu ; différé, non qualifié, annulé). Lecture et suivi : équipe. Suppression : admin. Notification dans l'admin seulement (décision D8), pas d'email.
+- **Commercial > Demandes de devis** : demandes reçues, une demande par envoi quel que soit le nombre de produits ; « Produits demandés » liste les produits (nom au moment de l'envoi, quantité si indiquée), vide pour une demande générale ; les demandes antérieures au 22/12/2026 gardent leur produit et leur « Configuration demandée (historique) ». Référence `DV-AAAAMMJJ-XXXXXX`, statut de suivi (nouveau → qualifié → devis envoyé → négociation → gagné ou perdu ; différé, non qualifié, annulé). Lecture et suivi : équipe. Suppression : admin. Notification dans l'admin seulement (décision D8), pas d'email.
 - Contexte d'une demande (statut fichier, quantité, délai) : listes proposées au visiteur dès que l'admin publie les tags correspondants.
 
 Envoi d'un devis : `POST /demande-de-devis/envoyer`.
 
 - Fermé en production jusqu'au gate de lancement commercial (décision D7, réponse 503, rien n'est enregistré). Ouvert en local et sur les previews.
-- Contrôles serveur : origine du site, JSON, 16 Ko au plus, champ piège anti-robot, validation stricte, configuration revalidée contre le produit publié, tags de contexte publiés seulement. Un double clic ne crée qu'une demande. Aucun contenu de demande dans les logs. Réponse jamais mise en cache.
+- Contrôles serveur : origine du site, JSON, 16 Ko au plus, champ piège anti-robot, validation stricte, 30 produits au plus, quantité de 40 caractères au plus, chaque produit revalidé comme publié (un produit retiré entre-temps est signalé et ôté de la liste, sans enregistrement), besoin obligatoire sans produit, tags de contexte publiés seulement. Enregistrement avant toute confirmation. Un double clic ne crée qu'une demande. Aucun contenu de demande dans les logs. Réponse jamais mise en cache.
 - Mention sur les données personnelles : champ « Mention sous le formulaire de devis » de la page légale Confidentialité, affiché avec un lien vers la page dès sa publication ; avant cela, emplacement marqué `[À VALIDER]`.
 
 Design : toutes les valeurs visuelles sont dans `src/styles/tokens.css` (valeurs de travail T11, gris neutres, aucune couleur de marque). Les tokens DTCG Printcom remplaceront le bloc « Primitifs » sans toucher aux composants. Police Rubik auto-hébergée. Icônes Streamline en attente (licence et jeu exact).
 
-Démonstration `[DÉMO]` (accord du propriétaire, 19/12/2026) : `pnpm demo` crée et publie une famille, deux produits (un configurable, un sur étude), deux supports, deux finitions, une technologie, une collection avec offre, ensemble et FAQ, et six visuels géométriques sans texte (`demo-*.png`, marqués illustratifs). Le build Vercel l'exécute après les migrations : sur une preview seulement, jamais en production (le script s'arrête). Hors Vercel, il refuse une base non locale. Idempotent, ne touche à aucune fiche réelle. Aucun prix, délai ni texte commercial.
+Démonstration `[DÉMO]` (accord du propriétaire, 19/12/2026) : `pnpm demo` crée et publie une famille, deux produits (dont un avec des étapes de configurateur, désormais archivées), deux supports, deux finitions, une technologie, une collection avec offre, ensemble et FAQ, et six visuels géométriques sans texte (`demo-*.png`, marqués illustratifs). Le build Vercel l'exécute après les migrations : sur une preview seulement, jamais en production (le script s'arrête). Hors Vercel, il refuse une base non locale. Idempotent, ne touche à aucune fiche réelle. Aucun prix, délai ni texte commercial.
 
 Limites connues :
 
-- Retirer un support ou une finition d'un produit est refusé tant qu'une combinaison impossible du configurateur le cite : supprimer d'abord la combinaison.
+- Retirer un support ou une finition d'un produit est refusé tant qu'une combinaison impossible du configurateur archivé le cite : supprimer d'abord la combinaison.
 
 ## Lancement, SEO et mesure (Phase 04)
 
@@ -167,10 +167,10 @@ Mesure Lighthouse 12 du 19/12/2026 sur la preview (contenus `[DÉMO]`), mobile a
 | Événement | Déclenchement | Données |
 |---|---|---|
 | `view_item` | affichage d'une fiche produit, navigation interne comprise | `product_slug` ; `ecommerce.items[0]` : `item_id` (slug), `item_name`, `item_category` (famille) ; précédé de `{ ecommerce: null }` |
-| `configurator_started` | premier choix dans le configurateur | `product_slug` |
-| `configurator_completed` | récapitulatif atteint avec au moins un choix (les choix incompatibles sont retirés au fil de la configuration) | `product_slug` |
-| `quote_started` | première saisie ou premier choix dans le formulaire de devis | `product_slug`, vide pour une demande générale |
-| `generate_lead` | demande enregistrée dans Payload (réponse `201`) | `product_slug`, vide pour une demande générale |
+| `quote_started` | première saisie ou premier choix dans le formulaire de devis | `product_slug` si la demande porte sur un seul produit, vide sinon (demande générale ou multiproduit) |
+| `generate_lead` | demande enregistrée dans Payload (réponse `201`), une fois | `product_slug` si la demande porte sur un seul produit, vide sinon |
+
+- `configurator_started` et `configurator_completed` ne sont plus émis depuis la suppression du configurateur public (22/12/2026, CDC T15) ; leur historique GA4 est conservé. Leurs balises GTM peuvent rester en place ou être mises en pause par le propriétaire : elles ne se déclenchent plus. Les événements de sélection et de consultation de « Ma demande » seront spécifiés et validés séparément, avant toute publication GTM : aucun n'est ajouté pour l'instant.
 
 - Doublons : un seul envoi de chaque événement par affichage de fiche ; une seule conversion par référence de devis (double clic, nouvel essai et renvoi reconnu compris). Jamais de `generate_lead` sur un clic ni sur une soumission refusée.
 - Aucune donnée personnelle, aucun prix, aucune valeur et aucune référence de devis dans le Data Layer. `product_slug` est toujours présent, vide sans produit : GTM ne garde pas celui d'un événement précédent.
@@ -186,7 +186,7 @@ Réglages GTM et GA4 attendus (propriétaire, à conserver) :
 - Déclencheurs « Événement personnalisé » : noms exacts du tableau.
 - Pages vues : laisser la mesure améliorée de GA4 compter les changements d'historique (navigation interne). Ne pas ajouter de balise `page_view` sur un déclencheur d'historique : doublon.
 - GA4 : filtre de données « Trafic de développeur » à l'état « Actif » (exclut les sessions Tag Assistant des rapports), signaux Google désactivés, masquage des adresses e-mail activé dans le flux Web.
-- Validation sur la preview : Tag Assistant, adresse de la preview (session Vercel ouverte), accepter la bannière, puis vérifier les 5 événements dans Tag Assistant et dans DebugView. Faite par le propriétaire le 20/12/2026 : 5 événements, compteurs exacts, `generate_lead` reconnu comme événement clé. Conteneur `GTM-KSGKGPB6` publié le 20/12/2026.
+- Validation sur la preview : Tag Assistant, adresse de la preview (session Vercel ouverte), accepter la bannière, puis vérifier les événements dans Tag Assistant et dans DebugView. Faite par le propriétaire le 20/12/2026 : 5 événements, compteurs exacts, `generate_lead` reconnu comme événement clé. Conteneur `GTM-KSGKGPB6` publié le 20/12/2026. Depuis le 22/12/2026 : 3 événements émis (`view_item`, `quote_started`, `generate_lead`).
 - Web Analytics et Speed Insights : scripts natifs Vercel, sans paquet ni cookie tiers. Actifs sur les previews ; en production après le lancement et la validation légale. Activés dans le projet Vercel par le propriétaire le 19/12/2026 (gratuit).
 - Pilotage : deux KPI (arbitrage du propriétaire, 20/12/2026), consolidés chaque mois sans CRM :
   - trafic organique : Google Search Console et GA4, après le lancement ;
@@ -201,7 +201,7 @@ Arbitrages du 20/12/2026 (détail : CDC, Partie V) :
 
 - WhatsApp (MOD-015) : lancement sans WhatsApp. Bouton, WhatsApp Business, webhooks et tracking reportés ; plus un prérequis au lancement.
 - Ressources Artwork & Prepress et Commercial Operations (MOD-012/013) : reportées jusqu'à leur préparation éditoriale, hors Payload. Aucun modèle CMS, page, navigation, template ni migration.
-- « À propos de nous » (MOD-002.B) remplace la page Expertises : `/a-propos`, adresse définitive, shell en attendant la structure éditoriale ; contenus institutionnels produits plus tard. Global Expertise archivé, données conservées. Taxonomies techniques et relations du catalogue et du configurateur inchangées.
+- « À propos de nous » (MOD-002.B) remplace la page Expertises : `/a-propos`, adresse définitive, shell en attendant la structure éditoriale ; contenus institutionnels produits plus tard. Global Expertise archivé, données conservées. Taxonomies techniques et relations du catalogue inchangées.
 - Pilotage : deux KPI, trafic organique et leads (voir « Lancement, SEO et mesure »).
 - Architecture SEO (validation de l'étape 1) : aucune redirection depuis l'ancienne route `/expertises` du nouveau projet. Anciennes adresses du site printcom.ma actuel traitées au lancement (axe 5) : redirection 301 uniquement vers un équivalent pertinent, jamais de renvoi systématique vers l'accueil, pour préserver le capital SEO.
 - Commercial Operations, au sens du traitement des demandes et distinct des ressources MOD-013 (étape 2) : modèle de vente devis seul, clientèle B2B, champ Entreprise obligatoire ; conditions commerciales hors site. Le système actuel de réception et de suivi des demandes est conservé tel quel : statuts, rôles et permissions inchangés sauf nécessité de sécurité ou de conformité démontrée. Aucun champ responsable, attribution, workflow d'approbation ni notification supplémentaire ; Payload n'est ni un CRM ni un ERP.
@@ -212,7 +212,7 @@ Arbitrages du 20/12/2026 (détail : CDC, Partie V) :
 | Axe | Contenu | État |
 |---|---|---|
 | 1. Design system et UI/UX | Tokens Printcom (DTCG) dans `src/styles/tokens.css`, icônes Streamline dans le registre local par `iconKey`, finalisation visuelle des gabarits existants ; liste des éléments à fournir dans `docs/guide-preparation-contenus.md` | Reporté le 20/12/2026 : interface, composants et tokens provisoires conservés sans modification ; repris avant le lancement commercial |
-| 2. Contenus commerciaux | Catalogue, familles, produits, options et images du configurateur, collections, saisis dans l'admin ; guide champ par champ et formats d'image dans `docs/guide-preparation-contenus.md` | En cours : préparation progressive hors site, famille par famille (familles, puis fiches produits, référentiels techniques, collections) ; aucune modification du code, du modèle CMS ni de la base ; aucune publication automatique |
+| 2. Contenus commerciaux | Catalogue, familles, produits, collections, saisis dans l'admin ; guide champ par champ et formats d'image dans `docs/guide-preparation-contenus.md` | En cours : préparation progressive hors site, famille par famille (familles, puis fiches produits, référentiels techniques, collections) ; aucune modification du code, du modèle CMS ni de la base ; aucune publication automatique |
 | 3. Pages légales et conformité | En place : fiche de faits pour le juriste (`docs/fiche-donnees-personnelles.md`), quatre pages légales gérées dans l'admin, mention du formulaire liée à la page Confidentialité, retrait du consentement depuis le pied de page. Reste : textes du juriste, texte du bandeau | Attend le juriste |
 | 4. À propos, homepage, Expo | `/a-propos` en place (shell) ; homepage et `/expo` selon la structure éditoriale et les contenus fournis | Attend la structure et les contenus |
 | 5. Préparatifs techniques du lancement | Nettoyage des données de test ; previews isolées de la production (R1) avec un store Blob dédié ; forfait Pro et règles WAF ; réglages GA4 confirmés ; domaine, `SITE_URL`, redirections 301 des anciennes adresses vers leur équivalent pertinent ; recette ; PR de lancement ; contrôles après lancement | Accord à chaque point |
@@ -239,6 +239,17 @@ Pages familles V5 (CDC MOD-002.A.R1, mise en œuvre le 22/12/2026) :
 - Indexation (après le lancement) et sitemap : famille publiée, avec au moins un produit publié et un contenu V5 dans le code. Une famille créée dans l'admin sans contenu V5 reste visible, en version réduite, mais non indexable.
 - Contrôles automatiques (`pnpm test`) : une page par famille de la Partie III, liens limités aux produits de la famille et couvrant toute la gamme, longueurs de title et description, absence de prix, délais, garanties et livraison.
 - La description et les champs de référencement des familles dans l'admin ne servent plus qu'aux familles sans contenu V5. Aucun champ supprimé.
+
+Catalogue interactif et moteur de devis unifié (CDC V1.3 : T7, T9, T14, T15, MOD-002.A, MOD-005.B ; mis en œuvre le 22/12/2026 sur la branche de travail, à valider sur la preview) :
+
+- `/catalogue` en trois zones sur desktop (filtres, produits, « Ma demande » ; proportions indicatives 20/55/25 à valider sur la preview). Mobile et tablette : grille, filtres repliables, barre « Ma demande » fixe en bas d'écran qui ouvre la liste dans un panneau (Échap ou « Fermer » le referment). Pendant que la bannière de consentement est affichée, la barre s'efface pour ne rien masquer ; le compteur reste dans l'en-tête.
+- Cartes du catalogue : « Ajouter à ma demande » ajoute le produit sans changer de page ; le même bouton devient « Retirer de ma demande » (badge « Dans ma demande »). Le nom du produit et « Découvrir le produit » sont des liens HTML vers la fiche, séparés du bouton. Recherche, filtres, tri et pagination serveur inchangés.
+- « Ma demande » : liste non transactionnelle, sans prix, compte, paiement ni commande, 30 produits au plus. Gardée dans le navigateur (`localStorage`, clé `pc-rfq` : identifiants, noms et quantités des produits, aucune donnée personnelle) ; elle survit aux filtres, à la pagination et à la navigation, et se vide après un envoi réussi. Aucune adresse indexable créée, HTML initial des pages inchangé.
+- Trois entrées vers `/demande-de-devis` : produit présélectionné (`?produit=`, ajouté à la liste puis adresse nettoyée), liste multiproduit, demande générale sans produit (besoin obligatoire, 10 caractères au moins). Quantité facultative par ligne, besoin libre, coordonnées professionnelles (Entreprise obligatoire), aucun choix technique imposé : qualification humaine selon les procédures existantes. Pièces jointes toujours reportées.
+- Fiches produits : pages d'atterrissage indexables, sans configurateur ; « Obtenir mon devis » (produit présélectionné) et « Ajouter à ma demande ».
+- Hiérarchie des appels à l'action : en-tête « Obtenir mon devis » (avec le nombre de produits de la liste) ; cartes du catalogue « Ajouter à ma demande » / « Découvrir le produit » ; pages familles « Découvrir les produits » / « Obtenir mon devis » ; fiche produit « Obtenir mon devis » / « Ajouter à ma demande » ; liste « Obtenir mon devis » / « Continuer ma sélection » ; formulaire « Envoyer ma demande ».
+- Données : migration additive `phase05_rfq_items` (nouvelle table des lignes de demande, aucune colonne ni donnée existante modifiée). Une demande et un lead par envoi ; le premier produit reste aussi dans le champ « Produit » ; statuts, rôles, permissions et notification inchangés.
+- Pages familles V5 : inchangées, sans les trois zones ; leurs appels au devis mènent à `/demande-de-devis`.
 
 Hors périmètre de développement : l'organisation interne, le personnel et les procédures commerciales de Printcom.
 

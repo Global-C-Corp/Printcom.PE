@@ -57,7 +57,7 @@ export async function CampaignView({ slug }: { slug: string }) {
             href={paths.quote({ collection: campaign.slug })}
             className="mt-24 inline-flex min-h-48 items-center rounded-full bg-action px-24 text-17 text-on-action hover:bg-action-hover"
           >
-            Demande de devis
+            Obtenir mon devis
           </Link>
         </div>
         {campaign.image && (

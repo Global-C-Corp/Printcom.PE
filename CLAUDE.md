@@ -62,7 +62,7 @@ pnpm payload migrate:create <nom>   # après toute modification de collection
 pnpm migrate                   # applique les migrations (connexion directe)
 pnpm generate:types            # après toute modification de collection
 pnpm generate:importmap        # après ajout d'un composant admin
-pnpm test                      # règles du configurateur, validation du devis
+pnpm test                      # liste « Ma demande », validation du devis, SEO, contenus familles
 pnpm demo                      # contenus [DÉMO] (local, previews ; ignoré en production)
 pnpm seo:check <url>           # contrôle SEO (sitemap, canonical, robots, JSON-LD, 404)
 ```
@@ -91,3 +91,5 @@ Le propriétaire n'est pas développeur. Lui parler en français, en langage sim
 Décision du 22/12/2026 — Goodies : les décisions D2/D5 antérieures sont remplacées par la taxonomie standard de treize produits validés (CDC Partie III et V). Mêmes règles que les huit autres familles ; conserver `/catalogue/goodies` et la redirection 308. Mise en œuvre autorisée et faite le 22/12/2026 sur la branche de travail : exceptions retirées du code, treize produits créés en brouillon (migration de données `phase05_goodies_products`, idempotente, sans changement de schéma).
 
 MOD-002.A.R1 (V5), mis en œuvre le 22/12/2026 sur la branche de travail : gabarit unique des neuf pages familles, contenus éditoriaux, FAQ et métadonnées dans `src/lib/category-content/`, produits publiés depuis Payload. Tout changement de ces textes passe par Git et une preview. Aucun prix, délai, capacité, garantie ni engagement commercial dans ces textes ; aucun texte Papeterie validé antérieur n'a été trouvé : contenus à valider par le propriétaire sur la preview.
+
+CDC V1.3 — catalogue interactif (IPC, T7) et moteur de devis unifié (T9), mis en œuvre le 22/12/2026 sur la branche de travail, à valider sur la preview : configurateur public supprimé (données produits et historiques conservées, libellé « archivé » dans l'admin) ; `/catalogue` en trois zones avec « Ma demande » (liste non transactionnelle, `localStorage` `pc-rfq`) ; trois entrées vers `/demande-de-devis` (produit présélectionné, multiproduit, générale) ; une demande et un lead par envoi, lignes produits par migration additive `phase05_rfq_items` ; hiérarchie CTA du CDC ; événements configurateur retirés, aucun nouvel événement avant spécification. Détail : README, « Phase 05 ».

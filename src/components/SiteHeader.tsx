@@ -5,6 +5,7 @@ import { paths } from '@/lib/urls'
 
 import { CategoryNav } from './CategoryNav'
 import { MobileNav, type NavLink } from './MobileNav'
+import { RfqCount } from './rfq/RfqStatus'
 import { SearchForm } from './SearchForm'
 
 const LINKS: NavLink[] = [
@@ -15,7 +16,8 @@ const LINKS: NavLink[] = [
 
 /**
  * En-tête (T7) : barre globale fixe (identité, « À propos de nous » ; accès Expo ajouté quand la page
- * existera), barre contextuelle Print, barre des familles avec mega menu.
+ * existera), barre contextuelle Print, barre des familles avec mega menu. CTA principal « Obtenir mon
+ * devis » (hiérarchie CTA du 22/12/2026), avec le nombre de produits de « Ma demande ».
  */
 export async function SiteHeader() {
   const families = await getNavigation()
@@ -44,7 +46,8 @@ export async function SiteHeader() {
             href={paths.quote()}
             className="hidden min-h-44 shrink-0 items-center rounded-full bg-action px-20 text-14 text-on-action hover:bg-action-hover md:inline-flex"
           >
-            Demande de devis
+            Obtenir mon devis
+            <RfqCount />
           </Link>
           <MobileNav links={LINKS} families={families} quoteHref={paths.quote()} />
         </div>

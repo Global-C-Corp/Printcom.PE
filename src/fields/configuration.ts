@@ -12,20 +12,21 @@ import {
 import { slugify } from '../lib/slugify'
 
 /**
- * Configurateur du produit (CDC T9), administrable sans code. Chaque étape et chaque option peut
- * avoir sa propre image, choisie dans la médiathèque (référence, jamais une copie du fichier).
- * Support et finition reprennent les relations validées du produit et l'image de chaque terme.
- * Vide : la fiche propose une demande d'étude. Aucune valeur n'est préremplie.
+ * Données techniques du produit (étapes de l'ancien configurateur, CDC T9). Le configurateur public
+ * est supprimé depuis le 22/12/2026 : ces données ne sont plus affichées sur le site, mais restent
+ * conservées et modifiables, sans aucune perte. Aucun changement de schéma.
+ * Chaque étape et chaque option peut avoir sa propre image, choisie dans la médiathèque.
+ * Support et finition reprennent les relations validées du produit. Aucune valeur n'est préremplie.
  * Champs de premier niveau dans un bloc repliable (et non un groupe) : une lecture qui ne les
  * demande pas ne charge pas leurs tables.
  */
 export const configurationField = (): CollapsibleField => ({
-  label: 'Configurateur',
+  label: 'Configurateur (archivé)',
   type: 'collapsible',
   admin: {
     initCollapsed: true,
     description:
-      'Étapes proposées au visiteur, uniquement avec des choix validés pour ce produit. Sans étape : demande d’étude.',
+      'Configurateur public supprimé le 22/12/2026 : ces étapes ne sont plus affichées sur le site. Données conservées pour référence interne.',
   },
   fields: [
     {

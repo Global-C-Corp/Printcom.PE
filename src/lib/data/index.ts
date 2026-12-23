@@ -4,7 +4,7 @@ import { getPayload, type Where } from 'payload'
 
 import { QUOTE_CONTEXT_GROUPS } from '../../collections/QuoteRequests'
 import { collectionTag, documentTag } from '../cache-tags'
-import { fromProduct, toImage, type ConfigImage, type Configurator } from '../configurator/index.ts'
+import { toImage, type ConfigImage } from '../configurator/index.ts'
 import { LEGAL_PAGES, type LegalPageKey } from '../legal'
 import { normalizeQuery } from '../search'
 import { hasCategoryContent } from '../category-content/index.ts'
@@ -249,7 +249,6 @@ export type ProductPage = {
   finishes: Term[]
   technologies: Term[]
   related: Card[]
-  configurator: Configurator
   seo: Seo
 }
 
@@ -285,15 +284,13 @@ export async function getProduct(slug: string): Promise<ProductPage | null> {
       finishes: true,
       technologies: true,
       relatedProducts: true,
-      configurationSteps: true,
-      configurationExclusions: true,
       seo: true,
     },
     populate: {
       media: MEDIA,
       categories: { title: true, slug: true },
-      materials: { title: true, slug: true, image: true },
-      finishes: { title: true, slug: true, image: true },
+      materials: { title: true, slug: true },
+      finishes: { title: true, slug: true },
       technologies: { title: true, slug: true },
       products: { title: true, slug: true, images: true },
       campaigns: { title: true, slug: true },
@@ -316,7 +313,6 @@ export async function getProduct(slug: string): Promise<ProductPage | null> {
     finishes: terms(product.finishes),
     technologies: terms(product.technologies),
     related: cards(product.relatedProducts),
-    configurator: fromProduct(product),
     seo: toSeo(product.seo),
   }
 }
@@ -533,6 +529,26 @@ export async function getSitemapSource(): Promise<SitemapSource> {
 }
 
 // --- Devis --------------------------------------------------------------------------------------
+
+export type QuoteProduct = { id: number; slug: string; title: string }
+
+/**
+ * Produits publiés d'une demande de devis (moteur unifié, T9) : une seule requête pour toutes les
+ * lignes, projection minimale, jamais de cache (l'état de publication au moment de l'envoi fait foi).
+ */
+export async function getQuoteProducts(slugs: string[]): Promise<QuoteProduct[]> {
+  if (slugs.length === 0) return []
+  const client = await payload()
+  const result = await client.find({
+    collection: 'products',
+    ...PUBLIC,
+    where: { slug: { in: slugs } },
+    depth: 0,
+    limit: slugs.length,
+    select: { slug: true, title: true },
+  })
+  return result.docs.map((doc) => ({ id: doc.id, slug: doc.slug, title: doc.title }))
+}
 
 export type QuoteContextOption = { id: number; title: string; group: (typeof QUOTE_CONTEXT_GROUPS)[number] }
 

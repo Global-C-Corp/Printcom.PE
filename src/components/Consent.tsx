@@ -14,7 +14,7 @@ const subscribe = (onChange: () => void) => {
 }
 // Rendu serveur et production avant le lancement : rien n'est affiché.
 const serverState = (): ConsentState => 'off'
-const useConsentState = () => useSyncExternalStore(subscribe, consentState, serverState)
+export const useConsentState = () => useSyncExternalStore(subscribe, consentState, serverState)
 
 const button =
   'inline-flex min-h-44 items-center rounded-full border border-border-strong bg-surface px-20 text-14 hover:bg-surface-alt'

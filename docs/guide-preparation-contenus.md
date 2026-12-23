@@ -17,7 +17,7 @@ Un produit ou une famille hors de cette liste peut être ajouté dans l'admin ; 
 1. Images dans la médiathèque.
 2. Référentiels, par l'administrateur : supports et matériaux, finitions, technologies (nom, description, image), puis publication.
 3. Familles.
-4. Produits, avec leurs caractéristiques et leur configurateur.
+4. Produits, avec leurs caractéristiques.
 5. Collections (Coupe du monde, Ramadan, Nouvel An amazigh ; Brand Activation reste en brouillon tant que l'offre n'est pas validée).
 
 Un produit ne peut citer que des supports, finitions et technologies déjà créés.
@@ -28,8 +28,6 @@ Un produit ne peut citer que des supports, finitions et technologies déjà cré
 |---|---|---|
 | Produit (image principale et galerie) | 4:3, au moins 1200 × 900 px | carte catalogue en 4:3, fiche produit jusqu'à 560 px de large |
 | Famille, support, finition | 4:3, au moins 1200 × 900 px | cartes et listes en 4:3 |
-| Choix du configurateur | 4:3, au moins 800 × 600 px | vignettes en 4:3 |
-| Étape du configurateur | 16:7, au moins 1400 × 610 px | bandeau de l'étape |
 | Collection (visuel principal) | 16:10, au moins 1600 × 1000 px | carte du hub en 16:10, landing jusqu'à 560 px de large |
 | Image de partage (réseaux sociaux) | 1200 × 630 px | aperçu des liens partagés |
 
@@ -61,23 +59,12 @@ Un produit ne peut citer que des supports, finitions et technologies déjà cré
 | Supports, finitions, technologies | non | seulement les combinaisons confirmées pour ce produit |
 | Tags | non | objectif et contexte d'usage |
 | Produits associés | non | produits complémentaires |
-| Configurateur | non | voir section 6 ; sans configurateur, le produit propose une demande d'étude |
+| Configurateur (archivé) | non | voir section 6 : plus affiché sur le site, rien à préparer |
 | Synonymes, référencement | non | comme pour les familles |
 
-## 6. Configurateur d'un produit
+## 6. Configurateur d'un produit (supprimé)
 
-Préparer, pour chaque produit configurable, un tableau simple :
-
-| Étape | Libellé affiché | Choix proposés (libellé et image) |
-|---|---|---|
-| Format | ex. « Format » | les formats réellement proposés |
-| Support | | repris des supports liés au produit |
-| Finition | | reprises des finitions liées au produit |
-| Quantité | | les paliers réellement proposés |
-
-- Étapes disponibles : format, orientation, support, grammage, impression, finition, quantité, option spécifique. Chaque étape a une image ; chaque choix peut avoir la sienne.
-- Combinaisons impossibles : lister les paires de choix incompatibles (ex. tel support avec telle finition). Le site les empêche et l'explique au visiteur.
-- Ne proposer que des valeurs réellement disponibles : aucune quantité minimale ni délai inventés.
+Le configurateur public est supprimé depuis le 22/12/2026 (CDC V1.3, T9) : le visiteur ajoute les produits à « Ma demande » depuis le catalogue ou la fiche, indique une quantité s'il la connaît et décrit librement son besoin ; l'équipe Printcom qualifie ensuite la demande. Aucune étape, option ni image de configurateur n'est à préparer. Les données déjà saisies restent conservées dans l'admin (« Configurateur (archivé) ») sans être affichées.
 
 ## 7. Collection
 

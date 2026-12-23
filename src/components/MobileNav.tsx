@@ -86,7 +86,7 @@ export function MobileNav({ links, families, quoteHref }: { links: NavLink[]; fa
           href={quoteHref}
           className="mt-24 flex min-h-48 items-center justify-center rounded-full bg-action px-24 text-17 text-on-action"
         >
-          Demande de devis
+          Obtenir mon devis
         </Link>
       </div>
     </details>

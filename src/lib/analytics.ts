@@ -4,7 +4,9 @@
  * événements de la page restent en mémoire ; refus, ils sont effacés. Jamais de donnée personnelle :
  * le slug produit au plus. Contrat d'événements et réglages GTM : README, « Mesure commerciale ».
  */
-export type TrackedEvent = 'view_item' | 'configurator_started' | 'configurator_completed' | 'quote_started' | 'generate_lead'
+// Configurateur public supprimé le 22/12/2026 : configurator_started et configurator_completed ne
+// sont plus émis (historique GA4 conservé). Événements de sélection : à spécifier avant publication GTM.
+export type TrackedEvent = 'view_item' | 'quote_started' | 'generate_lead'
 export type Consent = 'granted' | 'denied'
 export type ConsentState = Consent | 'ask' | 'off'
 

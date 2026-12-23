@@ -4,7 +4,6 @@ import { Suspense } from 'react'
 
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { Container } from '@/components/Container'
-import { ProductQuote } from '@/components/ProductQuote'
 import { QuoteForm } from '@/components/QuoteForm'
 import { Skeleton } from '@/components/Skeleton'
 import { getCampaign, getPrivacyNotice, getProduct, getQuoteContext } from '@/lib/data'
@@ -24,8 +23,9 @@ const slugParam = (value: string | string[] | undefined): string | null => {
 }
 
 /**
- * Contexte facultatif : ?produit= (configurateur du produit) ou ?collection= (page d'origine
- * enregistrée avec la demande). Sans contexte : devis général ou demande d'étude.
+ * Trois entrées (T9, 22/12/2026) : ?produit= (produit présélectionné, ajouté à « Ma demande »),
+ * liste « Ma demande » construite dans le catalogue, ou demande générale sans produit. ?collection=
+ * enregistre la collection d'origine avec la demande.
  */
 async function Content({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams
@@ -37,30 +37,6 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
     getQuoteContext(),
     getPrivacyNotice(),
   ])
-
-  if (product) {
-    return (
-      <>
-        <p className="mt-12 text-muted">
-          Produit :{' '}
-          <Link href={paths.product(product.slug)} className="underline">
-            {product.title}
-          </Link>
-        </p>
-        <div className="mt-32">
-          <ProductQuote
-            configurator={product.configurator}
-            productSlug={product.slug}
-            productTitle={product.title}
-            quotesOpen={quotesOpen()}
-            contextOptions={contextOptions}
-            notice={notice}
-            source={paths.quote()}
-          />
-        </div>
-      </>
-    )
-  }
 
   return (
     <>
@@ -77,14 +53,15 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
           quotesOpen={quotesOpen()}
           contextOptions={contextOptions}
           notice={notice}
-          source={campaign ? paths.campaign(campaign.slug) : paths.quote()}
+          preselected={product ? { slug: product.slug, title: product.title } : null}
+          source={product ? paths.product(product.slug) : campaign ? paths.campaign(campaign.slug) : paths.quote()}
         />
       </div>
     </>
   )
 }
 
-/** Capture commerciale (T6, T9) : devis général, demande d'étude ou devis d'un produit. */
+/** Demande de devis unifiée (T6, T9) : produit présélectionné, liste multiproduit ou demande générale. */
 export default function QuotePage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <Container width="standard" className="py-32">
@@ -95,6 +72,9 @@ export default function QuotePage({ searchParams }: { searchParams: SearchParams
         ]}
       />
       <h1 className="mt-24 text-40 font-semibold">Demande de devis</h1>
+      <p className="mt-12 text-muted">
+        Un ou plusieurs produits, ou simplement votre besoin : une seule demande, sans prix ni engagement d’achat.
+      </p>
       <Suspense fallback={<div className="mt-32"><Skeleton lines={5} /></div>}>
         <Content searchParams={searchParams} />
       </Suspense>

@@ -1,12 +1,17 @@
-import { KEY_PATTERN, type Selection } from '../configurator/index.ts'
-import { SLUG_PATTERN } from '../slugify.ts'
+import { isProductSlug, QUANTITY_MAX_LENGTH, RFQ_MAX_ITEMS } from '../rfq.ts'
 
 /**
  * Validation stricte d'une demande de devis reçue du navigateur (CDC T9, T13), sans dépendance.
+ * Moteur unifié (22/12/2026) : zéro, un ou plusieurs produits, quantité facultative par ligne, aucun
+ * choix technique imposé. Sans produit, le besoin décrit est obligatoire : c'est la demande.
  * Seules les coordonnées utiles sont demandées (Partie I §5). Tout champ inconnu est ignoré.
  */
 
 export const MAX_BODY_BYTES = 16 * 1024
+
+export const MESSAGE_MIN_WITHOUT_PRODUCT = 10
+
+export type QuoteItemInput = { slug: string; quantity: string | null }
 
 export type QuoteInput = {
   submissionId: string
@@ -15,8 +20,7 @@ export type QuoteInput = {
   email: string
   phone: string | null
   message: string | null
-  productSlug: string | null
-  selection: Selection
+  items: QuoteItemInput[]
   context: number[]
   source: string | null
   entryPage: string | null
@@ -37,6 +41,30 @@ const text = (value: unknown): string =>
 
 const multiline = (value: unknown): string =>
   typeof value === 'string' ? value.replace(/\r\n?/g, '\n').trim() : ''
+
+/**
+ * Lignes produits. Champ `items` ; à défaut, ancien champ `productSlug` (page ouverte avant la mise à
+ * jour), traité comme une ligne unique. Doublons fusionnés, quantité bornée et nettoyée.
+ */
+const readItems = (raw: Record<string, unknown>): { items: QuoteItemInput[]; error?: string } => {
+  const source = raw.items ?? (raw.productSlug ? [{ slug: raw.productSlug }] : [])
+  if (!Array.isArray(source) || source.length > RFQ_MAX_ITEMS) return { items: [], error: 'Liste de produits invalide.' }
+  const items: QuoteItemInput[] = []
+  for (const line of source) {
+    if (!line || typeof line !== 'object' || Array.isArray(line)) return { items: [], error: 'Liste de produits invalide.' }
+    const { slug, quantity } = line as Record<string, unknown>
+    if (!isProductSlug(slug)) return { items: [], error: 'Liste de produits invalide.' }
+    if (quantity !== undefined && quantity !== null && typeof quantity !== 'string') {
+      return { items: [], error: 'Quantité invalide.' }
+    }
+    const cleaned = text(quantity)
+    if (cleaned.length > QUANTITY_MAX_LENGTH) {
+      return { items: [], error: `Quantité trop longue (${QUANTITY_MAX_LENGTH} caractères au maximum).` }
+    }
+    if (!items.some((item) => item.slug === slug)) items.push({ slug, quantity: cleaned || null })
+  }
+  return { items }
+}
 
 export const validateQuote = (
   body: unknown,
@@ -67,36 +95,14 @@ export const validateQuote = (
   const phone = text(raw.phone)
   if (phone && !PHONE.test(phone)) errors.phone = 'Numéro de téléphone invalide.'
 
+  const { items, error: itemsError } = readItems(raw)
+  if (itemsError) errors.items = itemsError
+
   const message = multiline(raw.message)
   if (message.length > 4000) errors.message = 'Message trop long (4 000 caractères au maximum).'
-
-  const productSlug = text(raw.productSlug)
-  if (productSlug && (productSlug.length > 120 || !SLUG_PATTERN.test(productSlug))) {
-    errors.form = 'Produit invalide.'
+  else if (!itemsError && items.length === 0 && message.length < MESSAGE_MIN_WITHOUT_PRODUCT) {
+    errors.message = 'Décrivez votre besoin (10 caractères au moins) ou ajoutez un produit à votre demande.'
   }
-
-  const selection: Selection = {}
-  const rawSelection = raw.selection ?? {}
-  if (typeof rawSelection !== 'object' || Array.isArray(rawSelection)) {
-    errors.form = 'Configuration invalide.'
-  } else {
-    const entries = Object.entries(rawSelection as Record<string, unknown>)
-    if (entries.length > 20) errors.form = 'Configuration invalide.'
-    for (const [step, option] of entries.slice(0, 20)) {
-      if (
-        typeof option !== 'string' ||
-        step.length > 80 ||
-        option.length > 120 ||
-        !KEY_PATTERN.test(step) ||
-        !KEY_PATTERN.test(option)
-      ) {
-        errors.form = 'Configuration invalide.'
-        break
-      }
-      selection[step] = option
-    }
-  }
-  if (!productSlug && Object.keys(selection).length > 0) errors.form = 'Configuration invalide.'
 
   const rawContext = raw.context ?? []
   const context: number[] = []
@@ -129,8 +135,7 @@ export const validateQuote = (
       email,
       phone: phone || null,
       message: message || null,
-      productSlug: productSlug || null,
-      selection,
+      items,
       context,
       source: source || null,
       entryPage: PATH.test(entryPage) ? entryPage : null,

@@ -10,10 +10,13 @@ const valid = {
   email: 'Demo@Example.com',
   phone: '+212 5 22 00 00 00',
   message: 'Ligne 1\r\nLigne 2',
-  productSlug: 'demo-produit-configurable',
-  selection: { format: 'format-1', 'option-coins-arrondis': 'oui' },
+  items: [
+    { slug: 'cartes-de-visite', quantity: '  500  ex. ' },
+    { slug: 'flyers' },
+    { slug: 'cartes-de-visite', quantity: 'doublon' },
+  ],
   context: [3, 3, 5],
-  source: '/produits/demo-produit-configurable',
+  source: '/produits/cartes-de-visite',
   website: '',
 }
 
@@ -25,12 +28,40 @@ test('validateQuote : normalise une demande valide', () => {
   assert.equal(result.value.email, 'demo@example.com')
   assert.equal(result.value.message, 'Ligne 1\nLigne 2')
   assert.deepEqual(result.value.context, [3, 5])
+  assert.deepEqual(result.value.items, [
+    { slug: 'cartes-de-visite', quantity: '500 ex.' },
+    { slug: 'flyers', quantity: null },
+  ])
 })
 
-test('validateQuote : demande d’étude sans produit ni téléphone', () => {
-  const result = validateQuote({ ...valid, productSlug: '', selection: {}, phone: '' })
+test('validateQuote : produit unique, quantité facultative', () => {
+  const result = validateQuote({ ...valid, items: [{ slug: 'flyers', quantity: '' }], message: '' })
   assert.equal(result.ok, true)
-  if (result.ok) assert.equal(result.value.phone, null)
+  if (result.ok) {
+    assert.deepEqual(result.value.items, [{ slug: 'flyers', quantity: null }])
+    assert.equal(result.value.message, null)
+  }
+})
+
+test('validateQuote : demande générale sans produit ni téléphone, besoin obligatoire', () => {
+  const general = validateQuote({ ...valid, items: [], phone: '', message: 'Plusieurs supports pour un salon.' })
+  assert.equal(general.ok, true)
+  if (general.ok) {
+    assert.equal(general.value.phone, null)
+    assert.deepEqual(general.value.items, [])
+  }
+  for (const message of ['', 'court', '          ']) {
+    const empty = validateQuote({ ...valid, items: [], message })
+    assert.equal(empty.ok, false)
+    if (!empty.ok) assert.ok(empty.errors.message)
+  }
+})
+
+test('validateQuote : ancien champ productSlug accepté comme ligne unique', () => {
+  const { items: _items, ...legacy } = valid
+  const result = validateQuote({ ...legacy, productSlug: 'flyers', selection: { format: 'a4' } })
+  assert.equal(result.ok, true)
+  if (result.ok) assert.deepEqual(result.value.items, [{ slug: 'flyers', quantity: null }])
 })
 
 test('validateQuote : champs obligatoires et formats', () => {
@@ -46,10 +77,12 @@ test('validateQuote : rejette les entrées malformées ou excessives', () => {
     [],
     'texte',
     { ...valid, submissionId: '123' },
-    { ...valid, productSlug: '../admin' },
-    { ...valid, selection: { 'Étape!': 'x' } },
-    { ...valid, selection: ['format'] },
-    { ...valid, productSlug: '', selection: { format: 'format-1' } },
+    { ...valid, items: [{ slug: '../admin' }] },
+    { ...valid, items: ['flyers'] },
+    { ...valid, items: { slug: 'flyers' } },
+    { ...valid, items: [{ slug: 'flyers', quantity: 500 }] },
+    { ...valid, items: [{ slug: 'flyers', quantity: 'x'.repeat(41) }] },
+    { ...valid, items: Array.from({ length: 31 }, (_, i) => ({ slug: `produit-${i}` })) },
     { ...valid, context: ['1'] },
     { ...valid, context: Array.from({ length: 11 }, (_, i) => i + 1) },
     { ...valid, source: 'https://ailleurs.example' },

@@ -1,11 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 
 import { readOrigin, track, trackLead } from '@/lib/analytics'
-import type { Selection } from '@/lib/configurator/index.ts'
 import type { PrivacyNotice, QuoteContextOption } from '@/lib/data'
+import { MESSAGE_MIN_WITHOUT_PRODUCT } from '@/lib/quote/validate'
+import { countLabel, withItem, type RfqItem } from '@/lib/rfq'
+import { paths } from '@/lib/urls'
+
+import { rfq, useHydrated, useRfqItems } from './rfq/store'
 
 /** Libellés des groupes de tags (Partie III), repris de la taxonomie. */
 const GROUP_LABELS: Record<QuoteContextOption['group'], string> = {
@@ -14,7 +18,7 @@ const GROUP_LABELS: Record<QuoteContextOption['group'], string> = {
   delai: 'Délai',
 }
 
-type Errors = Partial<Record<'name' | 'company' | 'email' | 'phone' | 'message' | 'form', string>>
+type Errors = Partial<Record<'name' | 'company' | 'email' | 'phone' | 'message' | 'items' | 'form', string>>
 
 type Props = {
   quotesOpen: boolean
@@ -22,43 +26,66 @@ type Props = {
   /** Mention validée par le juriste (page Confidentialité publiée), sinon emplacement à valider. */
   notice: PrivacyNotice | null
   source: string
-  productSlug?: string | null
-  selection?: Selection
+  /** Produit présélectionné (?produit=, fiche produit) : ajouté à « Ma demande ». */
+  preselected?: { slug: string; title: string } | null
 }
 
+const primary =
+  'inline-flex min-h-48 items-center justify-center rounded-full bg-action px-24 text-17 text-on-action hover:bg-action-hover disabled:opacity-60'
+const secondary =
+  'inline-flex min-h-44 items-center justify-center rounded-full border border-border-strong px-20 text-14 hover:bg-surface-alt'
+
+/** Produit unique : son slug accompagne les événements du contrat Analytics ; sinon aucun. */
+const singleSlug = (items: RfqItem[]): string | null => (items.length === 1 ? items[0].slug : null)
+
 /**
- * Formulaire de devis (CDC T9) : coordonnées utiles seulement, validation serveur, référence
- * affichée uniquement après enregistrement. En cas d'erreur, la saisie et les choix sont conservés.
+ * Demande de devis unifiée (CDC T9, 22/12/2026) : produit présélectionné, liste multiproduit ou
+ * demande générale. Quantité facultative par ligne, besoin libre, coordonnées professionnelles
+ * (Entreprise obligatoire), aucun choix technique imposé. Validation serveur, référence affichée
+ * uniquement après enregistrement ; en cas d'erreur, la saisie et la liste sont conservées.
  * Libellés provisoires (copywriting en Phase 05). Aucun prix ni engagement de délai.
  */
-export function QuoteForm({ quotesOpen, contextOptions, notice, source, productSlug = null, selection = {} }: Props) {
+export function QuoteForm({ quotesOpen, contextOptions, notice, source, preselected = null }: Props) {
   const id = useId()
+  const stored = useRfqItems()
+  const hydrated = useHydrated()
   const [errors, setErrors] = useState<Errors>({})
   const [sending, setSending] = useState(false)
-  const [reference, setReference] = useState<string | null>(null)
+  const [done, setDone] = useState<{ reference: string; items: RfqItem[] } | null>(null)
   // Identifiant d'envoi conservé entre deux tentatives : un double envoi ne crée qu'une demande.
   const submissionId = useRef<string | null>(null)
   const summaryRef = useRef<HTMLDivElement>(null)
   const doneRef = useRef<HTMLHeadingElement>(null)
   const started = useRef(false)
 
-  if (!quotesOpen) {
-    return (
-      <p role="status" className="rounded-md bg-surface-alt p-16 text-14 text-muted">
-        Les demandes en ligne ne sont pas encore ouvertes.
-      </p>
-    )
-  }
+  // Produit présélectionné : rejoint la liste dès l'affichage, puis l'adresse redevient
+  // /demande-de-devis (un retrait reste un retrait après rechargement). Avant l'hydratation, le HTML
+  // serveur montre déjà ce produit.
+  const preSlug = preselected?.slug
+  const preTitle = preselected?.title
+  useEffect(() => {
+    if (!preSlug || !preTitle) return
+    rfq.add({ slug: preSlug, title: preTitle }, { silent: true })
+    window.history.replaceState(null, '', paths.quote())
+  }, [preSlug, preTitle])
 
-  if (reference) {
+  const items = hydrated || !preselected ? stored : withItem(stored, preselected)
+  const listReady = hydrated || Boolean(preselected)
+
+  if (done) {
     return (
       <div className="rounded-md bg-success-surface p-24" role="status">
-        <h3 ref={doneRef} tabIndex={-1} className="text-21 font-semibold text-success">
+        <h2 ref={doneRef} tabIndex={-1} className="text-21 font-semibold text-success">
           Demande enregistrée
-        </h3>
+        </h2>
         <p className="mt-8">
-          Référence : <strong>{reference}</strong>
+          Référence : <strong>{done.reference}</strong>
         </p>
+        {done.items.length > 0 && (
+          <p className="mt-8 text-14">
+            {countLabel(done.items.length)} : {done.items.map((item) => item.title).join(', ')}.
+          </p>
+        )}
         <p className="mt-8 text-14 text-muted">Conservez cette référence pour tout échange avec l’équipe Printcom.</p>
       </div>
     )
@@ -67,11 +94,13 @@ export function QuoteForm({ quotesOpen, contextOptions, notice, source, productS
   const groups = (Object.keys(GROUP_LABELS) as QuoteContextOption['group'][])
     .map((group) => ({ group, options: contextOptions.filter((o) => o.group === group) }))
     .filter(({ options }) => options.length > 0)
+  const needRequired = listReady && items.length === 0
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (sending) return
     const form = new FormData(event.currentTarget)
+    const sent = items
     submissionId.current ??= crypto.randomUUID()
     setSending(true)
     setErrors({})
@@ -88,8 +117,7 @@ export function QuoteForm({ quotesOpen, contextOptions, notice, source, productS
           phone: form.get('phone'),
           message: form.get('message'),
           website: form.get('website'),
-          productSlug,
-          selection,
+          items: sent.map((item) => ({ slug: item.slug, quantity: item.quantity })),
           context: groups.flatMap(({ group }) => {
             const value = Number(form.get(`context-${group}`))
             return Number.isInteger(value) && value > 0 ? [value] : []
@@ -98,14 +126,24 @@ export function QuoteForm({ quotesOpen, contextOptions, notice, source, productS
           ...readOrigin(),
         }),
       })
-      const body = (await response.json().catch(() => ({}))) as { reference?: string; errors?: Errors }
+      const body = (await response.json().catch(() => ({}))) as {
+        reference?: string
+        errors?: Errors
+        unavailable?: string[]
+      }
       if (response.ok && body.reference) {
         // Conversion seulement après enregistrement dans Payload (201) ; un renvoi reconnu répond 200.
-        if (response.status === 201) trackLead(body.reference, productSlug)
+        if (response.status === 201) trackLead(body.reference, singleSlug(sent))
         submissionId.current = null
-        setReference(body.reference)
+        rfq.clear()
+        setDone({ reference: body.reference, items: sent })
         requestAnimationFrame(() => doneRef.current?.focus())
         return
+      }
+      // Produits dépubliés depuis la sélection : retirés de la liste, le visiteur vérifie et renvoie.
+      if (body.unavailable?.length) {
+        rfq.removeMany(body.unavailable)
+        submissionId.current = null
       }
       next = body.errors ?? { form: 'L’envoi n’a pas abouti. Réessayez dans un instant.' }
     } catch {
@@ -133,6 +171,76 @@ export function QuoteForm({ quotesOpen, contextOptions, notice, source, productS
     ) : null
   const errorList = Object.entries(errors)
 
+  const itemsSection = (
+      <section aria-labelledby={`${id}-items-title`} className="flex flex-col gap-16">
+        <div className="flex flex-wrap items-baseline justify-between gap-8">
+          <h2 id={`${id}-items-title`} className="text-24 font-semibold">
+            Produits de ma demande
+          </h2>
+          {listReady && items.length > 0 && <span className="text-14 text-muted">{countLabel(items.length)}</span>}
+        </div>
+        {!listReady ? (
+          <p className="text-14 text-muted">Chargement de votre sélection…</p>
+        ) : items.length === 0 ? (
+          <p className="rounded-md bg-surface-alt p-16 text-14">
+            Aucun produit sélectionné. Décrivez directement votre besoin ci-dessous, ou ajoutez des produits depuis le
+            catalogue.
+          </p>
+        ) : (
+          <ul className="flex flex-col divide-y divide-border border-y border-border">
+            {items.map((item) => (
+              <li key={item.slug} className="flex flex-col gap-8 py-12 md:flex-row md:items-end md:justify-between">
+                <Link href={paths.product(item.slug)} className="font-medium hover:underline md:pb-8">
+                  {item.title}
+                </Link>
+                <div className="flex items-end gap-12">
+                  <div>
+                    <label htmlFor={`${id}-qty-${item.slug}`} className="text-14">
+                      Quantité<span className="sr-only"> pour {item.title}</span>{' '}
+                      <span className="text-muted">(si connue)</span>
+                    </label>
+                    <input
+                      id={`${id}-qty-${item.slug}`}
+                      type="text"
+                      inputMode="text"
+                      maxLength={40}
+                      value={item.quantity}
+                      onChange={(event) => rfq.setQuantity(item.slug, event.target.value)}
+                      className="mt-4 block h-44 w-160 rounded-sm border border-border-strong bg-surface px-12 text-17"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => rfq.remove(item.slug)}
+                    className="inline-flex min-h-44 items-center rounded-sm px-8 text-14 underline hover:bg-surface-alt"
+                  >
+                    Retirer<span className="sr-only"> {item.title} de ma demande</span>
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {errorText('items')}
+        <div>
+          <Link href={paths.catalogue()} className={secondary}>
+            Continuer ma sélection
+          </Link>
+        </div>
+      </section>
+  )
+
+  if (!quotesOpen) {
+    return (
+      <div className="flex flex-col gap-32">
+        {itemsSection}
+        <p role="status" className="rounded-md bg-surface-alt p-16 text-14 text-muted">
+          Les demandes en ligne ne sont pas encore ouvertes.
+        </p>
+      </div>
+    )
+  }
+
   return (
     <form
       onSubmit={onSubmit}
@@ -140,10 +248,10 @@ export function QuoteForm({ quotesOpen, contextOptions, notice, source, productS
       onChange={() => {
         if (started.current) return
         started.current = true
-        track('quote_started', productSlug)
+        track('quote_started', singleSlug(items))
       }}
       noValidate
-      className="flex flex-col gap-16"
+      className="flex flex-col gap-32"
     >
       <div ref={summaryRef} tabIndex={-1} aria-live="assertive">
         {errorList.length > 0 && (
@@ -158,92 +266,113 @@ export function QuoteForm({ quotesOpen, contextOptions, notice, source, productS
         )}
       </div>
 
-      <div className="grid gap-16 md:grid-cols-2">
-        <div>
-          <label htmlFor={`${id}-name`} className="text-14 font-medium">
-            Nom <span aria-hidden="true">*</span>
-          </label>
-          <input {...field('name')} required autoComplete="name" maxLength={120} className={input} />
-          {errorText('name')}
-        </div>
-        <div>
-          <label htmlFor={`${id}-company`} className="text-14 font-medium">
-            Entreprise <span aria-hidden="true">*</span>
-          </label>
-          <input {...field('company')} required autoComplete="organization" maxLength={160} className={input} />
-          {errorText('company')}
-        </div>
-        <div>
-          <label htmlFor={`${id}-email`} className="text-14 font-medium">
-            Email <span aria-hidden="true">*</span>
-          </label>
-          <input {...field('email')} type="email" required autoComplete="email" maxLength={254} className={input} />
-          {errorText('email')}
-        </div>
-        <div>
-          <label htmlFor={`${id}-phone`} className="text-14 font-medium">
-            Téléphone <span className="font-normal text-muted">(facultatif)</span>
-          </label>
-          <input {...field('phone')} type="tel" autoComplete="tel" maxLength={30} className={input} />
-          {errorText('phone')}
-        </div>
-      </div>
+      {itemsSection}
 
-      {groups.length > 0 && (
-        <div className="grid gap-16 md:grid-cols-3">
-          {groups.map(({ group, options }) => (
-            <div key={group}>
-              <label htmlFor={`${id}-context-${group}`} className="text-14 font-medium">
-                {GROUP_LABELS[group]} <span className="font-normal text-muted">(facultatif)</span>
-              </label>
-              <select id={`${id}-context-${group}`} name={`context-${group}`} defaultValue="" className={input}>
-                <option value="">À préciser</option>
-                {options.map((option) => (
-                  <option key={option.id} value={option.id}>
-                    {option.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ))}
+      <section aria-labelledby={`${id}-contact-title`} className="flex flex-col gap-16">
+        <h2 id={`${id}-contact-title`} className="text-24 font-semibold">
+          Votre besoin et vos coordonnées
+        </h2>
+
+        <div>
+          <label htmlFor={`${id}-message`} className="text-14 font-medium">
+            Votre besoin{' '}
+            {needRequired ? (
+              <span aria-hidden="true">*</span>
+            ) : (
+              <span className="font-normal text-muted">(facultatif)</span>
+            )}
+          </label>
+          <p id={`${id}-message-hint`} className="mt-4 text-14 text-muted">
+            {needRequired
+              ? `Sans produit sélectionné, décrivez votre projet (${MESSAGE_MIN_WITHOUT_PRODUCT} caractères au moins) : supports, usage, contexte.`
+              : 'Contexte, usage, contraintes ou questions : Printcom prend en charge la qualification technique.'}
+          </p>
+          <textarea
+            {...field('message')}
+            aria-describedby={[`${id}-message-hint`, errors.message ? `${id}-message-error` : ''].filter(Boolean).join(' ')}
+            required={needRequired}
+            rows={5}
+            maxLength={4000}
+            className={input}
+          />
+          {errorText('message')}
         </div>
-      )}
 
-      <div>
-        <label htmlFor={`${id}-message`} className="text-14 font-medium">
-          Votre besoin <span className="font-normal text-muted">(facultatif)</span>
-        </label>
-        <textarea {...field('message')} rows={5} maxLength={4000} className={input} />
-        {errorText('message')}
-      </div>
-
-      {/* Champ piège : invisible pour les personnes, rempli par les robots. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor={`${id}-website`}>Ne pas remplir</label>
-        <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
-
-      <p className="text-12 text-muted">
-        <span aria-hidden="true">*</span> Champs obligatoires.{' '}
-        {notice ? (
-          <>
-            {notice.text}{' '}
-            <Link href={notice.href} className="underline">
-              {notice.label}
-            </Link>
-          </>
-        ) : (
-          '[À VALIDER] Mention d’information sur les données personnelles, à publier avec la page Confidentialité.'
+        {groups.length > 0 && (
+          <div className="grid gap-16 md:grid-cols-3">
+            {groups.map(({ group, options }) => (
+              <div key={group}>
+                <label htmlFor={`${id}-context-${group}`} className="text-14 font-medium">
+                  {GROUP_LABELS[group]} <span className="font-normal text-muted">(facultatif)</span>
+                </label>
+                <select id={`${id}-context-${group}`} name={`context-${group}`} defaultValue="" className={input}>
+                  <option value="">À préciser</option>
+                  {options.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ))}
+          </div>
         )}
-      </p>
 
-      <button
-        type="submit"
-        disabled={sending}
-        className="inline-flex min-h-48 items-center justify-center self-start rounded-full bg-action px-24 text-17 text-on-action hover:bg-action-hover disabled:opacity-60"
-      >
-        {sending ? 'Envoi en cours…' : 'Envoyer la demande'}
-      </button>
+        <div className="grid gap-16 md:grid-cols-2">
+          <div>
+            <label htmlFor={`${id}-name`} className="text-14 font-medium">
+              Nom <span aria-hidden="true">*</span>
+            </label>
+            <input {...field('name')} required autoComplete="name" maxLength={120} className={input} />
+            {errorText('name')}
+          </div>
+          <div>
+            <label htmlFor={`${id}-company`} className="text-14 font-medium">
+              Entreprise <span aria-hidden="true">*</span>
+            </label>
+            <input {...field('company')} required autoComplete="organization" maxLength={160} className={input} />
+            {errorText('company')}
+          </div>
+          <div>
+            <label htmlFor={`${id}-email`} className="text-14 font-medium">
+              Email professionnel <span aria-hidden="true">*</span>
+            </label>
+            <input {...field('email')} type="email" required autoComplete="email" maxLength={254} className={input} />
+            {errorText('email')}
+          </div>
+          <div>
+            <label htmlFor={`${id}-phone`} className="text-14 font-medium">
+              Téléphone <span className="font-normal text-muted">(facultatif)</span>
+            </label>
+            <input {...field('phone')} type="tel" autoComplete="tel" maxLength={30} className={input} />
+            {errorText('phone')}
+          </div>
+        </div>
+
+        {/* Champ piège : invisible pour les personnes, rempli par les robots. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor={`${id}-website`}>Ne pas remplir</label>
+          <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
+
+        <p className="text-12 text-muted">
+          <span aria-hidden="true">*</span> Champs obligatoires. Demande sans prix ni engagement d’achat.{' '}
+          {notice ? (
+            <>
+              {notice.text}{' '}
+              <Link href={notice.href} className="underline">
+                {notice.label}
+              </Link>
+            </>
+          ) : (
+            '[À VALIDER] Mention d’information sur les données personnelles, à publier avec la page Confidentialité.'
+          )}
+        </p>
+
+        <button type="submit" disabled={sending} className={`${primary} self-start`}>
+          {sending ? 'Envoi en cours…' : 'Envoyer ma demande'}
+        </button>
+      </section>
     </form>
   )
 }

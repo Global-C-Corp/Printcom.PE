@@ -5,12 +5,11 @@ import { Breadcrumb } from '@/components/Breadcrumb'
 import { JsonLd } from '@/components/JsonLd'
 import { MediaImage } from '@/components/MediaImage'
 import { CardGrid, ProductCard } from '@/components/ProductCard'
-import { ProductQuote } from '@/components/ProductQuote'
+import { AddToRequest } from '@/components/rfq/AddToRequest'
 import { TrackViewItem } from '@/components/TrackViewItem'
 import { RichText } from '@/components/RichText'
-import { getPrivacyNotice, getProduct, getQuoteContext, type Term } from '@/lib/data'
+import { getProduct, type Term } from '@/lib/data'
 import { env } from '@/lib/env'
-import { quotesOpen } from '@/lib/quote/open'
 import { breadcrumbList, graph, productPage } from '@/lib/seo/jsonld'
 import { absoluteUrl, paths } from '@/lib/urls'
 
@@ -29,9 +28,13 @@ const Specs = ({ label, terms }: { label: string; terms: Term[] }) =>
     </div>
   ) : null
 
-/** Fiche produit (T6, T9) : galerie, caractéristiques validées, configurateur, devis, associés. */
+/**
+ * Fiche produit (T6, T9) : landing page commerciale indexable, galerie, caractéristiques validées,
+ * associés. Configurateur public supprimé (22/12/2026) : « Obtenir mon devis » (produit
+ * présélectionné) et « Ajouter à ma demande » (liste multiproduit).
+ */
 export async function ProductView({ slug }: { slug: string }) {
-  const [product, contextOptions, notice] = await Promise.all([getProduct(slug), getQuoteContext(), getPrivacyNotice()])
+  const product = await getProduct(slug)
   if (!product) notFound()
   const path = paths.product(product.slug)
   const crumbs = [
@@ -90,15 +93,21 @@ export async function ProductView({ slug }: { slug: string }) {
             </dl>
           )}
           <TrackViewItem slug={product.slug} title={product.title} family={product.family?.title ?? null} />
-          <ProductQuote
-            configurator={product.configurator}
-            productSlug={product.slug}
-            productTitle={product.title}
-            quotesOpen={quotesOpen()}
-            contextOptions={contextOptions}
-            notice={notice}
-            source={path}
-          />
+          <div className="flex flex-col gap-16 rounded-xl border border-border p-16 md:p-24">
+            <p className="text-17">
+              Décrivez votre besoin : Printcom prend en charge la qualification technique de votre demande.
+            </p>
+            <div className="flex flex-wrap items-center gap-12">
+              <Link
+                href={paths.quote({ produit: product.slug })}
+                className="inline-flex min-h-48 items-center justify-center rounded-full bg-action px-24 text-17 text-on-action hover:bg-action-hover"
+              >
+                Obtenir mon devis
+              </Link>
+              <AddToRequest slug={product.slug} title={product.title} variant="product" />
+            </div>
+            <p className="text-12 text-muted">Sans prix ni engagement d’achat.</p>
+          </div>
         </div>
       </div>
       {Boolean(product.content) && (

@@ -64,7 +64,7 @@ export function CategoryHero({
             Découvrir les produits
           </a>
           <Link href={paths.quote()} className={secondary}>
-            Demander un devis
+            Obtenir mon devis
           </Link>
         </div>
       </div>
@@ -112,7 +112,7 @@ export function ProductShowcase({
           <div className="rounded-lg bg-surface-alt p-24">
             <p>Aucun produit n’est encore présenté dans cette famille.</p>
             <Link href={paths.quote()} className="mt-12 inline-block underline">
-              Faire une demande de devis
+              Obtenir mon devis
             </Link>
           </div>
         )}
@@ -186,7 +186,7 @@ export function CategoryCTA({ title, text }: { title: string; text: string }) {
       </h2>
       <p className="mt-8 max-w-reading text-17 text-muted">{text}</p>
       <Link href={paths.quote()} className={`${primary} mt-24`}>
-        Demander un devis
+        Obtenir mon devis
       </Link>
     </section>
   )

@@ -585,9 +585,23 @@ export interface QuoteRequest {
    * Décrit la demande. Ne constitue pas une promesse de délai.
    */
   context?: (number | Tag)[] | null;
+  /**
+   * Liste envoyée par le visiteur, dans son ordre. Le nom est celui de la fiche au moment de l’envoi. Vide : demande générale.
+   */
+  items?:
+    | {
+        product?: (number | null) | Product;
+        title?: string | null;
+        quantity?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Premier produit de la demande (liste complète : « Produits demandés »).
+   */
   product?: (number | null) | Product;
   /**
-   * Choix du visiteur au moment de l’envoi, avec la version de la fiche produit.
+   * Choix envoyés avec l’ancien configurateur, avant le 22/12/2026. Conservés tels quels.
    */
   configuration?:
     | {
@@ -936,6 +950,14 @@ export interface QuoteRequestsSelect<T extends boolean = true> {
   phone?: T;
   message?: T;
   context?: T;
+  items?:
+    | T
+    | {
+        product?: T;
+        title?: T;
+        quantity?: T;
+        id?: T;
+      };
   product?: T;
   configuration?: T;
   source?: T;

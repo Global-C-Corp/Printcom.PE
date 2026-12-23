@@ -7,7 +7,8 @@ import { Breadcrumb } from '@/components/Breadcrumb'
 import { CategoryLinks } from '@/components/CategoryLinks'
 import { Container } from '@/components/Container'
 import { Pagination } from '@/components/Pagination'
-import { CardGrid, ProductCard } from '@/components/ProductCard'
+import { ProductCard, SelectGrid } from '@/components/ProductCard'
+import { RfqDesktopPanel, RfqMobileBar } from '@/components/rfq/RfqPanels'
 import { Skeleton } from '@/components/Skeleton'
 import {
   getCatalogueFacets,
@@ -153,12 +154,14 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
   const [facets, results] = await Promise.all([getCatalogueFacets(), searchProducts(query)])
   const active = [query.q ? 1 : 0, query.famille ? 1 : 0, query.supports.length, query.finitions.length, query.usages.length].reduce((a, b) => a + b, 0)
   return (
+    // Trois zones sur desktop (T7, proportions indicatives 20/55/25 à valider sur la preview) : filtres,
+    // produits, « Ma demande ». Mobile et tablette : grille, filtres repliables, barre « Ma demande ».
     // Hauteur minimale identique à l'attente : le pied de page ne remonte ni ne saute (CLS mesuré en Phase 04).
-    <div className="mt-32 min-h-screen lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-40">
+    <div className="mt-32 min-h-screen lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,11fr)_minmax(0,5fr)] lg:items-start lg:gap-24 xl:gap-32">
       <aside aria-label="Filtres" className="hidden lg:block">
         <Filters facets={facets} query={query} prefix="filtres" />
       </aside>
-      <div>
+      <div id="produits" className="@container scroll-mt-160">
         <details className="mb-24 rounded-md border border-border lg:hidden">
           <summary className="flex min-h-48 items-center px-16 text-17">
             Filtres{active > 0 && <span className="ml-8 text-14 text-muted">({active} actif{active > 1 ? 's' : ''})</span>}
@@ -172,14 +175,14 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
           {query.q && <> pour « {query.q} »</>}
         </p>
         {results.cards.length > 0 ? (
-          <CardGrid>
+          <SelectGrid>
             {results.cards.map((card, index) => (
               <li key={card.slug}>
                 {/* Première carte : image LCP du catalogue (mesure Lighthouse Phase 04). */}
-                <ProductCard card={card} headingLevel="h2" priority={index === 0} />
+                <ProductCard card={card} headingLevel="h2" priority={index === 0} variant="select" />
               </li>
             ))}
-          </CardGrid>
+          </SelectGrid>
         ) : (
           <div className="rounded-lg bg-surface-alt p-24">
             <p>Aucun produit ne correspond à cette recherche.</p>
@@ -190,13 +193,15 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                 </Link>
               )}
               <Link href={paths.quote()} className="underline">
-                Faire une demande de devis
+                Obtenir mon devis
               </Link>
             </div>
           </div>
         )}
         <Pagination page={results.page} totalPages={results.totalPages} hrefFor={(page) => hrefFor(query, page)} />
       </div>
+      <RfqDesktopPanel />
+      <RfqMobileBar />
     </div>
   )
 }
@@ -210,10 +215,14 @@ async function Families() {
   )
 }
 
-/** Catalogue B2B (T7) : familles en tête, filtres, recherche, pagination serveur, sans prix. */
+/**
+ * Catalogue interactif de demande de devis (IPC, T7) : familles en tête, filtres, recherche,
+ * pagination serveur, sélection immédiate dans « Ma demande ». Sans prix ni engagement d'achat.
+ * La sélection reste côté navigateur : aucune URL indexable créée, HTML initial inchangé.
+ */
 export default function CataloguePage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <Container className="py-32">
+    <Container width="ultra" className="py-32">
       <Breadcrumb
         items={[
           { name: 'Accueil', href: paths.home() },
