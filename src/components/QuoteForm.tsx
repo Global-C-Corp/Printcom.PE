@@ -179,10 +179,13 @@ export function QuoteForm({ quotesOpen, contextOptions, notice, source, preselec
           </h2>
           {listReady && items.length > 0 && <span className="text-14 text-muted">{countLabel(items.length)}</span>}
         </div>
-        {!listReady ? (
-          <p className="text-14 text-muted">Chargement de votre sélection…</p>
-        ) : items.length === 0 ? (
-          <p className="rounded-md bg-surface-alt p-16 text-14">
+        {!listReady || items.length === 0 ? (
+          // Avant lecture de la liste (rendu serveur), même encombrement que la liste vide, texte masqué :
+          // aucun décalage de la page à l'affichage (CLS).
+          <p
+            aria-hidden={!listReady || undefined}
+            className={`rounded-md bg-surface-alt p-16 text-14 ${listReady ? '' : 'invisible'}`}
+          >
             Aucun produit sélectionné. Décrivez directement votre besoin ci-dessous, ou ajoutez des produits depuis le
             catalogue.
           </p>
@@ -283,9 +286,8 @@ export function QuoteForm({ quotesOpen, contextOptions, notice, source, preselec
             )}
           </label>
           <p id={`${id}-message-hint`} className="mt-4 text-14 text-muted">
-            {needRequired
-              ? `Sans produit sélectionné, décrivez votre projet (${MESSAGE_MIN_WITHOUT_PRODUCT} caractères au moins) : supports, usage, contexte.`
-              : 'Contexte, usage, contraintes ou questions : Printcom prend en charge la qualification technique.'}
+            Contexte, usage, contraintes ou questions : Printcom prend en charge la qualification technique. Obligatoire
+            sans produit sélectionné ({MESSAGE_MIN_WITHOUT_PRODUCT} caractères au moins).
           </p>
           <textarea
             {...field('message')}
