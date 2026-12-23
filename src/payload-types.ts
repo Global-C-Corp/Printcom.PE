@@ -221,7 +221,7 @@ export interface Media {
    */
   alt: string;
   /**
-   * Auteur, source ou licence, si applicable.
+   * Auteur, source ou licence, si applicable. Affiché publiquement avec le visuel sur les landing pages Collections : y inscrire la mention d’attribution exigée par la licence, jamais une information interne (prix, facture, contact).
    */
   credit?: string | null;
   /**
@@ -576,6 +576,19 @@ export interface Campaign {
   endDate?: string | null;
   heroImage?: (number | null) | Media;
   /**
+   * Facultatif. Visuels des blocs éditoriaux, chacun lié à un emplacement prévu par la landing codée (liste dans la fiche de la collection, docs/preparation-collections.md). Un emplacement non prévu n’est pas affiché. Texte alternatif et crédit dans la médiathèque.
+   */
+  visuals?:
+    | {
+        /**
+         * Identifiant stable en minuscules et tirets (ex. : personnalisation), jamais tiré d’un titre.
+         */
+        slot: string;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Non affiché sur le site : les textes des landing pages Collections sont définis dans le code (src/lib/campaign-content/, CDC T10). Champ conservé, sans effet.
    */
   content?: {
@@ -601,6 +614,10 @@ export interface Campaign {
     | {
         title: string;
         need?: string | null;
+        /**
+         * Facultatif. Visuel de la carte de l’offre sur la landing : format 4:3 conseillé, au moins 1200 × 900 px. Texte alternatif et crédit dans la médiathèque.
+         */
+        image?: (number | null) | Media;
         bundles?:
           | {
               title: string;
@@ -996,6 +1013,13 @@ export interface CampaignsSelect<T extends boolean = true> {
   startDate?: T;
   endDate?: T;
   heroImage?: T;
+  visuals?:
+    | T
+    | {
+        slot?: T;
+        image?: T;
+        id?: T;
+      };
   content?: T;
   products?: T;
   offers?:
@@ -1003,6 +1027,7 @@ export interface CampaignsSelect<T extends boolean = true> {
     | {
         title?: T;
         need?: T;
+        image?: T;
         bundles?:
           | T
           | {

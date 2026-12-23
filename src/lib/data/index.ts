@@ -32,6 +32,16 @@ const MEDIA = { url: true, filename: true, alt: true, width: true, height: true 
 
 export type Card = { slug: string; title: string; href: string; image: ConfigImage | null }
 
+/** Image de la médiathèque avec sa mention d'attribution (champ « Crédit et droits »). */
+export type Visual = ConfigImage & { credit: string | null }
+
+const toVisual = (value: unknown): Visual | null => {
+  const image = toImage(value)
+  if (!image) return null
+  const credit = (value as { credit?: string | null }).credit?.trim()
+  return { ...image, credit: credit || null }
+}
+
 export type Term = { slug: string; title: string; group?: string | null; description?: string | null }
 
 type Related = { slug?: string | null; title?: string | null } | number | string | null | undefined
@@ -451,11 +461,15 @@ export type CampaignPage = {
   title: string
   startDate: string | null
   endDate: string | null
-  image: ConfigImage | null
+  /** Visuel principal (hero). */
+  image: Visual | null
+  /** Visuels des blocs éditoriaux, par emplacement stable (slot) prévu par la landing codée. */
+  visuals: Readonly<Record<string, Visual>>
   products: Card[]
   offers: {
     title: string
     need: string | null
+    image: Visual | null
     bundles: { title: string; description: string | null; items: { product: Card; note: string | null }[] }[]
   }[]
   seo: Seo
@@ -478,12 +492,13 @@ export async function getCampaign(slug: string): Promise<CampaignPage | null> {
       startDate: true,
       endDate: true,
       heroImage: true,
+      visuals: true,
       products: true,
       offers: true,
       seo: true,
     },
     populate: {
-      media: MEDIA,
+      media: { ...MEDIA, credit: true },
       products: { title: true, slug: true, images: true },
       categories: { title: true, slug: true },
       campaigns: { title: true, slug: true },
@@ -496,11 +511,18 @@ export async function getCampaign(slug: string): Promise<CampaignPage | null> {
     title: campaign.title,
     startDate: campaign.startDate ?? null,
     endDate: campaign.endDate ?? null,
-    image: toImage(campaign.heroImage),
+    image: toVisual(campaign.heroImage),
+    visuals: Object.fromEntries(
+      (campaign.visuals ?? []).flatMap((row) => {
+        const visual = toVisual(row.image)
+        return row.slot && visual ? [[row.slot, visual] as const] : []
+      }),
+    ),
     products: cards(campaign.products),
     offers: (campaign.offers ?? []).map((offer) => ({
       title: offer.title,
       need: offer.need ?? null,
+      image: toVisual(offer.image),
       bundles: (offer.bundles ?? []).map((bundle) => ({
         title: bundle.title,
         description: bundle.description ?? null,

@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
+import { validateVisualSlots } from './campaignVisuals'
 import { contentHooks, drafts, editorialAccess } from './shared'
 
 /**
@@ -11,7 +12,11 @@ import { contentHooks, drafts, editorialAccess } from './shared'
  * Architecture hybride (décisions C3 A et C4 A du 23/12/2026) : structure, textes et SEO des landing
  * pages dans le code (src/lib/campaign-content/) ; offres, bundles, produits, dates, médias et
  * statuts de publication ici. Les champs « Contenu » et « Questions fréquentes » restent sans effet.
+ * Visuels (décision du 23/12/2026) : médiathèque existante seulement ; visuel de chaque offre et
+ * visuels des blocs éditoriaux par emplacement stable, placés et mis en page par le code.
  */
+const hooks = contentHooks([])
+
 export const Campaigns: CollectionConfig = {
   slug: 'campaigns',
   labels: { singular: 'Collection', plural: 'Collections' },
@@ -26,7 +31,7 @@ export const Campaigns: CollectionConfig = {
   defaultSort: 'title',
   access: editorialAccess,
   versions: drafts,
-  hooks: contentHooks([]),
+  hooks: { ...hooks, beforeValidate: [...(hooks?.beforeValidate ?? []), validateVisualSlots] },
   fields: [
     { name: 'title', label: 'Nom', type: 'text', required: true },
     slugField(),
@@ -55,6 +60,29 @@ export const Campaigns: CollectionConfig = {
     },
     { name: 'heroImage', label: 'Visuel principal', type: 'upload', relationTo: 'media' },
     {
+      name: 'visuals',
+      label: 'Visuels de la landing',
+      labels: { singular: 'Visuel', plural: 'Visuels' },
+      type: 'array',
+      admin: {
+        description:
+          'Facultatif. Visuels des blocs éditoriaux, chacun lié à un emplacement prévu par la landing codée (liste dans la fiche de la collection, docs/preparation-collections.md). Un emplacement non prévu n’est pas affiché. Texte alternatif et crédit dans la médiathèque.',
+      },
+      fields: [
+        {
+          name: 'slot',
+          label: 'Emplacement',
+          type: 'text',
+          required: true,
+          admin: {
+            description:
+              'Identifiant stable en minuscules et tirets (ex. : personnalisation), jamais tiré d’un titre.',
+          },
+        },
+        { name: 'image', label: 'Visuel', type: 'upload', relationTo: 'media', required: true },
+      ],
+    },
+    {
       name: 'content',
       label: 'Contenu',
       type: 'richText',
@@ -79,6 +107,16 @@ export const Campaigns: CollectionConfig = {
       fields: [
         { name: 'title', label: 'Nom de l’offre', type: 'text', required: true },
         { name: 'need', label: 'Besoin ou segment', type: 'textarea' },
+        {
+          name: 'image',
+          label: 'Visuel de l’offre',
+          type: 'upload',
+          relationTo: 'media',
+          admin: {
+            description:
+              'Facultatif. Visuel de la carte de l’offre sur la landing : format 4:3 conseillé, au moins 1200 × 900 px. Texte alternatif et crédit dans la médiathèque.',
+          },
+        },
         {
           name: 'bundles',
           label: 'Bundles prédéfinis',

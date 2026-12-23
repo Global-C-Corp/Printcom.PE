@@ -48,6 +48,8 @@ export function ReferenceLanding({
   email,
   published,
 }: LandingProps) {
+  // Visuels des blocs : emplacements stables nommés dans les textes Git, médias saisis dans Payload.
+  const visual = (slot?: string) => (slot ? (campaign.visuals[slot] ?? null) : null)
   return (
     <>
       <CollectionHero
@@ -63,7 +65,10 @@ export function ReferenceLanding({
         <BenefitBento
           title={content.opportunity.title}
           intro={content.opportunity.intro}
-          benefits={content.opportunity.benefits}
+          benefits={content.opportunity.benefits.map((benefit) => ({
+            ...benefit,
+            image: visual(benefit.visual),
+          }))}
           published={published}
         />
       )}
@@ -71,7 +76,7 @@ export function ReferenceLanding({
         title={content?.offers?.title ?? 'Offres'}
         intro={content?.offers?.intro}
         offers={campaign.offers}
-        cards={content?.offers?.cards}
+        hooks={content?.offers?.hooks}
         quoteHref={offerQuote}
         published={published}
       />
@@ -86,6 +91,7 @@ export function ReferenceLanding({
           title={content.customization.title}
           text={content.customization.text}
           email={email}
+          image={visual(content.customization.visual)}
           published={published}
         />
       )}
@@ -95,6 +101,7 @@ export function ReferenceLanding({
           intro={content.process.intro}
           steps={content.process.steps}
           reassurance={content.process.reassurance}
+          image={visual(content.process.visual)}
           published={published}
         />
       )}

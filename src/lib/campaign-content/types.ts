@@ -1,4 +1,3 @@
-import type { ConfigImage } from '../configurator/index.ts'
 import type { FaqItem, Paragraph } from '../category-content/types.ts'
 
 export type { FaqItem, Paragraph } from '../category-content/types.ts'
@@ -6,8 +5,9 @@ export type { FaqItem, Paragraph } from '../category-content/types.ts'
 /**
  * Contenu éditorial d'une landing page Collection (CDC §8, T10 ; architecture de référence du
  * 23/12/2026), versionné dans Git : textes approuvés par le propriétaire, recopiés à l'identique.
- * Payload reste la source de l'identité, du statut, des dates, du visuel principal, des offres, des
- * packs et des produits.
+ * Payload reste la source de l'identité, du statut, des dates, des offres, des packs, des produits et
+ * de tous les visuels (médiathèque) : le code les place par emplacement stable (`visual`), sans
+ * jamais dépendre d'un titre éditorial.
  *
  * Les huit sections de référence (01 Hero, 02 Opportunité commerciale, 03 Offres et packs,
  * 04 Catalogue contextuel, 05 Personnalisation, 06 Processus d'achat, 07 Conversion, 08 FAQ) ne
@@ -19,13 +19,11 @@ export type { FaqItem, Paragraph } from '../category-content/types.ts'
  * d'événements seulement avec des droits vérifiés.
  */
 
-/** Compléments d'une offre de Payload, propres à la landing : hook court et visuel commercial. */
-export type OfferCopy = {
-  /** Phrase d'accroche courte ; sans hook, la carte reprend le besoin saisi dans Payload. */
-  hook?: string
-  /** Visuel de la direction artistique (fichier du dossier public/), droits vérifiés. */
-  image?: ConfigImage
-}
+/**
+ * Emplacement d'un visuel de bloc : identifiant stable (minuscules, chiffres, tirets), saisi tel quel
+ * dans « Visuels de la landing » de la collection (Payload). Sans visuel saisi : aucune image.
+ */
+export type VisualSlot = string
 
 export type CampaignContent = {
   /** Slug de la collection dans Payload (adresse /collections/[slug], inchangée). */
@@ -38,21 +36,23 @@ export type CampaignContent = {
   opportunity?: {
     title: string
     intro?: Paragraph
-    benefits: readonly { title: string; text: Paragraph }[]
+    benefits: readonly { title: string; text: Paragraph; visual?: VisualSlot }[]
   }
   /**
-   * 03. Offres et packs : titre et introduction facultatifs ; offres, packs et produits depuis
-   * Payload. `cards` : compléments par offre, indexés par le slug du nom de l'offre dans Payload.
+   * 03. Offres et packs : titre et introduction facultatifs ; offres, packs, produits et visuels
+   * depuis Payload. `hooks` : accroche courte par offre, indexée par le slug du nom de l'offre ;
+   * sans accroche, la carte reprend le besoin saisi dans Payload.
    */
-  offers?: { title?: string; intro?: Paragraph; cards?: Readonly<Record<string, OfferCopy>> }
+  offers?: { title?: string; intro?: Paragraph; hooks?: Readonly<Record<string, string>> }
   /** 04. Catalogue contextuel : titre et introduction facultatifs ; produits depuis Payload. */
   catalogue?: { title?: string; intro?: Paragraph }
   /** 05. Personnalisation : bloc de conversion directe par e-mail (sales@printcom.ma). */
-  customization?: { title: string; text: Paragraph }
+  customization?: { title: string; text: Paragraph; visual?: VisualSlot }
   /** 06. Processus d'achat : étapes ordonnées et réassurance vérifiée. */
   process?: {
     title: string
     intro?: Paragraph
+    visual?: VisualSlot
     steps: readonly { title: string; text: Paragraph }[]
     reassurance?: readonly { title: string; text: Paragraph }[]
   }

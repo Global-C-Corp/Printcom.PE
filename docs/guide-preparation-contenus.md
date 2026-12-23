@@ -28,13 +28,15 @@ Un produit ne peut citer que des supports, finitions et technologies déjà cré
 |---|---|---|
 | Produit (image principale et galerie) | 4:3, au moins 1200 × 900 px | carte catalogue en 4:3, fiche produit jusqu'à 560 px de large |
 | Famille, support, finition | 4:3, au moins 1200 × 900 px | cartes et listes en 4:3 |
-| Collection (visuel principal) | 16:10, au moins 1600 × 1000 px | carte du hub en 16:10, landing jusqu'à 560 px de large |
+| Collection (visuel principal) | 16:10, au moins 1600 × 1000 px | carte du hub en 16:10, hero de la landing en pleine largeur (jusqu'à 1200 px) |
+| Collection (visuel d'offre) | 4:3, au moins 1200 × 900 px | carte de l'offre en 4:3 |
+| Collection (visuels de la landing) | selon l'emplacement, au moins 1600 px de large | blocs éditoriaux de la landing |
 | Image de partage (réseaux sociaux) | 1200 × 630 px | aperçu des liens partagés |
 
 - Fichiers acceptés : JPEG, PNG, WebP, AVIF. SVG refusé.
 - Le site recadre les images au format de chaque emplacement : garder le sujet au centre.
 - Texte alternatif obligatoire : une phrase qui décrit ce que montre l'image.
-- Champ « Crédit et droits » : auteur, source ou licence. N'utiliser que des images dont Printcom détient les droits.
+- Champ « Crédit et droits » : auteur, source ou licence. N'utiliser que des images dont Printcom détient les droits. Sur les landing pages Collections, ce champ s'affiche publiquement sous le visuel (« Crédit : … ») : y inscrire la mention d'attribution exigée par la licence, jamais une information interne.
 - Cocher « Visuel illustratif » si l'image n'est pas une réalisation Printcom réelle.
 - Une image téléversée est accessible par son adresse, même si la fiche reste en brouillon : ne pas téléverser de visuel confidentiel.
 
@@ -73,9 +75,10 @@ Le configurateur public est supprimé depuis le 22/12/2026 (CDC V1.3, T9) : le v
 | Nom | oui | déjà saisi |
 | Début, fin | non | dates réelles de la saison, si utiles |
 | Visuel principal | conseillé | voir tableau des images |
+| Visuels de la landing | non | un emplacement prévu par la landing (minuscules et tirets, par exemple `personnalisation`) et son visuel ; liste des emplacements dans la fiche de la collection |
 | Contenu | — | non affiché : les textes des landing pages sont livrés dans un fichier validé, intégré dans le code (décision C3 A du 23/12/2026) |
 | Produits mis en avant | non | produits du catalogue |
-| Offres | non | nom, besoin ou segment, et bundles (nom, description, composition en produits) |
+| Offres | non | nom, besoin ou segment, visuel de l'offre (facultatif), et bundles (nom, description, composition en produits) |
 | Questions fréquentes | — | non affichées : la FAQ est livrée avec les textes, dans le fichier validé |
 
 Aucun prix ni remise dans les offres et les bundles.

@@ -20,6 +20,8 @@ const usages: Reference[] = [
   { collection: 'finishes', path: 'image', label: 'finition(s)' },
   { collection: 'campaigns', path: 'heroImage', label: 'collection(s)' },
   { collection: 'campaigns', path: 'seo.image', label: 'collection(s) (partage)' },
+  { collection: 'campaigns', path: 'visuals.image', label: 'collection(s) (visuel de bloc)' },
+  { collection: 'campaigns', path: 'offers.image', label: 'collection(s) (visuel d’offre)' },
 ]
 
 /**
@@ -64,7 +66,10 @@ export const Media: CollectionConfig = {
       name: 'credit',
       label: 'Crédit et droits',
       type: 'text',
-      admin: { description: 'Auteur, source ou licence, si applicable.' },
+      admin: {
+        description:
+          'Auteur, source ou licence, si applicable. Affiché publiquement avec le visuel sur les landing pages Collections : y inscrire la mention d’attribution exigée par la licence, jamais une information interne (prix, facture, contact).',
+      },
     },
     {
       name: 'illustrative',

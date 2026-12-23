@@ -128,25 +128,22 @@ test('hero et SEO renseignés ; sections facultatives complètes quand elles exi
   }
 })
 
-test('compléments d’offre : clés au format slug, visuels avec texte alternatif et dimensions', () => {
+test('accroches d’offre et emplacements de visuels : identifiants stables au format slug', () => {
   for (const content of [...CAMPAIGN_CONTENTS, demoCollection]) {
-    for (const [key, copy] of Object.entries(content.offers?.cards ?? {})) {
+    for (const [key, hook] of Object.entries(content.offers?.hooks ?? {})) {
       assert.match(key, SLUG_PATTERN, `${content.slug} : clé ${key}`)
-      assert.ok(copy.hook || copy.image, `${content.slug} : ${key} vide`)
-      if (copy.image) {
-        assert.ok(
-          copy.image.alt.trim() && copy.image.width > 0 && copy.image.height > 0,
-          `${content.slug} : ${key}`,
-        )
-        assert.ok(
-          copy.image.url.startsWith('/'),
-          `${content.slug} : visuel hors du site ${copy.image.url}`,
-        )
-      }
+      assert.ok(hook.trim(), `${content.slug} : accroche ${key} vide`)
     }
+    const slots = [
+      ...(content.opportunity?.benefits.map((benefit) => benefit.visual) ?? []),
+      content.customization?.visual,
+      content.process?.visual,
+    ].filter((slot): slot is string => slot !== undefined)
+    for (const slot of slots)
+      assert.match(slot, SLUG_PATTERN, `${content.slug} : emplacement ${slot}`)
   }
   assert.ok(
-    demoCollection.offers?.cards?.[offerSlug('[DÉMO] Offre A')],
+    demoCollection.offers?.hooks?.[offerSlug('[DÉMO] Offre A')],
     'clé de l’offre [DÉMO] du seed',
   )
 })

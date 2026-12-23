@@ -24,7 +24,11 @@ export const demoCollection: CampaignContent = {
       '.',
     ],
     benefits: [
-      { title: '[DÉMO] Bénéfice A', text: ['[DÉMO] Texte de démonstration.'] },
+      {
+        title: '[DÉMO] Bénéfice A',
+        text: ['[DÉMO] Texte de démonstration.'],
+        visual: 'benefice-1',
+      },
       { title: '[DÉMO] Bénéfice B', text: ['[DÉMO] Texte de démonstration.'] },
       { title: '[DÉMO] Bénéfice C', text: ['[DÉMO] Texte de démonstration.'] },
       { title: '[DÉMO] Bénéfice D', text: ['[DÉMO] Texte de démonstration.'] },
@@ -33,7 +37,7 @@ export const demoCollection: CampaignContent = {
   offers: {
     title: '[DÉMO] Offres et packs',
     intro: ['[DÉMO] Introduction de démonstration de la section 03.'],
-    cards: { 'demo-offre-a': { hook: '[DÉMO] Hook de démonstration.' } },
+    hooks: { 'demo-offre-a': '[DÉMO] Hook de démonstration.' },
   },
   catalogue: {
     title: '[DÉMO] Catalogue contextuel',
@@ -42,6 +46,7 @@ export const demoCollection: CampaignContent = {
   customization: {
     title: '[DÉMO] Personnalisation',
     text: ['[DÉMO] Texte de démonstration de la section 05.'],
+    visual: 'personnalisation',
   },
   process: {
     title: '[DÉMO] Processus d’achat',

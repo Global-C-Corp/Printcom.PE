@@ -4,9 +4,8 @@ import { EditorialText } from '@/components/category/CategorySections'
 import { MediaImage } from '@/components/MediaImage'
 import { CardCarousel } from '@/components/product/CardCarousel'
 import { offerAnchor, offerSlug } from '@/lib/campaign/landing'
-import type { OfferCopy, Paragraph } from '@/lib/campaign-content/types'
-import type { ConfigImage } from '@/lib/configurator'
-import type { Card, CampaignPage } from '@/lib/data'
+import type { Paragraph } from '@/lib/campaign-content/types'
+import type { Card, CampaignPage, Visual } from '@/lib/data'
 import { bentoSpans } from '@/lib/product/technical'
 
 /**
@@ -15,7 +14,39 @@ import { bentoSpans } from '@/lib/product/technical'
  * artistique (`className` sur chaque bloc ; couleurs locales par variables de tokens sur le conteneur
  * de la landing, T11). Server Components, HTML complet au premier rendu, liens natifs, aucun prix.
  * Composition visuelle provisoire : tokens existants et Rubik ; UI/UX définitive par landing.
+ * Visuels : médiathèque Payload, placés par le code ; seul le hero est chargé en priorité (LCP),
+ * les autres en lazy loading natif ; crédit affiché avec le visuel quand il est renseigné.
  */
+
+/** Mention d'attribution du visuel (champ « Crédit et droits » de la médiathèque). */
+function Credit({ visual, className = '' }: { visual: Visual; className?: string }) {
+  if (!visual.credit) return null
+  return <p className={`text-12 ${className}`}>Crédit : {visual.credit}</p>
+}
+
+/** Visuel de bloc, hors du premier écran : lazy loading, ratio fixe (aucun décalage), crédit. */
+export function BlockVisual({
+  visual,
+  sizes,
+  ratio = 'aspect-[4/3]',
+  className = '',
+}: {
+  visual: Visual
+  sizes: string
+  ratio?: string
+  className?: string
+}) {
+  return (
+    <figure className={className}>
+      <div className={`relative overflow-hidden rounded-lg bg-surface-alt ${ratio}`}>
+        <MediaImage image={visual} fill sizes={sizes} />
+      </div>
+      {visual.credit && (
+        <figcaption className="mt-4 text-12 text-muted">Crédit : {visual.credit}</figcaption>
+      )}
+    </figure>
+  )
+}
 
 const primary =
   'inline-flex min-h-48 items-center rounded-full bg-action px-24 text-17 text-on-action hover:bg-action-hover'
@@ -63,7 +94,7 @@ function Actions({ actions, inverse = false }: { actions: readonly Action[]; inv
 /**
  * 01. Hero éditorial immersif : visuel principal en pleine largeur, texte sur voile sombre (contraste
  * des tokens action / on-action), actions. Sans visuel : hero éditorial sur aplat, même hiérarchie.
- * Le visuel est l'image LCP de la page (priority).
+ * Le visuel est l'image LCP de la page : chargé en priorité, jamais en lazy loading.
  */
 export function CollectionHero({
   eyebrow,
@@ -79,7 +110,7 @@ export function CollectionHero({
   title: string
   intro?: Paragraph | null
   note?: string | null
-  image: ConfigImage | null
+  image: Visual | null
   actions: readonly Action[]
   published: ReadonlySet<string>
   className?: string
@@ -116,6 +147,7 @@ export function CollectionHero({
       <div className="relative p-24 text-on-action md:p-48">
         {text}
         <Actions actions={actions} inverse />
+        <Credit visual={image} className="mt-16" />
       </div>
     </header>
   )
@@ -131,7 +163,7 @@ export function BenefitBento({
 }: {
   title: string
   intro?: Paragraph | null
-  benefits: readonly { title: string; text: Paragraph }[]
+  benefits: readonly { title: string; text: Paragraph; image?: Visual | null }[]
   published: ReadonlySet<string>
   className?: string
 }) {
@@ -151,6 +183,14 @@ export function BenefitBento({
         {benefits.map((benefit, index) => (
           <li key={benefit.title} className={`${MD[spans[index].md]} ${LG[spans[index].lg]}`}>
             <article className="h-full rounded-xl border border-border bg-surface p-24">
+              {benefit.image && (
+                <BlockVisual
+                  visual={benefit.image}
+                  ratio="aspect-[16/9]"
+                  sizes="(min-width: 1069px) 760px, (min-width: 735px) 50vw, 100vw"
+                  className="mb-16"
+                />
+              )}
               <h3 className="text-21 font-semibold">{benefit.title}</h3>
               <p className="mt-8 text-muted">
                 <EditorialText paragraph={benefit.text} published={published} />
@@ -184,7 +224,7 @@ export function OfferGrid({
   title,
   intro,
   offers,
-  cards,
+  hooks,
   quoteHref,
   published,
   className = '',
@@ -192,7 +232,8 @@ export function OfferGrid({
   title: string
   intro?: Paragraph | null
   offers: CampaignPage['offers']
-  cards?: Readonly<Record<string, OfferCopy>>
+  /** Accroche courte par offre (Git), indexée par le slug du nom de l'offre. */
+  hooks?: Readonly<Record<string, string>>
   /** Adresse du devis pour une offre (collection et offre transmises). */
   quoteHref: (offerTitle: string) => string
   published: ReadonlySet<string>
@@ -217,19 +258,25 @@ export function OfferGrid({
       <ul className={`mt-24 grid gap-24 ${columns}`}>
         {offers.map((offer, index) => {
           const anchor = offerAnchor(offer.title)
-          const copy = cards?.[offerSlug(offer.title)]
-          const hook = copy?.hook ?? offer.need
+          const hook = hooks?.[offerSlug(offer.title)] ?? offer.need
           return (
             <li key={`${anchor}-${index}`} id={anchor} className="scroll-mt-80">
               <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
-                {copy?.image && (
-                  <div className="relative aspect-[4/3] bg-surface-alt">
-                    <MediaImage
-                      image={copy.image}
-                      fill
-                      sizes="(min-width: 1069px) 380px, (min-width: 735px) 50vw, 100vw"
-                    />
-                  </div>
+                {offer.image && (
+                  <figure>
+                    <div className="relative aspect-[4/3] bg-surface-alt">
+                      <MediaImage
+                        image={offer.image}
+                        fill
+                        sizes="(min-width: 1069px) 380px, (min-width: 735px) 50vw, 100vw"
+                      />
+                    </div>
+                    {offer.image.credit && (
+                      <figcaption className="px-24 pt-8 text-12 text-muted">
+                        Crédit : {offer.image.credit}
+                      </figcaption>
+                    )}
+                  </figure>
                 )}
                 <div className="flex flex-1 flex-col p-24">
                   <h3 className="text-21 font-semibold">{offer.title}</h3>
@@ -310,27 +357,32 @@ export function EmailConversion({
   title,
   text,
   email,
+  image,
   published,
   className = '',
 }: {
   title: string
   text: Paragraph
   email: Action
+  image?: Visual | null
   published: ReadonlySet<string>
   className?: string
 }) {
   return (
     <section
       aria-labelledby="personnalisation"
-      className={`mt-64 rounded-xl bg-surface-alt p-24 md:p-40 ${className}`}
+      className={`mt-64 grid gap-24 rounded-xl bg-surface-alt p-24 md:p-40 ${image ? 'lg:grid-cols-2 lg:items-center' : ''} ${className}`}
     >
-      <h2 id="personnalisation" className="text-28 font-semibold">
-        {title}
-      </h2>
-      <p className="mt-8 max-w-reading text-17 text-muted">
-        <EditorialText paragraph={text} published={published} />
-      </p>
-      <Actions actions={[email]} />
+      <div>
+        <h2 id="personnalisation" className="text-28 font-semibold">
+          {title}
+        </h2>
+        <p className="mt-8 max-w-reading text-17 text-muted">
+          <EditorialText paragraph={text} published={published} />
+        </p>
+        <Actions actions={[email]} />
+      </div>
+      {image && <BlockVisual visual={image} sizes="(min-width: 1069px) 560px, 100vw" />}
     </section>
   )
 }
@@ -349,6 +401,7 @@ export function PurchaseProcess({
   intro,
   steps,
   reassurance = [],
+  image,
   published,
   className = '',
 }: {
@@ -356,6 +409,7 @@ export function PurchaseProcess({
   intro?: Paragraph | null
   steps: readonly { title: string; text: Paragraph }[]
   reassurance?: readonly { title: string; text: Paragraph }[]
+  image?: Visual | null
   published: ReadonlySet<string>
   className?: string
 }) {
@@ -369,6 +423,14 @@ export function PurchaseProcess({
         <p className="mt-12 max-w-reading text-17 text-muted">
           <EditorialText paragraph={intro} published={published} />
         </p>
+      )}
+      {image && (
+        <BlockVisual
+          visual={image}
+          ratio="aspect-[21/9]"
+          sizes="(min-width: 1200px) 1200px, 100vw"
+          className="mt-24"
+        />
       )}
       {steps.length > 0 && (
         <ol

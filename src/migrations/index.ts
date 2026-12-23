@@ -11,6 +11,7 @@ import * as migration_20261223_023146_phase05_product_v51 from './20261223_02314
 import * as migration_20261223_152530_phase05_related_products from './20261223_152530_phase05_related_products';
 import * as migration_20261223_181120_phase05_taxonomy_v2 from './20261223_181120_phase05_taxonomy_v2';
 import * as migration_20261223_181439_phase05_taxonomy_v2_data from './20261223_181439_phase05_taxonomy_v2_data';
+import * as migration_20261223_224448_phase05_campaign_visuals from './20261223_224448_phase05_campaign_visuals';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261223_181439_phase05_taxonomy_v2_data.up,
     down: migration_20261223_181439_phase05_taxonomy_v2_data.down,
-    name: '20261223_181439_phase05_taxonomy_v2_data'
+    name: '20261223_181439_phase05_taxonomy_v2_data',
+  },
+  {
+    up: migration_20261223_224448_phase05_campaign_visuals.up,
+    down: migration_20261223_224448_phase05_campaign_visuals.down,
+    name: '20261223_224448_phase05_campaign_visuals'
   },
 ];

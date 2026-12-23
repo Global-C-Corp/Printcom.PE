@@ -36,18 +36,20 @@ Chaque collection aura sa propre landing page dédiée, codée dans Git, avec un
 
 | # | Section | Contenu | Source |
 |---|---|---|---|
-| 01 | Hero éditorial immersif | Surtitre facultatif, H1, accroche, dates, bouton « Obtenir mon devis » (collection d'origine enregistrée), visuel principal en pleine largeur | code (surtitre, H1, accroche) ; admin (dates, visuel) |
-| 02 | Opportunité commerciale | Titre, introduction facultative, bénéfices (titre et texte) en grille Bento ; contenu utile aussi hors saison | code |
-| 03 | Offres et packs | Une carte par offre publiée, jamais de carte ajoutée (référence 3 × 2 sur desktop) : visuel, nom, hook, packs et leurs produits, bouton « Obtenir mon devis » de l'offre ; aucun prix, remise, configurateur ni page d'offre | admin (offres, packs, produits) ; code (titre, introduction, hook et visuel de chaque offre) |
+| 01 | Hero éditorial immersif | Surtitre facultatif, H1, accroche, dates, bouton « Obtenir mon devis » (collection d'origine enregistrée), visuel principal en pleine largeur, chargé en priorité | code (surtitre, H1, accroche) ; admin (dates, visuel principal) |
+| 02 | Opportunité commerciale | Titre, introduction facultative, bénéfices (titre, texte, visuel facultatif) en grille Bento ; contenu utile aussi hors saison | code (textes, emplacements) ; admin (visuels) |
+| 03 | Offres et packs | Une carte par offre publiée, jamais de carte ajoutée (référence 3 × 2 sur desktop) : visuel, nom, hook, packs et leurs produits, bouton « Obtenir mon devis » de l'offre ; aucun prix, remise, configurateur ni page d'offre | admin (offres, packs, produits, « Visuel de l'offre ») ; code (titre, introduction, hook de chaque offre) |
 | 04 | Catalogue contextuel | Carrousel des fiches produits : produits mis en avant, puis produits des packs, sans doublon | admin (produits) ; code (titre et introduction facultatifs) |
-| 05 | Personnalisation | Titre et texte ; bouton « Envoyer ma demande par e-mail » vers `sales@printcom.ma`, objet « Collection … » | code |
-| 06 | Processus d'achat | Étapes (titre et texte) et réassurance vérifiée | code |
+| 05 | Personnalisation | Titre, texte, visuel facultatif ; bouton « Envoyer ma demande par e-mail » vers `sales@printcom.ma`, objet « Collection … » | code (textes, emplacement) ; admin (visuel) |
+| 06 | Processus d'achat | Étapes (titre et texte), réassurance vérifiée, visuel facultatif | code (textes, emplacement) ; admin (visuel) |
 | 07 | Conversion | Titre et texte ; « Obtenir mon devis » et e-mail | code (texte générique du site sans contenu) |
 | 08 | FAQ | Questions et réponses de la collection, accordéon natif | code |
 
-Devis depuis une offre : la carte ouvre `/demande-de-devis?collection=<slug>&offre=<slug de l'offre>`. L'offre n'est reconnue que si elle figure dans la collection publiée ; la page de devis affiche « Collection : … · Offre : … » et la demande garde la page d'origine `/collections/<slug>#offre-<slug>` (colonne « Page d'origine » de l'admin). Le nom de l'offre sert d'identifiant : le renommer dans l'admin impose de mettre à jour son hook et son visuel dans le code.
+Devis depuis une offre : la carte ouvre `/demande-de-devis?collection=<slug>&offre=<slug de l'offre>`. L'offre n'est reconnue que si elle figure dans la collection publiée ; la page de devis affiche « Collection : … · Offre : … » et la demande garde la page d'origine `/collections/<slug>#offre-<slug>` (colonne « Page d'origine » de l'admin). Le nom de l'offre sert d'identifiant : le renommer dans l'admin impose de mettre à jour son hook dans le code.
 
-Socle technique : blocs dans `src/components/campaign/CampaignSections.tsx`, composition de référence `ReferenceLanding.tsx`, landings dédiées déclarées par slug dans `CollectionLanding.tsx`, règles communes dans `src/lib/campaign/landing.ts`. Aucune landing dédiée n'est encore codée.
+Visuels (décision du 23/12/2026) : toutes les ressources visuelles sont dans la médiathèque existante, avec leur texte alternatif (obligatoire), leur crédit et la case « Visuel illustratif » ; la composition, les layouts et la direction artistique restent dans le code. Dans la collection : « Visuel principal » (hero), « Visuel de l'offre » dans chaque offre, et « Visuels de la landing » pour les blocs éditoriaux. Chaque ligne de cette liste associe un emplacement à un visuel. L'emplacement est un identifiant stable en minuscules, chiffres et tirets (par exemple `personnalisation`, `benefice-1`), défini par la landing codée et jamais tiré d'un titre ; l'admin refuse un format invalide ou un doublon ; un emplacement que la landing ne prévoit pas n'est pas affiché. Emplacements de la composition de référence : ceux nommés dans le fichier de textes de la collection (bénéfices, personnalisation, processus d'achat) ; une landing dédiée donne sa propre liste dans sa fiche. Un média utilisé ne peut pas être supprimé de la médiathèque. Seul le visuel du hero est chargé en priorité ; les autres sont chargés en différé. Crédit : le champ « Crédit et droits » du média s'affiche publiquement sous le visuel (« Crédit : … ») ; y inscrire la mention d'attribution exigée par la licence, jamais une information interne ; les preuves de droits restent hors du site.
+
+Socle technique : blocs dans `src/components/campaign/CampaignSections.tsx`, composition de référence `ReferenceLanding.tsx`, landings dédiées déclarées par slug dans `CollectionLanding.tsx`, règles communes dans `src/lib/campaign/landing.ts` et `slots.ts` (contrôle des emplacements). Aucune landing dédiée n'est encore codée.
 
 Indexation (après le lancement), même principe que les familles : une collection n'est indexable et au sitemap que si elle est publiée et a son contenu validé dans le code ; sinon elle reste affichée en version réduite, non indexable. Le hub n'est indexable qu'avec au moins une collection complète.
 
@@ -60,12 +62,13 @@ Données à fournir pour chaque collection, en complément de son brief commerci
 | Nom affiché (H1) | 01 | oui | Le slug et l'adresse ne changent pas |
 | Accroche orientée résultat | 01 | oui | Une ou deux phrases sur le résultat attendu par le client |
 | Dates réelles de la saison (admin) | 01 | non | Début et fin si utiles ; sinon page permanente avec contenu utile hors saison |
-| Visuel principal (admin) | 01 | oui | 16:10, au moins 1600 × 1000 px, texte alternatif, preuve des droits |
+| Visuel principal (admin) | 01 | oui | 16:10, au moins 1600 × 1000 px, texte alternatif, crédit si la licence l'exige, preuve des droits |
 | Surtitre | 01 | non | Quelques mots au-dessus du H1 |
 | Opportunité commerciale | 02 | conseillé | Titre, introduction facultative, bénéfices (titre et texte de chacun) ; contenu utile aussi hors saison |
 | Offres (admin) | 03 | oui | Pour chaque offre : nom, besoin ou segment approuvé par Printcom |
 | Hook de chaque offre | 03 | non | Une phrase courte ; sinon la carte reprend le besoin saisi dans l'admin |
-| Visuel de chaque offre | 03 | non | Fichier livré avec sa preuve de droits, 4:3, au moins 1200 × 900 px, texte alternatif ; intégré dans le code |
+| Visuel de chaque offre (admin) | 03 | non | « Visuel de l'offre » : 4:3, au moins 1200 × 900 px, texte alternatif, crédit si la licence l'exige, preuve des droits |
+| Visuels des blocs (admin) | 02, 05, 06… | non | « Visuels de la landing » : un emplacement de la liste de la landing + un visuel ; mêmes règles de texte alternatif, de crédit et de droits |
 | Packs (admin) | 03 | oui | Nom, description, composition en produits parmi les 92 du catalogue, précision facultative ; aucun prix, remise ni quantité minimale |
 | Produits mis en avant (admin) | 04 | non | Produits du catalogue ; les produits des packs s'y ajoutent automatiquement |
 | Personnalisation | 05 | non | Titre et texte : ce qui est adaptable sur demande, sans capacité ni délai non validés |
@@ -75,7 +78,7 @@ Données à fournir pour chaque collection, en complément de son brief commerci
 | Title et meta description | SEO | oui | Comme pour les familles et les fiches |
 | Hub /collections | — | non | H1, introduction, title et meta description de la page qui liste les collections |
 
-Visuels des offres et visuels de direction artistique : fichiers livrés avec leurs droits et intégrés dans le code (dossier `public/`), sans champ dans l'admin. Les gérer depuis la médiathèque demanderait un nouveau champ, donc une migration de schéma, exclue sans nécessité démontrée et validation préalable du propriétaire.
+Visuels : tous saisis dans la médiathèque et reliés dans la collection (« Visuel principal », « Visuel de l'offre », « Visuels de la landing »), jamais intégrés dans le code (décision du 23/12/2026, section 3).
 
 Interdits, comme pour les autres contenus : prix, remises, délais, capacités ou garanties non validés, certifications sans justificatif, contenu fictif, marques ou visuels d'événements sans droits vérifiés (CDC §8 et T10).
 
@@ -86,6 +89,7 @@ Interdits, comme pour les autres contenus : prix, remises, délais, capacités o
 - **C3 A.** Architecture hybride, comme les familles et les fiches produits : structure, UI/UX, textes éditoriaux et SEO dans le code ; offres, bundles, relations produits, dates, médias et statuts de publication dans Payload. Composants existants réutilisés ; aucun page builder, aucune refonte du CMS, aucune migration de schéma.
 - **C4 A.** Règle d'indexation « publiée et contenu validé ». Les sections de la section 3 ne constituent pas un gabarit obligatoire (précision ci-dessous).
 - **Précision du 23/12/2026.** Chaque collection aura sa propre landing dédiée, codée dans Git, avec sa structure, sa direction artistique et sa stratégie commerciale. Composants réutilisables et mécanismes de publication, d'indexation et de devis conservés. Aucun champ ni migration.
+- **Visuels administrables, 23/12/2026.** Ressources visuelles dans la médiathèque existante ; deux ajouts additifs et facultatifs validés par le propriétaire (« Visuel de l'offre », « Visuels de la landing ») ; migration `phase05_campaign_visuals` sans modification ni suppression de données ; emplacements stables, médias utilisés protégés, chargement différé hors hero, crédit public quand il est renseigné.
 - **Architecture de référence, 23/12/2026.** Mission du propriétaire « Collections Landing Page Architecture » (CDC T10) : socle réutilisable et modulaire mis en place (section 3), devis contextualisé par offre, catalogue contextuel, e-mail `sales@printcom.ma`, SEO dans le HTML initial. Aucun contenu de collection rédigé, aucune offre, aucun pack, aucun visuel ni aucune promesse inventés. La landing Ramadan, première landing dédiée, attend son brief et ses contenus validés.
 - **C2 A, exécution.** Faite le 23/12/2026 sur accord explicite du propriétaire (section 1, mise à jour).
 

@@ -245,7 +245,7 @@ const etude = await ensure(payload, 'products', 'demo-produit-sur-etude', {
 // Fiche produit V5.1 : produits associés et collections visibles sur les deux produits [DÉMO].
 await complete(payload, configurable, { relatedProducts: [etude] })
 
-await ensure(payload, 'campaigns', 'demo-collection-de-demonstration', {
+const demoCampaign = await ensure(payload, 'campaigns', 'demo-collection-de-demonstration', {
   title: '[DÉMO] Collection de démonstration',
   heroImage: images.e,
   content: paragraph(NOTE),
@@ -268,6 +268,42 @@ await ensure(payload, 'campaigns', 'demo-collection-de-demonstration', {
   ],
   faq: [{ question: '[DÉMO] Question de démonstration ?', answer: NOTE }],
 })
+
+// Visuels [DÉMO] de la collection (médiathèque) : visuel de la première offre et emplacements de
+// blocs prévus par le contenu [DÉMO] du code, ajoutés seulement s'ils manquent.
+{
+  const doc = (await payload.findByID({
+    collection: 'campaigns',
+    id: demoCampaign,
+    draft: true,
+    depth: 0,
+    ...system(),
+  })) as unknown as { visuals?: unknown[] | null; offers?: { image?: unknown }[] | null }
+  const offers = doc.offers ?? []
+  const offerImage = offers.length > 0 && !offers[0].image
+  const visuals = (doc.visuals ?? []).length === 0
+  if (offerImage || visuals) {
+    await payload.update({
+      collection: 'campaigns',
+      id: demoCampaign,
+      data: {
+        ...(visuals
+          ? {
+              visuals: [
+                { slot: 'benefice-1', image: images.b },
+                { slot: 'personnalisation', image: images.c },
+              ],
+            }
+          : {}),
+        ...(offerImage
+          ? { offers: offers.map((offer, i) => (i === 0 ? { ...offer, image: images.d } : offer)) }
+          : {}),
+        _status: 'published',
+      } as never,
+      ...system(),
+    })
+  }
+}
 
 console.log('Démo [DÉMO] prête (idempotent).')
 process.exit(0)

@@ -3,6 +3,7 @@ import { test } from 'node:test'
 
 import type { Card } from '../data/index.ts'
 import { collectionProducts, offerAnchor, offerSlug, salesEmail } from './landing.ts'
+import { checkVisualSlots } from './slots.ts'
 
 const card = (slug: string): Card => ({ slug, title: slug, href: `/produits/${slug}`, image: null })
 
@@ -39,4 +40,19 @@ test('courriel commercial : adresse approuvée, objet avec la collection et l’
     salesEmail('Ramadan', 'Pack A').href,
     `mailto:sales@printcom.ma?subject=${encodeURIComponent('Collection Ramadan – Pack A')}`,
   )
+})
+
+test('emplacements de visuels : format stable exigé, doublons refusés', () => {
+  assert.deepEqual(checkVisualSlots([{ slot: 'personnalisation' }, { slot: 'benefice-1' }]), [])
+  assert.deepEqual(
+    checkVisualSlots([
+      { slot: 'Bénéfice A' },
+      { slot: '' },
+      { slot: 'hero' },
+      { slot: 'hero' },
+      {},
+    ]).map((e) => e.index),
+    [0, 1, 3, 4],
+  )
+  assert.match(checkVisualSlots([{ slot: 'a' }, { slot: 'a' }])[0].message, /déjà utilisé/)
 })
