@@ -18,7 +18,7 @@ import { bentoSpans } from '@/lib/product/technical'
  * les autres en lazy loading natif ; crédit affiché avec le visuel quand il est renseigné.
  */
 
-/** Mention d'attribution du visuel (champ « Crédit et droits » de la médiathèque). */
+/** Mention d'attribution du visuel (champ « Mention d’attribution (publique) » de la médiathèque). */
 function Credit({ visual, className = '' }: { visual: Visual; className?: string }) {
   if (!visual.credit) return null
   return <p className={`text-12 ${className}`}>Crédit : {visual.credit}</p>

@@ -221,9 +221,13 @@ export interface Media {
    */
   alt: string;
   /**
-   * Auteur, source ou licence, si applicable. Affiché publiquement avec le visuel sur les landing pages Collections : y inscrire la mention d’attribution exigée par la licence, jamais une information interne (prix, facture, contact).
+   * Affichée sous le visuel sur le site quand elle est renseignée. Uniquement le texte exigé par la licence (ex. : « Photo : Nom / Licence »). Laisser vide si aucune attribution n’est exigée. Jamais d’information interne : la placer dans « Droits et licence (interne) ».
    */
   credit?: string | null;
+  /**
+   * Jamais affiché sur le site. Source, licence, durée, territoire, justificatif, référence d’achat.
+   */
+  rightsNote?: string | null;
   /**
    * À cocher si l’image illustre sans montrer une réalisation Printcom réelle.
    */
@@ -1206,6 +1210,7 @@ export interface LegalPagesSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   credit?: T;
+  rightsNote?: T;
   illustrative?: T;
   prefix?: T;
   _objectKey?: T;

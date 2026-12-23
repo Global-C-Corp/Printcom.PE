@@ -12,6 +12,7 @@ import * as migration_20261223_152530_phase05_related_products from './20261223_
 import * as migration_20261223_181120_phase05_taxonomy_v2 from './20261223_181120_phase05_taxonomy_v2';
 import * as migration_20261223_181439_phase05_taxonomy_v2_data from './20261223_181439_phase05_taxonomy_v2_data';
 import * as migration_20261223_224448_phase05_campaign_visuals from './20261223_224448_phase05_campaign_visuals';
+import * as migration_20261223_230501_phase05_media_rights_note from './20261223_230501_phase05_media_rights_note';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261223_224448_phase05_campaign_visuals.up,
     down: migration_20261223_224448_phase05_campaign_visuals.down,
-    name: '20261223_224448_phase05_campaign_visuals'
+    name: '20261223_224448_phase05_campaign_visuals',
+  },
+  {
+    up: migration_20261223_230501_phase05_media_rights_note.up,
+    down: migration_20261223_230501_phase05_media_rights_note.down,
+    name: '20261223_230501_phase05_media_rights_note'
   },
 ];

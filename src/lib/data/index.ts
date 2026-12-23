@@ -32,7 +32,7 @@ const MEDIA = { url: true, filename: true, alt: true, width: true, height: true 
 
 export type Card = { slug: string; title: string; href: string; image: ConfigImage | null }
 
-/** Image de la médiathèque avec sa mention d'attribution (champ « Crédit et droits »). */
+/** Image de la médiathèque avec sa mention d'attribution (champ « Mention d’attribution (publique) » ; « Droits et licence (interne) » jamais sélectionné). */
 export type Visual = ConfigImage & { credit: string | null }
 
 const toVisual = (value: unknown): Visual | null => {

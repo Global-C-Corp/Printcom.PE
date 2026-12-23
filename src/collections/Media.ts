@@ -64,11 +64,23 @@ export const Media: CollectionConfig = {
     },
     {
       name: 'credit',
-      label: 'Crédit et droits',
+      label: 'Mention d’attribution (publique)',
       type: 'text',
       admin: {
         description:
-          'Auteur, source ou licence, si applicable. Affiché publiquement avec le visuel sur les landing pages Collections : y inscrire la mention d’attribution exigée par la licence, jamais une information interne (prix, facture, contact).',
+          'Affichée sous le visuel sur le site quand elle est renseignée. Uniquement le texte exigé par la licence, affiché après « Crédit : » (ex. : Nom de l’auteur, CC BY 4.0). Laisser vide si aucune attribution n’est exigée. Jamais d’information interne : la placer dans « Droits et licence (interne) ».',
+      },
+    },
+    {
+      name: 'rightsNote',
+      label: 'Droits et licence (interne)',
+      type: 'textarea',
+      // Lecture réservée à l'équipe, contrôlée côté serveur : absent des réponses publiques (API,
+      // relations peuplées) ; le site ne le sélectionne jamais.
+      access: { read: isStaff, create: isStaff, update: isStaff },
+      admin: {
+        description:
+          'Jamais affiché sur le site. Source, licence, durée, territoire, justificatif, référence d’achat.',
       },
     },
     {

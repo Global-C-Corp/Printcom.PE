@@ -36,7 +36,10 @@ Un produit ne peut citer que des supports, finitions et technologies déjà cré
 - Fichiers acceptés : JPEG, PNG, WebP, AVIF. SVG refusé.
 - Le site recadre les images au format de chaque emplacement : garder le sujet au centre.
 - Texte alternatif obligatoire : une phrase qui décrit ce que montre l'image.
-- Champ « Crédit et droits » : auteur, source ou licence. N'utiliser que des images dont Printcom détient les droits. Sur les landing pages Collections, ce champ s'affiche publiquement sous le visuel (« Crédit : … ») : y inscrire la mention d'attribution exigée par la licence, jamais une information interne.
+- N'utiliser que des images dont Printcom détient les droits. Deux champs distincts :
+  - « Mention d'attribution (publique) » : affichée sous le visuel sur les landing pages Collections (« Crédit : … »). Seulement le texte exigé par la licence (ex. : Nom de l'auteur, CC BY 4.0) ; vide si aucune attribution n'est exigée.
+  - « Droits et licence (interne) » : jamais affiché sur le site ; lisible par l'équipe seulement. Source, licence, durée, territoire, justificatif, référence d'achat.
+  - Les anciennes mentions de crédit ne sont pas déplacées automatiquement : relire chaque média et déplacer à la main toute information interne.
 - Cocher « Visuel illustratif » si l'image n'est pas une réalisation Printcom réelle.
 - Une image téléversée est accessible par son adresse, même si la fiche reste en brouillon : ne pas téléverser de visuel confidentiel.
 
