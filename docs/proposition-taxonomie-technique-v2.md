@@ -638,6 +638,7 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 4. Relations : 558 relations validées et leurs précisions (variantes et conditions), sur les fiches sans relation technique ni précision (fiche et dernière version) ; les mentions du registre ne sont pas importées.
 5. Affichage : grille technique « Terme — variantes (conditions) » dans le HTML initial ; JSON-LD `material` limité aux matières sans condition ; seuls les termes publiés sont affichés.
 6. Publication des termes (R5) : action de l’administrateur. Sur la preview, les termes reliés à une fiche sont publiés pour la recette seulement. Aucune dépublication des cinq termes publiés sans fiche sans accord administratif. En production, rien n’est modifié avant la fusion autorisée par le propriétaire, précédée d’une sauvegarde Neon.
+7. Recette sur la preview (23/12/2026) : 92 fiches en 200 ; 558 termes affichés à l’identique de l’annexe, dont 29 avec leur condition ; registre non affiché ; aucune fuite de brouillon ; JSON-LD conforme ; filtres du catalogue conformes ; contrôle SEO sans problème ; Lighthouse mobile 94 à 97, desktop 100, accessibilité 100, CLS 0. Dépendances des cinq termes publiés sans fiche : aucune (production, lecture seule).
 
 ## Annexe : grille technique par fiche
 
