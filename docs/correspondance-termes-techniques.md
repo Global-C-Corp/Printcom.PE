@@ -1,5 +1,7 @@
 # Correspondance des termes techniques : fichier des 92 produits et taxonomie Payload
 
+> Remplacée le 23/12/2026 par le référentiel final `docs/proposition-taxonomie-technique-v2.md` (classement et mapping à jour des 157 termes). Conservée pour l’historique.
+
 Document de travail du 23/12/2026, à valider par le propriétaire (CDC MOD-002.A.R2). Il rapproche les colonnes « Supports et matières », « Finitions » et « Technologies » du fichier validé « PRINTCOM-92-produits-contenu-SEO-VALIDE » des termes de la taxonomie Payload (CDC Partie III §11).
 
 Rien n’est importé ni créé à ce stade. Après validation :
