@@ -287,6 +287,45 @@ export interface Product {
   finishes?: (number | Finish)[] | null;
   technologies?: (number | Technology)[] | null;
   tags?: (number | Tag)[] | null;
+  /**
+   * Variante citée pour ce produit et conditions du fichier validé (« selon modèle »…). Le terme doit déjà figurer dans les supports, finitions ou technologies ; une condition n’est jamais retirée.
+   */
+  technicalDetails?:
+    | {
+        term:
+          | {
+              relationTo: 'materials';
+              value: number | Material;
+            }
+          | {
+              relationTo: 'finishes';
+              value: number | Finish;
+            }
+          | {
+              relationTo: 'technologies';
+              value: number | Technology;
+            };
+        /**
+         * Facultative : une variante déclarée sur le terme.
+         */
+        variant?: string | null;
+        conditions?:
+          | (
+              | 'selon_modele'
+              | 'selon_reference'
+              | 'selon_etude'
+              | 'selon_structure'
+              | 'selon_usage'
+              | 'adapte'
+              | 'adapte_contact_alimentaire'
+              | 'specification_validee'
+              | 'reserve_documentaire'
+              | 'zones_accessibles'
+            )[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   relatedProducts?: (number | Product)[] | null;
   /**
    * Non affiché sur le site : la FAQ des fiches produits est définie dans le code (src/lib/product-content/, CDC MOD-002.A.R2). Champ conservé, sans effet.
@@ -391,6 +430,15 @@ export interface Material {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Précisions de ce terme que les fiches produits peuvent citer. Ne crée ni terme, ni filtre, ni page.
+   */
+  variants?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
   products?: {
     docs?: (number | Product)[];
     hasNextPage?: boolean;
@@ -413,13 +461,22 @@ export interface Finish {
    * Partie de l’adresse web. Laisser vide : généré depuis le titre. Ne pas modifier après publication sans redirection.
    */
   slug: string;
-  group: 'pelliculage' | 'vernis' | 'ennoblissement' | 'decoupe' | 'reliure';
+  group: 'pelliculage' | 'vernis' | 'ennoblissement' | 'decoupe' | 'reliure' | 'faconnage';
   description?: string | null;
   image?: (number | null) | Media;
   /**
    * Autres façons de nommer ce terme. Ne crée aucune page.
    */
   synonyms?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Précisions de ce terme que les fiches produits peuvent citer. Ne crée ni terme, ni filtre, ni page.
+   */
+  variants?:
     | {
         value: string;
         id?: string | null;
@@ -452,6 +509,15 @@ export interface Technology {
    * Autres façons de nommer ce terme. Ne crée aucune page.
    */
   synonyms?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Précisions de ce terme que les fiches produits peuvent citer. Ne crée ni terme, ni filtre, ni page.
+   */
+  variants?:
     | {
         value: string;
         id?: string | null;
@@ -859,6 +925,14 @@ export interface ProductsSelect<T extends boolean = true> {
   finishes?: T;
   technologies?: T;
   tags?: T;
+  technicalDetails?:
+    | T
+    | {
+        term?: T;
+        variant?: T;
+        conditions?: T;
+        id?: T;
+      };
   relatedProducts?: T;
   faq?:
     | T
@@ -1007,6 +1081,12 @@ export interface MaterialsSelect<T extends boolean = true> {
         value?: T;
         id?: T;
       };
+  variants?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
   products?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1028,6 +1108,12 @@ export interface FinishesSelect<T extends boolean = true> {
         value?: T;
         id?: T;
       };
+  variants?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
   products?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1042,6 +1128,12 @@ export interface TechnologiesSelect<T extends boolean = true> {
   slug?: T;
   description?: T;
   synonyms?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  variants?:
     | T
     | {
         value?: T;

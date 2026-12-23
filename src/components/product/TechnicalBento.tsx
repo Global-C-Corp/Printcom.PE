@@ -1,5 +1,5 @@
 import { MediaImage } from '@/components/MediaImage'
-import { bentoSpans, type TechnicalCard } from '@/lib/product/technical'
+import { bentoSpans, termPrecision, type TechnicalCard } from '@/lib/product/technical'
 
 // Classes statiques (Tailwind) : largeurs calculées par bentoSpans, sans lien avec le contenu.
 const LG = { 1: 'lg:col-span-1', 2: 'lg:col-span-2', 3: 'lg:col-span-3' } as const
@@ -7,7 +7,8 @@ const MD = { 1: 'md:col-span-1', 2: 'md:col-span-2' } as const
 
 /**
  * 3. Caractéristiques techniques (fiche V5.1) : grille Bento générée depuis les relations validées
- * du produit. Noms, descriptions et options rendus côté serveur, dans le HTML ; la couche visuelle
+ * du produit. Noms, variantes, conditions et descriptions rendus côté serveur, dans le HTML : une
+ * condition (« selon modèle »…) est toujours affichée avec son terme. La couche visuelle
  * (largeurs, visuel de carte) reste indépendante du contenu. Aucune sélection, configuration,
  * compatibilité ni prix. Composition, visuels et animations définitifs : phase UI/UX.
  */
@@ -41,7 +42,12 @@ export function TechnicalBento({ cards }: { cards: TechnicalCard[] }) {
                 <ul className="flex flex-col gap-12">
                   {card.items.map((item) => (
                     <li key={item.slug}>
-                      <p className="text-17 font-medium">{item.title}</p>
+                      <p className="text-17">
+                        <span className="font-medium">{item.title}</span>
+                        {termPrecision(item.details) && (
+                          <span className="text-muted">{termPrecision(item.details)}</span>
+                        )}
+                      </p>
                       {item.description && (
                         <p className="mt-4 whitespace-pre-line text-14 text-muted">
                           {item.description}

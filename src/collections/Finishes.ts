@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { slugField } from '../fields/slug'
 import { synonymsField } from '../fields/synonyms'
+import { variantsField } from '../fields/variants'
 import { FINISH_GROUPS } from '../lib/taxonomy'
 import { contentHooks, drafts, referenceAccess, usedByProducts } from './shared'
 
@@ -35,6 +36,7 @@ export const Finishes: CollectionConfig = {
     { name: 'description', label: 'Description', type: 'textarea' },
     { name: 'image', label: 'Image', type: 'upload', relationTo: 'media' },
     synonymsField(),
+    variantsField(),
     {
       name: 'products',
       label: 'Utilisée par',

@@ -5,6 +5,7 @@ import { buildSearchText } from '../lib/search'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { synonymsField } from '../fields/synonyms'
+import { technicalDetailsField, validateTechnicalDetails } from '../fields/technicalDetails'
 import { contentHooks, drafts, editorialAccess } from './shared'
 
 type RelationValue = number | string | { id: number | string } | null | undefined
@@ -39,7 +40,9 @@ const hooks = contentHooks([
 
 /**
  * Produits du catalogue (Partie III). Les relations techniques (supports, finitions, technologies)
- * restent vides tant qu'elles ne sont pas validées produit par produit : aucune compatibilité déduite.
+ * ne contiennent que des compatibilités validées produit par produit (référentiel technique V2,
+ * docs/proposition-taxonomie-technique-v2.md) : aucune compatibilité déduite. Les précisions
+ * techniques (variantes, conditions) qualifient ces relations sans en créer.
  * Fiche produit V5.1 (CDC MOD-002.A.R2), architecture hybride du 23/12/2026 : Payload fournit
  * l'identité, la famille, les caractéristiques validées (section 3), les produits associés
  * (section 5), les images et l'image de partage. Les textes éditoriaux (introduction, description et
@@ -61,7 +64,12 @@ export const Products: CollectionConfig = {
   versions: drafts,
   hooks: {
     ...hooks,
-    beforeValidate: [...(hooks?.beforeValidate ?? []), preventSelfRelation, validateConfiguration],
+    beforeValidate: [
+      ...(hooks?.beforeValidate ?? []),
+      preventSelfRelation,
+      validateConfiguration,
+      validateTechnicalDetails,
+    ],
   },
   fields: [
     { name: 'title', label: 'Nom', type: 'text', required: true },
@@ -144,6 +152,7 @@ export const Products: CollectionConfig = {
           // Les tags de statut fichier, quantité et délai décrivent une demande, pas un produit.
           filterOptions: { group: { in: ['objectif', 'contexte'] } },
         },
+        technicalDetailsField(),
       ],
     },
     {

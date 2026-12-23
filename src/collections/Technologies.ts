@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { slugField } from '../fields/slug'
 import { synonymsField } from '../fields/synonyms'
+import { variantsField } from '../fields/variants'
 import { contentHooks, drafts, referenceAccess, usedByProducts } from './shared'
 
 /** Technologies d'impression (Partie III §11). Données CMS, pas de page publique autonome. */
@@ -24,6 +25,7 @@ export const Technologies: CollectionConfig = {
     slugField(),
     { name: 'description', label: 'Description', type: 'textarea' },
     synonymsField(),
+    variantsField(),
     {
       name: 'products',
       label: 'Utilisée par',

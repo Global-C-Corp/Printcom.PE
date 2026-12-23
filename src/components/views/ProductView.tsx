@@ -13,7 +13,7 @@ import { TrackViewItem } from '@/components/TrackViewItem'
 import { getProduct } from '@/lib/data'
 import { env } from '@/lib/env'
 import { getProductContent } from '@/lib/product-content'
-import { technicalCards } from '@/lib/product/technical'
+import { isConditional, technicalCards } from '@/lib/product/technical'
 import { breadcrumbList, graph, productPage } from '@/lib/seo/jsonld'
 import { absoluteUrl, paths } from '@/lib/urls'
 
@@ -57,7 +57,11 @@ export async function ProductView({ slug }: { slug: string }) {
             description: content?.seo.description,
             imageUrls: product.images.map((image) => new URL(image.url, env.siteUrl).toString()),
             familyName: product.family?.title,
-            materials: product.materials.map((term) => term.title),
+            // Matières confirmées sans condition seulement : le JSON-LD ne sait pas exprimer une
+            // condition (« selon modèle »…), qui reste affichée dans la grille technique.
+            materials: product.materials
+              .filter((term) => !isConditional(term))
+              .map((term) => term.title),
           }),
         )}
       />

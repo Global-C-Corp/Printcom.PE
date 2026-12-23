@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { bentoSpans, technicalCards } from './technical.ts'
+import { checkTechnicalDetails } from './technical-details.ts'
+import { bentoSpans, isConditional, technicalCards, termPrecision } from './technical.ts'
 
 test('bentoSpans : lignes pleines sur 3 colonnes (desktop) et 2 colonnes (tablette)', () => {
   for (let count = 0; count <= 9; count++) {
@@ -34,9 +35,97 @@ test('technicalCards : groupes validés seulement, ordre de la taxonomie, aucune
     cards.map((card) => [card.kind, card.title, card.items.map((item) => item.slug).join(',')]),
     [
       ['Support', 'Papier', 'a,c'],
-      ['Support', 'Supports rigides', 'b'],
+      ['Support', 'Supports rigides et objets', 'b'],
       ['Finition', 'Vernis', 'v'],
       ['Technologie', 'Technologies', 't'],
+    ],
+  )
+})
+
+test('termPrecision : variantes puis conditions mot pour mot, jamais retirées', () => {
+  assert.equal(termPrecision([]), '')
+  assert.equal(termPrecision([{ variant: null, conditions: ['selon_etude'] }]), ' (selon étude)')
+  assert.equal(
+    termPrecision([
+      { variant: 'coton', conditions: ['selon_modele'] },
+      { variant: 'polyester', conditions: ['selon_modele'] },
+    ]),
+    ' — coton, polyester (selon modèle)',
+  )
+  assert.equal(
+    termPrecision([
+      { variant: 'monomère', conditions: [] },
+      { variant: 'polymère', conditions: [] },
+    ]),
+    ' — monomère, polymère',
+  )
+  assert.equal(
+    termPrecision([
+      { variant: null, conditions: ['adapte'] },
+      { variant: 'aluminium', conditions: ['selon_structure'] },
+    ]),
+    ' (adapté) — aluminium (selon structure)',
+  )
+  assert.equal(
+    termPrecision([
+      { variant: null, conditions: ['adapte_contact_alimentaire', 'reserve_documentaire'] },
+    ]),
+    ' (adapté au contact alimentaire, sous réserve documentaire)',
+  )
+})
+
+test('isConditional : une variante seule ne conditionne pas, une condition oui', () => {
+  assert.equal(
+    isConditional({ slug: 'v', title: 'Vinyle', details: [{ variant: 'coulé', conditions: [] }] }),
+    false,
+  )
+  assert.equal(
+    isConditional({ slug: 'b', title: 'Bois', details: [{ conditions: ['selon_etude'] }] }),
+    true,
+  )
+  assert.equal(isConditional({ slug: 'o', title: 'Offset' }), false)
+})
+
+test('checkTechnicalDetails : terme relié, variante déclarée, liste fermée, sans doublon', () => {
+  const linked = {
+    materials: new Set(['1', '2']),
+    finishes: new Set(['5']),
+    technologies: new Set<string>(),
+  }
+  const variants = (relation: string, id: string) =>
+    relation === 'materials' && id === '1' ? ['Coton', 'polyester'] : []
+  assert.deepEqual(
+    checkTechnicalDetails(
+      [
+        { relationTo: 'materials', id: 1, variant: 'coton', conditions: ['selon_modele'] },
+        { relationTo: 'materials', id: 2, conditions: ['selon_etude'] },
+      ],
+      linked,
+      variants,
+    ),
+    [],
+  )
+  const errors = checkTechnicalDetails(
+    [
+      { relationTo: 'technologies', id: 9, conditions: ['selon_modele'] },
+      { relationTo: 'materials', id: 1, variant: 'lin', conditions: [] },
+      { relationTo: 'materials', id: 2, conditions: [] },
+      { relationTo: 'materials', id: 2, conditions: ['inventee'] },
+      { relationTo: 'materials', id: 1, variant: 'Coton', conditions: [] },
+      { relationTo: 'materials', id: 1, variant: 'coton', conditions: ['selon_modele'] },
+    ],
+    linked,
+    variants,
+  )
+  assert.deepEqual(
+    errors.map((error) => [error.index, error.field]),
+    [
+      [0, 'term'],
+      [1, 'variant'],
+      [2, 'variant'],
+      [3, 'term'],
+      [3, 'variant'],
+      [5, 'variant'],
     ],
   )
 })

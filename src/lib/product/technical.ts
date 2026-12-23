@@ -1,5 +1,8 @@
 import type { ConfigImage } from '../configurator/index.ts'
-import { FINISH_GROUPS, MATERIAL_GROUPS, groupLabel } from '../taxonomy.ts'
+import { FINISH_GROUPS, MATERIAL_GROUPS, TECHNICAL_CONDITIONS, groupLabel } from '../taxonomy.ts'
+
+/** Précision d'un terme pour un produit : variante facultative, conditions (valeurs stockées). */
+export type TechnicalDetail = { variant?: string | null; conditions: readonly string[] }
 
 /** Terme technique validé et publié pour un produit (support, finition, technologie). */
 export type TechnicalTerm = {
@@ -8,7 +11,40 @@ export type TechnicalTerm = {
   group?: string | null
   description?: string | null
   image?: ConfigImage | null
+  /** Précisions du produit pour ce terme (référentiel technique V2). */
+  details?: readonly TechnicalDetail[]
 }
+
+const conditionLabel = (value: string): string =>
+  TECHNICAL_CONDITIONS.find((condition) => condition.value === value)?.label ?? value
+
+/**
+ * Précision affichée après le nom du terme (référentiel technique V2) : variantes citées pour ce
+ * produit, puis conditions entre parenthèses, mot pour mot. « Textile — coton, polyester (selon
+ * modèle) », « Bois (selon étude) ». Les variantes de mêmes conditions sont regroupées. Chaîne vide :
+ * terme sans précision.
+ */
+export const termPrecision = (details: readonly TechnicalDetail[] = []): string => {
+  const parens = (conditions: readonly string[]) =>
+    conditions.length ? ` (${conditions.map(conditionLabel).join(', ')})` : ''
+  const plain = [...new Set(details.filter((d) => !d.variant).flatMap((d) => d.conditions))]
+  const groups = new Map<string, { conditions: readonly string[]; variants: string[] }>()
+  for (const detail of details) {
+    if (!detail.variant) continue
+    const key = detail.conditions.join('|')
+    const group = groups.get(key) ?? { conditions: detail.conditions, variants: [] }
+    group.variants.push(detail.variant)
+    groups.set(key, group)
+  }
+  const variants = [...groups.values()]
+    .map((group) => group.variants.join(', ') + parens(group.conditions))
+    .join(' ; ')
+  return parens(plain) + (variants ? ` — ${variants}` : '')
+}
+
+/** Un terme est conditionnel si une condition l'accompagne (variante comprise). */
+export const isConditional = (term: TechnicalTerm): boolean =>
+  (term.details ?? []).some((detail) => detail.conditions.length > 0)
 
 /** Carte de la section « Caractéristiques techniques » : un groupe de termes validés. */
 export type TechnicalCard = {

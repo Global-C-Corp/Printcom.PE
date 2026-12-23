@@ -1,8 +1,8 @@
-# Taxonomie technique V2 : référentiel consolidé avant migration et import
+# Taxonomie technique V2 : référentiel canonique
 
-Document du 23/12/2026. Le questionnaire de validation technique est terminé pour les neuf familles. Ce document consolide les décisions du propriétaire, le bilan des relations, le registre des mentions non résolues et des capacités à étudier, et les contrôles de cohérence. Il est à valider (section 6) avant toute migration ou tout import.
+Document du 23/12/2026, référentiel canonique des caractéristiques techniques des 92 fiches produits (décision du propriétaire du 23/12/2026) : il prévaut sur la table de correspondance et les propositions antérieures. Il réunit les décisions du questionnaire par famille, les points T1 et T2, les décisions R1 à R5 (toutes validées le 23/12/2026), le bilan des relations, le registre des mentions non résolues et des capacités à étudier, et les contrôles de cohérence. Toute évolution passe par une décision du propriétaire, puis par Git et une preview.
 
-Rien n’est modifié à ce stade : ni le CDC, ni le schéma, ni Payload, ni les données. Les contenus éditoriaux validés, l’architecture V5.1, le Shared Commercial Offer et les autres chantiers clôturés ne sont pas concernés. Aucun changement en production ni GA4/GTM.
+Mise en œuvre sur la preview uniquement (section 12) : migration additive et import idempotent. Aucun changement en production, aucune fusion dans `main`, aucune modification GA4/GTM. Les contenus éditoriaux validés, l’architecture V5.1, le Shared Commercial Offer et les autres chantiers clôturés ne sont pas concernés.
 
 Sources : taxonomie actuelle (CDC Partie III §11, lue en production le 23/12/2026), fichier validé « PRINTCOM-92-produits-contenu-SEO-VALIDE », V2 validée à 91 termes et réponses du questionnaire du 23/12/2026.
 
@@ -31,10 +31,10 @@ Sources : taxonomie actuelle (CDC Partie III §11, lue en production le 23/12/20
 | E3 | Supports marketing | Cartes promotionnelles, « papier épais, carton » | 1 | Bristol et Carton compact. |
 | — | Édition et documents | — | 10 | Aucune question : réglée par G1, G2, G4 ; confirmée telle quelle. |
 | G6 | Packaging | « découpe » | 8 | Forme personnalisée. |
-| E4 | Packaging | Boîtes alimentaires, carton | 1 | Carton compact (adapté au contact alimentaire, sous réserve documentaire). |
+| E4 | Packaging | Boîtes alimentaires, carton | 1 | Carton compact (adapté au contact alimentaire, sous réserve documentaire) ; remplacée par T2 : non importée tant que le justificatif manque. |
 | E5 | Packaging | Boîtes pharmaceutiques, « braille à étudier » | 1 | Reste à étudier. |
 | E6 | Packaging | Fourreaux, « papier épais » | 1 | Bristol. |
-| E7 | Packaging | Pochettes, « papier », « carton léger », « film selon usage » | 1 | Offset et Kraft ; Carton compact ; film non résolu. |
+| E7 | Packaging | Pochettes, « papier », « carton léger », « film selon usage » | 1 | Papier offset et Kraft ; Carton compact ; film non résolu. |
 | G7 | Étiquettes et stickers | « découpe » des étiquettes | 6 | Mi-chair. |
 | G8 | Étiquettes et stickers | « vernis » | 3 | Vernis UV. |
 | G9 | Étiquettes et stickers | « protection de surface » | 2 | Non résolu. |
@@ -61,18 +61,20 @@ Sources : taxonomie actuelle (CDC Partie III §11, lue en production le 23/12/20
 | E20 | Goodies | Parapluies, « fibre » | 1 | Non résolu ; Métal (selon modèle) seul affiché. |
 | E21 | Goodies | Batteries externes, « gravure » | 1 | Reste à étudier. |
 | E22 | Goodies | Coffrets cadeaux, « carton », « découpe » | 1 | Non résolus. |
+| T1 | Toutes | libellés Offset, Texturé, Recyclé | — | Papier offset, Papier texturé, Papier recyclé ; identifiants et slugs inchangés ; anciens libellés en synonymes. |
+| T2 | Packaging | Boîtes alimentaires, « adapté au contact alimentaire » | 1 | Relation non importée tant que Printcom n’a pas fourni le justificatif ; mention au registre. |
 
 ## 3. Bilan consolidé
 
 | Élément | Nombre |
 |---|---|
-| Relations produit-terme validées | 559 (supports et matières 202, finitions 176, technologies 181) |
+| Relations produit-terme validées | 558 (supports et matières 201, finitions 176, technologies 181) |
 | dont relations sans condition | 529 |
-| dont relations conditionnelles (réserve affichée) | 30 |
+| dont relations conditionnelles (réserve affichée) | 29 |
 | dont relations avec variantes | 26 |
-| dont relations issues d’une décision du questionnaire | 127 |
+| dont relations issues d’une décision du questionnaire | 126 |
 | Mentions réglées par la fiche elle-même (découpe) | 4 |
-| Mentions non résolues (registre, sans relation) | 39 |
+| Mentions non résolues (registre, sans relation) | 40 |
 | Capacités à étudier (sans relation) | 6 |
 | Mentions hors taxonomie (sans relation) | 23 |
 | Termes reliés à au moins une fiche | 77 sur 91 |
@@ -88,7 +90,6 @@ Le détail par fiche figure en annexe. Une relation « sans condition » est aff
 | Enveloppes | Impression offset (impression des zones accessibles) | fichier validé |
 | Enveloppes | Impression numérique (impression des zones accessibles) | fichier validé |
 | Boîtes alimentaires | Collage (adapté) | fichier validé |
-| Boîtes alimentaires | Carton compact (adapté au contact alimentaire, sous réserve documentaire) | E4 |
 | Boîtes pharmaceutiques | Carton compact (à spécification validée) | fichier validé |
 | Étiquettes alimentaires | Film polypropylène (à spécification validée) | fichier validé |
 | Présentoirs de sol | Bois (selon étude) | fichier validé |
@@ -122,6 +123,7 @@ Conservées pour enrichissement ultérieur. Aucune relation n’est créée ; un
 
 | Mention | Taxonomie | Fiche | Conditions conservées | Décision |
 |---|---|---|---|---|
+| Carton | Supports et matières | Boîtes alimentaires | adapté au contact alimentaire, sous réserve documentaire | E4, T2 |
 | Film | Supports et matières | Pochettes | selon usage | E7c |
 | Protection de surface | Finitions | Étiquettes alimentaires | — | G9 |
 | Film | Supports et matières | Étiquettes pharmaceutiques | à spécification validée | E8 |
@@ -195,25 +197,26 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 | Sémantique | Un concept, une taxonomie | Aucun libellé présent dans deux référentiels ; doublons finitions/technologies rattachés à une seule taxonomie (section 9). |
 | Sémantique | Variantes | 22 variantes sur 11 termes, chacune déclarée sur son terme et affichée seulement sur les fiches qui la citent ou que vous avez désignées (G14, E19). |
 | Sémantique | Conditions | Toutes les conditions affichées appartiennent à la liste fermée de dix conditions reprises du fichier. |
-| Commerciale | Conditions conservées | Aucune condition retirée : 30 relations conditionnelles affichent leur réserve (contrôle automatique sur chaque mention du fichier). |
+| Commerciale | Conditions conservées | Aucune condition retirée : 29 relations conditionnelles affichent leur réserve (contrôle automatique sur chaque mention du fichier). |
 | Commerciale | Capacités à étudier | 6 mentions « à étudier » : aucune relation, aucun affichage. |
-| Commerciale | Mentions non résolues | 39 mentions conservées dans le registre (section 3.3), sans relation : rien n’est déduit par analogie. |
-| Commerciale | Engagements | Aucun prix, délai, garantie, certification ni classe de glissance dans les termes, variantes ou conditions affichés. Une seule mention touche à la réglementation : « adapté au contact alimentaire, sous réserve documentaire » (Boîtes alimentaires), à trancher (point T2). |
+| Commerciale | Mentions non résolues | 40 mentions conservées dans le registre (section 3.3), sans relation : rien n’est déduit par analogie. |
+| Commerciale | Engagements | Aucun prix, délai, garantie, certification ni classe de glissance dans les termes, variantes ou conditions affichés. La mention « adapté au contact alimentaire » n’est pas affichée (T2) : la relation reste au registre jusqu’au justificatif. |
 | Sémantique | Impression UV et supports rigides | Impression UV sur 16 fiches ; Impression sur supports rigides conservée, reliée à aucune fiche ; Vernis UV (finition) distinct. |
 | SEO | Pages taxonomiques | Aucune page de terme, aucune entrée de sitemap ; filtres du catalogue en `noindex, follow`. |
 | SEO | HTML initial | Termes, variantes et conditions rendus côté serveur dans la grille Bento. |
-| SEO | Données structurées | `material` du JSON-LD : matières sans condition seulement ; 79 fiches en déclarent au moins une ; 27 matières conditionnelles restent visibles mais non déclarées. |
-| SEO | Synonymes | 21 synonymes et anciens libellés, pour la recherche interne seulement, jamais affichés. |
+| SEO | Données structurées | `material` du JSON-LD : matières sans condition seulement ; 79 fiches en déclarent au moins une ; 26 matières conditionnelles restent visibles mais non déclarées. |
+| SEO | Synonymes | 23 synonymes et anciens libellés, pour la recherche interne seulement, jamais affichés. |
 | SEO | Termes sans fiche | 14 termes ne sont reliés à aucune fiche ; avec R5, ils ne sont pas publiés et n’apparaissent pas dans les filtres. |
-| SEO | Libellés dans les filtres et le JSON-LD | Les filtres « Supports » du catalogue forment une liste à plat et le JSON-LD reprend le libellé seul : « Offset », « Texturé » et « Recyclé » y sont ambigus (point T1). |
+| SEO | Libellés dans les filtres et le JSON-LD | Libellés de papier explicites (T1) : Papier offset, Papier texturé, Papier recyclé ; plus de confusion avec la technologie Impression offset dans les filtres à plat et le JSON-LD. |
 
-**Contradiction identifiée.** E4 affiche « Carton compact (adapté au contact alimentaire, sous réserve documentaire) » ; votre consigne ultérieure exclut toute conformité réglementaire déclarée sans justificatif. Point T2, section 5.
+**Contradiction résolue.** E4 affichait « Carton compact (adapté au contact alimentaire, sous réserve documentaire) », contraire à la consigne ultérieure excluant toute conformité réglementaire sans justificatif : résolue par T2 (relation non importée, mention au registre).
 
 **Points de vigilance, sans réouverture.** Pour mémoire, sans réouverture : G4, E4, E7a et E7b ont été tranchés avant votre consigne « aucune compatibilité par analogie » ; ce sont vos choix explicites et ils sont conservés. Printcom pourra les ajuster s’il le souhaite.
 
 **Fiches sans support ou sans finition dans la grille** (mentions non résolues ou fichier muet) :
 
 - Enveloppes : finitions.
+- Boîtes alimentaires : supports et matières.
 - Habillage mural : finitions.
 - Signalétique de sécurité : finitions.
 - Coffrets cadeaux d’entreprise : supports et matières.
@@ -230,21 +233,21 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 
 **Termes publiés en production sans aucune fiche après import** (concernés par R5) : Carton kraft, Dorure argent, Débossage, Découpe laser, Impression sur supports rigides.
 
-## 5. Points transverses
+## 5. Points transverses (tranchés le 23/12/2026)
 
-**T1. Libellés de papier ambigus.** Dans les filtres « Supports » (liste à plat) et dans le JSON-LD, le libellé est affiché seul. « Offset » se confond avec la technologie Impression offset ; « Texturé » et « Recyclé » sont des adjectifs sans nom. Proposition : renommer en « Papier offset », « Papier texturé », « Papier recyclé », identifiants et slugs inchangés, anciens libellés en synonymes de recherche. La taxonomie reste à 91 termes.
+**T1 : A.** « Offset », « Texturé » et « Recyclé » deviennent « Papier offset », « Papier texturé » et « Papier recyclé » : libellés explicites dans les filtres à plat du catalogue et dans le JSON-LD, sans confusion avec la technologie Impression offset. Identifiants et slugs inchangés ; anciens libellés en synonymes de recherche. Taxonomie maintenue à 91 termes.
 
-**T2. « Adapté au contact alimentaire » (Boîtes alimentaires).** L’aptitude au contact alimentaire relève de la réglementation. Choix : A. Conserver l’affichage décidé en E4, la réserve « sous réserve documentaire » signalant que le justificatif reste à fournir ; B. Ne pas importer cette relation tant que Printcom n’a pas fourni le justificatif : la mention rejoint le registre et la fiche n’affiche aucun carton. Recommandation : B, conforme à votre consigne la plus récente. « Collage (adapté) », sans mention réglementaire, reste affiché comme décidé.
+**T2 : B.** La relation « Carton compact (adapté au contact alimentaire, sous réserve documentaire) » des Boîtes alimentaires n’est pas importée tant que Printcom n’a pas fourni le justificatif : la mention rejoint le registre (section 3.3), avec ses deux conditions. « Collage (adapté) », sans mention réglementaire, reste affiché.
 
-## 6. Décisions finales à valider avant migration et import
+## 6. Décisions finales (validées le 23/12/2026)
 
-| N° | Point | Recommandation |
+| N° | Point | Décision |
 |---|---|---|
-| R1 | Référentiel final de 91 termes (section 7), avec ses variantes, ses synonymes et les décisions du questionnaire, y compris T1. | Valider. |
-| R2 | Modèle de données : champ `variants` sur les trois référentiels, champ `technicalDetails` sur les produits (terme, variante, conditions de la liste fermée), validation côté serveur ; nouvelle valeur de groupe `faconnage`. Migration additive, sans perte de données. | Valider. |
-| R3 | Affichage dans la grille Bento : terme, variantes de la fiche, conditions entre parenthèses, dans le HTML initial ; `material` du JSON-LD limité aux matières sans condition ; descriptions des termes neutres (sans support particulier), rédigées et validées par Printcom, jamais générées. | Valider. |
-| R4 | Import des 559 relations validées (529 sans condition, 30 conditionnelles), ou 558 si T2 = B, sur les fiches sans relation technique ; mentions non résolues et capacités à étudier non importées, conservées dans ce registre. | Valider. |
-| R5 | Publication des seuls termes reliés à une fiche publiée, par l’administrateur ; dépublication, au même moment, des 5 termes publiés sans fiche (section 4). Aucun terme supprimé. | Valider (action de l’administrateur, après accord). |
+| R1 | Référentiel final de 91 termes (section 7), avec ses variantes, ses synonymes et les décisions du questionnaire, y compris T1. | Validé. |
+| R2 | Modèle de données : champ `variants` sur les trois référentiels, champ `technicalDetails` sur les produits (terme, variante, conditions de la liste fermée), validation côté serveur ; nouvelle valeur de groupe `faconnage`. Migration additive, sans perte de données. | Validé. |
+| R3 | Affichage dans la grille Bento : terme, variantes de la fiche, conditions entre parenthèses, dans le HTML initial ; `material` du JSON-LD limité aux matières sans condition ; descriptions des termes neutres (sans support particulier), rédigées et validées par Printcom, jamais générées. | Validé. |
+| R4 | Import idempotent des 558 relations validées (529 sans condition, 29 conditionnelles), sur les fiches sans relation technique ; mentions non résolues et capacités à étudier non importées, conservées dans ce registre. | Validé. |
+| R5 | Publication des seuls termes reliés à une fiche publiée, par l’administrateur ; dépublication, au même moment, des 5 termes publiés sans fiche (section 4). Aucun terme supprimé. Dépendances des 5 termes vérifiées avant toute dépublication ; aucune dépublication ni suppression sans accord administratif. | Validé. |
 
 ## 7. Référentiel final : 91 termes
 
@@ -258,11 +261,11 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 |---|---|---|---|---|---|---|
 | Couché mat | 1 · `couche-mat` | brouillon | — | — | 21 | — |
 | Couché brillant | 2 · `couche-brillant` | brouillon | — | — | 21 | — |
-| Offset | 3 · `offset` | brouillon | — | papier offset, papier offset non couché | 26 | — |
+| Papier offset | 3 · `offset` | brouillon | — | Offset (ancien libellé), papier offset non couché | 26 | — |
 | Bristol | 4 · `bristol` | publié | — | — | 2 | — |
 | Kraft | 5 · `kraft` | brouillon | — | papier kraft | 4 | — |
-| Recyclé | 6 · `recycle` | brouillon | — | — | — | — |
-| Texturé | 7 · `texture` | brouillon | — | — | 1 | — |
+| Papier recyclé | 6 · `recycle` | brouillon | — | Recyclé (ancien libellé) | — | — |
+| Papier texturé | 7 · `texture` | brouillon | — | Texturé (ancien libellé) | 1 | — |
 | Autocollant | 8 · `autocollant` | publié | — | papier adhésif | 7 | — |
 | Papier synthétique | 9 · `papier-synthetique` | brouillon | — | — | — | — |
 | Papier autocopiant | nouveau · `papier-autocopiant` | à créer, brouillon | — | autocopiant | 2 | — |
@@ -276,7 +279,7 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 
 | Terme | Identifiant · slug | État | Variantes | Synonymes (recherche) | Fiches | Remarque |
 |---|---|---|---|---|---|---|
-| Carton compact | 10 · `carton-compact` | publié | — | — | 17 | — |
+| Carton compact | 10 · `carton-compact` | publié | — | — | 16 | — |
 | Carton ondulé | 11 · `carton-ondule` | publié | — | — | 2 | — |
 | Microcannelure | 12 · `microcannelure` | brouillon | — | — | 2 | — |
 | Carton gris | 13 · `carton-gris` | publié | — | — | 3 | — |
@@ -472,22 +475,22 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 | microcannelure | 2 (Boîtes pliantes, Présentoirs de comptoir) | Terme existant | Microcannelure — validé |
 | métal | 6 | Terme existant | Métal — validé |
 | métal selon modèle | 2 (Mugs personnalisés, Stylos personnalisés) | Terme existant | Métal (selon modèle) — validé |
-| offset | 10 | Terme existant | Offset — validé |
 | plexiglas | 6 | Terme existant | Plexiglas — validé |
 | polypropylène alvéolaire | 2 (Panneaux de chantier, Panneaux publicitaires) | Terme existant | Polypropylène alvéolaire — validé |
 | textile | 4 | Terme existant | Textile — validé |
 | textile adapté | 1 (Roll-ups) | Terme existant | Textile (adapté) — validé |
 | textile selon modèle | 1 (Porte-clés personnalisés) | Terme existant | Textile (selon modèle) — validé |
-| texturé | 1 (Cartes de visite) | Terme existant | Texturé — validé |
 | toile | 1 (Tote bags personnalisés) | Terme existant | Toile — validé |
 | vinyle | 1 (Stickers personnalisés) | Terme existant | Vinyle — validé |
 | autocopiant | 1 (Factures et bons) | Synonyme | Papier autocopiant — validé |
+| offset | 10 | Synonyme | Papier offset — validé |
 | papier adhésif | 7 | Synonyme | Autocollant — validé |
 | papier kraft | 2 (Papier d’emballage, Sacs en papier) | Synonyme | Kraft — validé |
-| papier offset | 14 | Synonyme | Offset — validé |
-| papier offset non couché | 1 (Papier à en-tête) | Synonyme | Offset — validé |
+| papier offset | 14 | Synonyme | Papier offset — validé |
+| papier offset non couché | 1 (Papier à en-tête) | Synonyme | Papier offset — validé |
 | pvc | 14 | Synonyme | PVC expansé — validé (G10) |
 | pvc adapté | 1 (Signalétique extérieure) | Synonyme | PVC expansé (adapté) — validé (G10) |
+| texturé | 1 (Cartes de visite) | Synonyme | Papier texturé — validé |
 | vinyle adhésif | 2 (Habillage de linéaires, Stickers vitrine) | Synonyme | Vinyle — validé |
 | aluminium | 2 (Gourdes et bouteilles personnalisées, Signalétique de sécurité) | Variante technique | Métal — aluminium — validé |
 | aluminium selon structure | 1 (Chevalets) | Variante technique | Métal — aluminium (selon structure) — validé |
@@ -528,7 +531,7 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 | boîtier plastique ou métal selon référence | 1 (Batteries externes personnalisées) | Mention composée | Plastique, Métal (selon référence) — validé |
 | structure métal ou fibre selon modèle | 1 (Parapluies personnalisés) | Mention composée | Métal (selon modèle) — validé |
 | carton | 13 | Catégorie générique | non résolu (G11) : 6 fiches ; non résolu (E22) : Coffrets cadeaux d’entreprise ; Carton gris (G5) : Calendriers ; Carton compact (G4) : Agendas, Documents de formation, Livres ; Carton compact (E3) : Cartes promotionnelles ; Carton compact, Carton gris (G4) : Thèses et mémoires |
-| carton adapté au contact alimentaire | 1 (Boîtes alimentaires) | Catégorie générique | Carton compact (E4) : Boîtes alimentaires |
+| carton adapté au contact alimentaire | 1 (Boîtes alimentaires) | Catégorie générique | non résolu (E4, T2) : Boîtes alimentaires |
 | carton de couverture | 2 (Carnets personnalisés, Plaquettes commerciales) | Catégorie générique | Carton compact (G4) : Carnets personnalisés, Plaquettes commerciales |
 | carton de fond | 1 (Blocs-notes) | Catégorie générique | Carton gris (G5) : Blocs-notes |
 | carton léger | 1 (Pochettes) | Catégorie générique | Carton compact (E7b) : Pochettes |
@@ -538,7 +541,7 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 | film selon usage | 1 (Pochettes) | Catégorie générique | non résolu (E7c) : Pochettes |
 | film à spécification validée | 1 (Étiquettes pharmaceutiques) | Catégorie générique | non résolu (E8) : Étiquettes pharmaceutiques |
 | panneaux rigides | 1 (Impression événementielle) | Catégorie générique | non résolu (E15b) : Impression événementielle |
-| papier | 2 (Impression événementielle, Pochettes) | Catégorie générique | non résolu (E15a) : Impression événementielle ; Offset, Kraft (E7a) : Pochettes |
+| papier | 2 (Impression événementielle, Pochettes) | Catégorie générique | non résolu (E15a) : Impression événementielle ; Papier offset, Kraft (E7a) : Pochettes |
 | papier couché | 14 | Catégorie générique | Couché mat, Couché brillant (G1) : 14 fiches |
 | papier épais | 2 (Cartes promotionnelles, Fourreaux) | Catégorie générique | Bristol (E3) : Cartes promotionnelles ; Bristol (E6) : Fourreaux |
 | adhésif industriel à étudier | 1 (Marquage au sol) | À étudier | à étudier (E17) |
@@ -627,63 +630,63 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 | gravure à étudier | 1 (Batteries externes personnalisées) | À étudier | à étudier (E21) |
 | marquage selon objet | 1 (Coffrets cadeaux d’entreprise) | Contrainte hors taxonomie | hors taxonomie |
 
-## 12. Mise en œuvre après validation (non réalisée)
+## 12. Mise en œuvre (preview, 23/12/2026)
 
-1. CDC : Partie III §11 (référentiel, variantes, conditions, registre) et Partie V (décisions du questionnaire).
-2. Schéma : valeur de groupe `faconnage`, champs `variants` et `technicalDetails` (migration additive, relue avant fusion).
-3. Données : nouveaux termes en brouillon, libellés retenus, synonymes et variantes (migration de données idempotente) ; aucun identifiant, slug ou relation existant modifié ; sauvegarde Neon avant toute opération en production.
-4. Relations : import des relations validées avec variantes et conditions, sur la preview d’abord.
-5. Affichage : grille Bento et JSON-LD ; contrôles sur la preview (HTML initial, SEO, Core Web Vitals) avant toute fusion.
-6. Publication des termes par l’administrateur (R5), après accord.
+1. CDC : Partie III §11 (référentiel, groupes, variantes, conditions, registre), Partie V (décisions du 23/12/2026), MOD-002.A.R2 (grille technique et JSON-LD), MOD-016.
+2. Schéma, migration additive `phase05_taxonomy_v2` : valeur de groupe `faconnage`, champ `variants` sur les trois référentiels, champ `technicalDetails` sur les produits (terme, variante, conditions de la liste fermée), contrôlé côté serveur : le terme doit faire partie des relations de la fiche, la variante doit être déclarée sur le terme, les conditions viennent de la liste fermée.
+3. Données, migration idempotente `phase05_taxonomy_v2_data` : 33 nouveaux termes en brouillon, 6 libellés retenus (renommés seulement s’ils portent encore l’ancien libellé), synonymes et variantes (ajoutés seulement à un terme qui n’en a pas) ; identifiants, slugs et statuts existants inchangés ; aucune publication, dépublication ni suppression.
+4. Relations : 558 relations validées et leurs précisions (variantes et conditions), sur les fiches sans relation technique ni précision (fiche et dernière version) ; les mentions du registre ne sont pas importées.
+5. Affichage : grille technique « Terme — variantes (conditions) » dans le HTML initial ; JSON-LD `material` limité aux matières sans condition ; seuls les termes publiés sont affichés.
+6. Publication des termes (R5) : action de l’administrateur. Sur la preview, les termes reliés à une fiche sont publiés pour la recette seulement. Aucune dépublication des cinq termes publiés sans fiche sans accord administratif. En production, rien n’est modifié avant la fusion autorisée par le propriétaire, précédée d’une sauvegarde Neon.
 
 ## Annexe : grille technique par fiche
 
-Affichage prévu une fois les termes publiés. Les mentions non résolues, capacités à étudier et contraintes hors taxonomie ne sont pas affichées.
+Affichage sur la fiche une fois les termes publiés. Les mentions non résolues, capacités à étudier et contraintes hors taxonomie ne sont pas affichées.
 
 ### Papeterie d’entreprise
 
 | Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
 |---|---|---|---|---|---|---|
-| Cartes de visite | Offset ; Texturé ; Couché mat ; Couché brillant | Gaufrage ; Pelliculage mat ; Pelliculage brillant ; Dorure à chaud | Impression offset ; Impression numérique | — | — | — |
-| Papier à en-tête | Offset | Coupe droite | Impression offset ; Impression numérique | — | — | — |
-| Enveloppes | Offset ; Kraft | — | Impression offset (impression des zones accessibles) ; Impression numérique (impression des zones accessibles) | — | — | — |
+| Cartes de visite | Papier offset ; Papier texturé ; Couché mat ; Couché brillant | Gaufrage ; Pelliculage mat ; Pelliculage brillant ; Dorure à chaud | Impression offset ; Impression numérique | — | — | — |
+| Papier à en-tête | Papier offset | Coupe droite | Impression offset ; Impression numérique | — | — | — |
+| Enveloppes | Papier offset ; Kraft | — | Impression offset (impression des zones accessibles) ; Impression numérique (impression des zones accessibles) | — | — | — |
 | Chemises à rabats | Carton compact | Rainage ; Forme personnalisée ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
-| Blocs-notes | Offset ; Carton gris | Collage en tête ; Coupe droite | Impression offset ; Impression numérique | — | — | — |
-| Carnets personnalisés | Offset ; Carton compact | Couture ; Spirale ; Dorure à chaud | Impression offset ; Impression numérique | — | — | — |
-| Factures et bons | Offset ; Papier autocopiant | Coupe droite ; Numérotation ; Assemblage | Impression offset ; Impression numérique | — | — | — |
+| Blocs-notes | Papier offset ; Carton gris | Collage en tête ; Coupe droite | Impression offset ; Impression numérique | — | — | — |
+| Carnets personnalisés | Papier offset ; Carton compact | Couture ; Spirale ; Dorure à chaud | Impression offset ; Impression numérique | — | — | — |
+| Factures et bons | Papier offset ; Papier autocopiant | Coupe droite ; Numérotation ; Assemblage | Impression offset ; Impression numérique | — | — | — |
 | Formulaires autocopiants | Papier autocopiant | Assemblage ; Collage ; Numérotation | Impression offset ; Impression numérique | — | — | — |
 | Calendriers | Couché mat ; Couché brillant ; Carton gris | Spirale ; Rainage | Impression offset ; Impression numérique | — | — | — |
-| Agendas | Offset ; Carton compact | Couture ; Spirale ; Dorure à chaud | Impression offset ; Impression numérique | — | — | — |
+| Agendas | Papier offset ; Carton compact | Couture ; Spirale ; Dorure à chaud | Impression offset ; Impression numérique | — | — | — |
 
 ### Supports marketing
 
 | Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
 |---|---|---|---|---|---|---|
-| Flyers | Offset ; Couché mat ; Couché brillant | Coupe droite ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
-| Dépliants | Offset ; Couché mat ; Couché brillant | Rainage ; Pliage | Impression offset ; Impression numérique | — | — | — |
+| Flyers | Papier offset ; Couché mat ; Couché brillant | Coupe droite ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
+| Dépliants | Papier offset ; Couché mat ; Couché brillant | Rainage ; Pliage | Impression offset ; Impression numérique | — | — | — |
 | Plaquettes commerciales | Couché mat ; Couché brillant ; Carton compact | Pliage ; Agrafage ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
-| Brochures | Offset ; Couché mat ; Couché brillant | Agrafage ; Dos carré collé ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
-| Catalogues | Offset ; Couché mat ; Couché brillant | Dos carré collé ; Couture ; Spirale | Impression offset ; Impression numérique | — | — | — |
-| Fiches produits | Offset ; Couché mat ; Couché brillant | Coupe droite ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
-| Prospectus | Offset ; Couché mat ; Couché brillant | Coupe droite ; Pliage | Impression offset ; Impression numérique | — | — | — |
-| Coupons | Offset ; Couché mat ; Couché brillant | Perforation ; Coupe droite ; Numérotation | Impression offset ; Impression numérique | — | — | — |
+| Brochures | Papier offset ; Couché mat ; Couché brillant | Agrafage ; Dos carré collé ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
+| Catalogues | Papier offset ; Couché mat ; Couché brillant | Dos carré collé ; Couture ; Spirale | Impression offset ; Impression numérique | — | — | — |
+| Fiches produits | Papier offset ; Couché mat ; Couché brillant | Coupe droite ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
+| Prospectus | Papier offset ; Couché mat ; Couché brillant | Coupe droite ; Pliage | Impression offset ; Impression numérique | — | — | — |
+| Coupons | Papier offset ; Couché mat ; Couché brillant | Perforation ; Coupe droite ; Numérotation | Impression offset ; Impression numérique | — | — | — |
 | Cartes promotionnelles | Bristol ; Carton compact | Coins arrondis ; Coupe droite ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
-| Mailings imprimés | Offset ; Couché mat ; Couché brillant | Pliage ; Coupe droite | Impression offset ; Impression numérique | — | — | — |
+| Mailings imprimés | Papier offset ; Couché mat ; Couché brillant | Pliage ; Coupe droite | Impression offset ; Impression numérique | — | — | — |
 
 ### Édition et documents
 
 | Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
 |---|---|---|---|---|---|---|
-| Livres | Offset ; Couché mat ; Couché brillant ; Carton compact | Dos carré collé ; Couture | Impression offset ; Impression numérique | — | — | — |
-| Magazines | Offset ; Couché mat ; Couché brillant | Agrafage ; Dos carré collé | Impression offset ; Impression numérique | — | — | — |
-| Rapports annuels | Offset ; Couché mat ; Couché brillant | Dos carré collé ; Agrafage ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
-| Rapports institutionnels | Offset ; Couché mat ; Couché brillant | Agrafage ; Dos carré collé | Impression offset ; Impression numérique | — | — | — |
-| Manuels | Offset ; Couché mat ; Couché brillant | Spirale ; Dos carré collé | Impression offset ; Impression numérique | — | — | — |
-| Guides | Offset ; Couché mat ; Couché brillant | Agrafage ; Spirale ; Pliage | Impression offset ; Impression numérique | — | — | — |
-| Livrets | Offset ; Couché mat ; Couché brillant | Agrafage ; Pliage | Impression offset ; Impression numérique | — | — | — |
-| Journaux | Papier journal ; Offset | Pliage ; Coupe droite | Impression offset ; Impression numérique | — | — | — |
-| Thèses et mémoires | Offset ; Carton compact ; Carton gris | Dos carré collé ; Couverture rigide | Impression numérique ; Impression offset | — | — | — |
-| Documents de formation | Offset ; Carton compact | Spirale ; Agrafage ; Perforation | Impression numérique ; Impression offset | — | — | — |
+| Livres | Papier offset ; Couché mat ; Couché brillant ; Carton compact | Dos carré collé ; Couture | Impression offset ; Impression numérique | — | — | — |
+| Magazines | Papier offset ; Couché mat ; Couché brillant | Agrafage ; Dos carré collé | Impression offset ; Impression numérique | — | — | — |
+| Rapports annuels | Papier offset ; Couché mat ; Couché brillant | Dos carré collé ; Agrafage ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
+| Rapports institutionnels | Papier offset ; Couché mat ; Couché brillant | Agrafage ; Dos carré collé | Impression offset ; Impression numérique | — | — | — |
+| Manuels | Papier offset ; Couché mat ; Couché brillant | Spirale ; Dos carré collé | Impression offset ; Impression numérique | — | — | — |
+| Guides | Papier offset ; Couché mat ; Couché brillant | Agrafage ; Spirale ; Pliage | Impression offset ; Impression numérique | — | — | — |
+| Livrets | Papier offset ; Couché mat ; Couché brillant | Agrafage ; Pliage | Impression offset ; Impression numérique | — | — | — |
+| Journaux | Papier journal ; Papier offset | Pliage ; Coupe droite | Impression offset ; Impression numérique | — | — | — |
+| Thèses et mémoires | Papier offset ; Carton compact ; Carton gris | Dos carré collé ; Couverture rigide | Impression numérique ; Impression offset | — | — | — |
+| Documents de formation | Papier offset ; Carton compact | Spirale ; Agrafage ; Perforation | Impression numérique ; Impression offset | — | — | — |
 
 ### Packaging
 
@@ -691,11 +694,11 @@ Affichage prévu une fois les termes publiés. Les mentions non résolues, capac
 |---|---|---|---|---|---|---|
 | Boîtes pliantes | Carton compact ; Microcannelure | Rainage ; Collage ; Forme personnalisée | Impression offset ; Impression numérique | — | — | — |
 | Étuis produits | Carton compact | Rainage ; Collage ; Forme personnalisée | Impression offset ; Impression numérique | — | — | — |
-| Boîtes alimentaires | Carton compact (adapté au contact alimentaire, sous réserve documentaire) | Rainage ; Collage (adapté) ; Forme personnalisée | Impression offset ; Flexographie | — | — | — |
+| Boîtes alimentaires | — | Rainage ; Collage (adapté) ; Forme personnalisée | Impression offset ; Flexographie | Carton (adapté au contact alimentaire, sous réserve documentaire) | — | — |
 | Boîtes cosmétiques | Carton compact | Gaufrage ; Dorure à chaud ; Pelliculage mat ; Pelliculage brillant ; Forme personnalisée | Impression offset ; Impression numérique | — | — | — |
 | Boîtes pharmaceutiques | Carton compact (à spécification validée) | Rainage ; Forme personnalisée | Impression offset ; Impression numérique | — | Braille à étudier | — |
 | Fourreaux | Carton compact ; Bristol | Rainage ; Collage ; Forme personnalisée | Impression offset ; Impression numérique | — | — | — |
-| Pochettes | Offset ; Kraft ; Carton compact | Pliage ; Collage ; Forme personnalisée | Impression offset ; Flexographie ; Impression numérique | Film (selon usage) | — | — |
+| Pochettes | Papier offset ; Kraft ; Carton compact | Pliage ; Collage ; Forme personnalisée | Impression offset ; Flexographie ; Impression numérique | Film (selon usage) | — | — |
 | Sacs en papier | Kraft ; Couché mat ; Couché brillant | Pliage ; Collage ; Assemblage — montage poignées | Impression offset ; Flexographie | — | — | — |
 | Papier d’emballage | Kraft ; Papier de soie | Coupe droite | Flexographie ; Impression offset | — | — | impression motif |
 | Packaging sur mesure | Carton compact ; Carton ondulé | Rainage ; Assemblage ; Forme personnalisée | Impression offset ; Impression numérique ; Flexographie | — | — | calage selon étude |

@@ -5,7 +5,7 @@ import { getPayload, type Where } from 'payload'
 import { QUOTE_CONTEXT_GROUPS } from '../../collections/QuoteRequests'
 import { collectionTag, documentTag } from '../cache-tags'
 import { toImage, type ConfigImage } from '../configurator/index.ts'
-import type { TechnicalTerm } from '../product/technical.ts'
+import type { TechnicalDetail, TechnicalTerm } from '../product/technical.ts'
 import { LEGAL_PAGES, type LegalPageKey } from '../legal'
 import { normalizeQuery } from '../search'
 import { hasCategoryContent } from '../category-content/index.ts'
@@ -260,15 +260,47 @@ export type ProductPage = {
   seo: Pick<Seo, 'image' | 'noindex'>
 }
 
-/** Termes techniques publiés, avec leur visuel de la médiathèque (réutilisé, jamais dupliqué). */
-const technicalTerms = (values: unknown): TechnicalTerm[] =>
-  (Array.isArray(values) ? values : []).filter(populated<Term & { image?: unknown }>).map((term) => ({
-    slug: term.slug,
-    title: term.title,
-    group: term.group ?? null,
-    description: term.description ?? null,
-    image: toImage(term.image),
-  }))
+type DetailSource = {
+  term?: { relationTo?: string; value?: { id?: number | string } | number | string | null } | null
+  variant?: string | null
+  conditions?: string[] | null
+}
+
+/** Précisions techniques du produit, par terme (`materials:12`) : variantes et conditions. */
+const detailsByTerm = (rows: unknown): Map<string, TechnicalDetail[]> => {
+  const map = new Map<string, TechnicalDetail[]>()
+  for (const row of (Array.isArray(rows) ? rows : []) as DetailSource[]) {
+    const value = row.term?.value
+    const id = typeof value === 'object' && value ? value.id : value
+    if (!row.term?.relationTo || id === null || id === undefined) continue
+    const key = `${row.term.relationTo}:${id}`
+    map.set(key, [
+      ...(map.get(key) ?? []),
+      { variant: row.variant?.trim() || null, conditions: row.conditions ?? [] },
+    ])
+  }
+  return map
+}
+
+/**
+ * Termes techniques publiés, avec leur visuel de la médiathèque (réutilisé, jamais dupliqué) et
+ * les précisions du produit (variantes, conditions) : une condition n'est jamais séparée du terme.
+ */
+const technicalTerms = (
+  values: unknown,
+  relation: 'materials' | 'finishes' | 'technologies',
+  details: Map<string, TechnicalDetail[]>,
+): TechnicalTerm[] =>
+  (Array.isArray(values) ? values : [])
+    .filter(populated<Term & { id: number | string; image?: unknown }>)
+    .map((term) => ({
+      slug: term.slug,
+      title: term.title,
+      group: term.group ?? null,
+      description: term.description ?? null,
+      image: toImage(term.image),
+      details: details.get(`${relation}:${term.id}`) ?? [],
+    }))
 
 export async function getProduct(slug: string): Promise<ProductPage | null> {
   'use cache'
@@ -300,6 +332,7 @@ export async function getProduct(slug: string): Promise<ProductPage | null> {
       materials: true,
       finishes: true,
       technologies: true,
+      technicalDetails: true,
       relatedProducts: true,
       seo: { image: true, noindex: true },
     },
@@ -316,6 +349,7 @@ export async function getProduct(slug: string): Promise<ProductPage | null> {
   const product = found.docs[0]
   if (!product) return null
   const category = product.category as Related
+  const details = detailsByTerm(product.technicalDetails)
   // Collections publiées qui citent ce produit (liste de produits ou bundle) : une requête.
   const campaigns = await client.find({
     collection: 'campaigns',
@@ -341,9 +375,9 @@ export async function getProduct(slug: string): Promise<ProductPage | null> {
       ? { slug: category.slug, title: category.title, href: paths.category(category.slug) }
       : null,
     images: (product.images ?? []).map(toImage).filter((image): image is ConfigImage => Boolean(image)),
-    materials: technicalTerms(product.materials),
-    finishes: technicalTerms(product.finishes),
-    technologies: technicalTerms(product.technologies),
+    materials: technicalTerms(product.materials, 'materials', details),
+    finishes: technicalTerms(product.finishes, 'finishes', details),
+    technologies: technicalTerms(product.technologies, 'technologies', details),
     related: cards(product.relatedProducts),
     collections: campaigns.docs.map((doc) => ({
       slug: doc.slug,
