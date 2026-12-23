@@ -22,10 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { categorie } = await params
   const family = SLUG_PATTERN.test(categorie) ? await getFamily(categorie) : null
   if (!family) return {}
-  // Landing V5 : title et description propres à la famille, définis dans le code (MOD-002.A.R1).
+  // Landing V5 : title complet et description propres à la famille, approuvés et définis dans le code
+  // (MOD-002.A.R1), affichés tels quels ; les autres familles gardent le suffixe du site.
   const content = getCategoryContent(family.slug)
   return pageMetadata({
     title: content?.seo.title || family.seo.title || family.title,
+    absoluteTitle: Boolean(content),
     description: content?.seo.description || family.seo.description || family.description,
     path: paths.category(family.slug),
     image: family.seo.image ?? family.image,

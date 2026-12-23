@@ -41,6 +41,8 @@ export const inSitemap = (input: Omit<RobotsInput, 'launched'>): boolean => robo
  */
 export const pageMetadata = (args: {
   title: string
+  /** Title complet, affiché tel quel, sans le suffixe « | Printcom » du layout (familles V5). */
+  absoluteTitle?: boolean
   description?: string | null
   path: string
   image?: ConfigImage | null
@@ -48,7 +50,7 @@ export const pageMetadata = (args: {
   empty?: boolean
   variant?: boolean
 }): Metadata => ({
-  title: args.title,
+  title: args.absoluteTitle ? { absolute: args.title } : args.title,
   description: args.description || undefined,
   alternates: { canonical: args.path },
   openGraph: {

@@ -52,7 +52,7 @@ test('un contenu V5 par famille de la Partie III, sans famille inventée', () =>
 test('six sections renseignées pour chaque famille', () => {
   for (const content of CATEGORY_CONTENTS) {
     const { slug } = content
-    assert.ok(content.hero.title && content.hero.value && content.hero.intro.length, slug)
+    assert.ok(content.hero.title && content.hero.intro.length, slug)
     assert.ok(content.discovery.title && content.discovery.intro.length, slug)
     assert.ok(content.applications.title && content.applications.items.length >= 3, slug)
     for (const item of content.applications.items) assert.ok(item.title && item.text.length, `${slug} ${item.title}`)
@@ -62,21 +62,20 @@ test('six sections renseignées pour chaque famille', () => {
   }
 })
 
-test('liens contextuels : produits de la famille seulement, gamme complète couverte, familles existantes', () => {
+// La gamme complète est présentée par la liste dynamique des produits publiés (section 2) ; les liens
+// contextuels des textes approuvés n'en citent qu'une partie.
+test('liens contextuels : produits de la famille seulement, familles existantes', () => {
   for (const content of CATEGORY_CONTENTS) {
     const products = taxonomy.get(content.slug) ?? new Set<string>()
-    const linked = new Set<string>()
     for (const segment of paragraphs(content).flatMap(links)) {
       if (typeof segment === 'string') continue
       assert.ok(segment.text.trim(), `${content.slug} : lien sans texte`)
       if ('product' in segment) {
         assert.ok(products.has(segment.product), `${content.slug} : produit hors famille ${segment.product}`)
-        linked.add(segment.product)
       } else {
         assert.ok(taxonomy.has(segment.family) && segment.family !== content.slug, `${content.slug} : famille ${segment.family}`)
       }
     }
-    assert.deepEqual([...products].filter((slug) => !linked.has(slug)), [], `${content.slug} : produits non reliés`)
   }
 })
 
@@ -87,8 +86,9 @@ test('métadonnées propres à chaque famille et de longueur utile', () => {
   unique(CATEGORY_CONTENTS.map((content) => content.hero.title))
   unique(CATEGORY_CONTENTS.flatMap((content) => content.faq.items.map((item) => item.question)))
   for (const { slug, seo } of CATEGORY_CONTENTS) {
-    // Le site ajoute « | Printcom » (11 caractères) au title.
-    assert.ok(seo.title.length <= 55, `${slug} : title ${seo.title.length}`)
+    // Title complet, affiché tel quel (absolute) : « … – Printcom », sans second suffixe.
+    assert.ok(seo.title.endsWith(' – Printcom') && !seo.title.includes('|'), `${slug} : title ${seo.title}`)
+    assert.ok(seo.title.length <= 60, `${slug} : title ${seo.title.length}`)
     assert.ok(seo.description.length >= 120 && seo.description.length <= 160, `${slug} : description ${seo.description.length}`)
   }
 })

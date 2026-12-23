@@ -1,113 +1,116 @@
 import type { CategoryContent } from './types.ts'
 
+// Textes approuvés par le propriétaire (fichier Markdown du 23/12/2026), recopiés sans modification.
 export const goodies: CategoryContent = {
   slug: 'goodies',
   seo: {
-    title: 'Goodies et objets publicitaires personnalisés',
+    title: 'Goodies et objets publicitaires au Maroc – Printcom',
     description:
-      'Stylos, mugs, gourdes, tote bags, textiles, clés USB, lanyards et coffrets cadeaux personnalisés à votre marque pour vos salons, équipes et clients au Maroc.',
+      'Stylos, mugs, textiles et cadeaux d’entreprise personnalisés. Préparez vos objets publicitaires pour vos équipes et événements, sur devis.',
   },
   hero: {
     title: 'Goodies et objets publicitaires personnalisés',
     intro: [
-      'Un objet utile, aux couleurs de votre marque, reste présent au quotidien chez vos clients, partenaires et collaborateurs. Stylos, mugs, textiles, tote bags ou coffrets cadeaux : Printcom accompagne les entreprises au Maroc dans le choix et la personnalisation de leurs goodies.',
+      'Faites vivre votre identité au-delà de vos supports imprimés. Pour vos équipes, vos clients ou vos événements, présentez votre besoin d’objets personnalisés et les quantités envisagées.',
     ],
-    value: 'Des objets utiles qui prolongent la présence de votre marque bien après leur remise.',
   },
   discovery: {
-    title: 'Nos goodies personnalisés',
+    title: 'Nos goodies et cadeaux d’entreprise',
     intro: [
-      'Objets du quotidien, textiles, accessoires high-tech ou coffrets : choisissez les goodies adaptés à votre cible, à votre événement et à votre image.',
+      'Des objets du quotidien, textiles et accessoires pour vos actions de communication et vos relations professionnelles.',
     ],
   },
   applications: {
-    title: 'Des goodies pour chaque occasion',
+    title: 'Des objets personnalisés pour chaque occasion professionnelle',
     intro: [
-      'Un objet publicitaire est d’autant plus apprécié qu’il est utile à celui qui le reçoit et cohérent avec votre marque.',
+      'Le choix d’un objet publicitaire commence par son destinataire, son usage et le contexte dans lequel il sera remis.',
     ],
     items: [
       {
-        title: 'Marquer les esprits sur un salon ou un événement',
+        title: 'Inscrivez votre marque dans le quotidien',
         text: [
-          { product: 'stylos-personnalises', text: 'Stylos' },
+          'Les ',
+          { product: 'stylos-personnalises', text: 'stylos personnalisés' },
+          ', ',
+          { product: 'mugs-personnalises', text: 'mugs personnalisés' },
+          ', ',
+          {
+            product: 'gourdes-et-bouteilles-personnalisees',
+            text: 'gourdes et bouteilles personnalisées',
+          },
+          ' et ',
+          { product: 'porte-cles-personnalises', text: 'porte-clés personnalisés' },
+          ' accompagnent des usages courants. Précisez le public et le rendu souhaité.',
+        ],
+      },
+      {
+        title: 'Identifiez vos équipes et accompagnez vos événements',
+        text: [
+          'Les ',
+          { product: 't-shirts-personnalises', text: 't-shirts' },
+          ', ',
+          { product: 'polos-personnalises', text: 'polos' },
+          ', ',
+          { product: 'casquettes-personnalisees', text: 'casquettes' },
           ', ',
           { product: 'tote-bags-personnalises', text: 'tote bags' },
-          ', ',
-          { product: 'porte-cles-personnalises', text: 'porte-clés' },
           ' et ',
-          { product: 'lanyards-et-tours-de-cou', text: 'lanyards' },
-          ' se distribuent facilement aux visiteurs et accompagnent badges, documentations et échantillons.',
+          { product: 'lanyards-et-tours-de-cou', text: 'lanyards et tours de cou' },
+          ' permettent de décliner une identité commune. Indiquez les tailles, variantes et quantités lorsqu’elles sont connues.',
         ],
       },
       {
-        title: 'Équiper et fédérer vos équipes',
-        text: [
-          { product: 'polos-personnalises', text: 'Polos' },
-          ', ',
-          { product: 't-shirts-personnalises', text: 't-shirts' },
-          ' et ',
-          { product: 'casquettes-personnalisees', text: 'casquettes' },
-          ' personnalisés rendent vos équipes visibles sur le terrain, en boutique ou lors d’un événement. ',
-          { product: 'gourdes-et-bouteilles-personnalisees', text: 'Gourdes' },
-          ' et ',
-          { product: 'mugs-personnalises', text: 'mugs' },
-          ' complètent un kit d’accueil pour vos nouveaux collaborateurs.',
-        ],
-      },
-      {
-        title: 'Remercier vos clients et partenaires',
+        title: 'Préparez vos cadeaux et attentions professionnelles',
         text: [
           'Les ',
           { product: 'coffrets-cadeaux-d-entreprise', text: 'coffrets cadeaux d’entreprise' },
-          ' réunissent plusieurs objets autour d’une occasion : fin d’année, anniversaire de l’entreprise, partenariat. Pour accompagner vos envois, pensez aussi à votre ',
-          { family: 'papeterie-d-entreprise', text: 'papeterie d’entreprise' },
-          '.',
-        ],
-      },
-      {
-        title: 'Offrir un objet utile au quotidien',
-        text: [
-          { product: 'batteries-externes-personnalisees', text: 'Batteries externes' },
           ', ',
           { product: 'cles-usb-personnalisees', text: 'clés USB' },
+          ', ',
+          { product: 'batteries-externes-personnalisees', text: 'batteries externes' },
           ' et ',
           { product: 'parapluies-personnalises', text: 'parapluies' },
-          ' personnalisés sont des objets que l’on garde sur soi ou à portée de main : votre marque reste sous les yeux de celui qui les reçoit.',
+          ' répondent à différents contextes de remise. Précisez le destinataire, le budget indicatif et les exigences fonctionnelles ; les modèles et possibilités de marquage restent à confirmer.',
         ],
       },
     ],
   },
   conversion: {
-    title: 'Composez vos goodies personnalisés',
-    text: 'Indiquez les objets souhaités, les quantités, l’occasion et la date de votre événement. Nous étudions votre demande et revenons vers vous avec une proposition.',
+    title: 'Donnons forme à vos idées',
+    text: 'Un événement, un cadeau client ou un besoin pour vos équipes ? Communiquez les objets recherchés, les quantités et votre identité graphique.',
   },
   faq: {
     title: 'Questions fréquentes sur les goodies personnalisés',
     items: [
       {
-        question: 'Quels goodies choisir pour un salon professionnel ?',
+        question: 'Quels objets choisir pour un événement professionnel ?',
         answer:
-          'Privilégiez des objets légers, faciles à distribuer et utiles : stylos, tote bags, porte-clés ou lanyards. Un objet plus durable, comme une gourde ou une batterie externe, peut être réservé à vos contacts les plus qualifiés.',
+          'Le choix dépend du public, du contexte de remise, de l’usage attendu et du budget. Les tours de cou, tote bags et stylos sont des pistes à examiner selon l’événement.',
       },
       {
-        question: 'Comment les objets sont-ils personnalisés ?',
+        question: 'Comment préparer une demande de textiles personnalisés ?',
         answer:
-          'La technique de personnalisation dépend de l’objet, de sa matière et de votre logo. Elle est définie lors de l’étude de votre demande, avec l’emplacement et les dimensions du marquage.',
+          'Indiquez le type de vêtement, les tailles, les quantités par taille, les couleurs souhaitées et les emplacements de marquage.',
       },
       {
-        question: 'Quelles informations fournir pour un devis de goodies ?',
+        question: 'Quelles techniques de personnalisation sont possibles ?',
         answer:
-          'Précisez les objets, les quantités par modèle, les couleurs et les tailles souhaitées pour les textiles, l’emplacement du logo et la date à laquelle vous en avez besoin. Indiquez aussi l’état de vos fichiers.',
+          'Elles dépendent du modèle, de la matière, de la surface disponible et du visuel. Les techniques compatibles doivent être confirmées pour chaque référence.',
       },
       {
-        question: 'Peut-on réunir plusieurs objets dans un coffret ?',
+        question: 'Puis-je demander plusieurs objets dans un coffret ?',
         answer:
-          'C’est le principe du coffret cadeau d’entreprise : il rassemble plusieurs objets autour d’une occasion ou d’un thème. Indiquez la composition envisagée et le nombre de coffrets dans votre demande.',
+          'Décrivez la composition souhaitée, les quantités et la présentation recherchée. La disponibilité et la faisabilité de l’ensemble devront être confirmées.',
       },
       {
-        question: 'Comment prévoir les tailles de textiles personnalisés ?',
+        question: 'Quelles informations préciser pour les accessoires électroniques ?',
         answer:
-          'Recensez les tailles nécessaires auprès de vos équipes avant votre demande et indiquez la répartition par taille et par couleur. La commande étudiée correspond ainsi à vos besoins réels.',
+          'Indiquez les capacités ou caractéristiques recherchées, les usages et les exigences de sécurité ou de compatibilité. Les références disponibles doivent être vérifiées avant chiffrage.',
+      },
+      {
+        question: 'Faut-il fournir un logo définitif pour demander un devis ?',
+        answer:
+          'Vous pouvez commencer avec le type d’objet, les quantités et un aperçu du visuel. Les fichiers et caractéristiques de marquage seront à préciser avant réalisation.',
       },
     ],
   },

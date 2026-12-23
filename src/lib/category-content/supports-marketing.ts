@@ -1,106 +1,98 @@
 import type { CategoryContent } from './types.ts'
 
+// Textes approuvés par le propriétaire (fichier Markdown du 23/12/2026), recopiés sans modification.
 export const supportsMarketing: CategoryContent = {
   slug: 'supports-marketing',
   seo: {
-    title: 'Impression de supports marketing : flyers, brochures',
+    title: 'Supports marketing imprimés au Maroc – Printcom',
     description:
-      'Flyers, dépliants, brochures, plaquettes, catalogues et mailings imprimés pour vos campagnes, salons et actions commerciales au Maroc. Demandez votre devis.',
+      'Flyers, brochures, catalogues et plaquettes commerciales personnalisés : préparez vos supports marketing et demandez un devis Printcom.',
   },
   hero: {
-    title: 'Impression de supports marketing',
+    title: 'Supports marketing imprimés personnalisés',
     intro: [
-      'Flyers, dépliants, brochures, catalogues ou mailings : les supports marketing imprimés donnent une présence concrète à vos offres, en boutique, en rendez-vous, en salon ou dans la boîte aux lettres de vos prospects. Printcom accompagne les entreprises au Maroc dans l’impression de leurs supports de communication commerciale.',
+      'Présentez vos offres, faites connaître vos produits et donnez à vos équipes commerciales les supports dont elles ont besoin. Décrivez votre campagne à Printcom pour préciser les imprimés adaptés à vos objectifs.',
     ],
-    value: 'Des supports pensés pour votre objectif : faire connaître, présenter ou faire agir.',
   },
   discovery: {
-    title: 'Nos supports marketing',
+    title: 'Nos supports de communication imprimés',
     intro: [
-      'Du flyer distribué en nombre au catalogue qui présente toute votre gamme, choisissez le support adapté à votre message et à votre mode de diffusion.',
+      'Des imprimés pour la prospection, la présentation commerciale et les opérations promotionnelles.',
     ],
   },
   applications: {
-    title: 'Le bon support pour chaque action commerciale',
+    title: 'Des supports qui accompagnent vos actions commerciales',
     intro: [
-      'Un support marketing efficace part de son usage : le message à transmettre, la cible visée et la façon dont il sera diffusé.',
+      'Chaque support répond à un moment différent de la relation avec vos prospects et clients.',
     ],
     items: [
       {
-        title: 'Promouvoir une offre ou un événement',
+        title: 'Attirez l’attention sur vos offres',
         text: [
-          { product: 'flyers', text: 'Flyers' },
+          'Les ',
+          { product: 'flyers', text: 'flyers' },
           ', ',
           { product: 'prospectus', text: 'prospectus' },
           ' et ',
-          { product: 'coupons', text: 'coupons' },
-          ' portent un message court et une incitation claire : lancement, promotion, ouverture ou invitation. Ils se distribuent en main propre, en boutique ou avec vos commandes.',
+          { product: 'cartes-promotionnelles', text: 'cartes promotionnelles' },
+          ' permettent de diffuser un message court. Indiquez le contexte de distribution, le public et la quantité envisagée.',
         ],
       },
       {
-        title: 'Présenter votre entreprise et vos offres',
+        title: 'Donnez à vos équipes les moyens de présenter votre offre',
         text: [
-          { product: 'depliants', text: 'Dépliants' },
-          ', ',
-          { product: 'plaquettes-commerciales', text: 'plaquettes commerciales' },
-          ' et ',
-          { product: 'brochures', text: 'brochures' },
-          ' développent votre argumentaire : activités, références, services et contacts. Ils accompagnent vos rendez-vous commerciaux et vos salons.',
-        ],
-      },
-      {
-        title: 'Détailler votre gamme',
-        text: [
-          { product: 'catalogues', text: 'Catalogues' },
+          'Une ',
+          { product: 'plaquettes-commerciales', text: 'plaquette commerciale' },
+          ' présente votre entreprise et ses arguments ; les ',
+          { product: 'catalogues', text: 'catalogues' },
           ' et ',
           { product: 'fiches-produits', text: 'fiches produits' },
-          ' donnent à vos clients et distributeurs les informations utiles pour choisir : visuels, références, caractéristiques. Une fiche produit se met à jour plus simplement qu’un catalogue complet.',
+          ' détaillent les gammes. Précisez le volume d’information et les mises à jour prévues.',
         ],
       },
       {
-        title: 'Toucher vos clients directement',
+        title: 'Prolongez vos campagnes auprès de vos clients',
         text: [
-          { product: 'mailings-imprimes', text: 'Mailings imprimés' },
+          'Les ',
+          { product: 'mailings-imprimes', text: 'mailings imprimés' },
           ' et ',
-          { product: 'cartes-promotionnelles', text: 'cartes promotionnelles' },
-          ' créent un contact physique avec vos clients et prospects. Pour prolonger votre campagne sur le lieu de vente, découvrez nos ',
-          { family: 'plv-et-supports-de-vente', text: 'PLV et supports de vente' },
-          '.',
+          { product: 'coupons', text: 'coupons' },
+          ' peuvent accompagner une opération ciblée. Communiquez le calendrier, les versions graphiques et les contraintes de diffusion pour définir les supports.',
         ],
       },
     ],
   },
   conversion: {
-    title: 'Lancez l’impression de votre prochaine campagne',
-    text: 'Précisez le support, les quantités, le mode de diffusion et la date de votre action. Nous étudions votre demande pour vous proposer une solution adaptée.',
+    title: 'Donnez vie à vos communications',
+    text: 'Une campagne, une nouvelle gamme ou un besoin régulier de supports commerciaux ? Présentez votre objectif, vos fichiers disponibles et les quantités souhaitées.',
   },
   faq: {
-    title: 'Questions fréquentes sur les supports marketing',
+    title: 'Questions fréquentes sur les supports marketing imprimés',
     items: [
       {
-        question: 'Quelle différence entre un flyer, un dépliant et une brochure ?',
+        question: 'Quelle différence entre flyer et dépliant ?',
         answer:
-          'Le flyer est un support court, recto ou recto verso, pour un message simple. Le dépliant se plie en plusieurs volets pour développer une offre. La brochure, composée de plusieurs pages reliées, présente une entreprise ou une gamme de manière plus complète.',
+          'Le flyer convient à un message synthétique ; le dépliant répartit davantage d’informations sur plusieurs volets.',
       },
       {
-        question: 'Quels supports prévoir pour un salon professionnel ?',
+        question: 'Plaquette ou catalogue : lequel choisir ?',
         answer:
-          'Les plaquettes commerciales et les brochures présentent votre entreprise aux visiteurs, tandis que les flyers et les cartes promotionnelles diffusent une offre ou une invitation. Le choix dépend de votre message et de la quantité à distribuer.',
+          'La plaquette présente une entreprise ou une offre de façon synthétique. Le catalogue organise une gamme de produits pour faciliter sa consultation.',
       },
       {
-        question: 'Peut-on décliner un même support en plusieurs versions ?',
+        question: 'Comment préparer plusieurs versions d’une campagne ?',
         answer:
-          'C’est un besoin courant : une version par langue, par point de vente ou par offre, par exemple. Indiquez le nombre de versions et la quantité de chacune dans votre demande afin qu’elles soient prises en compte dans l’étude.',
+          'Indiquez les variantes de texte ou de visuel et les quantités par version. Ces différences doivent être prises en compte dans le devis.',
       },
       {
-        question: 'Comment préparer un devis pour un catalogue ou une brochure ?',
+        question: 'Puis-je demander un devis avant de choisir le papier ?',
         answer:
-          'Indiquez le nombre de pages, le format fini, les quantités et, si vous les connaissez, le papier et le mode de reliure souhaités. Précisez aussi l’état de vos fichiers et la date à laquelle vous avez besoin des documents.',
+          'Oui. Décrivez le mode de distribution, le rendu recherché et la durée d’utilisation pour préciser le support.',
       },
       {
-        question: 'Mes supports doivent-ils suivre ma charte graphique ?',
+        question: 'Que transmettre pour réimprimer une brochure mise à jour ?',
         answer:
-          'C’est recommandé : des supports cohérents avec votre papeterie, votre PLV et votre site renforcent la reconnaissance de votre marque. Mentionnez votre charte dans votre demande et respectez-la dans vos fichiers.',
+          'Fournissez la dernière version du fichier, la référence précédente si disponible et les modifications de pagination, format ou quantité.',
       },
     ],
   },

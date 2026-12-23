@@ -1,24 +1,24 @@
 /**
  * Section 4 des landing pages familles (Brand Value & Trust, MOD-002.A.R1) : texte unique, partagé
- * par les neuf familles. Formulations du CDC ; descriptions des piliers limitées au parcours de
- * demande de devis existant, sans promesse de délai, de prix ni de capacité.
+ * par les neuf familles. Texte approuvé par le propriétaire (fichiers Markdown du 23/12/2026,
+ * section 04 identique dans les neuf), recopié sans modification.
  */
 export const BRAND_VALUE = {
-  positioning: 'Tout ce dont votre entreprise a besoin d’imprimer.',
   title: 'Vous connaissez votre besoin. Nous connaissons l’impression.',
-  subtitle: 'Simplifiez vos achats d’impression avec Printcom.',
+  intro:
+    'Vous avez déjà assez à gérer. Simplifions vos achats d’impression. Communiquez-nous votre besoin, vos références et vos exigences pour aborder les choix techniques adaptés à votre projet.',
   pillars: [
     {
       title: 'Moins de complexité',
-      text: 'Une seule demande de devis pour décrire votre besoin : produit, quantités, état de vos fichiers.',
+      text: 'Commencez par exprimer votre besoin, sans devoir définir seul chaque caractéristique technique.',
     },
     {
       title: 'Une expertise à vos côtés',
-      text: 'Votre demande est étudiée pour vous orienter vers le support, le format et la finition adaptés à votre usage.',
+      text: 'Identifiez avec Printcom les points techniques à préciser pour votre demande.',
     },
     {
       title: 'Vos exigences au centre',
-      text: 'Votre usage, votre image de marque et vos contraintes guident chaque proposition.',
+      text: 'Gardez la maîtrise de vos spécifications, de votre identité visuelle et de vos contraintes d’achat.',
     },
   ],
   values: ['Précision', 'Expertise', 'Simplicité', 'Performance'],

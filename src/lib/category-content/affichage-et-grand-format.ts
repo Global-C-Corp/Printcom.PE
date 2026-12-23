@@ -1,107 +1,98 @@
 import type { CategoryContent } from './types.ts'
 
+// Textes approuvés par le propriétaire (fichier Markdown du 23/12/2026), recopiés sans modification.
 export const affichageEtGrandFormat: CategoryContent = {
   slug: 'affichage-et-grand-format',
   seo: {
-    title: 'Impression grand format : bâches, affiches, vinyles',
+    title: 'Impression grand format au Maroc – Printcom',
     description:
-      'Affiches, posters, bâches, banderoles, panneaux, vinyles adhésifs, habillage de vitrines, de murs et de véhicules pour une visibilité forte au Maroc.',
+      'Affiches, bâches, panneaux et habillages personnalisés : préparez vos supports d’affichage intérieur ou extérieur et demandez un devis.',
   },
   hero: {
-    title: 'Affichage et impression grand format',
+    title: 'Impression grand format et supports d’affichage',
     intro: [
-      'Annoncer un événement, habiller une façade, signaler une ouverture ou transformer un véhicule en support publicitaire : le grand format donne à votre message une visibilité immédiate. Printcom accompagne les entreprises au Maroc dans leurs projets d’affichage intérieur et extérieur.',
+      'Donnez de la visibilité à vos campagnes, vos espaces et vos événements avec des supports adaptés à leur environnement. Indiquez où votre communication sera affichée et les dimensions recherchées.',
     ],
-    value: 'Un message lisible de loin, sur le support adapté à son environnement.',
   },
   discovery: {
-    title: 'Nos produits d’affichage grand format',
+    title: 'Nos supports d’affichage et d’impression grand format',
     intro: [
-      'Affiches, bâches, panneaux ou adhésifs : choisissez le support selon le lieu d’installation, la durée d’exposition et la distance de lecture.',
+      'Des imprimés pour les campagnes visuelles, les surfaces de communication et les opérations événementielles.',
     ],
   },
   applications: {
-    title: 'Une visibilité adaptée à chaque lieu',
+    title: 'Une communication adaptée à son environnement',
     intro: [
-      'Le choix d’un support grand format dépend de son environnement, intérieur ou extérieur, de la durée d’exposition et de la surface à couvrir.',
+      'La distance de lecture, la surface disponible et les conditions d’exposition orientent les choix de format et de support.',
     ],
     items: [
       {
-        title: 'Annoncer et promouvoir',
+        title: 'Diffusez vos messages à grande échelle',
         text: [
-          { product: 'affiches', text: 'Affiches' },
-          ' et ',
-          { product: 'posters', text: 'posters' },
-          ' relaient vos campagnes, vos événements et vos offres en boutique, en agence ou sur les emplacements d’affichage dont vous disposez.',
-        ],
-      },
-      {
-        title: 'Être vu en extérieur',
-        text: [
-          { product: 'baches', text: 'Bâches' },
+          'Les ',
+          { product: 'affiches', text: 'affiches' },
+          ', ',
+          { product: 'baches', text: 'bâches' },
           ', ',
           { product: 'banderoles', text: 'banderoles' },
           ' et ',
           { product: 'panneaux-publicitaires', text: 'panneaux publicitaires' },
-          ' portent votre message sur une façade, une clôture ou un lieu d’événement. Précisez les conditions d’exposition et le mode de fixation prévu.',
+          ' permettent de communiquer sur des surfaces variées. Précisez l’emplacement, la durée d’exposition et les contraintes de fixation.',
         ],
       },
       {
-        title: 'Habiller vos espaces et vos véhicules',
-        text: [
-          { product: 'vinyles-adhesifs', text: 'Vinyles adhésifs' },
-          ', ',
-          { product: 'habillage-de-vitrines', text: 'habillage de vitrines' },
-          ', ',
-          { product: 'habillage-mural', text: 'habillage mural' },
-          ' et ',
-          { product: 'habillage-de-vehicules', text: 'habillage de véhicules' },
-          ' transforment une surface en support de marque, au bureau, en boutique ou sur la route.',
-        ],
-      },
-      {
-        title: 'Équiper vos événements',
+        title: 'Transformez vos surfaces en espaces de communication',
         text: [
           'L’',
+          { product: 'habillage-de-vitrines', text: 'habillage de vitrines' },
+          ', l’',
+          { product: 'habillage-mural', text: 'habillage mural' },
+          ' et les ',
+          { product: 'vinyles-adhesifs', text: 'vinyles adhésifs' },
+          ' exploitent les surfaces existantes. Décrivez leur état, leur matière et les conditions de retrait souhaitées.',
+        ],
+      },
+      {
+        title: 'Préparez vos opérations événementielles',
+        text: [
+          'Pour une ',
           { product: 'impression-evenementielle', text: 'impression événementielle' },
-          ' regroupe les supports visuels d’un salon, d’un lancement ou d’une manifestation. Pour orienter durablement vos visiteurs, découvrez aussi nos solutions de ',
-          { family: 'signaletique', text: 'signalétique' },
-          '.',
+          ', communiquez les dimensions des zones à habiller, le calendrier et les règles du lieu. Un relevé précis des besoins facilite la définition des différents imprimés.',
         ],
       },
     ],
   },
   conversion: {
-    title: 'Donnez de l’ampleur à votre message',
-    text: 'Indiquez le support souhaité, les dimensions, le lieu d’installation (intérieur ou extérieur), les quantités et votre date d’installation. Nous étudions votre demande et revenons vers vous avec une proposition adaptée.',
+    title: 'Donnez de l’ampleur à votre communication',
+    text: 'Un espace à habiller ou une campagne à déployer ? Transmettez les dimensions, les photos de l’emplacement si disponibles et vos contraintes d’exposition.',
   },
   faq: {
     title: 'Questions fréquentes sur l’impression grand format',
     items: [
       {
-        question: 'Bâche ou banderole : quelle différence ?',
+        question: 'Quel support choisir pour un affichage extérieur ?',
         answer:
-          'La bâche est un support souple de grande dimension, souvent tendu sur une façade, une structure ou une clôture. La banderole, généralement plus longue que haute, se suspend pour annoncer un événement ou une offre. Le choix dépend de l’emplacement et du mode de fixation.',
+          'Le choix dépend de l’exposition au vent, au soleil et à l’humidité, de la durée prévue et du système de fixation. Ces contraintes doivent être précisées avant sélection.',
       },
       {
-        question: 'Comment choisir un support pour l’extérieur ?',
+        question: 'Quelle différence entre bâche et panneau ?',
         answer:
-          'Précisez la durée d’exposition, l’orientation, l’exposition au soleil, à la pluie ou au vent, ainsi que le mode de fixation. Ces éléments orientent le choix du support et de la finition, dont la faisabilité est vérifiée lors de l’étude.',
+          'Une bâche est un support souple, tandis qu’un panneau repose sur un support rigide. Le choix dépend de l’emplacement et du mode de fixation.',
       },
       {
-        question: 'Quelles dimensions indiquer dans ma demande ?',
+        question: 'Comment préparer un fichier grand format ?',
         answer:
-          'Indiquez les dimensions finales visibles et, pour un habillage de vitrine, de mur ou de véhicule, les cotes précises de la surface à couvrir. Des mesures fiables évitent les ajustements au moment de la préparation.',
+          'Indiquez les dimensions finales et l’échelle du fichier. La résolution, les marges et les autres paramètres doivent être confirmés selon le support et la distance de lecture.',
       },
       {
-        question: 'Mon visuel convient-il à un grand format ?',
+        question: 'Que transmettre pour un habillage de vitrine ?',
         answer:
-          'Un visuel grand format se regarde à distance : la qualité de fichier nécessaire dépend de la taille finale et de la distance de lecture. Indiquez l’état de vos fichiers dans votre demande ; leur adéquation est examinée lors de l’étude.',
+          'Fournissez les dimensions des surfaces vitrées, des photos et les zones à couvrir, ainsi que les contraintes de visibilité et de retrait.',
       },
       {
-        question: 'Comment préparer un projet d’habillage de véhicule ?',
+        question: 'La pose est-elle comprise dans le devis ?',
         answer:
-          'Précisez le modèle et l’année du véhicule, les surfaces à habiller (portières, capot, vitres arrière ou habillage intégral) et le nombre de véhicules concernés. Ces informations permettent d’étudier la faisabilité du projet.',
+          'Précisez si votre demande concerne l’impression seule ou inclut un besoin de pose. Le périmètre et la faisabilité doivent être confirmés dans le devis.',
       },
     ],
   },

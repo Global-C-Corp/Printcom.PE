@@ -1,106 +1,98 @@
 import type { CategoryContent } from './types.ts'
 
+// Textes approuvés par le propriétaire (fichier Markdown du 23/12/2026), recopiés sans modification.
 export const editionEtDocuments: CategoryContent = {
   slug: 'edition-et-documents',
   seo: {
-    title: 'Impression de livres, magazines et rapports',
+    title: 'Impression de livres et documents au Maroc – Printcom',
     description:
-      'Livres, magazines, rapports annuels, manuels, guides, journaux, thèses et documents de formation imprimés pour les entreprises et institutions au Maroc.',
+      'Livres, rapports, manuels et documents de formation : préparez vos projets d’édition professionnelle et demandez un devis d’impression.',
   },
   hero: {
-    title: 'Édition et impression de documents',
+    title: 'Impression de documents et supports d’édition',
     intro: [
-      'Livres, magazines, rapports annuels, manuels ou documents de formation : un document de plusieurs pages demande une attention particulière au format, au papier et à la reliure. Printcom accompagne les entreprises, institutions, établissements d’enseignement et organismes de formation au Maroc dans l’impression de leurs publications.',
+      'Du rapport institutionnel au manuel de formation, donnez à vos contenus une forme adaptée à leur lecture et à leur diffusion. Présentez votre projet éditorial sans devoir arrêter seul tous les choix de fabrication.',
     ],
-    value: 'Vos publications imprimées selon vos exigences de format, de papier et de reliure.',
   },
   discovery: {
-    title: 'Nos produits d’édition et de documentation',
+    title: 'Nos produits d’édition et documents imprimés',
     intro: [
-      'Publications périodiques, documents institutionnels, supports pédagogiques ou ouvrages : trouvez le produit qui correspond à votre projet éditorial.',
+      'Des publications pour transmettre des informations, documenter vos activités et partager des connaissances.',
     ],
   },
   applications: {
-    title: 'Des documents adaptés à chaque usage',
+    title: 'Des publications conçues autour de leur usage',
     intro: [
-      'Le choix du format, du papier et de la reliure dépend de la façon dont le document sera lu, manipulé et conservé.',
+      'La nature du contenu, le nombre de pages et les conditions de consultation orientent les choix d’impression.',
     ],
     items: [
       {
-        title: 'Valoriser votre communication institutionnelle',
+        title: 'Communiquez vos résultats et vos engagements',
         text: [
-          { product: 'rapports-annuels', text: 'Rapports annuels' },
+          'Les ',
+          { product: 'rapports-annuels', text: 'rapports annuels' },
           ' et ',
           { product: 'rapports-institutionnels', text: 'rapports institutionnels' },
-          ' présentent vos résultats, vos engagements et vos projets à vos actionnaires, partenaires et équipes. Leur présentation reflète directement l’image de votre organisation.',
+          ' structurent des informations destinées à vos parties prenantes. Précisez la pagination, les illustrations et le public destinataire.',
         ],
       },
       {
-        title: 'Publier régulièrement',
+        title: 'Accompagnez la formation et la transmission des connaissances',
         text: [
-          { product: 'magazines', text: 'Magazines' },
-          ' et ',
-          { product: 'journaux', text: 'journaux' },
-          ' d’entreprise ou de marque entretiennent le lien avec vos clients, vos adhérents ou vos collaborateurs. Pour une parution récurrente, précisez la périodicité et les volumes envisagés dans votre demande.',
-        ],
-      },
-      {
-        title: 'Former et accompagner',
-        text: [
-          { product: 'manuels', text: 'Manuels' },
+          'Les ',
+          { product: 'manuels', text: 'manuels' },
           ', ',
           { product: 'guides', text: 'guides' },
-          ', ',
-          { product: 'livrets', text: 'livrets' },
           ' et ',
           { product: 'documents-de-formation', text: 'documents de formation' },
-          ' sont consultés souvent et longtemps. Le choix du papier et de la reliure doit tenir compte de cette manipulation fréquente.',
+          ' doivent rester pratiques à consulter. Indiquez la fréquence de manipulation, les mises à jour et le contexte pédagogique.',
         ],
       },
       {
-        title: 'Éditer un ouvrage ou un travail académique',
+        title: 'Donnez une forme à vos publications',
         text: [
-          { product: 'livres', text: 'Livres' },
-          ' et ',
-          { product: 'theses-et-memoires', text: 'thèses et mémoires' },
-          ' demandent une mise en forme et une reliure adaptées à leur nombre de pages et à leur usage. Pour présenter vos activités sous une forme plus courte, consultez aussi nos ',
-          { family: 'supports-marketing', text: 'supports marketing' },
-          '.',
+          'Pour des ',
+          { product: 'livres', text: 'livres' },
+          ', ',
+          { product: 'magazines', text: 'magazines' },
+          ' ou ',
+          { product: 'livrets', text: 'livrets' },
+          ', le format, la pagination, la couverture et la reliure sont à examiner ensemble selon le projet.',
         ],
       },
     ],
   },
   conversion: {
-    title: 'Parlons de votre projet d’impression',
-    text: 'Indiquez le type de document, le nombre de pages, le format, les quantités et l’état de vos fichiers. Nous étudions votre projet pour vous proposer une réalisation adaptée.',
+    title: 'Simplifiez vos projets d’édition',
+    text: 'Transmettez votre projet, le nombre de pages estimé, le tirage envisagé et les fichiers disponibles. Les choix techniques pourront être précisés avant le devis.',
   },
   faq: {
     title: 'Questions fréquentes sur l’impression de documents',
     items: [
       {
-        question: 'Quelle reliure choisir pour mon document ?',
+        question: 'Quelles informations fournir pour imprimer un livre ?',
         answer:
-          'Le choix dépend surtout du nombre de pages et de l’usage. Un document court peut être agrafé, un document épais demande une reliure plus solide, et un manuel consulté à plat gagne à s’ouvrir facilement. La faisabilité est vérifiée lors de l’étude de votre demande.',
+          'Indiquez le format souhaité, le nombre de pages, la quantité, le type de contenu et vos attentes concernant la couverture et la reliure.',
       },
       {
-        question: 'Quelles informations sont nécessaires pour un devis d’édition ?',
+        question: 'Comment choisir la reliure d’un manuel ?',
         answer:
-          'Précisez le nombre de pages intérieures, le format fini, le type de couverture, les quantités, le papier souhaité si vous le connaissez et l’état de vos fichiers. Ces éléments déterminent la faisabilité et le chiffrage.',
+          'La pagination, la fréquence d’ouverture et les conditions d’utilisation orientent ce choix. Les possibilités doivent être confirmées pour le projet.',
       },
       {
-        question: 'Comment indiquer le volume de mon tirage ?',
+        question: 'Les pages couleur et noir et blanc doivent-elles être distinguées ?',
         answer:
-          'Indiquez la quantité exacte ou la plage envisagée (petite série, série intermédiaire ou volume important) dans votre demande de devis. La solution d’impression est étudiée en fonction de ce volume.',
+          'Oui, précisez leur répartition si elle est connue, car elle fait partie des caractéristiques à examiner pour le chiffrage.',
       },
       {
-        question: 'Mon rapport annuel doit paraître à une date précise : comment l’anticiper ?',
+        question: 'Puis-je demander un devis avant la pagination définitive ?',
         answer:
-          'Indiquez la date de diffusion souhaitée dès votre demande, ainsi que votre calendrier de validation des contenus. L’étude et la préparation de votre projet peuvent ainsi s’organiser en conséquence.',
+          'Vous pouvez transmettre une estimation en signalant que le contenu évolue encore. Le devis définitif dépendra des caractéristiques retenues.',
       },
       {
-        question: 'Mes fichiers doivent-ils être prêts au moment de la demande ?',
+        question: 'Comment préparer une nouvelle édition ?',
         answer:
-          'Pas nécessairement. Indiquez si vos fichiers sont prêts, à contrôler ou à adapter : cette information est prise en compte dans l’étude de votre projet.',
+          'Identifiez l’édition précédente, les pages modifiées, la nouvelle pagination et le tirage prévu.',
       },
     ],
   },

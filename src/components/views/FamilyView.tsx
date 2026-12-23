@@ -52,7 +52,6 @@ export async function FamilyView({ slug }: { slug: string }) {
       <CategoryHero
         title={content?.hero.title ?? family.title}
         intro={content ? content.hero.intro : family.description ? [family.description] : null}
-        value={content?.hero.value}
         image={family.image}
         published={published}
       />

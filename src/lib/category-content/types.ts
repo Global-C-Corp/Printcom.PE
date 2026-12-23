@@ -21,10 +21,13 @@ export type FaqItem = { question: string; answer: string }
 export type CategoryContent = {
   /** Slug de la famille dans Payload (taxonomie Partie III). */
   slug: string
-  /** Title (sans le suffixe « | Printcom » ajouté par le site) et meta description. */
+  /**
+   * Title complet, tel qu'approuvé (« … – Printcom », sans le suffixe ajouté ailleurs par le site),
+   * et meta description ; reprises à l'identique en Open Graph.
+   */
   seo: { title: string; description: string }
-  /** 1. Hero : H1 descriptif, introduction commerciale et proposition de valeur. */
-  hero: { title: string; intro: Paragraph; value: string }
+  /** 1. Hero : H1 descriptif et introduction commerciale (proposition de valeur comprise). */
+  hero: { title: string; intro: Paragraph }
   /** 2. Product Discovery : H2 et introduction ; les produits viennent de Payload. */
   discovery: { title: string; intro: Paragraph }
   /** 3. Benefits & Business Applications : H2, introduction et blocs H3. */

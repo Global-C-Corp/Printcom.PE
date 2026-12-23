@@ -1,109 +1,103 @@
 import type { CategoryContent } from './types.ts'
 
+// Textes approuvés par le propriétaire (fichier Markdown du 23/12/2026), recopiés sans modification.
 export const papeterieDEntreprise: CategoryContent = {
   slug: 'papeterie-d-entreprise',
   seo: {
-    title: 'Papeterie d’entreprise personnalisée',
+    title: 'Papeterie d’entreprise personnalisée au Maroc – Printcom',
     description:
-      'Cartes de visite, papier à en-tête, enveloppes, carnets, calendriers et documents commerciaux personnalisés pour les entreprises au Maroc. Demandez votre devis.',
+      'Simplifiez vos achats de papeterie d’entreprise au Maroc : cartes de visite, enveloppes, carnets et documents personnalisés. Demandez votre devis.',
   },
   hero: {
     title: 'Papeterie d’entreprise personnalisée',
     intro: [
-      'Cartes de visite, papier à en-tête, enveloppes, carnets ou documents commerciaux : votre papeterie accompagne chaque échange avec vos clients, partenaires et collaborateurs. Printcom réunit la papeterie des entreprises au Maroc en une seule demande de devis, aux couleurs de leur marque.',
+      'Des cartes de visite aux documents administratifs, retrouvez les supports imprimés essentiels à votre activité. Exprimez votre besoin et simplifiez vos achats de papeterie professionnelle avec Printcom.',
     ],
-    value: 'Une image de marque cohérente sur chaque document, de la carte de visite à la facture.',
   },
   discovery: {
-    title: 'Nos produits de papeterie d’entreprise',
+    title: 'Nos produits de papeterie professionnelle',
     intro: [
-      'Supports de correspondance, d’organisation et de gestion : chaque fiche présente le produit et vous permet de préparer votre demande de devis.',
+      'Des supports personnalisés pour votre identité visuelle, vos échanges commerciaux et vos activités quotidiennes.',
     ],
   },
   applications: {
-    title: 'Une papeterie au service de votre activité',
+    title: 'Des imprimés adaptés aux besoins de votre entreprise',
     intro: [
-      'La papeterie d’entreprise ne se limite pas à l’image : elle structure vos échanges commerciaux et votre gestion quotidienne.',
+      'Votre papeterie professionnelle accompagne chaque interaction, du premier contact commercial aux opérations quotidiennes.',
     ],
     items: [
       {
-        title: 'Affirmer votre identité de marque',
+        title: 'Affirmez votre identité professionnelle',
         text: [
-          'Des ',
+          'Associez vos ',
           { product: 'cartes-de-visite', text: 'cartes de visite' },
-          ', un ',
+          ', votre ',
           { product: 'papier-a-en-tete', text: 'papier à en-tête' },
-          ' et des ',
+          ' et vos ',
           { product: 'enveloppes', text: 'enveloppes' },
-          ' déclinés à partir de la même charte donnent une image professionnelle et reconnaissable à chaque envoi et à chaque rencontre.',
+          ' autour des mêmes références graphiques. Précisez les usages de chaque support pour orienter les choix de papier, de format et de finition.',
         ],
       },
       {
-        title: 'Présenter vos offres et vos dossiers',
+        title: 'Valorisez vos échanges commerciaux',
         text: [
-          'Les ',
+          'Présentez vos offres dans des ',
           { product: 'chemises-a-rabats', text: 'chemises à rabats' },
-          ' regroupent devis, propositions et documents remis en rendez-vous ou en salon. Pour des supports de présentation plus complets, consultez aussi nos ',
-          { family: 'supports-marketing', text: 'supports marketing' },
-          '.',
+          ' et accompagnez vos réunions de ',
+          { product: 'carnets-personnalises', text: 'carnets personnalisés' },
+          ' ou de ',
+          { product: 'blocs-notes', text: 'blocs-notes' },
+          '. Une identité cohérente facilite la reconnaissance de votre entreprise.',
         ],
       },
       {
-        title: 'Simplifier la gestion quotidienne',
+        title: 'Équipez vos activités quotidiennes',
         text: [
           'Les ',
           { product: 'factures-et-bons', text: 'factures et bons' },
           ' et les ',
           { product: 'formulaires-autocopiants', text: 'formulaires autocopiants' },
-          ' personnalisés facilitent la saisie, la remise d’un double et l’archivage. Précisez dans votre demande le format, le nombre d’exemplaires par jeu et la numérotation éventuelle.',
-        ],
-      },
-      {
-        title: 'Rester présent toute l’année',
-        text: [
-          { product: 'blocs-notes', text: 'Blocs-notes' },
-          ', ',
-          { product: 'carnets-personnalises', text: 'carnets personnalisés' },
-          ', ',
-          { product: 'calendriers', text: 'calendriers' },
-          ' et ',
-          { product: 'agendas', text: 'agendas' },
-          ' s’utilisent au quotidien, au bureau comme chez vos clients. Ils prolongent la visibilité de votre marque bien après leur remise.',
+          ' répondent aux besoins de suivi documentaire. Pour les achats récurrents, indiquez les références déjà utilisées et les éventuelles modifications.',
         ],
       },
     ],
   },
   conversion: {
-    title: 'Préparez votre papeterie d’entreprise',
-    text: 'Indiquez les documents souhaités, les quantités et l’état de vos fichiers. Nous étudions votre demande et revenons vers vous avec une proposition adaptée.',
+    title: 'Simplifiez vos achats de papeterie',
+    text: 'Un nouveau projet ou un besoin récurrent ? Transmettez-nous votre demande, même si toutes les caractéristiques techniques ne sont pas encore définies.',
   },
   faq: {
     title: 'Questions fréquentes sur la papeterie d’entreprise',
     items: [
       {
-        question: 'Quels documents composent la papeterie d’entreprise ?',
+        question: 'Quels supports prévoir pour une entreprise ?',
         answer:
-          'Elle regroupe les supports de correspondance (cartes de visite, papier à en-tête, enveloppes), de présentation (chemises à rabats), d’organisation (blocs-notes, carnets, calendriers, agendas) et de gestion (factures, bons, formulaires autocopiants).',
+          'Les cartes de visite, le papier à en-tête et les enveloppes couvrent les échanges courants. Les chemises, carnets et documents administratifs complètent cet ensemble selon vos activités.',
       },
       {
-        question: 'Puis-je regrouper plusieurs documents dans une même demande ?',
+        question: 'Comment harmoniser plusieurs imprimés ?',
         answer:
-          'Oui. Décrivez l’ensemble de vos besoins dans votre demande de devis : chaque document est étudié en tenant compte de la cohérence de votre charte graphique.',
+          'Transmettez votre charte graphique, votre logo et les références de vos imprimés existants. Les adaptations de format et de support sont à examiner pour chaque produit.',
       },
       {
-        question: 'Quelles informations préparer pour un devis de papeterie ?',
+        question: 'Quel papier ou quelle finition choisir ?',
         answer:
-          'Précisez les documents concernés, les quantités envisagées, le format, le papier ou la finition souhaités si vous les connaissez, ainsi que l’état de vos fichiers : prêts, à contrôler, à adapter ou à créer.',
+          'Le choix dépend de la manipulation, de la présentation souhaitée et de votre budget. Indiquez l’usage prévu pour préciser les caractéristiques pertinentes.',
       },
       {
-        question: 'Comment commander des cartes de visite pour plusieurs collaborateurs ?',
+        question: 'Faut-il connaître toutes les spécifications avant le devis ?',
         answer:
-          'Indiquez le nombre de collaborateurs concernés et préparez la liste des noms, fonctions et coordonnées. Le modèle commun et les variations de contenu sont examinés lors de l’étude de votre demande.',
+          'Non. Commencez par les produits recherchés, les quantités envisagées et les contraintes connues. Les caractéristiques manquantes pourront être précisées avant le chiffrage.',
       },
       {
-        question: 'Comment gérer un besoin récurrent de factures ou de formulaires ?',
+        question: 'Puis-je regrouper plusieurs besoins de papeterie ?',
         answer:
-          'Signalez-le dans votre demande en rappelant les caractéristiques de la commande précédente : format, papier, nombre d’exemplaires, numérotation et quantités. Cela facilite la préparation de chaque réimpression.',
+          'Vous pouvez décrire plusieurs supports dans une même demande, en distinguant les quantités et exigences de chacun.',
+      },
+      {
+        question: 'Comment renouveler une commande précédente ?',
+        answer:
+          'Indiquez la référence ou transmettez un exemplaire de l’imprimé, puis précisez la quantité et les changements éventuels.',
       },
     ],
   },

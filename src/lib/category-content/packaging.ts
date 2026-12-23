@@ -1,71 +1,66 @@
 import type { CategoryContent } from './types.ts'
 
+// Textes approuvés par le propriétaire (fichier Markdown du 23/12/2026), recopiés sans modification.
 export const packaging: CategoryContent = {
   slug: 'packaging',
   seo: {
-    title: 'Packaging personnalisé : boîtes, étuis et sacs',
+    title: 'Packaging personnalisé au Maroc – Printcom',
     description:
-      'Boîtes pliantes, étuis, boîtes alimentaires, cosmétiques et pharmaceutiques, sacs en papier et packaging sur mesure pour les marques et entreprises au Maroc.',
+      'Boîtes, étuis, sacs et emballages personnalisés pour entreprises. Présentez votre produit et demandez un devis packaging adapté à votre projet.',
   },
   hero: {
-    title: 'Packaging personnalisé',
+    title: 'Packaging personnalisé pour entreprises',
     intro: [
-      'L’emballage est souvent le premier contact physique entre votre produit et votre client. Boîtes pliantes, étuis, sacs en papier ou packaging sur mesure : Printcom accompagne les entreprises au Maroc dans la réalisation d’emballages qui contiennent, présentent et identifient leurs produits.',
+      'Présentez vos produits dans un emballage qui traduit votre identité et répond à leurs conditions d’utilisation. Communiquez les caractéristiques de votre produit et vos besoins pour définir le packaging à étudier.',
     ],
-    value: 'Un emballage à l’image de votre marque, pensé pour votre produit et son usage.',
   },
   discovery: {
-    title: 'Nos solutions de packaging',
+    title: 'Nos emballages et packagings personnalisés',
     intro: [
-      'Boîtes, étuis, sacs ou papier d’emballage : explorez les formats à personnaliser selon votre produit et votre secteur.',
+      'Des solutions de présentation, de conditionnement et d’emballage pour vos gammes de produits.',
     ],
   },
   applications: {
-    title: 'Un packaging qui travaille pour votre produit',
+    title: 'Un emballage adapté à votre produit et à sa présentation',
     intro: [
-      'Un bon emballage répond à plusieurs attentes à la fois : contenir, protéger, informer et donner envie.',
+      'Le packaging associe dimensions, fonction, identité visuelle et contraintes de conditionnement.',
     ],
     items: [
       {
-        title: 'Présenter et valoriser vos produits',
+        title: 'Structurez la présentation de vos gammes',
         text: [
-          { product: 'boites-pliantes', text: 'Boîtes pliantes' },
+          'Les ',
+          { product: 'boites-pliantes', text: 'boîtes pliantes' },
           ', ',
           { product: 'etuis-produits', text: 'étuis produits' },
           ' et ',
           { product: 'fourreaux', text: 'fourreaux' },
-          ' mettent en valeur votre produit en rayon comme à l’ouverture. Leur impression porte votre identité visuelle et les informations utiles à votre client.',
+          ' permettent de distinguer vos références. Transmettez les dimensions du produit, les variantes et les informations à imprimer.',
         ],
       },
       {
-        title: 'Tenir compte des exigences de votre secteur',
+        title: 'Tenez compte des exigences de votre secteur',
         text: [
-          { product: 'boites-alimentaires', text: 'Boîtes alimentaires' },
+          'Les ',
+          { product: 'boites-alimentaires', text: 'boîtes alimentaires' },
           ', ',
           { product: 'boites-cosmetiques', text: 'boîtes cosmétiques' },
           ' et ',
           { product: 'boites-pharmaceutiques', text: 'boîtes pharmaceutiques' },
-          ' obéissent à des contraintes propres à chaque usage : mentions obligatoires, contact avec le produit, lisibilité des informations. Précisez ces exigences dans votre demande afin qu’elles soient prises en compte dès l’étude.',
+          ' nécessitent une attention particulière aux contraintes d’usage et aux mentions applicables. Précisez les exigences réglementaires et de contact éventuel avec le produit ; leur conformité doit être vérifiée avant fabrication.',
         ],
       },
       {
-        title: 'Accompagner la vente et la remise',
+        title: 'Soignez la remise et la présentation des achats',
         text: [
-          { product: 'sacs-en-papier', text: 'Sacs en papier' },
+          'Les ',
+          { product: 'sacs-en-papier', text: 'sacs en papier' },
           ', ',
           { product: 'pochettes', text: 'pochettes' },
           ' et ',
-          { product: 'papier-d-emballage', text: 'papier d’emballage' },
-          ' prolongent l’expérience client en boutique, lors d’un événement ou d’une remise de cadeau.',
-        ],
-      },
-      {
-        title: 'Créer un emballage unique',
-        text: [
-          'Pour un format, une ouverture ou une structure spécifique, le ',
+          { product: 'papier-d-emballage', text: 'papiers d’emballage' },
+          ' prolongent votre identité lors de la remise du produit. Pour une forme spécifique, décrivez votre besoin de ',
           { product: 'packaging-sur-mesure', text: 'packaging sur mesure' },
-          ' part de votre produit et de ses contraintes. Pour compléter vos emballages, découvrez nos ',
-          { family: 'etiquettes-et-stickers', text: 'étiquettes et stickers' },
           '.',
         ],
       },
@@ -73,35 +68,35 @@ export const packaging: CategoryContent = {
   },
   conversion: {
     title: 'Donnez forme à votre packaging',
-    text: 'Décrivez votre produit, ses dimensions, le type d’emballage envisagé, les quantités et les contraintes de votre secteur. Nous étudions la faisabilité de votre projet et revenons vers vous avec une proposition.',
+    text: 'Vous lancez une gamme ou renouvelez un emballage existant ? Transmettez les dimensions, un visuel ou un exemplaire de référence et les quantités envisagées.',
   },
   faq: {
     title: 'Questions fréquentes sur le packaging personnalisé',
     items: [
       {
-        question: 'Quelles informations fournir pour un devis de packaging ?',
+        question: 'Quelles dimensions transmettre pour un emballage ?',
         answer:
-          'Indiquez le produit à emballer, ses dimensions et son poids si nécessaire, le type d’emballage souhaité, les quantités et l’état de vos fichiers. Une description précise de l’usage (rayon, vitrine, expédition, cadeau) aide à orienter l’étude.',
+          'Indiquez les dimensions du produit, son poids et les contraintes de conditionnement. Si vous disposez d’un emballage existant, ajoutez ses dimensions ou son plan.',
       },
       {
-        question: 'Quelle différence entre une boîte pliante, un étui et un fourreau ?',
+        question: 'Puis-je demander un packaging sans plan de découpe ?',
         answer:
-          'La boîte pliante se présente à plat avant d’être montée ; elle contient et protège le produit. L’étui enveloppe un produit ou son contenant, comme un flacon ou un tube. Le fourreau glisse autour d’une boîte ou d’un produit pour l’habiller ou le présenter.',
+          'Vous pouvez présenter votre produit et la forme recherchée. La faisabilité et les éléments techniques nécessaires devront être précisés avant fabrication.',
       },
       {
-        question: 'Qui définit les mentions de mon emballage alimentaire ou pharmaceutique ?',
+        question: 'Comment traiter plusieurs références d’une même gamme ?',
         answer:
-          'Les mentions à faire figurer sur l’emballage sont définies par votre entreprise selon la réglementation de votre secteur. Précisez dans votre demande l’usage de l’emballage, le type de produit et les exigences à respecter : la faisabilité est étudiée au regard de ces éléments.',
+          'Distinguez les formats, les visuels, les mentions et les quantités par référence, même si l’identité graphique est commune.',
       },
       {
-        question: 'Comment choisir le format de ma boîte ?',
+        question: 'Un emballage alimentaire convient-il automatiquement au contact direct ?',
         answer:
-          'Le format dépend des dimensions et de la fragilité du produit, de son mode de présentation (rayon, vitrine, vente en ligne, cadeau) et de son transport. Décrivez ces usages dans votre demande pour orienter le choix.',
+          'Non. Le contact direct, les conditions d’usage et les exigences applicables doivent être précisés et la conformité du matériau vérifiée.',
       },
       {
-        question: 'Faut-il penser l’emballage et l’étiquetage ensemble ?',
+        question: 'Comment renouveler un emballage existant ?',
         answer:
-          'C’est préférable pour une présentation homogène : couleurs, informations et emplacement des étiquettes se décident ensemble. Vous pouvez décrire les deux besoins dans la même demande.',
+          'Transmettez le modèle ou le plan de référence, les fichiers graphiques et les changements souhaités. Les caractéristiques précédentes doivent être confirmées.',
       },
     ],
   },

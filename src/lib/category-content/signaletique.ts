@@ -1,54 +1,53 @@
 import type { CategoryContent } from './types.ts'
 
+// Textes approuvés par le propriétaire (fichier Markdown du 23/12/2026), recopiés sans modification.
 export const signaletique: CategoryContent = {
   slug: 'signaletique',
   seo: {
-    title: 'Signalétique d’entreprise : enseignes et panneaux',
+    title: 'Signalétique personnalisée au Maroc – Printcom',
     description:
-      'Enseignes, plaques professionnelles, signalétique intérieure, extérieure, directionnelle et de sécurité, panneaux de chantier et marquage au sol au Maroc.',
+      'Enseignes, plaques, panneaux et signalétique directionnelle pour entreprises. Décrivez vos espaces et demandez un devis Printcom.',
   },
   hero: {
-    title: 'Signalétique d’entreprise',
+    title: 'Signalétique personnalisée pour entreprises',
     intro: [
-      'Être trouvé, orienter, informer : la signalétique accompagne vos clients, visiteurs et collaborateurs dans vos locaux comme à l’extérieur. Enseignes, plaques, panneaux directionnels ou marquage au sol : Printcom accompagne les entreprises au Maroc dans leurs projets de signalétique.',
+      'Identifiez vos espaces, orientez vos visiteurs et rendez les informations utiles visibles au bon endroit. Décrivez vos locaux et vos besoins de signalétique pour préciser les supports adaptés.',
     ],
-    value: 'Des repères clairs et cohérents avec votre image, de l’entrée jusqu’à chaque espace.',
   },
   discovery: {
-    title: 'Nos produits de signalétique',
+    title: 'Nos produits de signalétique professionnelle',
     intro: [
-      'Identification, orientation, information ou sécurité : retrouvez les supports qui structurent vos espaces intérieurs et extérieurs.',
+      'Des supports d’identification, d’orientation et d’information pour vos espaces intérieurs et extérieurs.',
     ],
   },
   applications: {
-    title: 'Une signalétique pensée pour vos espaces',
+    title: 'Des espaces plus faciles à identifier et à parcourir',
     intro: [
-      'Une signalétique efficace se conçoit à partir des parcours : qui doit trouver quoi, depuis où et à quelle distance.',
+      'Une signalétique pertinente tient compte du parcours des personnes, des distances de lecture et des contraintes du site.',
     ],
     items: [
       {
-        title: 'Signaler votre présence',
+        title: 'Identifiez votre entreprise et vos espaces',
         text: [
-          { product: 'enseignes', text: 'Enseignes' },
+          'Les ',
+          { product: 'enseignes', text: 'enseignes' },
           ' et ',
           { product: 'plaques-professionnelles', text: 'plaques professionnelles' },
-          ' identifient votre entreprise, votre commerce ou votre cabinet dès l’arrivée. Elles sont souvent le premier contact visuel avec votre marque.',
+          ' rendent les accès et les fonctions des locaux reconnaissables. Indiquez les dimensions, le lieu d’installation et les contraintes de fixation.',
         ],
       },
       {
-        title: 'Orienter vos visiteurs',
+        title: 'Orientez les visiteurs et les équipes',
         text: [
           'La ',
           { product: 'signaletique-directionnelle', text: 'signalétique directionnelle' },
           ' et la ',
           { product: 'signaletique-interieure', text: 'signalétique intérieure' },
-          ' guident vers l’accueil, les bureaux, les salles ou les services. La ',
-          { product: 'signaletique-exterieure', text: 'signalétique extérieure' },
-          ' oriente depuis l’accès au site, le parking ou l’entrée.',
+          ' accompagnent les déplacements dans les bureaux, sites industriels ou espaces recevant des visiteurs. Transmettez les destinations, les points de décision et les messages à afficher.',
         ],
       },
       {
-        title: 'Informer et prévenir',
+        title: 'Communiquez les consignes propres à votre site',
         text: [
           'La ',
           { product: 'signaletique-de-securite', text: 'signalétique de sécurité' },
@@ -56,52 +55,42 @@ export const signaletique: CategoryContent = {
           { product: 'panneaux-de-chantier', text: 'panneaux de chantier' },
           ' et le ',
           { product: 'marquage-au-sol', text: 'marquage au sol' },
-          ' transmettent des consignes, délimitent des zones et signalent les risques. Précisez dans votre demande les exigences applicables à votre site.',
-        ],
-      },
-      {
-        title: 'Concevoir un projet sur mesure',
-        text: [
-          'Pour un bâtiment, un parcours ou une identité spécifique, la ',
-          { product: 'signaletique-sur-mesure', text: 'signalétique sur mesure' },
-          ' part de vos plans et de vos usages. Pour une communication temporaire, consultez aussi nos solutions d’',
-          { family: 'affichage-et-grand-format', text: 'affichage grand format' },
-          '.',
+          ' répondent à des besoins d’information spécifiques. Fournissez les consignes, pictogrammes et exigences validés par les responsables du site ; la conformité doit être examinée avant réalisation.',
         ],
       },
     ],
   },
   conversion: {
-    title: 'Étudions votre projet de signalétique',
-    text: 'Indiquez les supports envisagés, les lieux d’installation, les dimensions et le nombre d’éléments. Nous étudions votre projet et revenons vers vous avec une proposition adaptée.',
+    title: 'Simplifiez vos projets de signalétique',
+    text: 'Un nouveau site, une réorganisation ou des panneaux à remplacer ? Transmettez les messages, les emplacements et les contraintes connues.',
   },
   faq: {
-    title: 'Questions fréquentes sur la signalétique',
+    title: 'Questions fréquentes sur la signalétique professionnelle',
     items: [
       {
-        question: 'Quelle différence entre signalétique intérieure et extérieure ?',
+        question: 'Quelle différence entre signalétique et affichage publicitaire ?',
         answer:
-          'La signalétique intérieure guide et informe dans vos locaux : accueil, bureaux, salles, étages. La signalétique extérieure identifie et oriente depuis l’extérieur : façade, accès, parking. Elle doit tenir compte des intempéries et de la distance de lecture.',
+          'La signalétique identifie, oriente ou informe dans un espace. L’affichage publicitaire vise principalement à diffuser un message promotionnel.',
       },
       {
-        question: 'Comment préparer un projet de signalétique ?',
+        question: 'Comment définir la taille d’un panneau directionnel ?',
         answer:
-          'Listez les espaces et les parcours concernés, les messages à afficher et le nombre d’éléments. Si vous disposez de plans, de dimensions ou d’une charte graphique, mentionnez-les dans votre demande : ils facilitent l’étude.',
+          'La distance de lecture, le volume de texte, l’emplacement et les exigences d’accessibilité orientent le format.',
       },
       {
-        question: 'La signalétique de sécurité est-elle soumise à des règles ?',
+        question: 'Quels éléments fournir pour une enseigne ?',
         answer:
-          'Oui, certains panneaux et pictogrammes répondent à des règles précises selon le type d’établissement et d’activité. Les consignes et les emplacements sont définis par votre entreprise selon ses obligations ; indiquez-les dans votre demande.',
+          'Indiquez le logo, les dimensions disponibles, des photos de la façade et les contraintes du site, notamment les autorisations applicables.',
       },
       {
-        question: 'Peut-on harmoniser la signalétique de plusieurs sites ?',
+        question: 'La signalétique de sécurité est-elle automatiquement conforme ?',
         answer:
-          'C’est un besoin fréquent pour les réseaux d’agences ou de magasins. Indiquez le nombre de sites et les éléments prévus pour chacun : une base commune facilite la cohérence de votre image.',
+          'Non. Les messages, pictogrammes, dimensions et conditions d’implantation doivent répondre aux exigences applicables au site et être validés par les responsables compétents.',
       },
       {
-        question: 'Enseigne ou plaque professionnelle : que choisir ?',
+        question: 'Comment préparer un projet multisite ?',
         answer:
-          'L’enseigne signale votre activité de loin, sur une façade ou en hauteur. La plaque professionnelle se place à l’entrée et se lit de près : elle convient aux cabinets, bureaux et immeubles partagés. Les deux sont souvent complémentaires.',
+          'Listez les emplacements, les messages communs, les variantes et les quantités par site. Les contraintes locales doivent être distinguées.',
       },
     ],
   },

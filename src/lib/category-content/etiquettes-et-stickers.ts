@@ -1,108 +1,96 @@
 import type { CategoryContent } from './types.ts'
 
+// Textes approuvés par le propriétaire (fichier Markdown du 23/12/2026), recopiés sans modification.
 export const etiquettesEtStickers: CategoryContent = {
   slug: 'etiquettes-et-stickers',
   seo: {
-    title: 'Étiquettes personnalisées et stickers',
+    title: 'Étiquettes et stickers personnalisés au Maroc – Printcom',
     description:
-      'Étiquettes produits, alimentaires, cosmétiques et pharmaceutiques, en rouleau ou en planche, stickers personnalisés et vitrine pour les entreprises au Maroc.',
+      'Étiquettes produits, rouleaux, planches et stickers personnalisés. Décrivez vos besoins d’identification et demandez un devis Printcom.',
   },
   hero: {
     title: 'Étiquettes et stickers personnalisés',
     intro: [
-      'Identifier un produit, informer le consommateur, sécuriser un emballage ou habiller une vitrine : les étiquettes et stickers sont des supports discrets mais essentiels. Printcom accompagne les marques, producteurs et commerces au Maroc dans la réalisation de leurs étiquettes personnalisées.',
+      'Identifiez vos produits, présentez les informations utiles et personnalisez vos supports avec des étiquettes adaptées à leur usage. Indiquez la surface, le contexte d’application et les quantités pour orienter votre demande.',
     ],
-    value: 'Des étiquettes adaptées à votre produit, à son environnement et à votre mode de pose.',
   },
   discovery: {
-    title: 'Nos étiquettes et stickers',
+    title: 'Nos étiquettes et stickers professionnels',
     intro: [
-      'Étiquettes par secteur, par conditionnement ou par fonction : choisissez la solution adaptée à votre produit et à votre façon de l’étiqueter.',
+      'Des supports d’identification, d’information et de communication pour vos produits et vos activités.',
     ],
   },
   applications: {
-    title: 'Une étiquette pour chaque besoin',
-    intro: [
-      'Le choix d’une étiquette dépend du produit, de la surface d’application, de ses conditions d’utilisation et du mode de pose.',
-    ],
+    title: 'Des étiquettes adaptées à vos conditions d’application',
+    intro: ['Le choix d’une étiquette dépend autant de son usage que de son apparence.'],
     items: [
       {
-        title: 'Identifier vos produits et informer vos clients',
+        title: 'Identifiez vos produits et leurs variantes',
         text: [
-          { product: 'etiquettes-produits', text: 'Étiquettes produits' },
+          'Les ',
+          { product: 'etiquettes-produits', text: 'étiquettes produits' },
           ', ',
           { product: 'etiquettes-alimentaires', text: 'étiquettes alimentaires' },
-          ', ',
-          { product: 'etiquettes-cosmetiques', text: 'cosmétiques' },
-          ' ou ',
-          { product: 'etiquettes-pharmaceutiques', text: 'pharmaceutiques' },
-          ' portent votre marque et les informations destinées à vos clients. Précisez la surface d’application et les conditions d’usage du produit : humidité, froid, manipulation.',
+          ' et ',
+          { product: 'etiquettes-cosmetiques', text: 'étiquettes cosmétiques' },
+          ' distinguent les références et portent les informations utiles. Pour les produits réglementés, transmettez les mentions validées par votre entreprise.',
         ],
       },
       {
-        title: 'Choisir le bon conditionnement',
+        title: 'Adaptez la présentation à votre mode de pose',
         text: [
           'Les ',
           { product: 'etiquettes-en-rouleau', text: 'étiquettes en rouleau' },
-          ' conviennent à une pose en série, manuelle ou avec un équipement d’étiquetage. Les ',
+          ' et ',
           { product: 'etiquettes-en-planche', text: 'étiquettes en planche' },
-          ' facilitent une pose à la main ou une utilisation ponctuelle.',
+          ' répondent à des modes de manipulation différents. Précisez si la pose est manuelle ou mécanisée, ainsi que les contraintes de votre équipement.',
         ],
       },
       {
-        title: 'Valoriser un contenant ou protéger un produit',
+        title: 'Personnalisez vos supports de communication',
         text: [
           'Les ',
-          { product: 'etiquettes-transparentes', text: 'étiquettes transparentes' },
-          ' laissent apparaître le contenant pour un rendu discret. Les ',
-          { product: 'etiquettes-de-securite', text: 'étiquettes de sécurité' },
-          ' répondent aux besoins d’inviolabilité et de traçabilité : précisez l’usage attendu dans votre demande.',
-        ],
-      },
-      {
-        title: 'Communiquer avec des stickers',
-        text: [
-          { product: 'stickers-personnalises', text: 'Stickers personnalisés' },
-          ' et ',
+          { product: 'stickers-personnalises', text: 'stickers personnalisés' },
+          ', ',
           { product: 'stickers-vitrine', text: 'stickers vitrine' },
-          ' servent à la promotion comme à l’information : kits d’accueil, horaires d’ouverture ou messages en vitrine. Pour vos emballages, découvrez notre gamme de ',
-          { family: 'packaging', text: 'packaging personnalisé' },
-          '.',
+          ' et ',
+          { product: 'etiquettes-transparentes', text: 'étiquettes transparentes' },
+          ' permettent d’intégrer un message ou une identité graphique à une surface. Indiquez la matière de cette surface, son exposition et le rendu recherché.',
         ],
       },
     ],
   },
   conversion: {
-    title: 'Commandez vos étiquettes personnalisées',
-    text: 'Indiquez le type d’étiquette, ses dimensions, la surface d’application, les quantités et le mode de pose. Nous étudions votre demande pour vous proposer une solution adaptée.',
+    title: 'Simplifiez vos achats d’étiquettes',
+    text: 'Une nouvelle référence ou un réapprovisionnement ? Communiquez vos dimensions, votre support d’application et les quantités. Les autres caractéristiques pourront être précisées avec votre demande.',
   },
   faq: {
     title: 'Questions fréquentes sur les étiquettes et stickers',
     items: [
       {
-        question: 'Étiquettes en rouleau ou en planche : que choisir ?',
+        question: 'Rouleau ou planche : quelle présentation choisir ?',
         answer:
-          'Le rouleau est privilégié pour des volumes réguliers et une pose en série, notamment avec un dérouleur ou une étiqueteuse. La planche est pratique pour une pose manuelle, de petites quantités ou des usages ponctuels. Indiquez votre mode de pose dans votre demande.',
+          'Le choix dépend du mode de pose, de la quantité et de l’équipement utilisé. Pour une machine, transmettez ses spécifications de compatibilité.',
       },
       {
-        question: 'Quelles informations donner pour un devis d’étiquettes ?',
+        question: 'Comment choisir un adhésif ?',
         answer:
-          'Précisez la forme et les dimensions, la surface d’application (verre, plastique, carton…), l’environnement du produit (froid, humidité, extérieur), les quantités, le conditionnement souhaité et l’état de vos fichiers.',
+          'Précisez la surface, sa texture, les températures et l’exposition éventuelle à l’humidité, ainsi que le besoin de retrait. La compatibilité doit être vérifiée.',
       },
       {
-        question: 'Puis-je décliner une étiquette en plusieurs versions ?',
+        question: 'Puis-je prévoir plusieurs visuels au même format ?',
         answer:
-          'C’est fréquent pour une gamme de produits : parfums, références ou langues. Indiquez le nombre de versions et la quantité de chacune : ces éléments sont pris en compte dans l’étude de votre demande.',
+          'Oui, indiquez les références graphiques et les quantités par variante afin de définir précisément la demande.',
       },
       {
-        question: 'Quelle différence entre une étiquette et un sticker ?',
+        question: 'Qui fournit les mentions réglementaires ?',
         answer:
-          'L’étiquette sert surtout à identifier un produit ou un emballage et à informer sur son contenu. Le sticker est davantage un support de communication ou de décoration, collé sur un objet, un document ou une vitrine.',
+          'Votre entreprise doit transmettre les textes et informations validés pour son produit. Leur impression ne constitue pas une validation réglementaire.',
       },
       {
-        question: 'Qui définit les mentions obligatoires de mes étiquettes ?',
+        question: 'Comment renouveler des étiquettes existantes ?',
         answer:
-          'Les mentions obligatoires (composition, allergènes, dates, numéros de lot, informations légales) relèvent de votre entreprise, selon la réglementation applicable à votre produit. Transmettez des fichiers comportant ces informations validées.',
+          'Transmettez la référence, un exemplaire ou les fichiers précédents, puis indiquez les changements de dimensions, visuels ou quantités.',
       },
     ],
   },

@@ -35,17 +35,15 @@ export function EditorialText({ paragraph, published }: { paragraph: Paragraph; 
   })
 }
 
-/** 1. Hero : H1 descriptif, introduction, proposition de valeur, deux actions. */
+/** 1. Hero : H1 descriptif, introduction, deux actions. */
 export function CategoryHero({
   title,
   intro,
-  value,
   image,
   published,
 }: {
   title: string
   intro?: Paragraph | null
-  value?: string | null
   image: ConfigImage | null
   published: ReadonlySet<string>
 }) {
@@ -58,7 +56,6 @@ export function CategoryHero({
             <EditorialText paragraph={intro} published={published} />
           </p>
         )}
-        {value && <p className="mt-16 text-17 font-medium">{value}</p>}
         <div className="mt-24 flex flex-wrap gap-12">
           <a href="#produits" className={primary}>
             Découvrir les produits
@@ -159,11 +156,10 @@ export function BusinessApplications({
 export function BrandValue() {
   return (
     <section aria-labelledby="marque" className="mt-64 rounded-xl bg-surface-alt p-24 md:p-40">
-      <p className="text-14 font-medium text-muted">{BRAND_VALUE.positioning}</p>
-      <h2 id="marque" className="mt-8 text-28 font-semibold">
+      <h2 id="marque" className="text-28 font-semibold">
         {BRAND_VALUE.title}
       </h2>
-      <p className="mt-8 text-19 text-muted">{BRAND_VALUE.subtitle}</p>
+      <p className="mt-8 max-w-reading text-19 text-muted">{BRAND_VALUE.intro}</p>
       <ul className="mt-24 grid gap-24 md:grid-cols-3">
         {BRAND_VALUE.pillars.map((pillar) => (
           <li key={pillar.title}>

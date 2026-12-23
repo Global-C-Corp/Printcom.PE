@@ -1,79 +1,70 @@
 import type { CategoryContent } from './types.ts'
 
+// Textes approuvés par le propriétaire (fichier Markdown du 23/12/2026), recopiés sans modification.
 export const plvEtSupportsDeVente: CategoryContent = {
   slug: 'plv-et-supports-de-vente',
   seo: {
-    title: 'PLV et supports de vente pour points de vente',
+    title: 'PLV personnalisée au Maroc – Printcom',
     description:
-      'Présentoirs de comptoir et de sol, stop-rayons, totems, kakémonos, roll-ups, displays et habillage de linéaires pour vos points de vente et salons au Maroc.',
+      'Présentoirs, stop-rayons, roll-ups et supports de vente personnalisés. Préparez votre communication en magasin et demandez un devis.',
   },
   hero: {
-    title: 'PLV et supports de vente',
+    title: 'PLV et supports de vente personnalisés',
     intro: [
-      'En magasin, en pharmacie, en agence ou sur un salon, la PLV attire le regard au moment où la décision se prend. Présentoirs, stop-rayons, roll-ups ou habillage de linéaires : Printcom accompagne les marques et enseignes au Maroc dans la réalisation de leurs supports de vente.',
+      'Rendez vos offres visibles là où vos clients découvrent et choisissent vos produits. Présentez votre opération commerciale, vos espaces de vente et vos contraintes pour définir les supports PLV à étudier.',
     ],
-    value: 'Des supports visibles au bon endroit, au moment où votre client choisit.',
   },
   discovery: {
-    title: 'Nos supports de PLV',
+    title: 'Nos produits de publicité sur le lieu de vente',
     intro: [
-      'Du présentoir de comptoir à l’habillage complet d’un linéaire, choisissez le support adapté à votre espace et à votre opération commerciale.',
+      'Des supports pour présenter une gamme, signaler une offre et organiser la communication en magasin.',
     ],
   },
   applications: {
-    title: 'Gagner en visibilité sur le lieu de vente',
+    title: 'Valorisez vos offres dans les espaces de vente',
     intro: [
-      'Une PLV efficace tient compte de son emplacement, de la durée de l’opération et de la distance à laquelle elle sera vue.',
+      'La PLV s’inscrit dans un environnement concret : emplacement, circulation, mobilier et durée de campagne.',
     ],
     items: [
       {
-        title: 'Mettre en avant vos produits',
+        title: 'Présentez vos produits au bon emplacement',
         text: [
-          { product: 'presentoirs-de-comptoir', text: 'Présentoirs de comptoir' },
+          'Les ',
+          { product: 'presentoirs-de-comptoir', text: 'présentoirs de comptoir' },
           ' et ',
           { product: 'presentoirs-de-sol', text: 'présentoirs de sol' },
-          ' exposent vos produits au plus près du client, en caisse ou dans les allées. Ils accompagnent les lancements, les promotions et les ventes additionnelles.',
+          ' mettent en scène une sélection de produits. Précisez leur nombre, leurs dimensions, leur poids et l’espace disponible.',
         ],
       },
       {
-        title: 'Capter l’attention en rayon',
+        title: 'Rendez vos promotions repérables en rayon',
         text: [
-          { product: 'stop-rayons', text: 'Stop-rayons' },
+          'Les ',
+          { product: 'stop-rayons', text: 'stop-rayons' },
           ', ',
           { product: 'frontons', text: 'frontons' },
           ' et ',
-          { product: 'habillage-de-lineaires', text: 'habillage de linéaires' },
-          ' signalent votre marque ou votre offre directement dans le rayon et guident le client vers vos produits.',
+          { product: 'habillage-de-lineaires', text: 'habillages de linéaires' },
+          ' distinguent une offre au sein du mobilier commercial. Indiquez les dimensions du rayon et les règles d’implantation.',
         ],
       },
       {
-        title: 'Signaler votre présence en salon ou en agence',
-        text: [
-          { product: 'roll-ups', text: 'Roll-ups' },
-          ', ',
-          { product: 'kakemonos', text: 'kakémonos' },
-          ', ',
-          { product: 'totems', text: 'totems' },
-          ' et ',
-          { product: 'displays', text: 'displays' },
-          ' se repèrent de loin dans les halls, sur les stands et dans les espaces d’accueil.',
-        ],
-      },
-      {
-        title: 'Informer au comptoir',
+        title: 'Accompagnez les animations commerciales',
         text: [
           'Les ',
+          { product: 'totems', text: 'totems' },
+          ', ',
+          { product: 'roll-ups', text: 'roll-ups' },
+          ' et ',
           { product: 'chevalets', text: 'chevalets' },
-          ' présentent une offre, une liste de services ou un message court à hauteur de lecture. Pour des formats plus grands, découvrez nos solutions d’',
-          { family: 'affichage-et-grand-format', text: 'affichage et grand format' },
-          '.',
+          ' portent vos messages lors d’une animation ou d’un lancement. Le choix dépend notamment de l’emplacement et des conditions de manipulation.',
         ],
       },
     ],
   },
   conversion: {
-    title: 'Préparez votre prochaine opération en point de vente',
-    text: 'Indiquez les supports souhaités, le nombre de points de vente, les dimensions disponibles et la date de votre opération. Nous étudions votre demande et vous proposons une solution adaptée.',
+    title: 'Valorisez vos espaces de vente',
+    text: 'Vous préparez une promotion, un lancement ou une opération dans plusieurs magasins ? Transmettez le contexte, les dimensions disponibles et le nombre de supports par emplacement.',
   },
   faq: {
     title: 'Questions fréquentes sur la PLV',
@@ -81,27 +72,27 @@ export const plvEtSupportsDeVente: CategoryContent = {
       {
         question: 'Qu’est-ce que la PLV ?',
         answer:
-          'La publicité sur le lieu de vente regroupe les supports installés en magasin ou sur un espace commercial pour attirer l’attention, présenter un produit ou une offre et favoriser l’achat : présentoirs, stop-rayons, totems, roll-ups ou habillage de linéaires.',
+          'La publicité sur le lieu de vente regroupe les supports qui présentent des produits ou communiquent une offre dans un espace commercial.',
       },
       {
-        question: 'Roll-up, kakémono ou totem : lequel choisir ?',
+        question: 'Présentoir de comptoir ou de sol ?',
         answer:
-          'Le roll-up est un visuel vertical qui se déroule depuis sa base, pratique pour les déplacements et les salons. Le kakémono désigne plus largement une bannière verticale, suspendue ou sur support. Le totem est un support autonome, souvent destiné à rester en place plus longtemps.',
+          'Le choix dépend de la place disponible, des produits à présenter et de leur poids. Les contraintes de stabilité doivent être examinées.',
       },
       {
-        question: 'Comment préparer une opération sur plusieurs points de vente ?',
+        question: 'Comment préparer une campagne dans plusieurs magasins ?',
         answer:
-          'Indiquez le nombre de magasins concernés, les supports prévus pour chacun et les éventuelles différences entre points de vente. Ces informations permettent d’étudier un déploiement cohérent.',
+          'Recensez les formats d’emplacement, les quantités par site et les variantes graphiques éventuelles.',
       },
       {
-        question: 'Ma PLV doit respecter les règles d’une enseigne : comment faire ?',
+        question: 'Quelles informations fournir pour un habillage de rayon ?',
         answer:
-          'Les distributeurs imposent souvent des dimensions, des matériaux ou des règles d’installation. Transmettez ces consignes avec votre demande afin qu’elles soient prises en compte dans l’étude.',
+          'Indiquez les dimensions du mobilier, les zones à couvrir, les restrictions de fixation et, si possible, des photos de l’emplacement.',
       },
       {
-        question: 'Quand demander un devis pour une opération commerciale ?',
+        question: 'Puis-je réutiliser une PLV pour une autre campagne ?',
         answer:
-          'Le plus tôt possible, en indiquant la date de mise en place souhaitée. Le calendrier de réalisation dépend des supports, des quantités et de la validation de vos fichiers.',
+          'Cela dépend de la structure, de son état et de la possibilité de remplacer les éléments graphiques. Précisez le support existant pour étudier cette option.',
       },
     ],
   },
