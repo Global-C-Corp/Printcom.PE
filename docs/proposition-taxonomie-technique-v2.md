@@ -1,107 +1,254 @@
-# Taxonomie technique V2 : référentiel final avant migration et import
+# Taxonomie technique V2 : référentiel consolidé avant migration et import
 
-Document du 23/12/2026. Le propriétaire a validé la taxonomie technique V2 à 91 termes, avec des exigences complémentaires. Ce document présente le référentiel final qui en découle, à valider avant toute migration ou tout import.
+Document du 23/12/2026. Le questionnaire de validation technique est terminé pour les neuf familles. Ce document consolide les décisions du propriétaire, le bilan des relations, le registre des mentions non résolues et des capacités à étudier, et les contrôles de cohérence. Il est à valider (section 6) avant toute migration ou tout import.
 
-Rien n’est modifié à ce stade : ni le CDC, ni le schéma, ni Payload, ni les données. Les contenus éditoriaux validés, l’architecture V5.1, le Shared Commercial Offer et les autres chantiers clôturés ne sont pas concernés.
+Rien n’est modifié à ce stade : ni le CDC, ni le schéma, ni Payload, ni les données. Les contenus éditoriaux validés, l’architecture V5.1, le Shared Commercial Offer et les autres chantiers clôturés ne sont pas concernés. Aucun changement en production ni GA4/GTM.
 
-Sources : taxonomie actuelle (CDC Partie III §11, lue en production le 23/12/2026, identique sur la preview), fichier validé « PRINTCOM-92-produits-contenu-SEO-VALIDE », première proposition V2 et table de correspondance du 23/12/2026, que ce document remplace.
+Sources : taxonomie actuelle (CDC Partie III §11, lue en production le 23/12/2026), fichier validé « PRINTCOM-92-produits-contenu-SEO-VALIDE », V2 validée à 91 termes et réponses du questionnaire du 23/12/2026.
 
-## 1. Exigences du propriétaire et traitement
+## 1. Consignes du propriétaire appliquées
 
-| Exigence | Traitement dans le référentiel final |
-|---|---|
-| Distinguer synonymes, variantes et catégories génériques, sans multiplier les entités Payload | 91 termes, aucun de plus. Synonyme : autre nom du même terme, servant à la recherche, jamais affiché. Variante : précision d’un terme, déclarée sur le terme et affichée seulement sur les fiches qui la citent. Générique : aucun stockage, remplacée par des termes fiche par fiche. Aucune nouvelle collection. |
-| Enrichir le vocabulaire des contenus publics et de la grille Bento, variantes contextualisées par produit, selon les compatibilités validées | Chaque relation produit-terme peut porter les variantes et les conditions citées pour ce produit par le fichier validé. La grille les affiche, dans le HTML initial (section 3). |
-| Ne jamais transformer une capacité conditionnelle en capacité confirmée | Les conditions du fichier (« selon modèle », « adapté »…) sont conservées et affichées à côté du terme. Les mentions « à étudier » ne sont pas importées. En cas de doute sur la portée d’une condition, elle s’applique à toute la liste concernée (section 8). |
-| Libellés Aluminium composite, Polypropylène alvéolaire, PVC expansé et Transfert textile | Retenus. Les anciens libellés (Dibond, Akilux, PVC Forex) deviennent des synonymes de recherche ; identifiants et slugs inchangés. |
-| Ne pas assimiler Impression UV à Impression sur supports rigides | Deux termes distincts, sans synonyme ni variante commune. Impression sur supports rigides est conservé tel quel ; le fichier validé ne le cite pour aucune fiche. |
-| Préserver identifiants, slugs et relations existants | Les 58 termes gardent identifiant et slug. Aucune relation technique n’existe en production ; sur la preview, seules les deux fiches [DÉMO] en ont, et l’import ne touche pas une fiche déjà renseignée. |
+- Taxonomie maintenue à 91 termes ; aucune nouvelle entité Payload.
+- Conditions et réserves techniques, documentaires et réglementaires conservées mot pour mot ; une capacité conditionnelle n’est jamais affichée comme confirmée.
+- Aucune compatibilité déduite par simple analogie entre deux produits. Une mention générique n’est résolue que par votre décision ; sinon elle reste au registre des mentions non résolues, pour enrichissement ultérieur.
+- « Papier épais » = Bristol uniquement sur Cartes promotionnelles et Fourreaux, jamais en règle générale.
+- Vocabulaire « lamination » conservé dans le contenu public des trois fiches vinyles, sous forme de variante, sans nouvelle entité ; films de protection des vinyles distincts des pelliculages papier.
+- Support photoluminescent : support rigide seulement. Protection antidérapante : lamination de protection pour marquage au sol.
+- Aucune certification, classe de résistance au glissement ni conformité réglementaire déclarée sans justificatif.
+- Doctrine SEO : taxonomie compacte, sémantique riche, relations précises, contenu dans le HTML initial, aucune page taxonomique indexable.
 
-## 2. Règles de classement
+## 2. Décisions du questionnaire
 
-| Classe | Définition | Traitement |
-|---|---|---|
-| Terme existant | Même libellé qu’un terme du référentiel. | Relation vers le terme, avec ses conditions éventuelles. |
-| Synonyme | Autre nom du même concept. | Relation vers le terme ; le nom est ajouté aux synonymes du terme (recherche seulement, jamais affiché). |
-| Variante technique | Précision d’un terme : type de vinyle, fibre, métal… | Relation vers le terme parent ; la variante est déclarée sur le terme et rattachée à la fiche qui la cite. Jamais un terme ni un filtre. |
-| Nouveau terme | Matière, finition ou procédé réel, nommé dans le fichier, sans équivalent. | Terme créé en brouillon. |
-| Mention composée | Plusieurs matières dans une même mention. | Décomposée en termes, condition conservée sur chacun. |
-| Catégorie générique | Mot qui désigne un groupe entier. | Aucun stockage. Printcom choisit les termes fiche par fiche ; les conditions de la mention les accompagnent. |
-| Doublon déplacé | Concept noté dans la mauvaise taxonomie. | Rattaché à la seule taxonomie qui le porte. |
-| À étudier | Capacité que le fichier déclare non confirmée. | Aucune relation avant validation commerciale. |
-| Contrainte hors taxonomie | Composant, accessoire, conditionnement, étape de préparation ou de pose, procédé déjà porté ailleurs. | Aucune relation ; reste dans le texte de la fiche et dans l’étude du devis. |
-
-**Conditions conservées.** Liste fermée, reprise mot pour mot du fichier : « selon modèle », « selon référence », « selon étude », « selon structure », « selon usage », « adapté », « adapté au contact alimentaire », « à spécification validée », « sous réserve documentaire », « impression des zones accessibles ». Une condition reste attachée au terme ou à la variante qu’elle qualifie et s’affiche avec lui. Elle n’est jamais retirée lors d’un import.
-
-**Frontière entre les taxonomies.** Supports et matières : ce sur quoi on imprime ou ce qui compose l’article. Technologies : procédé qui imprime ou marque le visuel. Finitions : opération qui transforme, protège, relie ou assemble après impression. Un concept appartient à une seule taxonomie.
-
-## 3. Modèle de données proposé
-
-Aucune nouvelle collection ni nouveau type de terme. Deux nouveaux champs, additifs : `variants` sur les trois référentiels et `technicalDetails` sur les produits ; le champ `synonyms` existant est réutilisé.
-
-| Où | Champ proposé | Contenu | Règle |
-|---|---|---|---|
-| Supports et matières, Finitions, Technologies | `synonyms` (existant) | Synonymes véritables et anciens libellés. | Recherche interne ; jamais affichés. |
-| Supports et matières, Finitions, Technologies | `variants` (nouveau) | Vocabulaire des variantes du terme (section 6). | Liste validée ; une fiche ne peut citer qu’une variante déclarée sur le terme. |
-| Produits | `technicalDetails` (nouveau) | Une ligne par terme ou variante qui demande une précision : terme, variante (facultative), conditions (liste fermée, facultatives). | Validation côté serveur : le terme doit faire partie des relations de la fiche, la variante doit être déclarée sur le terme, chaque condition doit appartenir à la liste fermée. |
-
-Les relations actuelles des fiches (supports, finitions, technologies) restent la référence ; `technicalDetails` les précise sans les remplacer. Un terme sans précision s’affiche seul.
-
-**Affichage proposé dans la grille Bento** (rendu serveur, présent dans le HTML initial ; composition visuelle définitive en phase UI/UX) : le terme, puis les variantes citées pour ce produit, puis les conditions entre parenthèses. Exemples tirés de l’annexe :
-
-- Vinyles adhésifs : « Vinyle — monomère, polymère, coulé ».
-- Casquettes personnalisées : « Textile — coton, polyester (selon modèle) ».
-- Présentoirs de sol : « Bois (selon étude) ».
-- Enveloppes : « Impression offset (impression des zones accessibles) » ; « Impression numérique (impression des zones accessibles) ».
-- Gourdes et bouteilles personnalisées : « Métal — inox, aluminium (selon référence) » ; « Plastique (selon référence) ».
-
-**Données structurées.** Proposition : la propriété `material` du JSON-LD Product reprend les seuls supports et matières confirmés sans condition. Les matières conditionnelles restent visibles dans la grille, avec leur condition, mais ne sont pas déclarées dans le JSON-LD, qui ne sait pas exprimer une condition.
-
-## 4. Doctrine SEO appliquée
-
-- **Taxonomie compacte** : 91 termes ; variantes, synonymes et conditions ne créent ni terme, ni filtre, ni page.
-- **Sémantique riche** : chaque fiche affiche ses variantes et ses conditions propres, dans le vocabulaire du fichier validé. Les synonymes servent à la recherche interne et ne sont jamais affichés, pour éviter toute accumulation de mots-clés.
-- **Relations précises** : une relation n’est créée que si le fichier la cite pour ce produit ; une condition n’est jamais retirée.
-- **HTML initial** : la grille est rendue côté serveur, sans chargement différé de son contenu.
-- **Aucune page taxonomique indexable** : les termes n’ont pas de page publique ni d’entrée dans le sitemap. Les pages du catalogue filtrées par support ou finition restent en `noindex, follow` (Phase 04). Les termes publiés apparaissent dans les filtres du catalogue, comme aujourd’hui. Recommandation : ne publier que les termes reliés à au moins une fiche publiée, pour garder des filtres courts.
-
-## 5. Synthèse
-
-Classement des 157 termes du fichier (termes distincts, puis mentions dans les fiches) :
-
-| Classe | Supports et matières | Finitions | Technologies | Total |
+| N° | Famille | Mention | Fiches | Décision |
 |---|---|---|---|---|
-| Terme existant | 22 (63) | 6 (24) | 3 (23) | 31 (110) |
-| Synonyme | 8 (42) | 6 (31) | 4 (138) | 18 (211) |
-| Variante technique | 19 (26) | 3 (3) | 1 (1) | 23 (30) |
-| Nouveau terme | 17 (21) | 14 (63) | 4 (19) | 35 (103) |
-| Mention composée | 2 (2) | 0 (0) | 0 (0) | 2 (2) |
-| Catégorie générique | 14 (48) | 9 (66) | 0 (0) | 23 (114) |
-| Doublon déplacé | 0 (0) | 6 (16) | 2 (5) | 8 (21) |
-| À étudier | 2 (2) | 2 (2) | 2 (2) | 6 (6) |
-| Contrainte hors taxonomie | 5 (5) | 5 (7) | 1 (1) | 11 (13) |
-| **Total** | **89** (209) | **51** (212) | **17** (189) | **157** (610) |
+| G1 | Toutes | « papier couché », « couché » | 21 | Couché mat et Couché brillant. |
+| G2 | Toutes | « pelliculage » | 11 | Pelliculage mat et Pelliculage brillant, sans exception. |
+| G3 | Toutes | « dorure » | 4 | Dorure à chaud. |
+| G4 | Papeterie, Supports marketing, Édition | carton des couvertures | 6 | Carton compact ; Thèses et mémoires : Carton compact et Carton gris. |
+| G5 | Papeterie | carton des fonds et supports | 2 | Carton gris (Blocs-notes, Calendriers). |
+| E1 | Papeterie | Chemises à rabats, « découpe » | 1 | Forme personnalisée. |
+| E2 | Papeterie | Agendas, « marquage couverture » | 1 | Dorure à chaud. |
+| E3 | Supports marketing | Cartes promotionnelles, « papier épais, carton » | 1 | Bristol et Carton compact. |
+| — | Édition et documents | — | 10 | Aucune question : réglée par G1, G2, G4 ; confirmée telle quelle. |
+| G6 | Packaging | « découpe » | 8 | Forme personnalisée. |
+| E4 | Packaging | Boîtes alimentaires, carton | 1 | Carton compact (adapté au contact alimentaire, sous réserve documentaire). |
+| E5 | Packaging | Boîtes pharmaceutiques, « braille à étudier » | 1 | Reste à étudier. |
+| E6 | Packaging | Fourreaux, « papier épais » | 1 | Bristol. |
+| E7 | Packaging | Pochettes, « papier », « carton léger », « film selon usage » | 1 | Offset et Kraft ; Carton compact ; film non résolu. |
+| G7 | Étiquettes et stickers | « découpe » des étiquettes | 6 | Mi-chair. |
+| G8 | Étiquettes et stickers | « vernis » | 3 | Vernis UV. |
+| G9 | Étiquettes et stickers | « protection de surface » | 2 | Non résolu. |
+| E8 | Étiquettes et stickers | Étiquettes pharmaceutiques, « film à spécification validée » | 1 | Non résolu. |
+| E9 | Étiquettes et stickers | Étiquettes en planche, « film adhésif » | 1 | Non résolu. |
+| E10 | Étiquettes et stickers | Étiquettes transparentes, « flexographie avec blanc » | 1 | Reste à étudier. |
+| E11 | Étiquettes et stickers | Étiquettes de sécurité, « film témoin » | 1 | Reste à étudier. |
+| G10 | PLV, Affichage, Signalétique | « PVC » | 15 | PVC expansé ; « adapté » conservé sur la Signalétique extérieure. |
+| G11 | PLV | « carton » | 6 | Non résolu. |
+| G12 | PLV | « découpe » | 7 | Non résolu. |
+| E12 | PLV | Kakémonos, « film » | 1 | Non résolu. |
+| G13 | Affichage et grand format | « découpe » | 6 | Cas 1 (fiche précisant sa découpe) : réglée par la Découpe numérique ; cas 2 : non résolu. |
+| G14 | Affichage et grand format | « lamination » | 3 | Pelliculage mat et brillant, variante « lamination ». |
+| G15 | Affichage et grand format | « protection » | 3 | Non résolu ; « selon usage » conservé (Affiches). |
+| E13 | Affichage et grand format | Bâches, « mesh » | 1 | Variante « mesh » de la Bâche. |
+| E14 | Affichage et grand format | Habillage de vitrines, « microperforé » | 1 | Variante « microperforé » du Vinyle. |
+| E15 | Affichage et grand format | Impression événementielle, « papier », « panneaux rigides » | 1 | Non résolus. |
+| G16 | Signalétique | « découpe » | 9 | Cas 1 (Enseignes, Marquage au sol) : réglée par la Découpe numérique ; cas 2 : non résolu. |
+| E16 | Signalétique | Signalétique extérieure, « protection » | 1 | Non résolu. |
+| E17 | Signalétique | Marquage au sol, « adhésif industriel » | 1 | Reste à étudier. |
+| E18 | Signalétique | Support photoluminescent | 1 | Supports rigides et objets ; support rigide seulement. |
+| E19 | Signalétique | Protection antidérapante | 1 | Groupe Pelliculage ; lamination de protection pour marquage au sol. |
+| G17 | Goodies | portée d’une condition en fin de liste | 9 | Lecture prudente : la condition s’applique à chaque matière. |
+| E20 | Goodies | Parapluies, « fibre » | 1 | Non résolu ; Métal (selon modèle) seul affiché. |
+| E21 | Goodies | Batteries externes, « gravure » | 1 | Reste à étudier. |
+| E22 | Goodies | Coffrets cadeaux, « carton », « découpe » | 1 | Non résolus. |
 
-| Référentiel | Termes actuels conservés | Nouveaux termes | Total V2 |
-|---|---|---|---|
-| Supports et matières | 26 | 15 | 41 |
-| Finitions | 24 | 14 | 38 |
-| Technologies | 8 | 4 | 12 |
-| **Total** | **58** | **33** | **91** |
+## 3. Bilan consolidé
 
-Effet sur les 92 fiches :
-
-| Relations produit-terme | Nombre |
+| Élément | Nombre |
 |---|---|
-| Importables après validation de ce référentiel | 435, dont 19 avec variantes et 28 avec condition |
-| En attente : équivalence à confirmer | 17 |
-| En attente : mention générique à résoudre par Printcom | 114 mentions |
-| En attente : mention « à étudier » | 6 mentions |
-| Hors taxonomie (non importées) | 23 mentions |
+| Relations produit-terme validées | 559 (supports et matières 202, finitions 176, technologies 181) |
+| dont relations sans condition | 529 |
+| dont relations conditionnelles (réserve affichée) | 30 |
+| dont relations avec variantes | 26 |
+| dont relations issues d’une décision du questionnaire | 127 |
+| Mentions réglées par la fiche elle-même (découpe) | 4 |
+| Mentions non résolues (registre, sans relation) | 39 |
+| Capacités à étudier (sans relation) | 6 |
+| Mentions hors taxonomie (sans relation) | 23 |
+| Termes reliés à au moins une fiche | 77 sur 91 |
 
-## 6. Référentiel final : 91 termes
+### 3.1 Relations validées
 
-« Fiches » : fiches qui recevraient le terme à l’import, puis, entre parenthèses, fiches en attente d’une confirmation (section 8). L’état est celui de la production ; sur la preview, tous les termes sont en brouillon.
+Le détail par fiche figure en annexe. Une relation « sans condition » est affichée seule ; une variante précise le terme sans le conditionner.
+
+### 3.2 Relations conditionnelles
+
+| Fiche | Relation affichée | Origine |
+|---|---|---|
+| Enveloppes | Impression offset (impression des zones accessibles) | fichier validé |
+| Enveloppes | Impression numérique (impression des zones accessibles) | fichier validé |
+| Boîtes alimentaires | Collage (adapté) | fichier validé |
+| Boîtes alimentaires | Carton compact (adapté au contact alimentaire, sous réserve documentaire) | E4 |
+| Boîtes pharmaceutiques | Carton compact (à spécification validée) | fichier validé |
+| Étiquettes alimentaires | Film polypropylène (à spécification validée) | fichier validé |
+| Présentoirs de sol | Bois (selon étude) | fichier validé |
+| Chevalets | Métal — aluminium (selon structure) | fichier validé |
+| Roll-ups | Textile (adapté) | fichier validé |
+| Signalétique extérieure | PVC expansé (adapté) | G10 |
+| Batteries externes personnalisées | Plastique (selon référence) | fichier validé |
+| Batteries externes personnalisées | Métal (selon référence) | fichier validé |
+| Parapluies personnalisés | Métal (selon modèle) | fichier validé |
+| Clés USB personnalisées | Plastique (selon modèle) | fichier validé |
+| Clés USB personnalisées | Métal (selon modèle) | fichier validé |
+| Clés USB personnalisées | Bois (selon modèle) | fichier validé |
+| Porte-clés personnalisés | Métal (selon modèle) | fichier validé |
+| Porte-clés personnalisés | Plastique (selon modèle) | fichier validé |
+| Porte-clés personnalisés | Textile (selon modèle) | fichier validé |
+| Casquettes personnalisées | Textile — coton, polyester (selon modèle) | fichier validé |
+| Polos personnalisés | Textile — coton piqué, polyester, mélange (selon modèle) | fichier validé |
+| T-shirts personnalisés | Textile — coton, polyester (selon modèle) | fichier validé |
+| Tote bags personnalisés | Textile — coton, polyester (selon modèle) | fichier validé |
+| Tote bags personnalisés | Toile (selon modèle) | fichier validé |
+| Gourdes et bouteilles personnalisées | Métal — inox, aluminium (selon référence) | fichier validé |
+| Gourdes et bouteilles personnalisées | Plastique (selon référence) | fichier validé |
+| Mugs personnalisés | Céramique (selon modèle) | fichier validé |
+| Mugs personnalisés | Métal (selon modèle) | fichier validé |
+| Stylos personnalisés | Plastique (selon modèle) | fichier validé |
+| Stylos personnalisés | Métal (selon modèle) | fichier validé |
+
+### 3.3 Registre des mentions non résolues
+
+Conservées pour enrichissement ultérieur. Aucune relation n’est créée ; une mention ne sera résolue que par une décision explicite, avec ses conditions.
+
+| Mention | Taxonomie | Fiche | Conditions conservées | Décision |
+|---|---|---|---|---|
+| Film | Supports et matières | Pochettes | selon usage | E7c |
+| Protection de surface | Finitions | Étiquettes alimentaires | — | G9 |
+| Film | Supports et matières | Étiquettes pharmaceutiques | à spécification validée | E8 |
+| Protection de surface | Finitions | Étiquettes pharmaceutiques | — | G9 |
+| Film adhésif | Supports et matières | Étiquettes en planche | — | E9 |
+| Découpe | Finitions | Présentoirs de comptoir | — | G12 |
+| Découpe | Finitions | Présentoirs de sol | — | G12 |
+| Carton | Supports et matières | Stop-rayons | — | G11 |
+| Carton | Supports et matières | Frontons | — | G11 |
+| Découpe | Finitions | Frontons | — | G12 |
+| Carton | Supports et matières | Totems | — | G11 |
+| Découpe | Finitions | Totems | — | G12 |
+| Carton | Supports et matières | Chevalets | — | G11 |
+| Découpe | Finitions | Chevalets | — | G12 |
+| Film | Supports et matières | Kakémonos | — | E12 |
+| Carton | Supports et matières | Displays | — | G11 |
+| Découpe | Finitions | Displays | — | G12 |
+| Carton | Supports et matières | Habillage de linéaires | — | G11 |
+| Découpe | Finitions | Habillage de linéaires | — | G12 |
+| Protection | Finitions | Affiches | selon usage | G15 |
+| Découpe | Finitions | Panneaux publicitaires | — | G13 cas 2 |
+| Protection | Finitions | Panneaux publicitaires | — | G15 |
+| Découpe | Finitions | Habillage de vitrines | — | G13 cas 2 |
+| Découpe | Finitions | Habillage mural | — | G13 cas 2 |
+| Protection | Finitions | Habillage mural | — | G15 |
+| Papier | Supports et matières | Impression événementielle | — | E15a |
+| Panneaux rigides | Supports et matières | Impression événementielle | — | E15b |
+| Découpe | Finitions | Impression événementielle | — | G13 cas 2 |
+| Découpe | Finitions | Plaques professionnelles | — | G16 cas 2 |
+| Découpe | Finitions | Signalétique intérieure | — | G16 cas 2 |
+| Découpe | Finitions | Signalétique extérieure | — | G16 cas 2 |
+| Protection | Finitions | Signalétique extérieure | — | E16 |
+| Découpe | Finitions | Signalétique directionnelle | — | G16 cas 2 |
+| Découpe | Finitions | Signalétique de sécurité | — | G16 cas 2 |
+| Découpe | Finitions | Panneaux de chantier | — | G16 cas 2 |
+| Découpe | Finitions | Signalétique sur mesure | — | G16 cas 2 |
+| Carton | Supports et matières | Coffrets cadeaux d’entreprise | — | E22 |
+| Découpe | Finitions | Coffrets cadeaux d’entreprise | — | E22 |
+| Fibre (structure) | Supports et matières | Parapluies personnalisés | selon modèle | E20 |
+
+### 3.4 Capacités à étudier
+
+Le fichier les déclare non confirmées : aucune relation, aucun affichage avant confirmation de Printcom.
+
+| Fiche | Mention | Taxonomie | Si Printcom confirme | Décision |
+|---|---|---|---|---|
+| Boîtes pharmaceutiques | Braille à étudier | Finitions | Variante « braille » du Gaufrage ou du Vernis sélectif 3D, selon le procédé, sans nouveau terme. | E5 |
+| Étiquettes transparentes | Flexographie avec blanc à étudier | Technologies | Flexographie avec la variante « avec blanc ». | E10 |
+| Étiquettes de sécurité | Film témoin à étudier | Supports et matières | Variante du Film destructible ou nouveau terme, à soumettre au propriétaire. | E11 |
+| Stop-rayons | Fixation à étudier | Finitions | Aucune relation : la fixation est hors taxonomie. | — |
+| Marquage au sol | Adhésif industriel à étudier | Supports et matières | Variante « adhésif industriel » du Film de sol. | E17 |
+| Batteries externes personnalisées | Gravure à étudier | Technologies | Technologie Gravure (terme existant). | E21 |
+
+### 3.5 Mentions réglées par la fiche elle-même
+
+| Fiche | Mention | Réglée par | Décision |
+|---|---|---|---|
+| Vinyles adhésifs | découpe (finitions) | Découpe numérique, citée par la même fiche | G13 cas 1 |
+| Habillage de véhicules | découpe (finitions) | Découpe numérique, citée par la même fiche | G13 cas 1 |
+| Enseignes | découpe (finitions) | Découpe numérique, citée par la même fiche | G16 cas 1 |
+| Marquage au sol | découpe (finitions) | Découpe numérique, citée par la même fiche | G16 cas 1 |
+
+## 4. Contrôles de cohérence
+
+Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 92 fiches.
+
+| Axe | Contrôle | Résultat |
+|---|---|---|
+| Sémantique | Nombre de termes | 91 termes (58 actuels, 33 nouveaux) ; aucun terme ajouté par le questionnaire. |
+| Sémantique | Identifiants et slugs | Les 58 termes actuels gardent identifiant et slug ; slugs uniques dans chaque référentiel. |
+| Sémantique | Un concept, une taxonomie | Aucun libellé présent dans deux référentiels ; doublons finitions/technologies rattachés à une seule taxonomie (section 9). |
+| Sémantique | Variantes | 22 variantes sur 11 termes, chacune déclarée sur son terme et affichée seulement sur les fiches qui la citent ou que vous avez désignées (G14, E19). |
+| Sémantique | Conditions | Toutes les conditions affichées appartiennent à la liste fermée de dix conditions reprises du fichier. |
+| Commerciale | Conditions conservées | Aucune condition retirée : 30 relations conditionnelles affichent leur réserve (contrôle automatique sur chaque mention du fichier). |
+| Commerciale | Capacités à étudier | 6 mentions « à étudier » : aucune relation, aucun affichage. |
+| Commerciale | Mentions non résolues | 39 mentions conservées dans le registre (section 3.3), sans relation : rien n’est déduit par analogie. |
+| Commerciale | Engagements | Aucun prix, délai, garantie, certification ni classe de glissance dans les termes, variantes ou conditions affichés. Une seule mention touche à la réglementation : « adapté au contact alimentaire, sous réserve documentaire » (Boîtes alimentaires), à trancher (point T2). |
+| Sémantique | Impression UV et supports rigides | Impression UV sur 16 fiches ; Impression sur supports rigides conservée, reliée à aucune fiche ; Vernis UV (finition) distinct. |
+| SEO | Pages taxonomiques | Aucune page de terme, aucune entrée de sitemap ; filtres du catalogue en `noindex, follow`. |
+| SEO | HTML initial | Termes, variantes et conditions rendus côté serveur dans la grille Bento. |
+| SEO | Données structurées | `material` du JSON-LD : matières sans condition seulement ; 79 fiches en déclarent au moins une ; 27 matières conditionnelles restent visibles mais non déclarées. |
+| SEO | Synonymes | 21 synonymes et anciens libellés, pour la recherche interne seulement, jamais affichés. |
+| SEO | Termes sans fiche | 14 termes ne sont reliés à aucune fiche ; avec R5, ils ne sont pas publiés et n’apparaissent pas dans les filtres. |
+| SEO | Libellés dans les filtres et le JSON-LD | Les filtres « Supports » du catalogue forment une liste à plat et le JSON-LD reprend le libellé seul : « Offset », « Texturé » et « Recyclé » y sont ambigus (point T1). |
+
+**Contradiction identifiée.** E4 affiche « Carton compact (adapté au contact alimentaire, sous réserve documentaire) » ; votre consigne ultérieure exclut toute conformité réglementaire déclarée sans justificatif. Point T2, section 5.
+
+**Points de vigilance, sans réouverture.** Pour mémoire, sans réouverture : G4, E4, E7a et E7b ont été tranchés avant votre consigne « aucune compatibilité par analogie » ; ce sont vos choix explicites et ils sont conservés. Printcom pourra les ajuster s’il le souhaite.
+
+**Fiches sans support ou sans finition dans la grille** (mentions non résolues ou fichier muet) :
+
+- Enveloppes : finitions.
+- Habillage mural : finitions.
+- Signalétique de sécurité : finitions.
+- Coffrets cadeaux d’entreprise : supports et matières.
+- Batteries externes personnalisées : finitions.
+- Parapluies personnalisés : finitions.
+- Clés USB personnalisées : finitions.
+- Casquettes personnalisées : finitions.
+- Polos personnalisés : finitions.
+- T-shirts personnalisés : finitions.
+- Tote bags personnalisés : finitions.
+- Gourdes et bouteilles personnalisées : finitions.
+- Mugs personnalisés : finitions.
+- Stylos personnalisés : finitions.
+
+**Termes publiés en production sans aucune fiche après import** (concernés par R5) : Carton kraft, Dorure argent, Débossage, Découpe laser, Impression sur supports rigides.
+
+## 5. Points transverses
+
+**T1. Libellés de papier ambigus.** Dans les filtres « Supports » (liste à plat) et dans le JSON-LD, le libellé est affiché seul. « Offset » se confond avec la technologie Impression offset ; « Texturé » et « Recyclé » sont des adjectifs sans nom. Proposition : renommer en « Papier offset », « Papier texturé », « Papier recyclé », identifiants et slugs inchangés, anciens libellés en synonymes de recherche. La taxonomie reste à 91 termes.
+
+**T2. « Adapté au contact alimentaire » (Boîtes alimentaires).** L’aptitude au contact alimentaire relève de la réglementation. Choix : A. Conserver l’affichage décidé en E4, la réserve « sous réserve documentaire » signalant que le justificatif reste à fournir ; B. Ne pas importer cette relation tant que Printcom n’a pas fourni le justificatif : la mention rejoint le registre et la fiche n’affiche aucun carton. Recommandation : B, conforme à votre consigne la plus récente. « Collage (adapté) », sans mention réglementaire, reste affiché comme décidé.
+
+## 6. Décisions finales à valider avant migration et import
+
+| N° | Point | Recommandation |
+|---|---|---|
+| R1 | Référentiel final de 91 termes (section 7), avec ses variantes, ses synonymes et les décisions du questionnaire, y compris T1. | Valider. |
+| R2 | Modèle de données : champ `variants` sur les trois référentiels, champ `technicalDetails` sur les produits (terme, variante, conditions de la liste fermée), validation côté serveur ; nouvelle valeur de groupe `faconnage`. Migration additive, sans perte de données. | Valider. |
+| R3 | Affichage dans la grille Bento : terme, variantes de la fiche, conditions entre parenthèses, dans le HTML initial ; `material` du JSON-LD limité aux matières sans condition ; descriptions des termes neutres (sans support particulier), rédigées et validées par Printcom, jamais générées. | Valider. |
+| R4 | Import des 559 relations validées (529 sans condition, 30 conditionnelles), ou 558 si T2 = B, sur les fiches sans relation technique ; mentions non résolues et capacités à étudier non importées, conservées dans ce registre. | Valider. |
+| R5 | Publication des seuls termes reliés à une fiche publiée, par l’administrateur ; dépublication, au même moment, des 5 termes publiés sans fiche (section 4). Aucun terme supprimé. | Valider (action de l’administrateur, après accord). |
+
+## 7. Référentiel final : 91 termes
+
+« Fiches » : nombre de fiches reliées au terme après import. État : production ; sur la preview, tous les termes sont en brouillon.
 
 ### Supports et matières
 
@@ -109,11 +256,11 @@ Effet sur les 92 fiches :
 
 | Terme | Identifiant · slug | État | Variantes | Synonymes (recherche) | Fiches | Remarque |
 |---|---|---|---|---|---|---|
-| Couché mat | 1 · `couche-mat` | brouillon | — | — | — | — |
-| Couché brillant | 2 · `couche-brillant` | brouillon | — | — | — | — |
-| Offset | 3 · `offset` | brouillon | — | papier offset, papier offset non couché | 25 | — |
-| Bristol | 4 · `bristol` | publié | — | — | — | — |
-| Kraft | 5 · `kraft` | brouillon | — | papier kraft | 3 | — |
+| Couché mat | 1 · `couche-mat` | brouillon | — | — | 21 | — |
+| Couché brillant | 2 · `couche-brillant` | brouillon | — | — | 21 | — |
+| Offset | 3 · `offset` | brouillon | — | papier offset, papier offset non couché | 26 | — |
+| Bristol | 4 · `bristol` | publié | — | — | 2 | — |
+| Kraft | 5 · `kraft` | brouillon | — | papier kraft | 4 | — |
 | Recyclé | 6 · `recycle` | brouillon | — | — | — | — |
 | Texturé | 7 · `texture` | brouillon | — | — | 1 | — |
 | Autocollant | 8 · `autocollant` | publié | — | papier adhésif | 7 | — |
@@ -129,22 +276,22 @@ Effet sur les 92 fiches :
 
 | Terme | Identifiant · slug | État | Variantes | Synonymes (recherche) | Fiches | Remarque |
 |---|---|---|---|---|---|---|
-| Carton compact | 10 · `carton-compact` | publié | — | — | 8 | — |
+| Carton compact | 10 · `carton-compact` | publié | — | — | 17 | — |
 | Carton ondulé | 11 · `carton-ondule` | publié | — | — | 2 | — |
 | Microcannelure | 12 · `microcannelure` | brouillon | — | — | 2 | — |
-| Carton gris | 13 · `carton-gris` | publié | — | — | — | — |
+| Carton gris | 13 · `carton-gris` | publié | — | — | 3 | — |
 | Carton kraft | 14 · `carton-kraft` | publié | — | — | — | — |
 
 **Supports souples** (`supports_souples`)
 
 | Terme | Identifiant · slug | État | Variantes | Synonymes (recherche) | Fiches | Remarque |
 |---|---|---|---|---|---|---|
-| Vinyle | 15 · `vinyle` | brouillon | coulé, monomère, polymère, opaque, microperforé (à confirmer) | vinyle adhésif | 6 | — |
-| Bâche | 16 · `bache` | publié | PVC, mesh (à confirmer) | — | 4 | — |
+| Vinyle | 15 · `vinyle` | brouillon | monomère, polymère, coulé, opaque, microperforé | vinyle adhésif | 6 | — |
+| Bâche | 16 · `bache` | publié | PVC, mesh | — | 4 | — |
 | Toile | 17 · `toile` | brouillon | — | — | 1 | — |
-| Textile | 18 · `textile` | brouillon | coton, coton piqué, polyester, mélange | — | 11 | — |
+| Textile | 18 · `textile` | brouillon | polyester, coton, coton piqué, mélange | — | 11 | — |
 | Film transparent | 19 · `film-transparent` | brouillon | adhésif | — | 2 | — |
-| Film polypropylène | nouveau · `film-polypropylene` | à créer, brouillon | — | film pp | 4 | « Film PP » dans le fichier. Proche du Papier synthétique existant, sans être le même support : à confirmer par Printcom. |
+| Film polypropylène | nouveau · `film-polypropylene` | à créer, brouillon | — | film pp | 4 | « Film PP » dans le fichier ; distinct du Papier synthétique (taxonomie maintenue à 91 termes). |
 | Film dépoli | nouveau · `film-depoli` | à créer, brouillon | — | — | 1 | — |
 | Film de sol | nouveau · `film-de-sol` | à créer, brouillon | — | — | 1 | — |
 | Film mural | nouveau · `film-mural` | à créer, brouillon | — | — | 1 | — |
@@ -155,14 +302,14 @@ Effet sur les 92 fiches :
 
 | Terme | Identifiant · slug | État | Variantes | Synonymes (recherche) | Fiches | Remarque |
 |---|---|---|---|---|---|---|
-| PVC expansé | 20 · `pvc-forex` | brouillon | — | PVC Forex (ancien libellé), pvc | — (15) | — |
+| PVC expansé | 20 · `pvc-forex` | brouillon | — | PVC Forex (ancien libellé), pvc | 15 | « PVC » du fichier = PVC expansé (G10). |
 | Plexiglas | 21 · `plexiglas` | brouillon | — | — | 6 | — |
 | Aluminium composite | 22 · `dibond` | brouillon | — | Dibond (ancien libellé) | 9 | — |
 | Polypropylène alvéolaire | 23 · `akilux` | publié | — | Akilux (ancien libellé) | 2 | — |
 | Carton plume | 24 · `carton-plume` | publié | — | — | 1 | — |
 | Bois | 25 · `bois` | publié | — | — | 2 | — |
 | Métal | 26 · `metal` | brouillon | aluminium, inox | — | 13 | — |
-| Support photoluminescent | nouveau · `support-photoluminescent` | à créer, brouillon | — | — | 1 | Groupe à confirmer (panneau rigide ou film). |
+| Support photoluminescent | nouveau · `support-photoluminescent` | à créer, brouillon | — | — | 1 | Support rigide seulement (E18). Aucune certification ni conformité déclarée. |
 | Céramique | nouveau · `ceramique` | à créer, brouillon | — | — | 1 | Matière d’objet. |
 | Plastique | nouveau · `plastique` | à créer, brouillon | PET | — | 6 | Matière d’objet. |
 
@@ -172,18 +319,18 @@ Effet sur les 92 fiches :
 
 | Terme | Identifiant · slug | État | Variantes | Synonymes (recherche) | Fiches | Remarque |
 |---|---|---|---|---|---|---|
-| Pelliculage mat | 1 · `pelliculage-mat` | brouillon | — | — | — | — |
-| Pelliculage brillant | 2 · `pelliculage-brillant` | brouillon | — | — | — | — |
+| Pelliculage mat | 1 · `pelliculage-mat` | brouillon | lamination | — | 14 | Variante « lamination » réservée aux trois fiches vinyles (G14). Description du terme neutre, sans mention du papier. |
+| Pelliculage brillant | 2 · `pelliculage-brillant` | brouillon | lamination | — | 14 | Variante « lamination » réservée aux trois fiches vinyles (G14). Description du terme neutre, sans mention du papier. |
 | Pelliculage soft touch | 3 · `pelliculage-soft-touch` | brouillon | — | — | — | — |
 | Pelliculage anti-rayures | 4 · `pelliculage-anti-rayures` | brouillon | — | — | — | — |
-| Protection antidérapante | nouveau · `protection-antiderapante` | à créer, brouillon | — | — | 1 | Groupe à confirmer (pelliculage ou vernis). |
+| Protection antidérapante | nouveau · `protection-antiderapante` | à créer, brouillon | lamination | — | 1 | Groupe Pelliculage (E19) : lamination de protection pour marquage au sol. Aucune classe de glissance, certification ni conformité déclarée. |
 
 **Vernis** (`vernis`)
 
 | Terme | Identifiant · slug | État | Variantes | Synonymes (recherche) | Fiches | Remarque |
 |---|---|---|---|---|---|---|
 | Vernis machine | 5 · `vernis-machine` | brouillon | — | — | — | — |
-| Vernis UV | 6 · `vernis-uv` | brouillon | — | — | — | — |
+| Vernis UV | 6 · `vernis-uv` | brouillon | — | — | 3 | — |
 | Vernis sélectif | 7 · `vernis-selectif` | brouillon | — | — | — | — |
 | Vernis sélectif 3D | 8 · `vernis-selectif-3d` | brouillon | — | — | — | — |
 
@@ -191,7 +338,7 @@ Effet sur les 92 fiches :
 
 | Terme | Identifiant · slug | État | Variantes | Synonymes (recherche) | Fiches | Remarque |
 |---|---|---|---|---|---|---|
-| Dorure à chaud | 9 · `dorure-a-chaud` | publié | — | — | — | — |
+| Dorure à chaud | 9 · `dorure-a-chaud` | publié | — | — | 5 | — |
 | Dorure argent | 10 · `dorure-argent` | publié | — | — | — | — |
 | Gaufrage | 11 · `gaufrage` | brouillon | — | — | 2 | — |
 | Débossage | 12 · `debossage` | publié | — | — | — | — |
@@ -203,9 +350,9 @@ Effet sur les 92 fiches :
 |---|---|---|---|---|---|---|
 | Coupe droite | 14 · `coupe-droite` | publié | — | coupe | 14 | — |
 | Coins arrondis | 15 · `coins-arrondis` | publié | — | — | 1 | — |
-| Forme personnalisée | 16 · `forme-personnalisee` | brouillon | — | découpe contour | 3 | — |
+| Forme personnalisée | 16 · `forme-personnalisee` | brouillon | — | découpe contour | 12 | — |
 | Découpe laser | 17 · `decoupe-laser` | publié | — | — | — | — |
-| Mi-chair | 18 · `mi-chair` | brouillon | — | découpe mi-chair | 3 | — |
+| Mi-chair | 18 · `mi-chair` | brouillon | — | découpe mi-chair | 9 | — |
 | Découpe numérique | nouveau · `decoupe-numerique` | à créer, brouillon | — | — | 5 | Reprend « découpe numérique » et « découpe vinyle », déplacés des technologies. |
 
 **Reliure** (`reliure`)
@@ -230,7 +377,7 @@ Effet sur les 92 fiches :
 | Perçage | nouveau · `percage` | à créer, brouillon | — | — | 6 | Perçage des supports rigides. |
 | Numérotation | nouveau · `numerotation` | à créer, brouillon | — | — | 4 | — |
 | Collage | nouveau · `collage` | à créer, brouillon | — | — | 7 | Collage des emballages et pochettes ; distinct du collage en tête (reliure). |
-| Assemblage | nouveau · `assemblage` | à créer, brouillon | montage attache, montage cassette, montage poignées | montage | 18 | Réunit « assemblage » et « montage » : un seul concept. |
+| Assemblage | nouveau · `assemblage` | à créer, brouillon | montage poignées, montage cassette, montage attache | montage | 18 | Réunit « assemblage » et « montage » : un seul concept. |
 | Ourlets | nouveau · `ourlets` | à créer, brouillon | — | — | 4 | — |
 | Œillets | nouveau · `oeillets` | à créer, brouillon | — | — | 2 | — |
 | Fourreaux | nouveau · `fourreaux` | à créer, brouillon | — | — | 2 | Fourreaux des bâches et kakémonos (pas le produit Fourreaux ; aucun conflit, les termes n’ont pas de page publique). |
@@ -253,89 +400,37 @@ Effet sur les 92 fiches :
 | Transfert textile | nouveau · `transfert-textile` | à créer, brouillon | — | — | 5 | Marquage par transfert des articles textiles ; distinct du film d’application des stickers. |
 | Broderie | nouveau · `broderie` | à créer, brouillon | — | — | 2 | — |
 
-## 7. Doublons entre finitions et technologies
+## 8. Règles, modèle de données et doctrine SEO
 
-| Concept | Dans le fichier | Référentiel final |
-|---|---|---|
-| Broderie | Finitions (2 fiches) et Technologies (2) | Technologies seulement. |
-| Transfert | Finitions (3 fiches) et Technologies (5) | Technologies seulement, terme Transfert textile. Pour Stickers vitrine, « transfert » désigne le film d’application : hors taxonomie. |
-| Gravure | Finitions (1 fiche) et Technologies (6, plus 1 « à étudier ») | Technologies seulement. |
-| Découpe numérique, découpe vinyle | Technologies (5 fiches) | Finitions, groupe Découpe, un seul terme : Découpe numérique. |
-| Marquage, marquage de surface, marquage textile | Finitions (10 fiches) | Aucun terme : le procédé est porté par les technologies de chaque fiche. |
-| Montage, assemblage | Finitions | Un seul terme, Assemblage ; les montages précis sont des variantes. |
-| Impression UV et Impression sur supports rigides | Technologies | Deux termes distincts, jamais fusionnés. |
-
-Restent distincts : Vernis UV (finition) et Impression UV (technologie) ; Découpe laser (finition) et Gravure (technologie) ; Gaufrage et Débossage (ennoblissement) et Gravure ; Collage (façonnage) et Collage en tête (reliure).
-
-## 8. Compatibilités isolées : validation commerciale requise
-
-Rien de cette section n’est importé avant la réponse de Printcom, sauf le point C, importé avec la lecture prudente.
-
-**A. Mentions « à étudier »** : aucune relation.
-
-| Fiche | Mention |
+| Classe | Traitement |
 |---|---|
-| Boîtes pharmaceutiques | Braille à étudier (finitions) |
-| Étiquettes transparentes | Flexographie avec blanc à étudier (technologies) |
-| Étiquettes de sécurité | Film témoin à étudier (supports et matières) |
-| Stop-rayons | Fixation à étudier (finitions) |
-| Marquage au sol | Adhésif industriel à étudier (supports et matières) |
-| Batteries externes personnalisées | Gravure à étudier (technologies) |
+| Terme existant | Relation vers le terme, avec ses conditions. |
+| Synonyme | Relation vers le terme ; synonyme de recherche, jamais affiché. |
+| Variante technique | Relation vers le terme parent ; variante déclarée sur le terme, affichée sur la fiche qui la cite. |
+| Nouveau terme | Terme créé en brouillon (inclus dans les 91). |
+| Mention composée | Décomposée en termes, condition conservée sur chacun. |
+| Catégorie générique | Résolue fiche par fiche par décision du propriétaire, sinon registre des mentions non résolues. |
+| Doublon déplacé | Rattaché à la seule taxonomie qui le porte. |
+| À étudier | Aucune relation avant confirmation de Printcom. |
+| Contrainte hors taxonomie | Aucune relation ; reste dans le texte de la fiche et l’étude du devis. |
 
-**B. Mentions génériques** : Printcom choisit, pour chaque fiche, les termes qu’il propose réellement. Les conditions indiquées les accompagneront.
+**Conditions conservées** (liste fermée, mot pour mot) : « selon modèle », « selon référence », « selon étude », « selon structure », « selon usage », « adapté », « adapté au contact alimentaire », « à spécification validée », « sous réserve documentaire », « impression des zones accessibles ».
 
-| Mention | Termes possibles | Fiches |
-|---|---|---|
-| carton (supports et matières) | Groupe Carton : Carton compact, Carton ondulé, Microcannelure, Carton gris ou Carton kraft. | 13 : Agendas, Calendriers, Cartes promotionnelles, Chevalets, Coffrets cadeaux d’entreprise, Displays, Documents de formation, Frontons, Habillage de linéaires, Livres, Stop-rayons, Thèses et mémoires, Totems |
-| carton adapté au contact alimentaire (supports et matières) | Groupe Carton : Carton compact, Carton ondulé, Microcannelure, Carton gris ou Carton kraft. | 1 : Boîtes alimentaires (adapté au contact alimentaire, sous réserve documentaire) |
-| carton de couverture (supports et matières) | Groupe Carton : Carton compact, Carton ondulé, Microcannelure, Carton gris ou Carton kraft. « De couverture » décrit le rôle du carton. | 2 : Carnets personnalisés, Plaquettes commerciales |
-| carton de fond (supports et matières) | Groupe Carton : Carton compact, Carton ondulé, Microcannelure, Carton gris ou Carton kraft. « De fond » décrit le rôle du carton. | 1 : Blocs-notes |
-| carton léger (supports et matières) | Groupe Carton ou Papier ; « léger » décrit un grammage. | 1 : Pochettes |
-| couché (supports et matières) | Couché mat ou Couché brillant. | 7 : Coupons, Guides, Livres, Livrets, Mailings imprimés, Manuels, Rapports institutionnels |
-| film (supports et matières) | Films du groupe Supports souples. | 1 : Kakémonos |
-| film adhésif (supports et matières) | Films adhésifs (Film polypropylène, Film transparent, Vinyle…). | 1 : Étiquettes en planche |
-| film selon usage (supports et matières) | Films du groupe Supports souples. | 1 : Pochettes (selon usage) |
-| film à spécification validée (supports et matières) | Films du groupe Supports souples. | 1 : Étiquettes pharmaceutiques (à spécification validée) |
-| panneaux rigides (supports et matières) | Groupe Supports rigides et objets. | 1 : Impression événementielle |
-| papier (supports et matières) | Groupe Papier. | 2 : Impression événementielle, Pochettes |
-| papier couché (supports et matières) | Couché mat ou Couché brillant. | 14 : Affiches, Brochures, Calendriers, Cartes de visite, Catalogues, Dépliants, Fiches produits, Flyers, Magazines, Plaquettes commerciales, Posters, Prospectus, Rapports annuels, Sacs en papier |
-| papier épais (supports et matières) | Groupe Papier ; « épais » décrit un grammage. | 2 : Cartes promotionnelles, Fourreaux |
-| dorure (finitions) | Dorure à chaud ou Dorure argent. | 4 : Boîtes cosmétiques, Carnets personnalisés, Cartes de visite, Étiquettes cosmétiques |
-| découpe (finitions) | Groupe Découpe : Coupe droite, Forme personnalisée, Découpe laser, Découpe numérique… | 38 : Boîtes alimentaires, Boîtes cosmétiques, Boîtes pharmaceutiques, Boîtes pliantes, Chemises à rabats, Chevalets, Coffrets cadeaux d’entreprise, Displays, Enseignes, Fourreaux, Frontons, Habillage de linéaires, Habillage de vitrines, Habillage de véhicules, Habillage mural, Impression événementielle, Marquage au sol, Packaging sur mesure, Panneaux de chantier, Panneaux publicitaires, Plaques professionnelles, Pochettes, Présentoirs de comptoir, Présentoirs de sol, Signalétique de sécurité, Signalétique directionnelle, Signalétique extérieure, Signalétique intérieure, Signalétique sur mesure, Totems, Vinyles adhésifs, Étiquettes alimentaires, Étiquettes cosmétiques, Étiquettes de sécurité, Étiquettes pharmaceutiques, Étiquettes produits, Étiquettes transparentes, Étuis produits |
-| lamination (finitions) | Groupe Pelliculage. | 3 : Habillage de vitrines, Habillage de véhicules, Vinyles adhésifs |
-| marquage couverture (finitions) | Groupe Ennoblissement (dorure, débossage…). | 1 : Agendas |
-| pelliculage (finitions) | Groupe Pelliculage : mat, brillant, soft touch ou anti-rayures. | 11 : Boîtes cosmétiques, Brochures, Cartes de visite, Cartes promotionnelles, Chemises à rabats, Fiches produits, Flyers, Plaquettes commerciales, Posters, Rapports annuels, Stickers personnalisés |
-| protection (finitions) | Groupe Pelliculage ou Vernis. | 3 : Habillage mural, Panneaux publicitaires, Signalétique extérieure |
-| protection de surface (finitions) | Groupe Pelliculage ou Vernis. | 2 : Étiquettes alimentaires, Étiquettes pharmaceutiques |
-| protection selon usage (finitions) | Groupe Pelliculage ou Vernis. | 1 : Affiches (selon usage) |
-| vernis (finitions) | Groupe Vernis : machine, UV, sélectif ou sélectif 3D. | 3 : Étiquettes cosmétiques, Étiquettes produits, Étiquettes transparentes |
+**Frontière entre les taxonomies.** Supports et matières : ce sur quoi on imprime ou ce qui compose l’article. Technologies : procédé qui imprime ou marque. Finitions : opération qui transforme, protège, relie ou assemble après impression.
 
-**C. Portée d’une condition en fin de liste.** Dans ces listes, une condition finale (« selon modèle », « selon référence ») peut porter sur le dernier élément ou sur toute la liste. Lecture prudente retenue jusqu’à confirmation : la condition s’applique à toute la liste. Printcom peut ensuite indiquer les matières confirmées sans condition.
+**Doctrine SEO.** Taxonomie compacte (91 termes ; variantes, synonymes et conditions ne créent ni terme, ni filtre, ni page). Sémantique riche (variantes et conditions propres à chaque fiche, vocabulaire métier du fichier validé). Relations précises (aucune relation sans mention du fichier ou décision du propriétaire). HTML initial (grille rendue côté serveur). Aucune page taxonomique indexable (pas de page de terme ni d’entrée de sitemap ; filtres en `noindex, follow`).
 
-| Fiche | Mention du fichier | Affichage prudent |
-|---|---|---|
-| Clés USB personnalisées | Plastique, métal, bois selon modèle | Plastique (selon modèle) ; Métal (selon modèle) ; Bois (selon modèle) |
-| Porte-clés personnalisés | Métal, plastique, textile selon modèle | Métal (selon modèle) ; Plastique (selon modèle) ; Textile (selon modèle) |
-| Casquettes personnalisées | Coton, polyester selon modèle | Textile — coton, polyester (selon modèle) |
-| Polos personnalisés | Coton piqué, polyester, mélange selon modèle | Textile — coton piqué, polyester, mélange (selon modèle) |
-| T-shirts personnalisés | Coton, polyester selon modèle | Textile — coton, polyester (selon modèle) |
-| Tote bags personnalisés | Coton, toile, polyester selon modèle | Textile — coton, polyester (selon modèle) ; Toile (selon modèle) |
-| Gourdes et bouteilles personnalisées | Inox, aluminium, plastique selon référence | Métal — inox, aluminium (selon référence) ; Plastique (selon référence) |
-| Mugs personnalisés | Céramique, métal selon modèle | Céramique (selon modèle) ; Métal (selon modèle) |
-| Stylos personnalisés | Plastique, métal selon modèle | Plastique (selon modèle) ; Métal (selon modèle) |
+## 9. Doublons entre finitions et technologies
 
-**D. Équivalences à confirmer**
+| Concept | Référentiel final |
+|---|---|
+| Broderie, gravure, transfert | Technologies seulement (Transfert textile). Pour Stickers vitrine, « transfert » = film d’application : hors taxonomie. |
+| Découpe numérique, découpe vinyle | Finitions, groupe Découpe : Découpe numérique. |
+| Marquage, marquage de surface, marquage textile | Aucun terme : procédé porté par les technologies. |
+| Montage, assemblage | Assemblage ; montages précis en variantes. |
+| Impression UV et Impression sur supports rigides | Deux termes distincts, jamais fusionnés. |
 
-| Point | Fiches | En attendant |
-|---|---|---|
-| « PVC » du fichier = PVC expansé | 15 : Chevalets, Displays, Frontons, Habillage de linéaires, Panneaux de chantier, Panneaux publicitaires, Présentoirs de comptoir, Présentoirs de sol, Signalétique de sécurité, Signalétique directionnelle, Signalétique extérieure, Signalétique intérieure, Signalétique sur mesure, Stop-rayons, Totems | Relation non importée. |
-| « microperforé » = variante du Vinyle | Habillage de vitrines | Variante non importée ; Vinyle importé avec la variante opaque. |
-| « mesh » = variante de la Bâche | Bâches | Variante non importée ; Bâche importée avec la variante PVC. |
-| « fibre » de la structure des parapluies | Parapluies personnalisés | Non retenu ; Métal importé « selon modèle ». |
-
-Points de classement, sans effet sur les compatibilités : groupe du Support photoluminescent (proposé : Supports rigides et objets) ; groupe de la Protection antidérapante (proposé : Pelliculage) ; Film polypropylène distinct du Papier synthétique.
-
-## 9. Contraintes hors taxonomie
+## 10. Contraintes hors taxonomie
 
 | Mention | Fiches | Nature |
 |---|---|---|
@@ -356,298 +451,328 @@ Points de classement, sans effet sur les compatibilités : groupe du Support pho
 | couture (finitions) | Lanyards et tours de cou | Couture de la sangle, fabrication de l’article. |
 | transfert (finitions) | Stickers vitrine | Film d’application, préparation à la pose. |
 
-## 10. Mapping des 157 termes du fichier
+## 11. Mapping des 157 termes du fichier
+
+« Résultat » : terme final et statut après le questionnaire. Pour une mention générique, le résultat est donné fiche par fiche.
 
 ### Supports et matières
 
-| Terme du fichier | Fiches | Classe | Terme final | Variante | Condition conservée | Import | Remarque |
-|---|---|---|---|---|---|---|---|
-| aluminium composite | 9 | Terme existant | Aluminium composite | — | — | importable | Libellé retenu par le propriétaire. |
-| bois selon modèle | 1 (Clés USB personnalisées) | Terme existant | Bois | — | selon modèle | importable | — |
-| bois selon étude | 1 (Présentoirs de sol) | Terme existant | Bois | — | selon étude | importable | — |
-| bâche | 2 (Impression événementielle, Kakémonos) | Terme existant | Bâche | — | — | importable | — |
-| carton compact | 7 | Terme existant | Carton compact | — | — | importable | — |
-| carton compact à spécification validée | 1 (Boîtes pharmaceutiques) | Terme existant | Carton compact | — | à spécification validée | importable | — |
-| carton ondulé | 2 (Packaging sur mesure, Présentoirs de sol) | Terme existant | Carton ondulé | — | — | importable | — |
-| carton plume | 1 (Frontons) | Terme existant | Carton plume | — | — | importable | — |
-| film transparent | 1 (Stickers vitrine) | Terme existant | Film transparent | — | — | importable | — |
-| kraft | 1 (Enveloppes) | Terme existant | Kraft | — | — | importable | — |
-| microcannelure | 2 (Boîtes pliantes, Présentoirs de comptoir) | Terme existant | Microcannelure | — | — | importable | — |
-| métal | 6 | Terme existant | Métal | — | — | importable | — |
-| métal selon modèle | 2 (Mugs personnalisés, Stylos personnalisés) | Terme existant | Métal | — | selon modèle | importable | — |
-| offset | 10 | Terme existant | Offset | — | — | importable | Papier offset. |
-| plexiglas | 6 | Terme existant | Plexiglas | — | — | importable | — |
-| polypropylène alvéolaire | 2 (Panneaux de chantier, Panneaux publicitaires) | Terme existant | Polypropylène alvéolaire | — | — | importable | Libellé retenu par le propriétaire. |
-| textile | 4 | Terme existant | Textile | — | — | importable | — |
-| textile adapté | 1 (Roll-ups) | Terme existant | Textile | — | adapté | importable | — |
-| textile selon modèle | 1 (Porte-clés personnalisés) | Terme existant | Textile | — | selon modèle | importable | — |
-| texturé | 1 (Cartes de visite) | Terme existant | Texturé | — | — | importable | — |
-| toile | 1 (Tote bags personnalisés) | Terme existant | Toile | — | — | importable | — |
-| vinyle | 1 (Stickers personnalisés) | Terme existant | Vinyle | — | — | importable | — |
-| autocopiant | 1 (Factures et bons) | Synonyme | Papier autocopiant | — | — | importable | — |
-| papier adhésif | 7 | Synonyme | Autocollant | — | — | importable | — |
-| papier kraft | 2 (Papier d’emballage, Sacs en papier) | Synonyme | Kraft | — | — | importable | — |
-| papier offset | 14 | Synonyme | Offset | — | — | importable | — |
-| papier offset non couché | 1 (Papier à en-tête) | Synonyme | Offset | — | — | importable | Le papier offset est par définition non couché. |
-| pvc | 14 | Synonyme | PVC expansé | — | — | équivalence à confirmer | « PVC » du fichier lu comme PVC expansé : à confirmer pour chaque fiche. |
-| pvc adapté | 1 (Signalétique extérieure) | Synonyme | PVC expansé | — | adapté | équivalence à confirmer | Idem. |
-| vinyle adhésif | 2 (Habillage de linéaires, Stickers vitrine) | Synonyme | Vinyle | — | — | importable | — |
-| aluminium | 2 (Gourdes et bouteilles personnalisées, Signalétique de sécurité) | Variante technique | Métal | aluminium | — | importable | — |
-| aluminium selon structure | 1 (Chevalets) | Variante technique | Métal | aluminium | selon structure | importable | — |
-| bâche pvc | 2 (Banderoles, Bâches) | Variante technique | Bâche | PVC | — | importable | — |
-| coton | 3 (Casquettes personnalisées, T-shirts personnalisés, Tote bags personnalisés) | Variante technique | Textile | coton | — | importable | — |
-| coton piqué | 1 (Polos personnalisés) | Variante technique | Textile | coton piqué | — | importable | — |
-| coulé | 1 (Vinyles adhésifs) | Variante technique | Vinyle | coulé | — | importable | Liste « Vinyle monomère, polymère, coulé ». |
-| film transparent adhésif | 1 (Étiquettes transparentes) | Variante technique | Film transparent | adhésif | — | importable | — |
-| inox | 1 (Gourdes et bouteilles personnalisées) | Variante technique | Métal | inox | — | importable | — |
-| mesh | 1 (Bâches) | Variante technique | Bâche | mesh | — | équivalence à confirmer | Lu comme bâche mesh : à confirmer. |
-| microperforé | 1 (Habillage de vitrines) | Variante technique | Vinyle | microperforé | — | équivalence à confirmer | Lu comme vinyle microperforé : à confirmer. |
-| mélange selon modèle | 1 (Polos personnalisés) | Variante technique | Textile | mélange | selon modèle | importable | — |
-| pet | 1 (Stop-rayons) | Variante technique | Plastique | PET | — | importable | — |
-| polyester | 2 (Lanyards et tours de cou, Polos personnalisés) | Variante technique | Textile | polyester | — | importable | — |
-| polyester selon modèle | 3 (Casquettes personnalisées, T-shirts personnalisés, Tote bags personnalisés) | Variante technique | Textile | polyester | selon modèle | importable | — |
-| polymère | 1 (Vinyles adhésifs) | Variante technique | Vinyle | polymère | — | importable | Liste « Vinyle monomère, polymère, coulé ». |
-| vinyle coulé | 1 (Habillage de véhicules) | Variante technique | Vinyle | coulé | — | importable | — |
-| vinyle monomère | 1 (Vinyles adhésifs) | Variante technique | Vinyle | monomère | — | importable | — |
-| vinyle opaque | 1 (Habillage de vitrines) | Variante technique | Vinyle | opaque | — | importable | — |
-| vinyle polymère | 1 (Habillage de véhicules) | Variante technique | Vinyle | polymère | — | importable | — |
-| céramique | 1 (Mugs personnalisés) | Nouveau terme | Céramique | — | — | importable | — |
-| film de sol | 1 (Marquage au sol) | Nouveau terme | Film de sol | — | — | importable | — |
-| film destructible | 1 (Étiquettes de sécurité) | Nouveau terme | Film destructible | — | — | importable | — |
-| film dépoli | 1 (Habillage de vitrines) | Nouveau terme | Film dépoli | — | — | importable | — |
-| film mural | 1 (Habillage mural) | Nouveau terme | Film mural | — | — | importable | — |
-| film pp | 3 (Étiquettes cosmétiques, Étiquettes en rouleau, Étiquettes produits) | Nouveau terme | Film polypropylène | — | — | importable | — |
-| film pp à spécification validée | 1 (Étiquettes alimentaires) | Nouveau terme | Film polypropylène | — | à spécification validée | importable | — |
-| film roll-up | 1 (Roll-ups) | Nouveau terme | Film roll-up | — | — | importable | — |
-| papier affiche | 1 (Affiches) | Nouveau terme | Papier affiche | — | — | importable | — |
-| papier autocopiant | 1 (Formulaires autocopiants) | Nouveau terme | Papier autocopiant | — | — | importable | — |
-| papier de soie | 1 (Papier d’emballage) | Nouveau terme | Papier de soie | — | — | importable | — |
-| papier journal | 1 (Journaux) | Nouveau terme | Papier journal | — | — | importable | — |
-| papier mural | 1 (Habillage mural) | Nouveau terme | Papier mural | — | — | importable | — |
-| papier photo | 1 (Posters) | Nouveau terme | Papier photo | — | — | importable | — |
-| plastique | 3 (Clés USB personnalisées, Porte-clés personnalisés, Stylos personnalisés) | Nouveau terme | Plastique | — | — | importable | — |
-| plastique selon référence | 1 (Gourdes et bouteilles personnalisées) | Nouveau terme | Plastique | — | selon référence | importable | — |
-| support photoluminescent | 1 (Signalétique de sécurité) | Nouveau terme | Support photoluminescent | — | — | importable | — |
-| boîtier plastique ou métal selon référence | 1 (Batteries externes personnalisées) | Mention composée | Plastique, Métal | — | selon référence | importable | Plastique et Métal, chacun « selon référence ». |
-| structure métal ou fibre selon modèle | 1 (Parapluies personnalisés) | Mention composée | Métal | — | selon modèle | importable | Métal « selon modèle » ; « fibre » non retenu (à préciser, section 8). |
-| carton | 13 | Catégorie générique | — | — | — | générique à résoudre | Groupe Carton : Carton compact, Carton ondulé, Microcannelure, Carton gris ou Carton kraft. |
-| carton adapté au contact alimentaire | 1 (Boîtes alimentaires) | Catégorie générique | — | — | adapté au contact alimentaire | générique à résoudre | Groupe Carton : Carton compact, Carton ondulé, Microcannelure, Carton gris ou Carton kraft. |
-| carton de couverture | 2 (Carnets personnalisés, Plaquettes commerciales) | Catégorie générique | — | — | — | générique à résoudre | Groupe Carton : Carton compact, Carton ondulé, Microcannelure, Carton gris ou Carton kraft. « De couverture » décrit le rôle du carton. |
-| carton de fond | 1 (Blocs-notes) | Catégorie générique | — | — | — | générique à résoudre | Groupe Carton : Carton compact, Carton ondulé, Microcannelure, Carton gris ou Carton kraft. « De fond » décrit le rôle du carton. |
-| carton léger | 1 (Pochettes) | Catégorie générique | — | — | — | générique à résoudre | Groupe Carton ou Papier ; « léger » décrit un grammage. |
-| couché | 7 | Catégorie générique | — | — | — | générique à résoudre | Couché mat ou Couché brillant. |
-| film | 1 (Kakémonos) | Catégorie générique | — | — | — | générique à résoudre | Films du groupe Supports souples. |
-| film adhésif | 1 (Étiquettes en planche) | Catégorie générique | — | — | — | générique à résoudre | Films adhésifs (Film polypropylène, Film transparent, Vinyle…). |
-| film selon usage | 1 (Pochettes) | Catégorie générique | — | — | selon usage | générique à résoudre | Films du groupe Supports souples. |
-| film à spécification validée | 1 (Étiquettes pharmaceutiques) | Catégorie générique | — | — | à spécification validée | générique à résoudre | Films du groupe Supports souples. |
-| panneaux rigides | 1 (Impression événementielle) | Catégorie générique | — | — | — | générique à résoudre | Groupe Supports rigides et objets. |
-| papier | 2 (Impression événementielle, Pochettes) | Catégorie générique | — | — | — | générique à résoudre | Groupe Papier. |
-| papier couché | 14 | Catégorie générique | — | — | — | générique à résoudre | Couché mat ou Couché brillant. |
-| papier épais | 2 (Cartes promotionnelles, Fourreaux) | Catégorie générique | — | — | — | générique à résoudre | Groupe Papier ; « épais » décrit un grammage. |
-| adhésif industriel à étudier | 1 (Marquage au sol) | À étudier | — | — | — | à étudier | — |
-| film témoin à étudier | 1 (Étiquettes de sécurité) | À étudier | — | — | — | à étudier | — |
-| accessoires selon référence | 1 (Lanyards et tours de cou) | Contrainte hors taxonomie | — | — | — | hors taxonomie | Accessoires de l’article. |
-| articles selon composition | 1 (Coffrets cadeaux d’entreprise) | Contrainte hors taxonomie | — | — | — | hors taxonomie | Contenu du coffret. |
-| calage | 1 (Coffrets cadeaux d’entreprise) | Contrainte hors taxonomie | — | — | — | hors taxonomie | Élément d’emballage. |
-| calage selon étude | 1 (Packaging sur mesure) | Contrainte hors taxonomie | — | — | — | hors taxonomie | Élément d’emballage. |
-| sous réserve documentaire | 1 (Boîtes alimentaires) | Contrainte hors taxonomie | — | — | sous réserve documentaire | condition rattachée | Condition du carton de la même fiche, conservée avec lui. |
+| Terme du fichier | Fiches | Classe | Résultat |
+|---|---|---|---|
+| aluminium composite | 9 | Terme existant | Aluminium composite — validé |
+| bois selon modèle | 1 (Clés USB personnalisées) | Terme existant | Bois (selon modèle) — validé |
+| bois selon étude | 1 (Présentoirs de sol) | Terme existant | Bois (selon étude) — validé |
+| bâche | 2 (Impression événementielle, Kakémonos) | Terme existant | Bâche — validé |
+| carton compact | 7 | Terme existant | Carton compact — validé |
+| carton compact à spécification validée | 1 (Boîtes pharmaceutiques) | Terme existant | Carton compact (à spécification validée) — validé |
+| carton ondulé | 2 (Packaging sur mesure, Présentoirs de sol) | Terme existant | Carton ondulé — validé |
+| carton plume | 1 (Frontons) | Terme existant | Carton plume — validé |
+| film transparent | 1 (Stickers vitrine) | Terme existant | Film transparent — validé |
+| kraft | 1 (Enveloppes) | Terme existant | Kraft — validé |
+| microcannelure | 2 (Boîtes pliantes, Présentoirs de comptoir) | Terme existant | Microcannelure — validé |
+| métal | 6 | Terme existant | Métal — validé |
+| métal selon modèle | 2 (Mugs personnalisés, Stylos personnalisés) | Terme existant | Métal (selon modèle) — validé |
+| offset | 10 | Terme existant | Offset — validé |
+| plexiglas | 6 | Terme existant | Plexiglas — validé |
+| polypropylène alvéolaire | 2 (Panneaux de chantier, Panneaux publicitaires) | Terme existant | Polypropylène alvéolaire — validé |
+| textile | 4 | Terme existant | Textile — validé |
+| textile adapté | 1 (Roll-ups) | Terme existant | Textile (adapté) — validé |
+| textile selon modèle | 1 (Porte-clés personnalisés) | Terme existant | Textile (selon modèle) — validé |
+| texturé | 1 (Cartes de visite) | Terme existant | Texturé — validé |
+| toile | 1 (Tote bags personnalisés) | Terme existant | Toile — validé |
+| vinyle | 1 (Stickers personnalisés) | Terme existant | Vinyle — validé |
+| autocopiant | 1 (Factures et bons) | Synonyme | Papier autocopiant — validé |
+| papier adhésif | 7 | Synonyme | Autocollant — validé |
+| papier kraft | 2 (Papier d’emballage, Sacs en papier) | Synonyme | Kraft — validé |
+| papier offset | 14 | Synonyme | Offset — validé |
+| papier offset non couché | 1 (Papier à en-tête) | Synonyme | Offset — validé |
+| pvc | 14 | Synonyme | PVC expansé — validé (G10) |
+| pvc adapté | 1 (Signalétique extérieure) | Synonyme | PVC expansé (adapté) — validé (G10) |
+| vinyle adhésif | 2 (Habillage de linéaires, Stickers vitrine) | Synonyme | Vinyle — validé |
+| aluminium | 2 (Gourdes et bouteilles personnalisées, Signalétique de sécurité) | Variante technique | Métal — aluminium — validé |
+| aluminium selon structure | 1 (Chevalets) | Variante technique | Métal — aluminium (selon structure) — validé |
+| bâche pvc | 2 (Banderoles, Bâches) | Variante technique | Bâche — PVC — validé |
+| coton | 3 (Casquettes personnalisées, T-shirts personnalisés, Tote bags personnalisés) | Variante technique | Textile — coton — validé |
+| coton piqué | 1 (Polos personnalisés) | Variante technique | Textile — coton piqué — validé |
+| coulé | 1 (Vinyles adhésifs) | Variante technique | Vinyle — coulé — validé |
+| film transparent adhésif | 1 (Étiquettes transparentes) | Variante technique | Film transparent — adhésif — validé |
+| inox | 1 (Gourdes et bouteilles personnalisées) | Variante technique | Métal — inox — validé |
+| mesh | 1 (Bâches) | Variante technique | Bâche — mesh — validé (E13) |
+| microperforé | 1 (Habillage de vitrines) | Variante technique | Vinyle — microperforé — validé (E14) |
+| mélange selon modèle | 1 (Polos personnalisés) | Variante technique | Textile — mélange (selon modèle) — validé |
+| pet | 1 (Stop-rayons) | Variante technique | Plastique — PET — validé |
+| polyester | 2 (Lanyards et tours de cou, Polos personnalisés) | Variante technique | Textile — polyester — validé |
+| polyester selon modèle | 3 (Casquettes personnalisées, T-shirts personnalisés, Tote bags personnalisés) | Variante technique | Textile — polyester (selon modèle) — validé |
+| polymère | 1 (Vinyles adhésifs) | Variante technique | Vinyle — polymère — validé |
+| vinyle coulé | 1 (Habillage de véhicules) | Variante technique | Vinyle — coulé — validé |
+| vinyle monomère | 1 (Vinyles adhésifs) | Variante technique | Vinyle — monomère — validé |
+| vinyle opaque | 1 (Habillage de vitrines) | Variante technique | Vinyle — opaque — validé |
+| vinyle polymère | 1 (Habillage de véhicules) | Variante technique | Vinyle — polymère — validé |
+| céramique | 1 (Mugs personnalisés) | Nouveau terme | Céramique — validé |
+| film de sol | 1 (Marquage au sol) | Nouveau terme | Film de sol — validé |
+| film destructible | 1 (Étiquettes de sécurité) | Nouveau terme | Film destructible — validé |
+| film dépoli | 1 (Habillage de vitrines) | Nouveau terme | Film dépoli — validé |
+| film mural | 1 (Habillage mural) | Nouveau terme | Film mural — validé |
+| film pp | 3 (Étiquettes cosmétiques, Étiquettes en rouleau, Étiquettes produits) | Nouveau terme | Film polypropylène — validé |
+| film pp à spécification validée | 1 (Étiquettes alimentaires) | Nouveau terme | Film polypropylène (à spécification validée) — validé |
+| film roll-up | 1 (Roll-ups) | Nouveau terme | Film roll-up — validé |
+| papier affiche | 1 (Affiches) | Nouveau terme | Papier affiche — validé |
+| papier autocopiant | 1 (Formulaires autocopiants) | Nouveau terme | Papier autocopiant — validé |
+| papier de soie | 1 (Papier d’emballage) | Nouveau terme | Papier de soie — validé |
+| papier journal | 1 (Journaux) | Nouveau terme | Papier journal — validé |
+| papier mural | 1 (Habillage mural) | Nouveau terme | Papier mural — validé |
+| papier photo | 1 (Posters) | Nouveau terme | Papier photo — validé |
+| plastique | 3 (Clés USB personnalisées, Porte-clés personnalisés, Stylos personnalisés) | Nouveau terme | Plastique — validé |
+| plastique selon référence | 1 (Gourdes et bouteilles personnalisées) | Nouveau terme | Plastique (selon référence) — validé |
+| support photoluminescent | 1 (Signalétique de sécurité) | Nouveau terme | Support photoluminescent — validé |
+| boîtier plastique ou métal selon référence | 1 (Batteries externes personnalisées) | Mention composée | Plastique, Métal (selon référence) — validé |
+| structure métal ou fibre selon modèle | 1 (Parapluies personnalisés) | Mention composée | Métal (selon modèle) — validé |
+| carton | 13 | Catégorie générique | non résolu (G11) : 6 fiches ; non résolu (E22) : Coffrets cadeaux d’entreprise ; Carton gris (G5) : Calendriers ; Carton compact (G4) : Agendas, Documents de formation, Livres ; Carton compact (E3) : Cartes promotionnelles ; Carton compact, Carton gris (G4) : Thèses et mémoires |
+| carton adapté au contact alimentaire | 1 (Boîtes alimentaires) | Catégorie générique | Carton compact (E4) : Boîtes alimentaires |
+| carton de couverture | 2 (Carnets personnalisés, Plaquettes commerciales) | Catégorie générique | Carton compact (G4) : Carnets personnalisés, Plaquettes commerciales |
+| carton de fond | 1 (Blocs-notes) | Catégorie générique | Carton gris (G5) : Blocs-notes |
+| carton léger | 1 (Pochettes) | Catégorie générique | Carton compact (E7b) : Pochettes |
+| couché | 7 | Catégorie générique | Couché mat, Couché brillant (G1) : 7 fiches |
+| film | 1 (Kakémonos) | Catégorie générique | non résolu (E12) : Kakémonos |
+| film adhésif | 1 (Étiquettes en planche) | Catégorie générique | non résolu (E9) : Étiquettes en planche |
+| film selon usage | 1 (Pochettes) | Catégorie générique | non résolu (E7c) : Pochettes |
+| film à spécification validée | 1 (Étiquettes pharmaceutiques) | Catégorie générique | non résolu (E8) : Étiquettes pharmaceutiques |
+| panneaux rigides | 1 (Impression événementielle) | Catégorie générique | non résolu (E15b) : Impression événementielle |
+| papier | 2 (Impression événementielle, Pochettes) | Catégorie générique | non résolu (E15a) : Impression événementielle ; Offset, Kraft (E7a) : Pochettes |
+| papier couché | 14 | Catégorie générique | Couché mat, Couché brillant (G1) : 14 fiches |
+| papier épais | 2 (Cartes promotionnelles, Fourreaux) | Catégorie générique | Bristol (E3) : Cartes promotionnelles ; Bristol (E6) : Fourreaux |
+| adhésif industriel à étudier | 1 (Marquage au sol) | À étudier | à étudier (E17) |
+| film témoin à étudier | 1 (Étiquettes de sécurité) | À étudier | à étudier (E11) |
+| accessoires selon référence | 1 (Lanyards et tours de cou) | Contrainte hors taxonomie | hors taxonomie |
+| articles selon composition | 1 (Coffrets cadeaux d’entreprise) | Contrainte hors taxonomie | hors taxonomie |
+| calage | 1 (Coffrets cadeaux d’entreprise) | Contrainte hors taxonomie | hors taxonomie |
+| calage selon étude | 1 (Packaging sur mesure) | Contrainte hors taxonomie | hors taxonomie |
+| sous réserve documentaire | 1 (Boîtes alimentaires) | Contrainte hors taxonomie | condition rattachée |
 
 ### Finitions
 
-| Terme du fichier | Fiches | Classe | Terme final | Variante | Condition conservée | Import | Remarque |
-|---|---|---|---|---|---|---|---|
-| agrafage | 8 | Terme existant | Agrafage | — | — | importable | — |
-| coins arrondis | 1 (Cartes promotionnelles) | Terme existant | Coins arrondis | — | — | importable | — |
-| couture | 5 | Terme existant | Couture | — | — | importable | Reliure cousue ; pour Lanyards, couture de la sangle : hors taxonomie. |
-| gaufrage | 2 (Boîtes cosmétiques, Cartes de visite) | Terme existant | Gaufrage | — | — | importable | — |
-| mi-chair | 1 (Stickers personnalisés) | Terme existant | Mi-chair | — | — | importable | — |
-| spirale | 7 | Terme existant | Spirale | — | — | importable | — |
-| coupe | 14 | Synonyme | Coupe droite | — | — | importable | — |
-| dos collé | 8 | Synonyme | Dos carré collé | — | — | importable | — |
-| découpe contour | 3 (Stickers personnalisés, Stickers vitrine, Stop-rayons) | Synonyme | Forme personnalisée | — | — | importable | — |
-| découpe mi-chair | 2 (Étiquettes en planche, Étiquettes en rouleau) | Synonyme | Mi-chair | — | — | importable | — |
-| montage | 3 (Frontons, Habillage de linéaires, Impression événementielle) | Synonyme | Assemblage | — | — | importable | — |
-| reliure rigide | 1 (Thèses et mémoires) | Synonyme | Couverture rigide | — | — | importable | — |
-| montage attache | 1 (Lanyards et tours de cou) | Variante technique | Assemblage | montage attache | — | importable | — |
-| montage cassette | 1 (Roll-ups) | Variante technique | Assemblage | montage cassette | — | importable | — |
-| montage poignées | 1 (Sacs en papier) | Variante technique | Assemblage | montage poignées | — | importable | — |
-| assemblage | 12 | Nouveau terme | Assemblage | — | — | importable | — |
-| collage | 6 | Nouveau terme | Collage | — | — | importable | — |
-| collage adapté | 1 (Boîtes alimentaires) | Nouveau terme | Collage | — | adapté | importable | — |
-| collage en tête | 1 (Blocs-notes) | Nouveau terme | Collage en tête | — | — | importable | — |
-| fourreaux | 2 (Banderoles, Kakémonos) | Nouveau terme | Fourreaux | — | — | importable | Finition des bâches et kakémonos, pas le produit Fourreaux. |
-| numérotation | 4 | Nouveau terme | Numérotation | — | — | importable | — |
-| ourlets | 4 | Nouveau terme | Ourlets | — | — | importable | — |
-| perforation | 2 (Coupons, Documents de formation) | Nouveau terme | Perforation | — | — | importable | — |
-| perçage | 6 | Nouveau terme | Perçage | — | — | importable | — |
-| pliage | 11 | Nouveau terme | Pliage | — | — | importable | — |
-| protection antidérapante | 1 (Marquage au sol) | Nouveau terme | Protection antidérapante | — | — | importable | — |
-| rainage | 10 | Nouveau terme | Rainage | — | — | importable | — |
-| renforts | 1 (Bâches) | Nouveau terme | Renforts | — | — | importable | — |
-| œillets | 2 (Banderoles, Bâches) | Nouveau terme | Œillets | — | — | importable | — |
-| dorure | 4 | Catégorie générique | — | — | — | générique à résoudre | Dorure à chaud ou Dorure argent. |
-| découpe | 38 | Catégorie générique | — | — | — | générique à résoudre | Groupe Découpe : Coupe droite, Forme personnalisée, Découpe laser, Découpe numérique… |
-| lamination | 3 (Habillage de vitrines, Habillage de véhicules, Vinyles adhésifs) | Catégorie générique | — | — | — | générique à résoudre | Groupe Pelliculage. |
-| marquage couverture | 1 (Agendas) | Catégorie générique | — | — | — | générique à résoudre | Groupe Ennoblissement (dorure, débossage…). |
-| pelliculage | 11 | Catégorie générique | — | — | — | générique à résoudre | Groupe Pelliculage : mat, brillant, soft touch ou anti-rayures. |
-| protection | 3 (Habillage mural, Panneaux publicitaires, Signalétique extérieure) | Catégorie générique | — | — | — | générique à résoudre | Groupe Pelliculage ou Vernis. |
-| protection de surface | 2 (Étiquettes alimentaires, Étiquettes pharmaceutiques) | Catégorie générique | — | — | — | générique à résoudre | Groupe Pelliculage ou Vernis. |
-| protection selon usage | 1 (Affiches) | Catégorie générique | — | — | selon usage | générique à résoudre | Groupe Pelliculage ou Vernis. |
-| vernis | 3 (Étiquettes cosmétiques, Étiquettes produits, Étiquettes transparentes) | Catégorie générique | — | — | — | générique à résoudre | Groupe Vernis : machine, UV, sélectif ou sélectif 3D. |
-| broderie | 2 (Casquettes personnalisées, Polos personnalisés) | Doublon déplacé | Technologies : Broderie | — | — | importable | Procédé de marquage : technologies. |
-| gravure | 1 (Plaques professionnelles) | Doublon déplacé | Technologies : Gravure | — | — | importable | Procédé de marquage : technologies. |
-| marquage | 2 (Coffrets cadeaux d’entreprise, Porte-clés personnalisés) | Doublon déplacé | — | — | — | hors taxonomie | Le procédé est porté par les technologies de la fiche. |
-| marquage de surface | 5 | Doublon déplacé | — | — | — | hors taxonomie | Le procédé est porté par les technologies de la fiche. |
-| marquage textile | 3 (Parapluies personnalisés, T-shirts personnalisés, Tote bags personnalisés) | Doublon déplacé | — | — | — | hors taxonomie | Le procédé est porté par les technologies de la fiche. |
-| transfert | 3 (Casquettes personnalisées, Polos personnalisés, Stickers vitrine) | Doublon déplacé | Technologies : Transfert textile | — | — | importable | Marquage textile : technologies. Pour Stickers vitrine, film d’application : hors taxonomie. |
-| braille à étudier | 1 (Boîtes pharmaceutiques) | À étudier | — | — | — | à étudier | — |
-| fixation à étudier | 1 (Stop-rayons) | À étudier | — | — | — | à étudier | — |
-| fixation | 3 (Signalétique de sécurité, Signalétique intérieure, Signalétique sur mesure) | Contrainte hors taxonomie | — | — | — | hors taxonomie | Accessoire de pose (décision actée avec la V2). |
-| impression des zones accessibles | 1 (Enveloppes) | Contrainte hors taxonomie | — | — | impression des zones accessibles | condition rattachée | Condition des technologies de la même fiche, conservée avec elles. |
-| impression motif | 1 (Papier d’emballage) | Contrainte hors taxonomie | — | — | — | hors taxonomie | Impression : relève des technologies. |
-| raccords | 1 (Habillage mural) | Contrainte hors taxonomie | — | — | — | hors taxonomie | Préparation et pose en lés. |
-| rembobinage | 1 (Étiquettes en rouleau) | Contrainte hors taxonomie | — | — | — | hors taxonomie | Conditionnement des rouleaux. |
+| Terme du fichier | Fiches | Classe | Résultat |
+|---|---|---|---|
+| agrafage | 8 | Terme existant | Agrafage — validé |
+| coins arrondis | 1 (Cartes promotionnelles) | Terme existant | Coins arrondis — validé |
+| couture | 5 | Terme existant | Couture — validé |
+| gaufrage | 2 (Boîtes cosmétiques, Cartes de visite) | Terme existant | Gaufrage — validé |
+| mi-chair | 1 (Stickers personnalisés) | Terme existant | Mi-chair — validé |
+| spirale | 7 | Terme existant | Spirale — validé |
+| coupe | 14 | Synonyme | Coupe droite — validé |
+| dos collé | 8 | Synonyme | Dos carré collé — validé |
+| découpe contour | 3 (Stickers personnalisés, Stickers vitrine, Stop-rayons) | Synonyme | Forme personnalisée — validé |
+| découpe mi-chair | 2 (Étiquettes en planche, Étiquettes en rouleau) | Synonyme | Mi-chair — validé |
+| montage | 3 (Frontons, Habillage de linéaires, Impression événementielle) | Synonyme | Assemblage — validé |
+| reliure rigide | 1 (Thèses et mémoires) | Synonyme | Couverture rigide — validé |
+| montage attache | 1 (Lanyards et tours de cou) | Variante technique | Assemblage — montage attache — validé |
+| montage cassette | 1 (Roll-ups) | Variante technique | Assemblage — montage cassette — validé |
+| montage poignées | 1 (Sacs en papier) | Variante technique | Assemblage — montage poignées — validé |
+| assemblage | 12 | Nouveau terme | Assemblage — validé |
+| collage | 6 | Nouveau terme | Collage — validé |
+| collage adapté | 1 (Boîtes alimentaires) | Nouveau terme | Collage (adapté) — validé |
+| collage en tête | 1 (Blocs-notes) | Nouveau terme | Collage en tête — validé |
+| fourreaux | 2 (Banderoles, Kakémonos) | Nouveau terme | Fourreaux — validé |
+| numérotation | 4 | Nouveau terme | Numérotation — validé |
+| ourlets | 4 | Nouveau terme | Ourlets — validé |
+| perforation | 2 (Coupons, Documents de formation) | Nouveau terme | Perforation — validé |
+| perçage | 6 | Nouveau terme | Perçage — validé |
+| pliage | 11 | Nouveau terme | Pliage — validé |
+| protection antidérapante | 1 (Marquage au sol) | Nouveau terme | Protection antidérapante — validé |
+| rainage | 10 | Nouveau terme | Rainage — validé |
+| renforts | 1 (Bâches) | Nouveau terme | Renforts — validé |
+| œillets | 2 (Banderoles, Bâches) | Nouveau terme | Œillets — validé |
+| dorure | 4 | Catégorie générique | Dorure à chaud (G3) : 4 fiches |
+| découpe | 38 | Catégorie générique | non résolu (G12) : 7 fiches ; non résolu (G13 cas 2) : 4 fiches ; réglé par la fiche (G13 cas 1) : Habillage de véhicules, Vinyles adhésifs ; réglé par la fiche (G16 cas 1) : Enseignes, Marquage au sol ; non résolu (G16 cas 2) : 7 fiches ; non résolu (E22) : Coffrets cadeaux d’entreprise ; Forme personnalisée (E1) : Chemises à rabats ; Forme personnalisée (G6) : 8 fiches ; Mi-chair (G7) : 6 fiches |
+| lamination | 3 (Habillage de vitrines, Habillage de véhicules, Vinyles adhésifs) | Catégorie générique | Pelliculage mat — lamination, Pelliculage brillant — lamination (G14) : Habillage de vitrines, Habillage de véhicules, Vinyles adhésifs |
+| marquage couverture | 1 (Agendas) | Catégorie générique | Dorure à chaud (E2) : Agendas |
+| pelliculage | 11 | Catégorie générique | Pelliculage mat, Pelliculage brillant (G2) : 11 fiches |
+| protection | 3 (Habillage mural, Panneaux publicitaires, Signalétique extérieure) | Catégorie générique | non résolu (G15) : Habillage mural, Panneaux publicitaires ; non résolu (E16) : Signalétique extérieure |
+| protection de surface | 2 (Étiquettes alimentaires, Étiquettes pharmaceutiques) | Catégorie générique | non résolu (G9) : Étiquettes alimentaires, Étiquettes pharmaceutiques |
+| protection selon usage | 1 (Affiches) | Catégorie générique | non résolu (G15) : Affiches |
+| vernis | 3 (Étiquettes cosmétiques, Étiquettes produits, Étiquettes transparentes) | Catégorie générique | Vernis UV (G8) : Étiquettes cosmétiques, Étiquettes produits, Étiquettes transparentes |
+| broderie | 2 (Casquettes personnalisées, Polos personnalisés) | Doublon déplacé | Technologies : Broderie — validé |
+| gravure | 1 (Plaques professionnelles) | Doublon déplacé | Technologies : Gravure — validé |
+| marquage | 2 (Coffrets cadeaux d’entreprise, Porte-clés personnalisés) | Doublon déplacé | hors taxonomie |
+| marquage de surface | 5 | Doublon déplacé | hors taxonomie |
+| marquage textile | 3 (Parapluies personnalisés, T-shirts personnalisés, Tote bags personnalisés) | Doublon déplacé | hors taxonomie |
+| transfert | 3 (Casquettes personnalisées, Polos personnalisés, Stickers vitrine) | Doublon déplacé | Technologies : Transfert textile — validé |
+| braille à étudier | 1 (Boîtes pharmaceutiques) | À étudier | à étudier (E5) |
+| fixation à étudier | 1 (Stop-rayons) | À étudier | à étudier (—) |
+| fixation | 3 (Signalétique de sécurité, Signalétique intérieure, Signalétique sur mesure) | Contrainte hors taxonomie | hors taxonomie |
+| impression des zones accessibles | 1 (Enveloppes) | Contrainte hors taxonomie | condition rattachée |
+| impression motif | 1 (Papier d’emballage) | Contrainte hors taxonomie | hors taxonomie |
+| raccords | 1 (Habillage mural) | Contrainte hors taxonomie | hors taxonomie |
+| rembobinage | 1 (Étiquettes en rouleau) | Contrainte hors taxonomie | hors taxonomie |
 
 ### Technologies
 
-| Terme du fichier | Fiches | Classe | Terme final | Variante | Condition conservée | Import | Remarque |
-|---|---|---|---|---|---|---|---|
-| flexographie | 11 | Terme existant | Flexographie | — | — | importable | — |
-| sublimation | 4 | Terme existant | Sublimation | — | — | importable | — |
-| sérigraphie | 8 | Terme existant | Sérigraphie | — | — | importable | — |
-| numérique | 52 | Synonyme | Impression numérique | — | — | importable | — |
-| numérique grand format | 22 | Synonyme | Impression grand format | — | — | importable | — |
-| offset | 48 | Synonyme | Impression offset | — | — | importable | — |
-| uv | 16 | Synonyme | Impression UV | — | — | importable | — |
-| impression textile numérique | 1 (T-shirts personnalisés) | Variante technique | Impression numérique | textile | — | importable | — |
-| broderie | 2 (Casquettes personnalisées, Polos personnalisés) | Nouveau terme | Broderie | — | — | importable | — |
-| gravure | 6 | Nouveau terme | Gravure | — | — | importable | — |
-| tampographie | 6 | Nouveau terme | Tampographie | — | — | importable | — |
-| transfert | 5 | Nouveau terme | Transfert textile | — | — | importable | — |
-| découpe numérique | 1 (Enseignes) | Doublon déplacé | Finitions : Découpe numérique | — | — | importable | Découpe : finitions. |
-| découpe vinyle | 4 | Doublon déplacé | Finitions : Découpe numérique | — | — | importable | Découpe : finitions. |
-| flexographie avec blanc à étudier | 1 (Étiquettes transparentes) | À étudier | — | — | — | à étudier | Flexographie et option blanc non confirmées pour cette fiche. |
-| gravure à étudier | 1 (Batteries externes personnalisées) | À étudier | — | — | — | à étudier | — |
-| marquage selon objet | 1 (Coffrets cadeaux d’entreprise) | Contrainte hors taxonomie | — | — | — | hors taxonomie | Procédé selon les articles du coffret. |
-
-## 11. Décisions actées et points à valider
-
-Actées par la validation de la V2 (23/12/2026) : règles de classement, 33 nouveaux termes, groupe Façonnage, groupe « Supports rigides et objets », génériques résolus fiche par fiche, fixation hors taxonomie, amendement du §11 de la Partie III à acter dans le CDC lors de la mise en œuvre. Amendées par les exigences du même jour : conditions conservées (et non plus retirées), libellés Aluminium composite, Polypropylène alvéolaire, PVC expansé et Transfert textile, Impression UV distincte d’Impression sur supports rigides.
-
-À valider avant migration et import :
-
-| N° | Point | Recommandation |
-|---|---|---|
-| R1 | Référentiel final de 91 termes (section 6), avec ses variantes et synonymes. | Valider. |
-| R2 | Modèle de données : champs `variants` sur les trois référentiels et `technicalDetails` sur les produits, liste fermée des conditions (section 3). Migration additive, sans perte de données. | Valider. |
-| R3 | Affichage des variantes et conditions dans la grille Bento ; `material` du JSON-LD limité aux matières confirmées sans condition. | Valider. |
-| R4 | Import des 435 relations importables, conditions comprises, avec lecture prudente des listes du point C ; fiches déjà renseignées laissées intactes. | Valider ; les compatibilités des points A, B et D attendent Printcom. |
-| R5 | Publication des seuls termes reliés à une fiche publiée. | Valider (action de l’administrateur). |
+| Terme du fichier | Fiches | Classe | Résultat |
+|---|---|---|---|
+| flexographie | 11 | Terme existant | Flexographie — validé |
+| sublimation | 4 | Terme existant | Sublimation — validé |
+| sérigraphie | 8 | Terme existant | Sérigraphie — validé |
+| numérique | 52 | Synonyme | Impression numérique — validé |
+| numérique grand format | 22 | Synonyme | Impression grand format — validé |
+| offset | 48 | Synonyme | Impression offset — validé |
+| uv | 16 | Synonyme | Impression UV — validé |
+| impression textile numérique | 1 (T-shirts personnalisés) | Variante technique | Impression numérique — textile — validé |
+| broderie | 2 (Casquettes personnalisées, Polos personnalisés) | Nouveau terme | Broderie — validé |
+| gravure | 6 | Nouveau terme | Gravure — validé |
+| tampographie | 6 | Nouveau terme | Tampographie — validé |
+| transfert | 5 | Nouveau terme | Transfert textile — validé |
+| découpe numérique | 1 (Enseignes) | Doublon déplacé | Finitions : Découpe numérique — validé |
+| découpe vinyle | 4 | Doublon déplacé | Finitions : Découpe numérique — validé |
+| flexographie avec blanc à étudier | 1 (Étiquettes transparentes) | À étudier | à étudier (E10) |
+| gravure à étudier | 1 (Batteries externes personnalisées) | À étudier | à étudier (E21) |
+| marquage selon objet | 1 (Coffrets cadeaux d’entreprise) | Contrainte hors taxonomie | hors taxonomie |
 
 ## 12. Mise en œuvre après validation (non réalisée)
 
-1. CDC : Partie III §11 (référentiel, variantes, conditions) et Partie V.
-2. Schéma : valeur de groupe `faconnage`, champs `variants` et `technicalDetails` (migration additive) ; libellés de groupe et de termes modifiés sans changement de structure.
-3. Données : nouveaux termes en brouillon, libellés retenus, synonymes et variantes (migration de données idempotente) ; aucun identifiant, slug ou relation existant modifié.
-4. Relations : import des relations importables, avec variantes et conditions ; points A, B et D après réponse de Printcom.
-5. Affichage : variantes et conditions dans la grille Bento ; `material` dans le JSON-LD. Contrôles sur la preview (HTML initial, SEO, Core Web Vitals) avant toute fusion.
-6. Publication des termes par l’administrateur.
+1. CDC : Partie III §11 (référentiel, variantes, conditions, registre) et Partie V (décisions du questionnaire).
+2. Schéma : valeur de groupe `faconnage`, champs `variants` et `technicalDetails` (migration additive, relue avant fusion).
+3. Données : nouveaux termes en brouillon, libellés retenus, synonymes et variantes (migration de données idempotente) ; aucun identifiant, slug ou relation existant modifié ; sauvegarde Neon avant toute opération en production.
+4. Relations : import des relations validées avec variantes et conditions, sur la preview d’abord.
+5. Affichage : grille Bento et JSON-LD ; contrôles sur la preview (HTML initial, SEO, Core Web Vitals) avant toute fusion.
+6. Publication des termes par l’administrateur (R5), après accord.
 
-## Annexe : effet par fiche
+## Annexe : grille technique par fiche
 
-Affichage proposé dans la grille, une fois les termes publiés : relations importables (avec variantes et conditions), puis éléments en attente et hors taxonomie.
+Affichage prévu une fois les termes publiés. Les mentions non résolues, capacités à étudier et contraintes hors taxonomie ne sont pas affichées.
 
-| Fiche | Supports et matières | Finitions | Technologies | En attente | Hors taxonomie |
-|---|---|---|---|---|---|
-| Cartes de visite | Offset ; Texturé | Gaufrage | Impression offset ; Impression numérique | Papier couché (générique), Pelliculage (générique), Dorure (générique) | — |
-| Papier à en-tête | Offset | Coupe droite | Impression offset ; Impression numérique | — | — |
-| Enveloppes | Offset ; Kraft | — | Impression offset (impression des zones accessibles) ; Impression numérique (impression des zones accessibles) | — | — |
-| Chemises à rabats | Carton compact | Rainage | Impression offset ; Impression numérique | Découpe (générique), Pelliculage (générique) | — |
-| Blocs-notes | Offset | Collage en tête ; Coupe droite | Impression offset ; Impression numérique | Carton de fond (générique) | — |
-| Carnets personnalisés | Offset | Couture ; Spirale | Impression offset ; Impression numérique | Carton de couverture (générique), Dorure (générique) | — |
-| Factures et bons | Offset ; Papier autocopiant | Coupe droite ; Numérotation ; Assemblage | Impression offset ; Impression numérique | — | — |
-| Formulaires autocopiants | Papier autocopiant | Assemblage ; Collage ; Numérotation | Impression offset ; Impression numérique | — | — |
-| Calendriers | — | Spirale ; Rainage | Impression offset ; Impression numérique | Papier couché (générique), Carton (générique) | — |
-| Agendas | Offset | Couture ; Spirale | Impression offset ; Impression numérique | Carton (générique), Marquage couverture (générique) | — |
-| Flyers | Offset | Coupe droite | Impression offset ; Impression numérique | Papier couché (générique), Pelliculage (générique) | — |
-| Dépliants | Offset | Rainage ; Pliage | Impression offset ; Impression numérique | Papier couché (générique) | — |
-| Plaquettes commerciales | — | Pliage ; Agrafage | Impression offset ; Impression numérique | Papier couché (générique), Carton de couverture (générique), Pelliculage (générique) | — |
-| Brochures | Offset | Agrafage ; Dos carré collé | Impression offset ; Impression numérique | Papier couché (générique), Pelliculage (générique) | — |
-| Catalogues | Offset | Dos carré collé ; Couture ; Spirale | Impression offset ; Impression numérique | Papier couché (générique) | — |
-| Fiches produits | Offset | Coupe droite | Impression offset ; Impression numérique | Papier couché (générique), Pelliculage (générique) | — |
-| Prospectus | Offset | Coupe droite ; Pliage | Impression offset ; Impression numérique | Papier couché (générique) | — |
-| Coupons | Offset | Perforation ; Coupe droite ; Numérotation | Impression offset ; Impression numérique | Couché (générique) | — |
-| Cartes promotionnelles | — | Coins arrondis ; Coupe droite | Impression offset ; Impression numérique | Papier épais (générique), Carton (générique), Pelliculage (générique) | — |
-| Mailings imprimés | Offset | Pliage ; Coupe droite | Impression offset ; Impression numérique | Couché (générique) | — |
-| Livres | Offset | Dos carré collé ; Couture | Impression offset ; Impression numérique | Couché (générique), Carton (générique) | — |
-| Magazines | Offset | Agrafage ; Dos carré collé | Impression offset ; Impression numérique | Papier couché (générique) | — |
-| Rapports annuels | Offset | Dos carré collé ; Agrafage | Impression offset ; Impression numérique | Papier couché (générique), Pelliculage (générique) | — |
-| Rapports institutionnels | Offset | Agrafage ; Dos carré collé | Impression offset ; Impression numérique | Couché (générique) | — |
-| Manuels | Offset | Spirale ; Dos carré collé | Impression offset ; Impression numérique | Couché (générique) | — |
-| Guides | Offset | Agrafage ; Spirale ; Pliage | Impression offset ; Impression numérique | Couché (générique) | — |
-| Livrets | Offset | Agrafage ; Pliage | Impression offset ; Impression numérique | Couché (générique) | — |
-| Journaux | Papier journal ; Offset | Pliage ; Coupe droite | Impression offset ; Impression numérique | — | — |
-| Thèses et mémoires | Offset | Dos carré collé ; Couverture rigide | Impression numérique ; Impression offset | Carton (générique) | — |
-| Documents de formation | Offset | Spirale ; Agrafage ; Perforation | Impression numérique ; Impression offset | Carton (générique) | — |
-| Boîtes pliantes | Carton compact ; Microcannelure | Rainage ; Collage | Impression offset ; Impression numérique | Découpe (générique) | — |
-| Étuis produits | Carton compact | Rainage ; Collage | Impression offset ; Impression numérique | Découpe (générique) | — |
-| Boîtes alimentaires | — | Rainage ; Collage (adapté) | Impression offset ; Flexographie | Carton — adapté au contact alimentaire, sous réserve documentaire (générique), Découpe (générique) | — |
-| Boîtes cosmétiques | Carton compact | Gaufrage | Impression offset ; Impression numérique | Dorure (générique), Pelliculage (générique), Découpe (générique) | — |
-| Boîtes pharmaceutiques | Carton compact (à spécification validée) | Rainage | Impression offset ; Impression numérique | Découpe (générique), Braille à étudier (à étudier) | — |
-| Fourreaux | Carton compact | Rainage ; Collage | Impression offset ; Impression numérique | Papier épais (générique), Découpe (générique) | — |
-| Pochettes | — | Pliage ; Collage | Impression offset ; Flexographie ; Impression numérique | Papier (générique), Carton léger (générique), Film — selon usage (générique), Découpe (générique) | — |
-| Sacs en papier | Kraft | Pliage ; Collage ; Assemblage — montage poignées | Impression offset ; Flexographie | Papier couché (générique) | — |
-| Papier d’emballage | Kraft ; Papier de soie | Coupe droite | Flexographie ; Impression offset | — | impression motif |
-| Packaging sur mesure | Carton compact ; Carton ondulé | Rainage ; Assemblage | Impression offset ; Impression numérique ; Flexographie | Découpe (générique) | calage selon étude |
-| Étiquettes produits | Autocollant ; Film polypropylène | — | Flexographie ; Impression numérique | Découpe (générique), Vernis (générique) | — |
-| Étiquettes alimentaires | Autocollant ; Film polypropylène (à spécification validée) | — | Flexographie ; Impression numérique | Découpe (générique), Protection de surface (générique) | — |
-| Étiquettes cosmétiques | Film polypropylène ; Autocollant | — | Flexographie ; Impression numérique | Découpe (générique), Vernis (générique), Dorure (générique) | — |
-| Étiquettes pharmaceutiques | Autocollant | — | Flexographie ; Impression numérique | Film — à spécification validée (générique), Découpe (générique), Protection de surface (générique) | — |
-| Étiquettes en rouleau | Autocollant ; Film polypropylène | Mi-chair | Flexographie ; Impression numérique | — | rembobinage |
-| Étiquettes en planche | Autocollant | Mi-chair | Impression numérique ; Impression offset | Film adhésif (générique) | — |
-| Stickers personnalisés | Autocollant ; Vinyle | Forme personnalisée ; Mi-chair | Impression numérique ; Sérigraphie | Pelliculage (générique) | — |
-| Stickers vitrine | Vinyle ; Film transparent | Forme personnalisée ; Découpe numérique | Impression numérique | — | transfert (film d’application) |
-| Étiquettes transparentes | Film transparent — adhésif | — | Impression numérique | Découpe (générique), Vernis (générique), Flexographie avec blanc à étudier (à étudier) | — |
-| Étiquettes de sécurité | Film destructible | Numérotation | Impression numérique ; Flexographie | Film témoin à étudier (à étudier), Découpe (générique) | — |
-| Présentoirs de comptoir | Carton compact ; Microcannelure | Rainage ; Assemblage | Impression offset ; Impression grand format | PVC expansé (à confirmer), Découpe (générique) | — |
-| Présentoirs de sol | Carton ondulé ; Bois (selon étude) | Assemblage | Impression grand format ; Impression offset | PVC expansé (à confirmer), Découpe (générique) | — |
-| Stop-rayons | Plastique — PET | Forme personnalisée | Impression numérique ; Impression offset | PVC expansé (à confirmer), Carton (générique), Fixation à étudier (à étudier) | — |
-| Frontons | Carton plume | Assemblage | Impression grand format | PVC expansé (à confirmer), Carton (générique), Découpe (générique) | — |
-| Totems | Aluminium composite | Assemblage | Impression grand format ; Impression UV | PVC expansé (à confirmer), Carton (générique), Découpe (générique) | — |
-| Chevalets | Métal — aluminium (selon structure) | Pliage ; Assemblage | Impression numérique ; Impression offset | PVC expansé (à confirmer), Carton (générique), Découpe (générique) | — |
-| Kakémonos | Textile ; Bâche | Ourlets ; Fourreaux | Impression grand format ; Sublimation | Film (générique) | — |
-| Roll-ups | Film roll-up ; Textile (adapté) | Coupe droite ; Assemblage — montage cassette | Impression grand format | — | — |
-| Displays | Plexiglas | Pliage ; Assemblage | Impression numérique ; Impression UV | PVC expansé (à confirmer), Carton (générique), Découpe (générique) | — |
-| Habillage de linéaires | Vinyle | Assemblage | Impression grand format | PVC expansé (à confirmer), Carton (générique), Découpe (générique) | — |
-| Affiches | Papier affiche | Coupe droite | Impression grand format ; Impression offset | Papier couché (générique), Protection — selon usage (générique) | — |
-| Posters | Papier photo | Coupe droite | Impression grand format | Papier couché (générique), Pelliculage (générique) | — |
-| Bâches | Bâche — PVC | Ourlets ; Œillets ; Renforts | Impression grand format | Bâche mesh (à confirmer) | — |
-| Banderoles | Bâche — PVC ; Textile | Ourlets ; Œillets ; Fourreaux | Impression grand format ; Sublimation | — | — |
-| Panneaux publicitaires | Aluminium composite ; Polypropylène alvéolaire | Perçage | Impression UV ; Impression grand format | PVC expansé (à confirmer), Découpe (générique), Protection (générique) | — |
-| Vinyles adhésifs | Vinyle — monomère, polymère, coulé | Découpe numérique | Impression grand format | Découpe (générique), Lamination (générique) | — |
-| Habillage de vitrines | Vinyle — opaque ; Film dépoli | — | Impression grand format | Vinyle microperforé (à confirmer), Découpe (générique), Lamination (générique) | — |
-| Habillage mural | Film mural ; Papier mural | — | Impression grand format | Découpe (générique), Protection (générique) | raccords |
-| Habillage de véhicules | Vinyle — polymère, coulé | Découpe numérique | Impression grand format | Découpe (générique), Lamination (générique) | — |
-| Impression événementielle | Textile ; Bâche | Ourlets ; Assemblage | Impression grand format ; Impression offset | Papier (générique), Panneaux rigides (générique), Découpe (générique) | — |
-| Enseignes | Aluminium composite ; Plexiglas ; Métal | Assemblage ; Découpe numérique | Impression UV | Découpe (générique) | — |
-| Plaques professionnelles | Plexiglas ; Aluminium composite ; Métal | Perçage | Gravure ; Impression UV | Découpe (générique) | — |
-| Signalétique intérieure | Plexiglas ; Aluminium composite | Perçage | Impression UV ; Impression grand format | PVC expansé (à confirmer), Découpe (générique) | fixation |
-| Signalétique extérieure | Aluminium composite ; Métal | Perçage | Impression UV ; Impression grand format | PVC expansé (à confirmer), Découpe (générique), Protection (générique) | — |
-| Signalétique directionnelle | Aluminium composite ; Plexiglas | Perçage | Impression UV ; Impression grand format | PVC expansé (à confirmer), Découpe (générique) | — |
-| Signalétique de sécurité | Métal — aluminium ; Support photoluminescent | — | Impression UV ; Sérigraphie | PVC expansé (à confirmer), Découpe (générique) | fixation |
-| Panneaux de chantier | Polypropylène alvéolaire ; Aluminium composite | Perçage | Impression UV ; Impression grand format | PVC expansé (à confirmer), Découpe (générique) | — |
-| Marquage au sol | Film de sol | Protection antidérapante ; Découpe numérique | Impression numérique | Adhésif industriel à étudier (à étudier), Découpe (générique) | — |
-| Signalétique sur mesure | Plexiglas ; Métal ; Aluminium composite | Assemblage | Impression UV ; Impression grand format ; Gravure | PVC expansé (à confirmer), Découpe (générique) | fixation |
-| Coffrets cadeaux d’entreprise | — | Assemblage | Impression offset ; Impression numérique | Carton (générique), Découpe (générique) | calage, articles selon composition, marquage, marquage selon objet |
-| Batteries externes personnalisées | Plastique (selon référence) ; Métal (selon référence) | — | Tampographie ; Impression UV | Gravure à étudier (à étudier) | Marquage de surface |
-| Parapluies personnalisés | Textile ; Métal (selon modèle) | — | Sérigraphie ; Transfert textile | — | Marquage textile |
-| Lanyards et tours de cou | Textile — polyester | Assemblage — montage attache | Sublimation ; Sérigraphie | — | accessoires selon référence, Couture (couture de la sangle) |
-| Clés USB personnalisées | Plastique (selon modèle) ; Métal (selon modèle) ; Bois (selon modèle) | — | Tampographie ; Gravure ; Impression UV | — | Marquage de surface |
-| Porte-clés personnalisés | Métal (selon modèle) ; Plastique (selon modèle) ; Textile (selon modèle) | Assemblage | Gravure ; Tampographie ; Impression UV | — | Marquage |
-| Casquettes personnalisées | Textile — coton, polyester (selon modèle) | — | Broderie ; Transfert textile ; Sérigraphie | — | — |
-| Polos personnalisés | Textile — coton piqué, polyester, mélange (selon modèle) | — | Broderie ; Transfert textile ; Sérigraphie | — | — |
-| T-shirts personnalisés | Textile — coton, polyester (selon modèle) | — | Sérigraphie ; Transfert textile ; Impression numérique — textile | — | Marquage textile |
-| Tote bags personnalisés | Textile — coton, polyester (selon modèle) ; Toile (selon modèle) | — | Sérigraphie ; Transfert textile | — | Marquage textile |
-| Gourdes et bouteilles personnalisées | Métal — inox, aluminium (selon référence) ; Plastique (selon référence) | — | Gravure ; Tampographie ; Impression UV | — | Marquage de surface |
-| Mugs personnalisés | Céramique (selon modèle) ; Métal (selon modèle) | — | Sublimation ; Tampographie | — | Marquage de surface |
-| Stylos personnalisés | Plastique (selon modèle) ; Métal (selon modèle) | — | Tampographie ; Gravure ; Impression UV | — | Marquage de surface |
+### Papeterie d’entreprise
+
+| Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
+|---|---|---|---|---|---|---|
+| Cartes de visite | Offset ; Texturé ; Couché mat ; Couché brillant | Gaufrage ; Pelliculage mat ; Pelliculage brillant ; Dorure à chaud | Impression offset ; Impression numérique | — | — | — |
+| Papier à en-tête | Offset | Coupe droite | Impression offset ; Impression numérique | — | — | — |
+| Enveloppes | Offset ; Kraft | — | Impression offset (impression des zones accessibles) ; Impression numérique (impression des zones accessibles) | — | — | — |
+| Chemises à rabats | Carton compact | Rainage ; Forme personnalisée ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
+| Blocs-notes | Offset ; Carton gris | Collage en tête ; Coupe droite | Impression offset ; Impression numérique | — | — | — |
+| Carnets personnalisés | Offset ; Carton compact | Couture ; Spirale ; Dorure à chaud | Impression offset ; Impression numérique | — | — | — |
+| Factures et bons | Offset ; Papier autocopiant | Coupe droite ; Numérotation ; Assemblage | Impression offset ; Impression numérique | — | — | — |
+| Formulaires autocopiants | Papier autocopiant | Assemblage ; Collage ; Numérotation | Impression offset ; Impression numérique | — | — | — |
+| Calendriers | Couché mat ; Couché brillant ; Carton gris | Spirale ; Rainage | Impression offset ; Impression numérique | — | — | — |
+| Agendas | Offset ; Carton compact | Couture ; Spirale ; Dorure à chaud | Impression offset ; Impression numérique | — | — | — |
+
+### Supports marketing
+
+| Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
+|---|---|---|---|---|---|---|
+| Flyers | Offset ; Couché mat ; Couché brillant | Coupe droite ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
+| Dépliants | Offset ; Couché mat ; Couché brillant | Rainage ; Pliage | Impression offset ; Impression numérique | — | — | — |
+| Plaquettes commerciales | Couché mat ; Couché brillant ; Carton compact | Pliage ; Agrafage ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
+| Brochures | Offset ; Couché mat ; Couché brillant | Agrafage ; Dos carré collé ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
+| Catalogues | Offset ; Couché mat ; Couché brillant | Dos carré collé ; Couture ; Spirale | Impression offset ; Impression numérique | — | — | — |
+| Fiches produits | Offset ; Couché mat ; Couché brillant | Coupe droite ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
+| Prospectus | Offset ; Couché mat ; Couché brillant | Coupe droite ; Pliage | Impression offset ; Impression numérique | — | — | — |
+| Coupons | Offset ; Couché mat ; Couché brillant | Perforation ; Coupe droite ; Numérotation | Impression offset ; Impression numérique | — | — | — |
+| Cartes promotionnelles | Bristol ; Carton compact | Coins arrondis ; Coupe droite ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
+| Mailings imprimés | Offset ; Couché mat ; Couché brillant | Pliage ; Coupe droite | Impression offset ; Impression numérique | — | — | — |
+
+### Édition et documents
+
+| Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
+|---|---|---|---|---|---|---|
+| Livres | Offset ; Couché mat ; Couché brillant ; Carton compact | Dos carré collé ; Couture | Impression offset ; Impression numérique | — | — | — |
+| Magazines | Offset ; Couché mat ; Couché brillant | Agrafage ; Dos carré collé | Impression offset ; Impression numérique | — | — | — |
+| Rapports annuels | Offset ; Couché mat ; Couché brillant | Dos carré collé ; Agrafage ; Pelliculage mat ; Pelliculage brillant | Impression offset ; Impression numérique | — | — | — |
+| Rapports institutionnels | Offset ; Couché mat ; Couché brillant | Agrafage ; Dos carré collé | Impression offset ; Impression numérique | — | — | — |
+| Manuels | Offset ; Couché mat ; Couché brillant | Spirale ; Dos carré collé | Impression offset ; Impression numérique | — | — | — |
+| Guides | Offset ; Couché mat ; Couché brillant | Agrafage ; Spirale ; Pliage | Impression offset ; Impression numérique | — | — | — |
+| Livrets | Offset ; Couché mat ; Couché brillant | Agrafage ; Pliage | Impression offset ; Impression numérique | — | — | — |
+| Journaux | Papier journal ; Offset | Pliage ; Coupe droite | Impression offset ; Impression numérique | — | — | — |
+| Thèses et mémoires | Offset ; Carton compact ; Carton gris | Dos carré collé ; Couverture rigide | Impression numérique ; Impression offset | — | — | — |
+| Documents de formation | Offset ; Carton compact | Spirale ; Agrafage ; Perforation | Impression numérique ; Impression offset | — | — | — |
+
+### Packaging
+
+| Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
+|---|---|---|---|---|---|---|
+| Boîtes pliantes | Carton compact ; Microcannelure | Rainage ; Collage ; Forme personnalisée | Impression offset ; Impression numérique | — | — | — |
+| Étuis produits | Carton compact | Rainage ; Collage ; Forme personnalisée | Impression offset ; Impression numérique | — | — | — |
+| Boîtes alimentaires | Carton compact (adapté au contact alimentaire, sous réserve documentaire) | Rainage ; Collage (adapté) ; Forme personnalisée | Impression offset ; Flexographie | — | — | — |
+| Boîtes cosmétiques | Carton compact | Gaufrage ; Dorure à chaud ; Pelliculage mat ; Pelliculage brillant ; Forme personnalisée | Impression offset ; Impression numérique | — | — | — |
+| Boîtes pharmaceutiques | Carton compact (à spécification validée) | Rainage ; Forme personnalisée | Impression offset ; Impression numérique | — | Braille à étudier | — |
+| Fourreaux | Carton compact ; Bristol | Rainage ; Collage ; Forme personnalisée | Impression offset ; Impression numérique | — | — | — |
+| Pochettes | Offset ; Kraft ; Carton compact | Pliage ; Collage ; Forme personnalisée | Impression offset ; Flexographie ; Impression numérique | Film (selon usage) | — | — |
+| Sacs en papier | Kraft ; Couché mat ; Couché brillant | Pliage ; Collage ; Assemblage — montage poignées | Impression offset ; Flexographie | — | — | — |
+| Papier d’emballage | Kraft ; Papier de soie | Coupe droite | Flexographie ; Impression offset | — | — | impression motif |
+| Packaging sur mesure | Carton compact ; Carton ondulé | Rainage ; Assemblage ; Forme personnalisée | Impression offset ; Impression numérique ; Flexographie | — | — | calage selon étude |
+
+### Étiquettes et stickers
+
+| Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
+|---|---|---|---|---|---|---|
+| Étiquettes produits | Autocollant ; Film polypropylène | Mi-chair ; Vernis UV | Flexographie ; Impression numérique | — | — | — |
+| Étiquettes alimentaires | Autocollant ; Film polypropylène (à spécification validée) | Mi-chair | Flexographie ; Impression numérique | Protection de surface | — | — |
+| Étiquettes cosmétiques | Film polypropylène ; Autocollant | Mi-chair ; Vernis UV ; Dorure à chaud | Flexographie ; Impression numérique | — | — | — |
+| Étiquettes pharmaceutiques | Autocollant | Mi-chair | Flexographie ; Impression numérique | Film (à spécification validée), Protection de surface | — | — |
+| Étiquettes en rouleau | Autocollant ; Film polypropylène | Mi-chair | Flexographie ; Impression numérique | — | — | rembobinage |
+| Étiquettes en planche | Autocollant | Mi-chair | Impression numérique ; Impression offset | Film adhésif | — | — |
+| Stickers personnalisés | Autocollant ; Vinyle | Forme personnalisée ; Mi-chair ; Pelliculage mat ; Pelliculage brillant | Impression numérique ; Sérigraphie | — | — | — |
+| Stickers vitrine | Vinyle ; Film transparent | Forme personnalisée ; Découpe numérique | Impression numérique | — | — | transfert (film d’application) |
+| Étiquettes transparentes | Film transparent — adhésif | Mi-chair ; Vernis UV | Impression numérique | — | Flexographie avec blanc à étudier | — |
+| Étiquettes de sécurité | Film destructible | Numérotation ; Mi-chair | Impression numérique ; Flexographie | — | Film témoin à étudier | — |
+
+### PLV et supports de vente
+
+| Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
+|---|---|---|---|---|---|---|
+| Présentoirs de comptoir | Carton compact ; Microcannelure ; PVC expansé | Rainage ; Assemblage | Impression offset ; Impression grand format | Découpe | — | — |
+| Présentoirs de sol | Carton ondulé ; PVC expansé ; Bois (selon étude) | Assemblage | Impression grand format ; Impression offset | Découpe | — | — |
+| Stop-rayons | PVC expansé ; Plastique — PET | Forme personnalisée | Impression numérique ; Impression offset | Carton | Fixation à étudier | — |
+| Frontons | PVC expansé ; Carton plume | Assemblage | Impression grand format | Carton, Découpe | — | — |
+| Totems | PVC expansé ; Aluminium composite | Assemblage | Impression grand format ; Impression UV | Carton, Découpe | — | — |
+| Chevalets | PVC expansé ; Métal — aluminium (selon structure) | Pliage ; Assemblage | Impression numérique ; Impression offset | Carton, Découpe | — | — |
+| Kakémonos | Textile ; Bâche | Ourlets ; Fourreaux | Impression grand format ; Sublimation | Film | — | — |
+| Roll-ups | Film roll-up ; Textile (adapté) | Coupe droite ; Assemblage — montage cassette | Impression grand format | — | — | — |
+| Displays | PVC expansé ; Plexiglas | Pliage ; Assemblage | Impression numérique ; Impression UV | Carton, Découpe | — | — |
+| Habillage de linéaires | PVC expansé ; Vinyle | Assemblage | Impression grand format | Carton, Découpe | — | — |
+
+### Affichage et grand format
+
+| Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
+|---|---|---|---|---|---|---|
+| Affiches | Papier affiche ; Couché mat ; Couché brillant | Coupe droite | Impression grand format ; Impression offset | Protection (selon usage) | — | — |
+| Posters | Papier photo ; Couché mat ; Couché brillant | Coupe droite ; Pelliculage mat ; Pelliculage brillant | Impression grand format | — | — | — |
+| Bâches | Bâche — PVC, mesh | Ourlets ; Œillets ; Renforts | Impression grand format | — | — | — |
+| Banderoles | Bâche — PVC ; Textile | Ourlets ; Œillets ; Fourreaux | Impression grand format ; Sublimation | — | — | — |
+| Panneaux publicitaires | PVC expansé ; Aluminium composite ; Polypropylène alvéolaire | Perçage | Impression UV ; Impression grand format | Découpe, Protection | — | — |
+| Vinyles adhésifs | Vinyle — monomère, polymère, coulé | Découpe numérique ; Pelliculage mat — lamination ; Pelliculage brillant — lamination | Impression grand format | — | — | — |
+| Habillage de vitrines | Vinyle — opaque, microperforé ; Film dépoli | Pelliculage mat — lamination ; Pelliculage brillant — lamination | Impression grand format | Découpe | — | — |
+| Habillage mural | Film mural ; Papier mural | — | Impression grand format | Découpe, Protection | — | raccords |
+| Habillage de véhicules | Vinyle — polymère, coulé | Découpe numérique ; Pelliculage mat — lamination ; Pelliculage brillant — lamination | Impression grand format | — | — | — |
+| Impression événementielle | Textile ; Bâche | Ourlets ; Assemblage | Impression grand format ; Impression offset | Papier, Panneaux rigides, Découpe | — | — |
+
+### Signalétique
+
+| Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
+|---|---|---|---|---|---|---|
+| Enseignes | Aluminium composite ; Plexiglas ; Métal | Assemblage ; Découpe numérique | Impression UV | — | — | — |
+| Plaques professionnelles | Plexiglas ; Aluminium composite ; Métal | Perçage | Gravure ; Impression UV | Découpe | — | — |
+| Signalétique intérieure | PVC expansé ; Plexiglas ; Aluminium composite | Perçage | Impression UV ; Impression grand format | Découpe | — | fixation |
+| Signalétique extérieure | Aluminium composite ; Métal ; PVC expansé (adapté) | Perçage | Impression UV ; Impression grand format | Découpe, Protection | — | — |
+| Signalétique directionnelle | PVC expansé ; Aluminium composite ; Plexiglas | Perçage | Impression UV ; Impression grand format | Découpe | — | — |
+| Signalétique de sécurité | PVC expansé ; Métal — aluminium ; Support photoluminescent | — | Impression UV ; Sérigraphie | Découpe | — | fixation |
+| Panneaux de chantier | Polypropylène alvéolaire ; Aluminium composite ; PVC expansé | Perçage | Impression UV ; Impression grand format | Découpe | — | — |
+| Marquage au sol | Film de sol | Protection antidérapante — lamination ; Découpe numérique | Impression numérique | — | Adhésif industriel à étudier | — |
+| Signalétique sur mesure | PVC expansé ; Plexiglas ; Métal ; Aluminium composite | Assemblage | Impression UV ; Impression grand format ; Gravure | Découpe | — | fixation |
+
+### Goodies et objets publicitaires
+
+| Fiche | Supports et matières | Finitions | Technologies | Non résolu | À étudier | Hors taxonomie |
+|---|---|---|---|---|---|---|
+| Coffrets cadeaux d’entreprise | — | Assemblage | Impression offset ; Impression numérique | Carton, Découpe | — | calage, articles selon composition, marquage, marquage selon objet |
+| Batteries externes personnalisées | Plastique (selon référence) ; Métal (selon référence) | — | Tampographie ; Impression UV | — | Gravure à étudier | Marquage de surface |
+| Parapluies personnalisés | Textile ; Métal (selon modèle) | — | Sérigraphie ; Transfert textile | Fibre (structure) (selon modèle) | — | Marquage textile |
+| Lanyards et tours de cou | Textile — polyester | Assemblage — montage attache | Sublimation ; Sérigraphie | — | — | accessoires selon référence, Couture (couture de la sangle) |
+| Clés USB personnalisées | Plastique (selon modèle) ; Métal (selon modèle) ; Bois (selon modèle) | — | Tampographie ; Gravure ; Impression UV | — | — | Marquage de surface |
+| Porte-clés personnalisés | Métal (selon modèle) ; Plastique (selon modèle) ; Textile (selon modèle) | Assemblage | Gravure ; Tampographie ; Impression UV | — | — | Marquage |
+| Casquettes personnalisées | Textile — coton, polyester (selon modèle) | — | Broderie ; Transfert textile ; Sérigraphie | — | — | — |
+| Polos personnalisés | Textile — coton piqué, polyester, mélange (selon modèle) | — | Broderie ; Transfert textile ; Sérigraphie | — | — | — |
+| T-shirts personnalisés | Textile — coton, polyester (selon modèle) | — | Sérigraphie ; Transfert textile ; Impression numérique — textile | — | — | Marquage textile |
+| Tote bags personnalisés | Textile — coton, polyester (selon modèle) ; Toile (selon modèle) | — | Sérigraphie ; Transfert textile | — | — | Marquage textile |
+| Gourdes et bouteilles personnalisées | Métal — inox, aluminium (selon référence) ; Plastique (selon référence) | — | Gravure ; Tampographie ; Impression UV | — | — | Marquage de surface |
+| Mugs personnalisés | Céramique (selon modèle) ; Métal (selon modèle) | — | Sublimation ; Tampographie | — | — | Marquage de surface |
+| Stylos personnalisés | Plastique (selon modèle) ; Métal (selon modèle) | — | Tampographie ; Gravure ; Impression UV | — | — | Marquage de surface |
