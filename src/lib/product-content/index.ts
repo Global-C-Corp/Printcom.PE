@@ -10,6 +10,7 @@ import { supportsMarketing } from './supports-marketing.ts'
 import type { ProductContent } from './types.ts'
 
 export type { ProductContent } from './types.ts'
+export { COMMERCIAL_OFFER } from './offer.ts'
 
 /**
  * Contenus éditoriaux des 92 produits de la Partie III, par famille, dans l'ordre de la taxonomie

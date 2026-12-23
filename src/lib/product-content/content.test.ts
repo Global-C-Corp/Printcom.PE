@@ -6,7 +6,12 @@ import { affichageEtGrandFormat } from './affichage-et-grand-format.ts'
 import { editionEtDocuments } from './edition-et-documents.ts'
 import { etiquettesEtStickers } from './etiquettes-et-stickers.ts'
 import { goodies } from './goodies.ts'
-import { getProductContent, hasProductContent, PRODUCT_CONTENTS } from './index.ts'
+import {
+  COMMERCIAL_OFFER,
+  getProductContent,
+  hasProductContent,
+  PRODUCT_CONTENTS,
+} from './index.ts'
 import { packaging } from './packaging.ts'
 import { papeterieDEntreprise } from './papeterie-d-entreprise.ts'
 import { plvEtSupportsDeVente } from './plv-et-supports-de-vente.ts'
@@ -108,4 +113,13 @@ test('aucun prix, montant, délai chiffré ni superlatif non vérifiable', () =>
       assert.doesNotMatch(text, forbidden, `${content.slug} : ${text}`)
     }
   }
+  const { title, intro, points, cta, email } = COMMERCIAL_OFFER
+  for (const text of [title, intro, ...points, cta, email.question, email.label])
+    assert.doesNotMatch(text, forbidden, text)
+})
+
+test('offre commerciale partagée : trois engagements, CTA devis et courriel commercial', () => {
+  assert.equal(COMMERCIAL_OFFER.points.length, 3)
+  assert.equal(COMMERCIAL_OFFER.cta, 'Obtenir mon devis')
+  assert.equal(COMMERCIAL_OFFER.email.href, 'mailto:sales@printcom.ma')
 })

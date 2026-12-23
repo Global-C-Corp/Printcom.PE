@@ -2,11 +2,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Breadcrumb } from '@/components/Breadcrumb'
-import { BrandValue } from '@/components/category/CategorySections'
 import { Faq } from '@/components/Faq'
 import { JsonLd } from '@/components/JsonLd'
 import { MediaImage } from '@/components/MediaImage'
 import { CardCarousel } from '@/components/product/CardCarousel'
+import { CommercialOffer } from '@/components/product/CommercialOffer'
 import { TechnicalBento } from '@/components/product/TechnicalBento'
 import { AddToRequest } from '@/components/rfq/AddToRequest'
 import { TrackViewItem } from '@/components/TrackViewItem'
@@ -27,7 +27,8 @@ import { absoluteUrl, paths } from '@/lib/urls'
  *    « Ajouter à ma demande » (liste multiproduit) ;
  * 2. Description et applications, puis « Explorer le catalogue » ;
  * 3. Caractéristiques techniques : grille Bento des relations validées ;
- * 4. Offre commerciale partagée : composant Brand Value des pages familles ;
+ * 4. Offre commerciale partagée : Shared Commercial Offer, commun aux 92 fiches (distinct du Brand
+ *    Value des familles) ;
  * 5. Produits associés publiés ; 6. Collections publiées qui citent le produit ;
  * 7. FAQ du produit, juste avant le pied de page global.
  * Server Components ; seuls les boutons de la liste « Ma demande » et la mesure existante sont clients.
@@ -137,7 +138,7 @@ export async function ProductView({ slug }: { slug: string }) {
       <TechnicalBento cards={technicalCards(product)} />
 
       {/* 4. Offre commerciale partagée */}
-      <BrandValue />
+      <CommercialOffer slug={product.slug} />
 
       {/* 5 et 6. Produits associés, collections */}
       <CardCarousel id="associes" title="Produits associés" cards={product.related} />
