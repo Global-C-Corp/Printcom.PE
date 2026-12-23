@@ -639,6 +639,7 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 5. Affichage : grille technique « Terme — variantes (conditions) » dans le HTML initial ; JSON-LD `material` limité aux matières sans condition ; seuls les termes publiés sont affichés.
 6. Publication des termes (R5) : action de l’administrateur. Sur la preview, les termes reliés à une fiche sont publiés pour la recette seulement. Les cinq termes publiés sans fiche restent publiés (décision du propriétaire du 23/12/2026). En production, rien n’est modifié avant la fusion autorisée par le propriétaire, précédée d’une sauvegarde Neon.
 7. Recette sur la preview (23/12/2026) : 92 fiches en 200 ; 558 termes affichés à l’identique de l’annexe, dont 29 avec leur condition ; registre non affiché ; aucune fuite de brouillon ; JSON-LD conforme ; filtres du catalogue conformes ; contrôle SEO sans problème ; Lighthouse mobile 94 à 97, desktop 100, accessibilité 100, CLS 0. Dépendances des cinq termes publiés sans fiche : aucune (production, lecture seule) ; ils restent publiés.
+8. Clôture (23/12/2026) : chantier clôturé sur la preview après la correction des filtres du catalogue (seuls les termes reliés à au moins une fiche publiée y figurent). Les mentions non résolues et les capacités à étudier (sections 3.3 et 3.4) passent au backlog post-lancement du README : intégration seulement sur confirmation écrite de Printcom, avec leurs conditions.
 
 ## Annexe : grille technique par fiche
 
