@@ -11,6 +11,7 @@ import {
   getCampaignContent,
   hasCampaignContent,
 } from './index.ts'
+import { COLLECTION_PROPOSALS } from './proposals.ts'
 import type { CampaignContent, Paragraph } from './types.ts'
 
 const read = (file: string) =>
@@ -130,9 +131,12 @@ test('hero et SEO renseignés ; sections facultatives complètes quand elles exi
 
 test('accroches d’offre et emplacements de visuels : identifiants stables au format slug', () => {
   for (const content of [...CAMPAIGN_CONTENTS, demoCollection]) {
-    for (const [key, hook] of Object.entries(content.offers?.hooks ?? {})) {
+    for (const [key, card] of Object.entries(content.offers?.cards ?? {})) {
       assert.match(key, SLUG_PATTERN, `${content.slug} : clé ${key}`)
-      assert.ok(hook.trim(), `${content.slug} : accroche ${key} vide`)
+      assert.ok(
+        Object.values(card).every((text) => text?.trim()),
+        `${content.slug} : carte ${key} vide`,
+      )
     }
     const slots = [
       ...(content.opportunity?.benefits.map((benefit) => benefit.visual) ?? []),
@@ -143,7 +147,7 @@ test('accroches d’offre et emplacements de visuels : identifiants stables au f
       assert.match(slot, SLUG_PATTERN, `${content.slug} : emplacement ${slot}`)
   }
   assert.ok(
-    demoCollection.offers?.hooks?.[offerSlug('[DÉMO] Offre A')],
+    demoCollection.offers?.cards?.[offerSlug('[DÉMO] Offre A')],
     'clé de l’offre [DÉMO] du seed',
   )
 })
@@ -165,19 +169,64 @@ test('métadonnées propres à chaque collection et de longueur utile', () => {
   unique(CAMPAIGN_CONTENTS.map((content) => content.seo.title))
   unique(CAMPAIGN_CONTENTS.map((content) => content.seo.description))
   for (const { slug, seo } of CAMPAIGN_CONTENTS) {
-    assert.ok(!seo.title.includes('|') && seo.title.length <= 60, `${slug} : title ${seo.title}`)
+    // Title des briefs validés, affiché tel quel : marque en suffixe seulement (« | Printcom »).
+    assert.ok(
+      seo.title.endsWith(' | Printcom') && seo.title.indexOf('|') === seo.title.length - 10,
+      `${slug} : title ${seo.title}`,
+    )
+    assert.ok(seo.title.length <= 65, `${slug} : title ${seo.title.length}`)
     assert.ok(seo.description.length <= 160, `${slug} : description ${seo.description.length}`)
   }
 })
 
 test('aucun prix, remise, délai, garantie, livraison ni superlatif non vérifiable', () => {
+  // « promotions » (celles du client), « sans prix prédéfini » et « délais seront étudiés » (sans
+  // engagement) : textes des briefs du 23/12/2026 ; une promo, un prix ou un délai annoncé restent
+  // refusés.
   const forbidden =
-    /\b(prix|tarifs?|remises?|promo\w*|r[ée]ductions?|gratuite?s?|garanti\w*|d[ée]lais?|express|meilleure?s?|leader|n°\s?1|mad|dh|dirhams?)\b|\blivr(aison|é|er\b|ons\b|ez\b)|€|\b\d+\s?h\b|%/i
+    /(?<!sans )\bprix\b|\b(tarifs?|remises?|promos?|r[ée]ductions?|gratuite?s?|garanti\w*|express|meilleure?s?|leader|n°\s?1|mad|dh|dirhams?)\b|\bd[ée]lais?\b(?! seront étudiés)|\blivr(aison|é|er\b|ons\b|ez\b)|€|\b\d+\s?h\b|%/i
   for (const text of [
     ...strings(CAMPAIGN_CONTENTS),
     ...strings(CAMPAIGNS_HUB),
     ...strings(demoCollection),
   ]) {
     assert.doesNotMatch(text, forbidden, text)
+  }
+})
+
+test('compositions proposées : une par collection rédigée, produits canoniques sans doublon', () => {
+  assert.deepEqual(
+    Object.keys(COLLECTION_PROPOSALS).sort(),
+    CAMPAIGN_CONTENTS.map((content) => content.slug).sort(),
+  )
+  for (const [slug, proposal] of Object.entries(COLLECTION_PROPOSALS)) {
+    assert.ok(COLLECTIONS.has(slug), slug)
+    const titles = proposal.offers.map((offer) => offerSlug(offer.title))
+    assert.equal(new Set(titles).size, titles.length, `${slug} : offres en double`)
+    assert.ok(proposal.offers.length <= 6, `${slug} : grille 3 × 2 au plus`)
+    for (const product of proposal.featured)
+      assert.ok(catalogue.products.has(product), `${slug} : ${product}`)
+    for (const offer of proposal.offers)
+      for (const bundle of offer.bundles) {
+        assert.ok(bundle.products.length > 0, `${slug} : ${bundle.title} vide`)
+        assert.equal(
+          new Set(bundle.products).size,
+          bundle.products.length,
+          `${slug} : ${bundle.title}`,
+        )
+        for (const product of bundle.products)
+          assert.ok(catalogue.products.has(product), `${slug} : ${offer.title} / ${product}`)
+      }
+  }
+})
+
+test('cartes d’offre (Git) : une par offre proposée, clé = slug du nom de l’offre', () => {
+  for (const content of CAMPAIGN_CONTENTS) {
+    const proposal = COLLECTION_PROPOSALS[content.slug]
+    assert.deepEqual(
+      Object.keys(content.offers?.cards ?? {}),
+      proposal.offers.map((offer) => offerSlug(offer.title)),
+      content.slug,
+    )
   }
 })

@@ -37,7 +37,9 @@ export const demoCollection: CampaignContent = {
   offers: {
     title: '[DÉMO] Offres et packs',
     intro: ['[DÉMO] Introduction de démonstration de la section 03.'],
-    hooks: { 'demo-offre-a': '[DÉMO] Hook de démonstration.' },
+    cards: {
+      'demo-offre-a': { eyebrow: '[DÉMO] Surtitre', hook: '[DÉMO] Hook de démonstration.' },
+    },
   },
   catalogue: {
     title: '[DÉMO] Catalogue contextuel',

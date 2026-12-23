@@ -3,7 +3,12 @@ import { notFound } from 'next/navigation'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { CollectionLanding } from '@/components/campaign/CollectionLanding'
 import { JsonLd } from '@/components/JsonLd'
-import { collectionProducts, offerSlug, salesEmail } from '@/lib/campaign/landing'
+import {
+  collectionProducts,
+  offerSlug,
+  salesEmail,
+  salesEmailWithSubject,
+} from '@/lib/campaign/landing'
 import { getCampaignContent } from '@/lib/campaign-content'
 import { getCampaign, getNavigation } from '@/lib/data'
 import { env } from '@/lib/env'
@@ -71,7 +76,11 @@ export async function CampaignView({ slug }: { slug: string }) {
         period={period(campaign.startDate, campaign.endDate)}
         quote={paths.quote({ collection: campaign.slug })}
         offerQuote={(offer) => paths.quote({ collection: campaign.slug, offre: offerSlug(offer) })}
-        email={salesEmail(campaign.title)}
+        email={
+          content?.emailSubject
+            ? salesEmailWithSubject(content.emailSubject)
+            : salesEmail(campaign.title)
+        }
         published={published}
       />
     </>

@@ -39,9 +39,11 @@ export const collectionProducts = (campaign: {
  * Courriel commercial (libellé et adresse approuvés de l'offre commerciale partagée), avec l'objet
  * « Collection … » et, si besoin, l'offre : contexte transmis sans formulaire ni mesure.
  */
-export const salesEmail = (collection: string, offer?: string) => ({
+export const salesEmail = (collection: string, offer?: string) =>
+  salesEmailWithSubject(offer ? `Collection ${collection} – ${offer}` : `Collection ${collection}`)
+
+/** Même courriel avec un objet fixé par le brief validé de la collection. */
+export const salesEmailWithSubject = (subject: string) => ({
   label: COMMERCIAL_OFFER.email.label,
-  href: `${COMMERCIAL_OFFER.email.href}?subject=${encodeURIComponent(
-    offer ? `Collection ${collection} – ${offer}` : `Collection ${collection}`,
-  )}`,
+  href: `${COMMERCIAL_OFFER.email.href}?subject=${encodeURIComponent(subject)}`,
 })

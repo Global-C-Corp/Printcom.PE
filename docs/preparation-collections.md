@@ -38,18 +38,18 @@ Chaque collection aura sa propre landing page dédiée, codée dans Git, avec un
 |---|---|---|---|
 | 01 | Hero éditorial immersif | Surtitre facultatif, H1, accroche, dates, bouton « Obtenir mon devis » (collection d'origine enregistrée), visuel principal en pleine largeur, chargé en priorité | code (surtitre, H1, accroche) ; admin (dates, visuel principal) |
 | 02 | Opportunité commerciale | Titre, introduction facultative, bénéfices (titre, texte, visuel facultatif) en grille Bento ; contenu utile aussi hors saison | code (textes, emplacements) ; admin (visuels) |
-| 03 | Offres et packs | Une carte par offre publiée, jamais de carte ajoutée (référence 3 × 2 sur desktop) : visuel, nom, hook, packs et leurs produits, bouton « Obtenir mon devis » de l'offre ; aucun prix, remise, configurateur ni page d'offre | admin (offres, packs, produits, « Visuel de l'offre ») ; code (titre, introduction, hook de chaque offre) |
-| 04 | Catalogue contextuel | Carrousel des fiches produits : produits mis en avant, puis produits des packs, sans doublon | admin (produits) ; code (titre et introduction facultatifs) |
-| 05 | Personnalisation | Titre, texte, visuel facultatif ; bouton « Envoyer ma demande par e-mail » vers `sales@printcom.ma`, objet « Collection … » | code (textes, emplacement) ; admin (visuel) |
-| 06 | Processus d'achat | Étapes (titre et texte), réassurance vérifiée, visuel facultatif | code (textes, emplacement) ; admin (visuel) |
-| 07 | Conversion | Titre et texte ; « Obtenir mon devis » et e-mail | code (texte générique du site sans contenu) |
+| 03 | Offres et packs | Une carte par offre publiée, jamais de carte ajoutée (référence 3 × 2 sur desktop) : visuel, surtitre (jamais un titre HTML), nom, accroche, texte court, packs et leurs produits, bouton « Obtenir mon devis » de l'offre ; microcopie facultative sous la grille ; aucun prix, remise, configurateur ni page d'offre | admin (offres, packs, produits, « Visuel de l'offre ») ; code (titre, introduction, surtitre, accroche et texte de chaque carte, microcopie) |
+| 04 | Catalogue contextuel | Carrousel des fiches produits : produits mis en avant, puis produits des packs, sans doublon (landings éditoriales des briefs : produits mis en avant seulement, sélection du brief) ; lien facultatif vers le catalogue | admin (produits) ; code (titre, introduction et libellé du lien facultatifs) |
+| 05 | Personnalisation | Titre, un ou deux paragraphes, visuel facultatif ; bouton « Envoyer ma demande par e-mail » vers `sales@printcom.ma`, objet « Collection … » ou objet fixé par le brief | code (textes, objet, emplacement) ; admin (visuel) |
+| 06 | Processus d'achat | Introduction, étapes (titre et texte), réassurance vérifiée, ligne de signature, visuel, tous facultatifs sauf les étapes | code (textes, emplacement) ; admin (visuel) |
+| 07 | Conversion | Titre, texte, formule courte facultative ; « Obtenir mon devis » et e-mail | code (texte générique du site sans contenu) |
 | 08 | FAQ | Questions et réponses de la collection, accordéon natif | code |
 
-Devis depuis une offre : la carte ouvre `/demande-de-devis?collection=<slug>&offre=<slug de l'offre>`. L'offre n'est reconnue que si elle figure dans la collection publiée ; la page de devis affiche « Collection : … · Offre : … » et la demande garde la page d'origine `/collections/<slug>#offre-<slug>` (colonne « Page d'origine » de l'admin). Le nom de l'offre sert d'identifiant : le renommer dans l'admin impose de mettre à jour son hook dans le code.
+Devis depuis une offre : la carte ouvre `/demande-de-devis?collection=<slug>&offre=<slug de l'offre>`. L'offre n'est reconnue que si elle figure dans la collection publiée ; la page de devis affiche « Collection : … · Offre : … » et la demande garde la page d'origine `/collections/<slug>#offre-<slug>` (colonne « Page d'origine » de l'admin). Le nom de l'offre sert d'identifiant : le renommer dans l'admin impose de mettre à jour les textes de sa carte dans le code.
 
 Visuels (décision du 23/12/2026) : toutes les ressources visuelles sont dans la médiathèque existante, avec leur texte alternatif (obligatoire), leur crédit et la case « Visuel illustratif » ; la composition, les layouts et la direction artistique restent dans le code. Dans la collection : « Visuel principal » (hero), « Visuel de l'offre » dans chaque offre, et « Visuels de la landing » pour les blocs éditoriaux. Chaque ligne de cette liste associe un emplacement à un visuel. L'emplacement est un identifiant stable en minuscules, chiffres et tirets (par exemple `personnalisation`, `benefice-1`), défini par la landing codée et jamais tiré d'un titre ; l'admin refuse un format invalide ou un doublon ; un emplacement que la landing ne prévoit pas n'est pas affiché. Emplacements de la composition de référence : ceux nommés dans le fichier de textes de la collection (bénéfices, personnalisation, processus d'achat) ; une landing dédiée donne sa propre liste dans sa fiche. Un média utilisé ne peut pas être supprimé de la médiathèque. Seul le visuel du hero est chargé en priorité ; les autres sont chargés en différé. Crédits et droits (décision du 23/12/2026) : deux champs distincts dans chaque média. « Mention d'attribution (publique) » s'affiche sous le visuel (« Crédit : … ») : seulement le texte exigé par la licence, vide sinon. « Droits et licence (interne) » n'est jamais affiché ni envoyé au site : source, licence, durée, territoire, justificatif, référence d'achat ; seule l'équipe le lit. Les anciennes mentions ne sont pas déplacées automatiquement : les relire une par une.
 
-Socle technique : blocs dans `src/components/campaign/CampaignSections.tsx`, composition de référence `ReferenceLanding.tsx`, landings dédiées déclarées par slug dans `CollectionLanding.tsx`, règles communes dans `src/lib/campaign/landing.ts` et `slots.ts` (contrôle des emplacements). Aucune landing dédiée n'est encore codée.
+Socle technique : blocs dans `src/components/campaign/CampaignSections.tsx`, composition de référence `ReferenceLanding.tsx`, landings dédiées déclarées par slug dans `CollectionLanding.tsx`, règles communes dans `src/lib/campaign/landing.ts` et `slots.ts` (contrôle des emplacements). Les quatre landings des briefs du 23/12/2026 utilisent la composition éditoriale `EditorialLanding.tsx` (section 7).
 
 Indexation (après le lancement), même principe que les familles : une collection n'est indexable et au sitemap que si elle est publiée et a son contenu validé dans le code ; sinon elle reste affichée en version réduite, non indexable. Le hub n'est indexable qu'avec au moins une collection complète.
 
@@ -66,7 +66,7 @@ Données à fournir pour chaque collection, en complément de son brief commerci
 | Surtitre | 01 | non | Quelques mots au-dessus du H1 |
 | Opportunité commerciale | 02 | conseillé | Titre, introduction facultative, bénéfices (titre et texte de chacun) ; contenu utile aussi hors saison |
 | Offres (admin) | 03 | oui | Pour chaque offre : nom, besoin ou segment approuvé par Printcom |
-| Hook de chaque offre | 03 | non | Une phrase courte ; sinon la carte reprend le besoin saisi dans l'admin |
+| Textes de chaque carte d'offre | 03 | non | Surtitre, accroche et texte courts ; sans accroche, la carte reprend le besoin saisi dans l'admin |
 | Visuel de chaque offre (admin) | 03 | non | « Visuel de l'offre » : 4:3, au moins 1200 × 900 px, texte alternatif, mention d'attribution si la licence l'exige, droits renseignés dans « Droits et licence (interne) » |
 | Visuels des blocs (admin) | 02, 05, 06… | non | « Visuels de la landing » : un emplacement de la liste de la landing + un visuel ; mêmes règles de texte alternatif, d'attribution et de droits |
 | Packs (admin) | 03 | oui | Nom, description, composition en produits parmi les 92 du catalogue, précision facultative ; aucun prix, remise ni quantité minimale |
@@ -96,8 +96,53 @@ Interdits, comme pour les autres contenus : prix, remises, délais, capacités o
 
 ## 6. Éléments attendus de Printcom (indépendants des décisions)
 
-1. Brief commercial et UI/UX de la landing Ramadan, première landing dédiée : structure, direction artistique et stratégie commerciale, puis textes validés (fiche de la section 4). Aucune implémentation de cette landing avant leur réception.
-2. Segments et compositions des offres et des bundles : ils doivent être approuvés par Printcom (CDC §8). Les exemples du CDC (fan zone café, retail, entreprise, hôtel, agence, niveaux Essential, Business, Signature) ne sont pas validés.
+1. Briefs éditoriaux des quatre landings : reçus le 23/12/2026 et intégrés (section 7). Restent attendues la direction artistique propre à chaque landing (axe design system) et la validation des textes, proposés « à valider ».
+2. Segments et compositions des offres et des bundles : ils doivent être approuvés par Printcom (CDC §8). Les compositions des briefs sont des propositions en attente de validation (section 7) ; les exemples du CDC (fan zone café, retail, entreprise, hôtel, agence, niveaux Essential, Business, Signature) ne sont pas validés.
 3. Dates réelles de chaque saison : le Nouvel An amazigh (mi-janvier) et Ramadan (début février 2027 environ) sont trop proches pour le calendrier indicatif du CDC (publication environ trois mois avant). Le choix de la première saison visée revient à Printcom.
 4. Visuels et preuves de droits, pour les collections comme pour le catalogue, qui n'a aujourd'hui aucune image.
 5. Droits de marque : nom et visuels des événements à vérifier avant publication (CDC §8 et T10), notamment pour la Coupe du monde.
+
+## 7. Landings des briefs éditoriaux (23/12/2026)
+
+Briefs du propriétaire : Ramadan V7, Nouvel An amazigh V1, Brand Activation V1, Coupe du monde V1. Intégration sur la branche de travail, preview uniquement.
+
+**Ce qui est en place.**
+- Textes, FAQ, title et meta description recopiés à l'identique dans `src/lib/campaign-content/<slug>.ts` (contrôle chaîne par chaîne contre chaque brief). Les quatre collections restent en brouillon ; aucune publication.
+- Composition `EditorialLanding.tsx` : les huit blocs du socle dans l'ordre des briefs (structure V5.2 commune), sans direction artistique propre tant que l'axe design system est reporté. Chaque collection garde son entrée dans `CollectionLanding.tsx` et recevra son propre composant quand sa direction sera validée.
+- Ajouts facultatifs aux blocs, sans champ ni migration : surtitre, accroche et texte de chaque carte d'offre ; microcopie du hero et des offres ; bouton « Découvrir les offres » (affiché seulement s'il y a des offres) ; lien « Explorer le catalogue » ; second paragraphe de la personnalisation ; signature du processus ; formule de conversion ; objet du courriel fixé par le brief (Ramadan : « Demande de devis Ramadan 2027 »).
+- Catalogue contextuel : sélection de sept produits du brief (produits mis en avant dans Payload) ; JSON-LD limité aux produits affichés (carrousel et packs), sans Offer ni prix.
+
+**En attente de validation (rien d'inventé).**
+- Compositions commerciales : offres, packs et produits des briefs (Ramadan 6 offres et 12 packs, Nouvel An amazigh 4 et 8, Brand Activation 6 et 12, Coupe du monde 4 et 8), proposées et non approuvées. Elles sont décrites dans `src/lib/campaign-content/proposals.ts`, que le site ne lit jamais, et chargées par la démo dans le brouillon de chaque collection encore vide, en local et sur les previews seulement, jamais en production. Après validation, la saisie en production passe par l'administrateur ou par un import validé par le propriétaire.
+- Dates : aucune saisie. Ramadan 2027 et Nouvel An amazigh : date de la prochaine édition à confirmer ; Coupe du monde : compétition ciblée, dates et droits à confirmer.
+- Visuels et droits : aucun visuel saisi (liste ci-dessous).
+- Ramadan : relation « Signalétique directionnelle » du Pack Accueil à valider (précision du terme « signalétique », note du brief) ; offres Events et Direct Marketing ajoutées par le brief pour compléter la grille de six cartes ; le titre « Six offres d'impression… » suppose six offres publiées.
+- Nouvel An amazigh : textes en amazigh et en tifinagh, motifs et contexte culturel à valider par une personne compétente ; aucun millésime.
+- Coupe du monde : aucun logo FIFA, trophée, mascotte, maillot officiel, image de joueur ni allégation de partenariat sans autorisation ; visuels génériques football originaux seulement.
+- Brand Activation : reste en brouillon jusqu'à validation commerciale (C1 B) ; aucune prestation d'agence, de staffing, de distribution, de conception graphique ni d'installation.
+
+**Correspondance avec les 92 produits canoniques.** 43 produits distincts cités dans les packs et les carrousels des quatre briefs : tous existent, avec un nom et un slug identiques à la taxonomie (seed Phase 02 et Goodies), et tous sont publiés sur la preview. Aucun produit à créer ni à renommer. Contrôle automatique dans `pnpm test` (produits canoniques, une carte de textes par offre proposée).
+
+**Remarques sur les métadonnées des briefs** (conservées telles quelles) : title au format « … | Printcom », différent des familles (« … – Printcom ») ; title Coupe du monde de 63 caractères, au-delà des 60 habituels ; millésime « 2027 » dans le surtitre et le title Ramadan, à actualiser à chaque édition sans changer l'adresse.
+
+### Liste consolidée des visuels
+
+Tous saisis dans la médiathèque (texte alternatif descriptif de l'image réelle, case « Visuel illustratif » si besoin, « Mention d'attribution (publique) » si la licence l'exige, « Droits et licence (interne) » renseigné), puis reliés dans la collection. Aucun texte incrusté obligatoire. Ratios d'affichage fixés par le code ; dimensions minimales des briefs, ou, à défaut, conseil technique pour les écrans haute densité.
+
+| Emplacement (admin) | Champ de la collection | Format | Nombre |
+|---|---|---|---|
+| Hero | « Visuel principal » | 16:10, au moins 1600 × 1000 px (brief) ; chargé en priorité | 1 par collection, conseillé |
+| Carte d'offre | « Visuel de l'offre » de chaque offre | 4:3, au moins 1200 × 900 px (brief) | 1 par offre, facultatif |
+| Bénéfices | « Visuels de la landing », emplacements `opportunite-1` à `opportunite-4` | 16:9 (affichage), au moins 1520 × 855 px conseillés | 4 par collection, facultatifs |
+| Partage (Open Graph) | « Image de partage » du SEO de la collection | 1200 × 630 px (brief) | 1 par collection, conseillé |
+
+Sujets, d'après les briefs (supports imprimés dans leur contexte professionnel) :
+
+| Collection | Hero | Offres (« Visuel de l'offre ») | Bénéfices `opportunite-1` à `-4` |
+|---|---|---|---|
+| Ramadan | Composition de supports imprimés Ramadan cohérente avec les offres | PLV et supports promotionnels (affiches, bâches, vitrines, flyers, stop-rayons, présentoirs) · Packaging personnalisé (étuis, fourreaux, étiquettes, boîtes, sacs, stickers) · Hôtels et restaurants (dépliants, affiches, roll-ups, boîtes alimentaires, sacs, étiquettes alimentaires) · Cadeaux d'entreprise (coffrets, carnets, stylos, tote bags, mugs, cartes) · Supports événementiels (roll-ups, banderoles, kakémonos, totems, signalétique, lanyards) · Marketing direct (flyers, prospectus, coupons, mailings, enveloppes, cartes) | 1 affichage, vitrines et communication extérieure · 2 PLV et supports promotionnels · 3 emballages et étiquettes personnalisés · 4 cadeaux d'entreprise et objets publicitaires |
+| Nouvel An amazigh | Composition de supports imprimés Yennayer cohérente avec les offres ; motifs validés par une personne compétente | PLV et communication en magasin · Emballages et étiquettes personnalisés · Impression pour événements culturels · Cadeaux d'entreprise personnalisés (produits des packs du brief) | 1 affiches et signalétique d'accueil · 2 boîtes, sacs et étiquettes d'édition saisonnière · 3 dépliants et livrets de contenus culturels validés · 4 coffrets et objets personnalisés |
+| Brand Activation | Composition de supports imprimés d'activation de marque cohérente avec les offres | PLV et activation en magasin · Lancement de produit · Animations terrain · Événementiel professionnel · Marketing direct · Objets publicitaires et cadeaux (produits des packs du brief) | 1 affichage et signalétique d'un espace de marque · 2 PLV et fiches produits · 3 packaging et supports de lancement · 4 objets personnalisés et supports de contact |
+| Coupe du monde | Composition de supports imprimés football génériques et originaux, sans élément officiel | Cafés et restaurants · PLV et promotions en magasin · Signalétique et supports événementiels · Objets publicitaires personnalisés (produits des packs du brief) | 1 banderoles et signalétique d'accueil · 2 affiches et supports de comptoir · 3 PLV et habillage de linéaires · 4 objets aux couleurs de la marque du client |
+
+Total : 4 visuels principaux, 20 visuels d'offre, 16 visuels de bénéfices et 4 images de partage (44 au plus). Les emplacements `opportunite-1` à `-4` sont ceux proposés par les briefs V1, repris pour Ramadan par alignement (à confirmer). Un visuel absent n'est pas remplacé : la carte ou le bloc s'affiche sans image.

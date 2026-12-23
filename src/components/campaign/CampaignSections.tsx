@@ -4,7 +4,7 @@ import { EditorialText } from '@/components/category/CategorySections'
 import { MediaImage } from '@/components/MediaImage'
 import { CardCarousel } from '@/components/product/CardCarousel'
 import { offerAnchor, offerSlug } from '@/lib/campaign/landing'
-import type { Paragraph } from '@/lib/campaign-content/types'
+import type { OfferCardText, Paragraph } from '@/lib/campaign-content/types'
 import type { Card, CampaignPage, Visual } from '@/lib/data'
 import { bentoSpans } from '@/lib/product/technical'
 
@@ -101,6 +101,7 @@ export function CollectionHero({
   title,
   intro,
   note,
+  period,
   image,
   actions,
   published,
@@ -109,7 +110,10 @@ export function CollectionHero({
   eyebrow?: string | null
   title: string
   intro?: Paragraph | null
+  /** Microcopie sous l'accroche. */
   note?: string | null
+  /** Dates de la saison saisies dans Payload, mises en forme. */
+  period?: string | null
   image: Visual | null
   actions: readonly Action[]
   published: ReadonlySet<string>
@@ -125,6 +129,7 @@ export function CollectionHero({
         </p>
       )}
       {note && <p className="mt-12 text-17">{note}</p>}
+      {period && <p className="mt-8 text-14">{period}</p>}
     </>
   )
   if (!image) {
@@ -224,7 +229,8 @@ export function OfferGrid({
   title,
   intro,
   offers,
-  hooks,
+  cards,
+  note,
   quoteHref,
   published,
   className = '',
@@ -232,8 +238,10 @@ export function OfferGrid({
   title: string
   intro?: Paragraph | null
   offers: CampaignPage['offers']
-  /** Accroche courte par offre (Git), indexée par le slug du nom de l'offre. */
-  hooks?: Readonly<Record<string, string>>
+  /** Textes de chaque carte (Git) : surtitre, accroche, texte, indexés par le slug du nom de l'offre. */
+  cards?: Readonly<Record<string, OfferCardText>>
+  /** Microcopie sous la grille. */
+  note?: string | null
   /** Adresse du devis pour une offre (collection et offre transmises). */
   quoteHref: (offerTitle: string) => string
   published: ReadonlySet<string>
@@ -258,7 +266,8 @@ export function OfferGrid({
       <ul className={`mt-24 grid gap-24 ${columns}`}>
         {offers.map((offer, index) => {
           const anchor = offerAnchor(offer.title)
-          const hook = hooks?.[offerSlug(offer.title)] ?? offer.need
+          const card = cards?.[offerSlug(offer.title)]
+          const hook = card?.hook ?? offer.need
           return (
             <li key={`${anchor}-${index}`} id={anchor} className="scroll-mt-80">
               <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
@@ -279,8 +288,16 @@ export function OfferGrid({
                   </figure>
                 )}
                 <div className="flex flex-1 flex-col p-24">
+                  {card?.eyebrow && (
+                    <p className="mb-4 text-14 font-medium uppercase tracking-wide text-muted">
+                      {card.eyebrow}
+                    </p>
+                  )}
                   <h3 className="text-21 font-semibold">{offer.title}</h3>
-                  {hook && <p className="mt-8 text-muted">{hook}</p>}
+                  {hook && (
+                    <p className={`mt-8 ${card?.hook ? 'font-medium' : 'text-muted'}`}>{hook}</p>
+                  )}
+                  {card?.text && <p className="mt-8 text-muted">{card.text}</p>}
                   {offer.bundles.length > 0 && (
                     <ul className="mt-16 flex flex-col gap-12">
                       {offer.bundles.map((bundle, bundleIndex) => (
@@ -322,6 +339,7 @@ export function OfferGrid({
           )
         })}
       </ul>
+      {note && <p className="mt-24 text-17 text-muted">{note}</p>}
     </section>
   )
 }
@@ -331,11 +349,14 @@ export function ContextualCatalogue({
   title,
   intro,
   products,
+  action,
   published,
 }: {
   title: string
   intro?: Paragraph | null
   products: Card[]
+  /** Lien d'action sous le carrousel (catalogue complet). */
+  action?: Action | null
   published: ReadonlySet<string>
 }) {
   return (
@@ -348,6 +369,13 @@ export function ContextualCatalogue({
           <EditorialText paragraph={intro} published={published} />
         ) : undefined
       }
+      footer={
+        action ? (
+          <div className="mt-8">
+            <ActionLink action={action} className={secondary} />
+          </div>
+        ) : undefined
+      }
     />
   )
 }
@@ -356,6 +384,7 @@ export function ContextualCatalogue({
 export function EmailConversion({
   title,
   text,
+  followUp,
   email,
   image,
   published,
@@ -363,6 +392,8 @@ export function EmailConversion({
 }: {
   title: string
   text: Paragraph
+  /** Second paragraphe facultatif. */
+  followUp?: Paragraph | null
   email: Action
   image?: Visual | null
   published: ReadonlySet<string>
@@ -380,6 +411,11 @@ export function EmailConversion({
         <p className="mt-8 max-w-reading text-17 text-muted">
           <EditorialText paragraph={text} published={published} />
         </p>
+        {followUp && followUp.length > 0 && (
+          <p className="mt-8 max-w-reading text-17 text-muted">
+            <EditorialText paragraph={followUp} published={published} />
+          </p>
+        )}
         <Actions actions={[email]} />
       </div>
       {image && <BlockVisual visual={image} sizes="(min-width: 1069px) 560px, 100vw" />}
@@ -401,6 +437,7 @@ export function PurchaseProcess({
   intro,
   steps,
   reassurance = [],
+  signature,
   image,
   published,
   className = '',
@@ -409,6 +446,8 @@ export function PurchaseProcess({
   intro?: Paragraph | null
   steps: readonly { title: string; text: Paragraph }[]
   reassurance?: readonly { title: string; text: Paragraph }[]
+  /** Ligne de signature après les étapes. */
+  signature?: string | null
   image?: Visual | null
   published: ReadonlySet<string>
   className?: string
@@ -461,6 +500,7 @@ export function PurchaseProcess({
           ))}
         </ul>
       )}
+      {signature && <p className="mt-24 text-19 font-medium">{signature}</p>}
     </section>
   )
 }
@@ -469,11 +509,14 @@ export function PurchaseProcess({
 export function ConversionBlock({
   title,
   text,
+  tagline,
   actions,
   className = '',
 }: {
   title: string
   text: string
+  /** Formule courte après le texte. */
+  tagline?: string | null
   actions: readonly Action[]
   className?: string
 }) {
@@ -486,6 +529,7 @@ export function ConversionBlock({
         {title}
       </h2>
       <p className="mt-8 max-w-reading text-17 text-muted">{text}</p>
+      {tagline && <p className="mt-16 text-19 font-semibold">{tagline}</p>}
       <Actions actions={actions} />
     </section>
   )

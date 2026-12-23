@@ -14,11 +14,14 @@ export function CardCarousel({
   title,
   cards,
   intro,
+  footer,
 }: {
   id: string
   title: string
   cards: Card[]
   intro?: ReactNode
+  /** Contenu affiché sous le carrousel (lien d'action). */
+  footer?: ReactNode
 }) {
   if (cards.length === 0) return null
   return (
@@ -37,6 +40,7 @@ export function CardCarousel({
           </li>
         ))}
       </ul>
+      {footer}
     </section>
   )
 }

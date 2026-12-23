@@ -13,6 +13,7 @@ import sharp from 'sharp'
 import { getPayload, type CollectionSlug, type Payload } from 'payload'
 
 import config from '../payload.config'
+import { loadCollectionProposals } from './collection-proposals'
 
 const onVercel = Boolean(process.env.VERCEL)
 if (onVercel && process.env.VERCEL_ENV !== 'preview') {
@@ -304,6 +305,10 @@ const demoCampaign = await ensure(payload, 'campaigns', 'demo-collection-de-demo
     })
   }
 }
+
+// Compositions proposées par les briefs des collections, en attente de validation : brouillon
+// seulement, mêmes garde-fous que la démo (local et previews, jamais en production).
+await loadCollectionProposals(payload)
 
 console.log('Démo [DÉMO] prête (idempotent).')
 process.exit(0)

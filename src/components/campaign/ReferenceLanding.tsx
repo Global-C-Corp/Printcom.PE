@@ -76,7 +76,7 @@ export function ReferenceLanding({
         title={content?.offers?.title ?? 'Offres'}
         intro={content?.offers?.intro}
         offers={campaign.offers}
-        hooks={content?.offers?.hooks}
+        cards={content?.offers?.cards}
         quoteHref={offerQuote}
         published={published}
       />

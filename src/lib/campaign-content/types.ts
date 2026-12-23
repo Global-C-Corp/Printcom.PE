@@ -30,8 +30,11 @@ export type CampaignContent = {
   slug: string
   /** Title complet, affiché tel quel, et meta description ; reprises en Open Graph. */
   seo: { title: string; description: string }
-  /** 01. Hero : surtitre facultatif, H1 et accroche ; visuel et dates depuis Payload. */
-  hero: { eyebrow?: string; title: string; intro: Paragraph }
+  /**
+   * 01. Hero : surtitre facultatif, H1, accroche, libellé du lien secondaire vers les offres et
+   * microcopie facultatifs ; visuel et dates depuis Payload. Lien principal : « Obtenir mon devis ».
+   */
+  hero: { eyebrow?: string; title: string; intro: Paragraph; secondaryCta?: string; note?: string }
   /** 02. Opportunité commerciale : bénéfices présentés en grille Bento (H3 par bénéfice). */
   opportunity?: {
     title: string
@@ -39,15 +42,27 @@ export type CampaignContent = {
     benefits: readonly { title: string; text: Paragraph; visual?: VisualSlot }[]
   }
   /**
-   * 03. Offres et packs : titre et introduction facultatifs ; offres, packs, produits et visuels
-   * depuis Payload. `hooks` : accroche courte par offre, indexée par le slug du nom de l'offre ;
-   * sans accroche, la carte reprend le besoin saisi dans Payload.
+   * 03. Offres et packs : titre, introduction et microcopie de fin facultatifs ; offres, packs,
+   * produits et visuels depuis Payload. `cards` : textes de chaque carte (surtitre, accroche, texte),
+   * indexés par le slug du nom de l'offre dans Payload ; sans accroche, la carte reprend le besoin
+   * saisi dans Payload.
    */
-  offers?: { title?: string; intro?: Paragraph; hooks?: Readonly<Record<string, string>> }
-  /** 04. Catalogue contextuel : titre et introduction facultatifs ; produits depuis Payload. */
-  catalogue?: { title?: string; intro?: Paragraph }
-  /** 05. Personnalisation : bloc de conversion directe par e-mail (sales@printcom.ma). */
-  customization?: { title: string; text: Paragraph; visual?: VisualSlot }
+  offers?: {
+    title?: string
+    intro?: Paragraph
+    cards?: Readonly<Record<string, OfferCardText>>
+    note?: string
+  }
+  /**
+   * 04. Catalogue contextuel : titre, introduction et libellé du lien vers le catalogue facultatifs ;
+   * produits depuis Payload.
+   */
+  catalogue?: { title?: string; intro?: Paragraph; cta?: string }
+  /**
+   * 05. Personnalisation : bloc de conversion directe par e-mail (sales@printcom.ma), un ou deux
+   * paragraphes.
+   */
+  customization?: { title: string; text: Paragraph; followUp?: Paragraph; visual?: VisualSlot }
   /** 06. Processus d'achat : étapes ordonnées et réassurance vérifiée. */
   process?: {
     title: string
@@ -55,12 +70,19 @@ export type CampaignContent = {
     visual?: VisualSlot
     steps: readonly { title: string; text: Paragraph }[]
     reassurance?: readonly { title: string; text: Paragraph }[]
+    /** Ligne de signature après les étapes. */
+    signature?: string
   }
-  /** 07. Conversion : titre et texte ; sans contenu, texte générique du site. */
-  conversion?: { title: string; text: string }
+  /** 07. Conversion : titre, texte et formule facultative ; sans contenu, texte générique du site. */
+  conversion?: { title: string; text: string; tagline?: string }
+  /** Objet du courriel commercial, si le brief le fixe ; sinon « Collection … ». */
+  emailSubject?: string
   /** 08. FAQ propre à la collection, rendue dans le HTML. */
   faq?: { title: string; items: readonly FaqItem[] }
 }
+
+/** Textes d'une carte d'offre (Git) : surtitre (jamais un titre HTML), accroche et texte court. */
+export type OfferCardText = { eyebrow?: string; hook?: string; text?: string }
 
 /** Hub /collections : H1, introduction, title complet et meta description, approuvés. */
 export type CampaignsHubContent = {
