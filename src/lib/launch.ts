@@ -5,7 +5,7 @@
  * Tant qu'il vaut `false` :
  * - aucune page n'est indexable (meta robots et en-tête X-Robots-Tag `noindex, nofollow`) ;
  * - robots.txt ne déclare pas le sitemap ;
- * - l'envoi de devis reste fermé en production (décision D7) ;
+ * - l'envoi de devis reste fermé en production (décision D7), bandeau d'annonce commerciale compris ;
  * - la mesure d'audience reste coupée en production (décision C, validation légale en Phase 05).
  *
  * Les previews et le local ne sont jamais indexables, mais devis et mesure y restent actifs (tests).

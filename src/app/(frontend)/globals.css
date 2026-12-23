@@ -26,6 +26,20 @@
     cursor: pointer;
   }
 
+  /*
+   * Bandeau d'annonce (AnnouncementBar) : masqué en descendant par un déplacement de l'en-tête entier
+   * (`translate`, aucun recalcul de mise en page). `--pc-announce-shift` : partie masquée, reprise par
+   * les colonnes fixes du catalogue et le menu mobile. Mouvement réduit : la règle générale ci-dessous
+   * ramène la transition à un changement immédiat.
+   */
+  html[data-announce='hidden'] {
+    --pc-announce-shift: var(--pc-announce-h, 0px);
+  }
+  body > header {
+    translate: 0 calc(-1 * var(--pc-announce-shift, 0px));
+    transition: translate 200ms ease-out;
+  }
+
   /* Barre « Ma demande » mobile (catalogue) : le bas de page reste lisible au-dessus d'elle. */
   body:has([data-rfq-bar]:not([hidden])) {
     @variant max-lg {

@@ -1,8 +1,10 @@
 import Link from 'next/link'
 
 import { getNavigation } from '@/lib/data'
+import { liveFeaturesEnabled } from '@/lib/launch'
 import { paths } from '@/lib/urls'
 
+import { AnnouncementBar } from './AnnouncementBar'
 import { CategoryNav } from './CategoryNav'
 import { MobileNav, type NavLink } from './MobileNav'
 import { RfqCount } from './rfq/RfqStatus'
@@ -15,14 +17,17 @@ const LINKS: NavLink[] = [
 ]
 
 /**
- * En-tête (T7) : barre globale fixe (identité, « À propos de nous » ; accès Expo ajouté quand la page
- * existera), barre contextuelle Print, barre des familles avec mega menu. CTA principal « Obtenir mon
- * devis » (hiérarchie CTA du 22/12/2026), avec le nombre de produits de « Ma demande ».
+ * En-tête (T7) : bandeau d'annonce commerciale (23/12/2026), barre globale fixe (identité, « À propos
+ * de nous » ; accès Expo ajouté quand la page existera), barre contextuelle Print, barre des familles
+ * avec mega menu. CTA principal « Obtenir mon devis » (hiérarchie CTA du 22/12/2026), avec le nombre
+ * de produits de « Ma demande ». Le bandeau suit l'interrupteur du devis : local et previews, en
+ * production seulement après le lancement (src/lib/launch.ts).
  */
 export async function SiteHeader() {
   const families = await getNavigation()
   return (
     <header className="sticky top-0 z-(--z-header) border-b border-border bg-surface">
+      {liveFeaturesEnabled() && <AnnouncementBar />}
       <div className="mx-auto flex h-56 max-w-wide items-center gap-16 px-16 md:px-24">
         <Link href={paths.home()} className="text-19 font-semibold">
           Printcom

@@ -27,7 +27,7 @@ export function MobileNav({ links, families, quoteHref }: { links: NavLink[]; fa
         <span className="hidden group-open:inline">Fermer</span>
       </summary>
       <div
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-56px)] overflow-y-auto border-b border-border bg-surface px-16 pb-32 pt-16 shadow-md"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-56px-var(--pc-announce-h,0px)+var(--pc-announce-shift,0px))] overflow-y-auto border-b border-border bg-surface px-16 pb-32 pt-16 shadow-md"
         onClick={close}
         onSubmit={close}
       >
