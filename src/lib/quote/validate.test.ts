@@ -44,7 +44,12 @@ test('validateQuote : produit unique, quantité facultative', () => {
 })
 
 test('validateQuote : demande générale sans produit ni téléphone, besoin obligatoire', () => {
-  const general = validateQuote({ ...valid, items: [], phone: '', message: 'Plusieurs supports pour un salon.' })
+  const general = validateQuote({
+    ...valid,
+    items: [],
+    phone: '',
+    message: 'Plusieurs supports pour un salon.',
+  })
   assert.equal(general.ok, true)
   if (general.ok) {
     assert.equal(general.value.phone, null)
@@ -98,8 +103,30 @@ test('validateQuote : champ piège rempli = robot', () => {
   if (!result.ok) assert.equal(result.spam, true)
 })
 
+test('validateQuote : page d’origine, ancre d’offre de collection acceptée, URL externe refusée', () => {
+  const offer = validateQuote({
+    ...valid,
+    source: '/collections/demo-collection#offre-pack-entreprise',
+  })
+  assert.equal(offer.ok, true)
+  if (offer.ok)
+    assert.equal(offer.value.source, '/collections/demo-collection#offre-pack-entreprise')
+  for (const source of [
+    'https://ailleurs.example/x',
+    '/collections/x?offre=y',
+    '/collections/x#Offre A',
+    '/a#',
+  ]) {
+    assert.equal(validateQuote({ ...valid, source }).ok, false, source)
+  }
+})
+
 test('validateQuote : origine du lead conservée si valide, ignorée sinon, jamais bloquante', () => {
-  const ok = validateQuote({ ...valid, entryPage: '/catalogue/demo-famille', referrerHost: 'WWW.Example.com' })
+  const ok = validateQuote({
+    ...valid,
+    entryPage: '/catalogue/demo-famille',
+    referrerHost: 'WWW.Example.com',
+  })
   assert.equal(ok.ok, true)
   if (ok.ok) {
     assert.equal(ok.value.entryPage, '/catalogue/demo-famille')

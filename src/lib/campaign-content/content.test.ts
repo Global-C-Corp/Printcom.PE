@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
+import { offerSlug } from '../campaign/landing.ts'
+import { SLUG_PATTERN } from '../slugify.ts'
 import { demoCollection } from './demo.ts'
 import {
   CAMPAIGN_CONTENTS,
@@ -43,12 +45,14 @@ const catalogue = (() => {
 
 const paragraphs = (content: CampaignContent): Paragraph[] => [
   content.hero.intro,
-  ...content.opportunity.paragraphs,
+  ...(content.opportunity?.intro ? [content.opportunity.intro] : []),
+  ...(content.opportunity?.benefits.map((item) => item.text) ?? []),
   ...(content.offers?.intro ? [content.offers.intro] : []),
-  ...(content.customization?.paragraphs ?? []),
-  ...(content.reassurance?.intro ? [content.reassurance.intro] : []),
-  ...(content.reassurance?.items.map((item) => item.text) ?? []),
-  ...(content.products?.intro ? [content.products.intro] : []),
+  ...(content.catalogue?.intro ? [content.catalogue.intro] : []),
+  ...(content.customization ? [content.customization.text] : []),
+  ...(content.process?.intro ? [content.process.intro] : []),
+  ...(content.process?.steps.map((item) => item.text) ?? []),
+  ...(content.process?.reassurance?.map((item) => item.text) ?? []),
 ]
 const strings = (value: unknown): string[] =>
   typeof value === 'string'
@@ -102,17 +106,49 @@ test('contenu [DÉMO] : local et previews seulement, jamais en production', () =
   assert.equal(getCampaignContent('collection-inconnue'), null)
 })
 
-test('sections obligatoires renseignées (01, 02, SEO) et FAQ en questions', () => {
+test('hero et SEO renseignés ; sections facultatives complètes quand elles existent', () => {
   for (const content of [...CAMPAIGN_CONTENTS, demoCollection]) {
     const { slug } = content
     assert.ok(content.seo.title && content.seo.description, slug)
     assert.ok(content.hero.title && content.hero.intro.length, slug)
-    assert.ok(content.opportunity.title && content.opportunity.paragraphs.length, slug)
-    for (const item of content.reassurance?.items ?? [])
-      assert.ok(item.title && item.text.length, slug)
+    const blocks = [
+      ...(content.opportunity?.benefits ?? []),
+      ...(content.process?.steps ?? []),
+      ...(content.process?.reassurance ?? []),
+    ]
+    for (const block of blocks)
+      assert.ok(block.title && block.text.length, `${slug} ${block.title}`)
+    if (content.opportunity)
+      assert.ok(content.opportunity.title && content.opportunity.benefits.length, slug)
+    if (content.customization)
+      assert.ok(content.customization.title && content.customization.text.length, slug)
+    if (content.process) assert.ok(content.process.title && content.process.steps.length, slug)
     for (const item of content.faq?.items ?? [])
       assert.ok(item.question.endsWith('?') && item.answer, slug)
   }
+})
+
+test('compléments d’offre : clés au format slug, visuels avec texte alternatif et dimensions', () => {
+  for (const content of [...CAMPAIGN_CONTENTS, demoCollection]) {
+    for (const [key, copy] of Object.entries(content.offers?.cards ?? {})) {
+      assert.match(key, SLUG_PATTERN, `${content.slug} : clé ${key}`)
+      assert.ok(copy.hook || copy.image, `${content.slug} : ${key} vide`)
+      if (copy.image) {
+        assert.ok(
+          copy.image.alt.trim() && copy.image.width > 0 && copy.image.height > 0,
+          `${content.slug} : ${key}`,
+        )
+        assert.ok(
+          copy.image.url.startsWith('/'),
+          `${content.slug} : visuel hors du site ${copy.image.url}`,
+        )
+      }
+    }
+  }
+  assert.ok(
+    demoCollection.offers?.cards?.[offerSlug('[DÉMO] Offre A')],
+    'clé de l’offre [DÉMO] du seed',
+  )
 })
 
 test('liens contextuels : produits et familles du catalogue seulement', () => {

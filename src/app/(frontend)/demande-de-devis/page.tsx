@@ -6,14 +6,19 @@ import { Breadcrumb } from '@/components/Breadcrumb'
 import { Container } from '@/components/Container'
 import { QuoteForm } from '@/components/QuoteForm'
 import { Skeleton } from '@/components/Skeleton'
+import { offerAnchor, offerSlug } from '@/lib/campaign/landing'
 import { getCampaign, getPrivacyNotice, getProduct, getQuoteContext } from '@/lib/data'
 import { quotesOpen } from '@/lib/quote/open'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { SLUG_PATTERN } from '@/lib/slugify'
 import { paths } from '@/lib/urls'
 
-// Page utilitaire (formulaire, variantes ?produit= et ?collection=) : jamais indexée, liens suivis.
-export const metadata: Metadata = pageMetadata({ title: 'Demande de devis', path: paths.quote(), variant: true })
+// Page utilitaire (formulaire, variantes ?produit=, ?collection= et ?offre=) : jamais indexée, liens suivis.
+export const metadata: Metadata = pageMetadata({
+  title: 'Demande de devis',
+  path: paths.quote(),
+  variant: true,
+})
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
@@ -25,18 +30,26 @@ const slugParam = (value: string | string[] | undefined): string | null => {
 /**
  * Trois entrées (T9, 22/12/2026) : ?produit= (produit présélectionné, ajouté à « Ma demande »),
  * liste « Ma demande » construite dans le catalogue, ou demande générale sans produit. ?collection=
- * enregistre la collection d'origine avec la demande.
+ * enregistre la collection d'origine avec la demande ; ?offre= (slug d'une offre publiée de cette
+ * collection) y ajoute l'ancre de l'offre (page d'origine « /collections/…#offre-… »).
  */
 async function Content({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams
   const produit = slugParam(params.produit)
   const collection = slugParam(params.collection)
+  const offre = slugParam(params.offre)
   const [product, campaign, contextOptions, notice] = await Promise.all([
     produit ? getProduct(produit) : null,
     collection ? getCampaign(collection) : null,
     getQuoteContext(),
     getPrivacyNotice(),
   ])
+  // Offre reconnue seulement si elle figure dans la collection publiée (validation côté serveur).
+  const offer =
+    campaign && offre ? (campaign.offers.find((o) => offerSlug(o.title) === offre) ?? null) : null
+  const campaignSource = campaign
+    ? `${paths.campaign(campaign.slug)}${offer ? `#${offerAnchor(offer.title)}` : ''}`
+    : null
 
   return (
     <>
@@ -46,6 +59,7 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
           <Link href={paths.campaign(campaign.slug)} className="underline">
             {campaign.title}
           </Link>
+          {offer && <> · Offre : {offer.title}</>}
         </p>
       )}
       <div className="mt-32 min-h-screen">
@@ -54,7 +68,7 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
           contextOptions={contextOptions}
           notice={notice}
           preselected={product ? { slug: product.slug, title: product.title } : null}
-          source={product ? paths.product(product.slug) : campaign ? paths.campaign(campaign.slug) : paths.quote()}
+          source={product ? paths.product(product.slug) : (campaignSource ?? paths.quote())}
         />
       </div>
     </>
@@ -73,7 +87,8 @@ export default function QuotePage({ searchParams }: { searchParams: SearchParams
       />
       <h1 className="mt-24 text-40 font-semibold">Demande de devis</h1>
       <p className="mt-12 text-muted">
-        Un ou plusieurs produits, ou simplement votre besoin : une seule demande, sans prix ni engagement d’achat.
+        Un ou plusieurs produits, ou simplement votre besoin : une seule demande, sans prix ni
+        engagement d’achat.
       </p>
       {/* Hauteur minimale identique à l'attente et au formulaire : le pied de page reste sous la ligne de
           flottaison pendant le chargement (CLS mesuré sur la preview, comme pour le catalogue). */}

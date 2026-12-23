@@ -80,7 +80,7 @@ Le configurateur public est supprimé depuis le 22/12/2026 (CDC V1.3, T9) : le v
 
 Aucun prix ni remise dans les offres et les bundles.
 
-Chaque collection aura sa propre landing dédiée, définie par son brief commercial et UI/UX (décision du 23/12/2026). Préparation détaillée (état, sections de référence, fiche par collection, décisions C1 B, C2 A, C3 A et C4 A) : `docs/preparation-collections.md`.
+Chaque collection aura sa propre landing dédiée, définie par son brief commercial et UI/UX (décision du 23/12/2026). Préparation détaillée (état, architecture de référence en huit sections, devis par offre, fiche par collection, décisions C1 B, C2 A, C3 A et C4 A) : `docs/preparation-collections.md`.
 
 ## 8. Charte graphique (axe 1)
 

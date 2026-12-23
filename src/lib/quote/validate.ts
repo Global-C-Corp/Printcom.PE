@@ -34,6 +34,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/
 const PHONE = /^[0-9+().\s-]{6,30}$/
 const PATH = /^\/[a-z0-9\-/]{0,199}$/
+/** Page d'origine : chemin, suivi au besoin de l'ancre d'une offre de collection (#offre-…). */
+const SOURCE = /^\/[a-z0-9\-/]{0,199}(?:#[a-z0-9-]{1,120})?$/
 const HOST = /^(?=.{1,253}$)[a-z0-9-]+(?:\.[a-z0-9-]+)+$/
 
 const text = (value: unknown): string =>
@@ -48,10 +50,12 @@ const multiline = (value: unknown): string =>
  */
 const readItems = (raw: Record<string, unknown>): { items: QuoteItemInput[]; error?: string } => {
   const source = raw.items ?? (raw.productSlug ? [{ slug: raw.productSlug }] : [])
-  if (!Array.isArray(source) || source.length > RFQ_MAX_ITEMS) return { items: [], error: 'Liste de produits invalide.' }
+  if (!Array.isArray(source) || source.length > RFQ_MAX_ITEMS)
+    return { items: [], error: 'Liste de produits invalide.' }
   const items: QuoteItemInput[] = []
   for (const line of source) {
-    if (!line || typeof line !== 'object' || Array.isArray(line)) return { items: [], error: 'Liste de produits invalide.' }
+    if (!line || typeof line !== 'object' || Array.isArray(line))
+      return { items: [], error: 'Liste de produits invalide.' }
     const { slug, quantity } = line as Record<string, unknown>
     if (!isProductSlug(slug)) return { items: [], error: 'Liste de produits invalide.' }
     if (quantity !== undefined && quantity !== null && typeof quantity !== 'string') {
@@ -59,7 +63,10 @@ const readItems = (raw: Record<string, unknown>): { items: QuoteItemInput[]; err
     }
     const cleaned = text(quantity)
     if (cleaned.length > QUANTITY_MAX_LENGTH) {
-      return { items: [], error: `Quantité trop longue (${QUANTITY_MAX_LENGTH} caractères au maximum).` }
+      return {
+        items: [],
+        error: `Quantité trop longue (${QUANTITY_MAX_LENGTH} caractères au maximum).`,
+      }
     }
     if (!items.some((item) => item.slug === slug)) items.push({ slug, quantity: cleaned || null })
   }
@@ -101,7 +108,8 @@ export const validateQuote = (
   const message = multiline(raw.message)
   if (message.length > 4000) errors.message = 'Message trop long (4 000 caractères au maximum).'
   else if (!itemsError && items.length === 0 && message.length < MESSAGE_MIN_WITHOUT_PRODUCT) {
-    errors.message = 'Décrivez votre besoin (10 caractères au moins) ou ajoutez un produit à votre demande.'
+    errors.message =
+      'Décrivez votre besoin (10 caractères au moins) ou ajoutez un produit à votre demande.'
   }
 
   const rawContext = raw.context ?? []
@@ -119,7 +127,7 @@ export const validateQuote = (
   }
 
   const source = text(raw.source)
-  if (source && !PATH.test(source)) errors.form = 'Envoi invalide. Rechargez la page.'
+  if (source && !SOURCE.test(source)) errors.form = 'Envoi invalide. Rechargez la page.'
 
   // Origine du lead (décision D, Phase 04) : facultative, ignorée si malformée, jamais bloquante.
   const entryPage = text(raw.entryPage)

@@ -2,7 +2,7 @@
 
 Chantier lancé le 23/12/2026 à la demande du propriétaire. C'est la dernière étape des contenus commerciaux de la Phase 05 (axe 2), après les familles, les fiches produits et le référentiel technique (CDC, Partie V, « Contenus commerciaux »).
 
-Références normatives : CDC Partie II §8 (MOD-008), T6 (routes), T10 (landing), T14 (SEO), Partie V. Ce document ne contient aucun contenu commercial : il dit ce qu'il faut fournir. Décisions du propriétaire du 23/12/2026 : C1 B, C2 A, C3 A et C4 A, précisées le même jour (section 5) : chaque collection aura sa propre landing dédiée. Les mécanismes communs sont en place sur la branche de travail, preview uniquement (README, Phase 05, « Collections ») ; prochaine étape : le brief commercial et UI/UX de la landing Ramadan.
+Références normatives : CDC Partie II §8 (MOD-008), T6 (routes), T10 (landing), T14 (SEO), Partie V. Ce document ne contient aucun contenu commercial : il dit ce qu'il faut fournir. Décisions du propriétaire du 23/12/2026 : C1 B, C2 A, C3 A et C4 A, précisées le même jour (section 5) : chaque collection aura sa propre landing dédiée. Architecture de référence du 23/12/2026 (CDC T10) : socle réutilisable en place sur la branche de travail, preview uniquement (README, Phase 05, « Collections ») ; prochaine étape : le brief commercial et UI/UX de la landing Ramadan et ses contenus validés.
 
 ## 1. État constaté (production, lecture seule, 23/12/2026)
 
@@ -30,22 +30,24 @@ Mise à jour du 23/12/2026, après le constat : C2 A exécuté sur accord explic
 - Hub `/collections` : non indexable tant qu'aucune collection n'est publiée.
 - Demande de devis depuis une collection : le bouton ouvre `/demande-de-devis?collection=<slug>` et la collection d'origine est enregistrée avec la demande. Les leads par collection sont donc déjà mesurables (MOD-008).
 
-## 3. Sections de référence (non imposées)
+## 3. Architecture de référence (non imposée)
 
-Précision du propriétaire du 23/12/2026 : chaque collection aura sa propre landing page dédiée, codée dans Git, avec une structure, une direction artistique et une stratégie commerciale propres, définies par son brief commercial et UI/UX. Les huit sections ci-dessous, mises en œuvre le 23/12/2026, ne sont pas un gabarit obligatoire : elles restent en place, sans nouvelle modification, comme rendu actuel et réserve de composants. Communs à toutes les landings : composants réutilisables, architecture hybride (ci-dessous), publication par l'administrateur, règle d'indexation et parcours de devis avec la collection d'origine.
-
-Sections tirées de la liste du CDC (§8 et T10). Dans le rendu actuel, elles suivent cet ordre et une section vide n'est pas affichée. « Code » : texte du fichier validé, intégré à l'identique dans `src/lib/campaign-content/` ; « admin » : saisi dans Payload.
+Chaque collection aura sa propre landing page dédiée, codée dans Git, avec une structure, une direction artistique et une stratégie commerciale propres, définies par son brief commercial et UI/UX (précision du 23/12/2026). Les huit sections ci-dessous forment l'architecture de référence (23/12/2026, CDC T10) : une landing dédiée les compose librement, dans son ordre, et une section vide n'est pas affichée. Header, navigation et footer globaux conservés. « Code » : texte du fichier validé, intégré à l'identique dans `src/lib/campaign-content/` ; « admin » : saisi dans Payload.
 
 | # | Section | Contenu | Source |
 |---|---|---|---|
-| 01 | Hero orienté résultat | H1, accroche, dates, bouton « Obtenir mon devis » (collection d'origine enregistrée), visuel principal | code (H1, accroche) ; admin (dates, visuel) |
-| 02 | Opportunité | Contexte de la saison ou du besoin, utile aussi hors saison | code |
-| 03 | Offres et bundles | Offres par besoin ou segment approuvé ; bundles prédéfinis composés de produits du catalogue ; aucun prix ni remise | admin (offres, bundles) ; code (titre et introduction facultatifs) |
-| 04 | Personnalisation sur étude | Ce qui peut être adapté sur demande, sans capacité ni délai non validés | code |
-| 05 | Réassurance vérifiée | Faits vérifiés seulement | code |
-| 06 | Produits de la collection | Produits du catalogue cités ; section secondaire, jamais la structure principale | admin (produits) ; code (titre et introduction facultatifs) |
-| 07 | FAQ | Questions et réponses de la collection | code |
-| 08 | Appel au devis final | Rappel du bouton « Obtenir mon devis » | code (texte générique du site sans contenu) |
+| 01 | Hero éditorial immersif | Surtitre facultatif, H1, accroche, dates, bouton « Obtenir mon devis » (collection d'origine enregistrée), visuel principal en pleine largeur | code (surtitre, H1, accroche) ; admin (dates, visuel) |
+| 02 | Opportunité commerciale | Titre, introduction facultative, bénéfices (titre et texte) en grille Bento ; contenu utile aussi hors saison | code |
+| 03 | Offres et packs | Une carte par offre publiée, jamais de carte ajoutée (référence 3 × 2 sur desktop) : visuel, nom, hook, packs et leurs produits, bouton « Obtenir mon devis » de l'offre ; aucun prix, remise, configurateur ni page d'offre | admin (offres, packs, produits) ; code (titre, introduction, hook et visuel de chaque offre) |
+| 04 | Catalogue contextuel | Carrousel des fiches produits : produits mis en avant, puis produits des packs, sans doublon | admin (produits) ; code (titre et introduction facultatifs) |
+| 05 | Personnalisation | Titre et texte ; bouton « Envoyer ma demande par e-mail » vers `sales@printcom.ma`, objet « Collection … » | code |
+| 06 | Processus d'achat | Étapes (titre et texte) et réassurance vérifiée | code |
+| 07 | Conversion | Titre et texte ; « Obtenir mon devis » et e-mail | code (texte générique du site sans contenu) |
+| 08 | FAQ | Questions et réponses de la collection, accordéon natif | code |
+
+Devis depuis une offre : la carte ouvre `/demande-de-devis?collection=<slug>&offre=<slug de l'offre>`. L'offre n'est reconnue que si elle figure dans la collection publiée ; la page de devis affiche « Collection : … · Offre : … » et la demande garde la page d'origine `/collections/<slug>#offre-<slug>` (colonne « Page d'origine » de l'admin). Le nom de l'offre sert d'identifiant : le renommer dans l'admin impose de mettre à jour son hook et son visuel dans le code.
+
+Socle technique : blocs dans `src/components/campaign/CampaignSections.tsx`, composition de référence `ReferenceLanding.tsx`, landings dédiées déclarées par slug dans `CollectionLanding.tsx`, règles communes dans `src/lib/campaign/landing.ts`. Aucune landing dédiée n'est encore codée.
 
 Indexation (après le lancement), même principe que les familles : une collection n'est indexable et au sitemap que si elle est publiée et a son contenu validé dans le code ; sinon elle reste affichée en version réduite, non indexable. Le hub n'est indexable qu'avec au moins une collection complète.
 
@@ -59,18 +61,21 @@ Données à fournir pour chaque collection, en complément de son brief commerci
 | Accroche orientée résultat | 01 | oui | Une ou deux phrases sur le résultat attendu par le client |
 | Dates réelles de la saison (admin) | 01 | non | Début et fin si utiles ; sinon page permanente avec contenu utile hors saison |
 | Visuel principal (admin) | 01 | oui | 16:10, au moins 1600 × 1000 px, texte alternatif, preuve des droits |
-| Opportunité | 02 | oui | Titre et texte : contexte et besoin du client ; contenu utile aussi hors saison |
+| Surtitre | 01 | non | Quelques mots au-dessus du H1 |
+| Opportunité commerciale | 02 | conseillé | Titre, introduction facultative, bénéfices (titre et texte de chacun) ; contenu utile aussi hors saison |
 | Offres (admin) | 03 | oui | Pour chaque offre : nom, besoin ou segment approuvé par Printcom |
-| Bundles (admin) | 03 | oui | Nom, description, composition en produits parmi les 92 du catalogue, précision facultative ; aucun prix, remise ni quantité minimale |
-| Personnalisation sur étude | 04 | non | Titre et texte : ce qui est adaptable sur demande |
-| Réassurance | 05 | non | Titre et éléments : uniquement des faits vérifiables par Printcom |
-| Produits mis en avant (admin) | 06 | non | Produits du catalogue |
-| FAQ | 07 | conseillé | Questions et réponses propres à la collection |
-| Appel au devis final | 08 | non | Titre et texte ; sinon texte générique du site |
+| Hook de chaque offre | 03 | non | Une phrase courte ; sinon la carte reprend le besoin saisi dans l'admin |
+| Visuel de chaque offre | 03 | non | Fichier livré avec sa preuve de droits, 4:3, au moins 1200 × 900 px, texte alternatif ; intégré dans le code |
+| Packs (admin) | 03 | oui | Nom, description, composition en produits parmi les 92 du catalogue, précision facultative ; aucun prix, remise ni quantité minimale |
+| Produits mis en avant (admin) | 04 | non | Produits du catalogue ; les produits des packs s'y ajoutent automatiquement |
+| Personnalisation | 05 | non | Titre et texte : ce qui est adaptable sur demande, sans capacité ni délai non validés |
+| Processus d'achat | 06 | non | Étapes (titre et texte) et réassurance : uniquement des faits vérifiables par Printcom |
+| Conversion | 07 | non | Titre et texte ; sinon texte générique du site |
+| FAQ | 08 | conseillé | Questions et réponses propres à la collection |
 | Title et meta description | SEO | oui | Comme pour les familles et les fiches |
 | Hub /collections | — | non | H1, introduction, title et meta description de la page qui liste les collections |
 
-Visuels contextuels de la section 02 : non prévus. Ils demanderaient un nouveau champ dans l'admin, donc une migration de schéma, exclue par la décision C3 A ; à décider séparément si le besoin se confirme.
+Visuels des offres et visuels de direction artistique : fichiers livrés avec leurs droits et intégrés dans le code (dossier `public/`), sans champ dans l'admin. Les gérer depuis la médiathèque demanderait un nouveau champ, donc une migration de schéma, exclue sans nécessité démontrée et validation préalable du propriétaire.
 
 Interdits, comme pour les autres contenus : prix, remises, délais, capacités ou garanties non validés, certifications sans justificatif, contenu fictif, marques ou visuels d'événements sans droits vérifiés (CDC §8 et T10).
 
@@ -79,13 +84,14 @@ Interdits, comme pour les autres contenus : prix, remises, délais, capacités o
 - **C1 B.** Le lancement exige au moins une collection complète. Les autres restent en brouillon jusqu'à ce qu'elles soient prêtes, puis sont publiées par l'administrateur. Brand Activation reste en brouillon (CDC T6).
 - **C2 A.** Les quatre collections vides publiées en production repassent en brouillon, sans suppression et de façon réversible : par l'administrateur dans l'admin, ou par l'agent sur accord explicite pour cette écriture en production. Chacune est republiée quand elle est complète. Le hub devient vide, donc non indexable, comme prévu.
 - **C3 A.** Architecture hybride, comme les familles et les fiches produits : structure, UI/UX, textes éditoriaux et SEO dans le code ; offres, bundles, relations produits, dates, médias et statuts de publication dans Payload. Composants existants réutilisés ; aucun page builder, aucune refonte du CMS, aucune migration de schéma.
-- **C4 A.** Règle d'indexation « publiée et contenu validé ». Les huit sections de la section 3 sont mises en œuvre, mais ne constituent pas un gabarit obligatoire (précision ci-dessous).
-- **Précision du 23/12/2026.** Chaque collection aura sa propre landing dédiée, codée dans Git, avec sa structure, sa direction artistique et sa stratégie commerciale. Composants réutilisables et mécanismes de publication, d'indexation et de devis conservés. Aucune modification supplémentaire du code, aucun champ ni migration. Aucune nouvelle implémentation avant le brief commercial et UI/UX de la landing Ramadan.
+- **C4 A.** Règle d'indexation « publiée et contenu validé ». Les sections de la section 3 ne constituent pas un gabarit obligatoire (précision ci-dessous).
+- **Précision du 23/12/2026.** Chaque collection aura sa propre landing dédiée, codée dans Git, avec sa structure, sa direction artistique et sa stratégie commerciale. Composants réutilisables et mécanismes de publication, d'indexation et de devis conservés. Aucun champ ni migration.
+- **Architecture de référence, 23/12/2026.** Mission du propriétaire « Collections Landing Page Architecture » (CDC T10) : socle réutilisable et modulaire mis en place (section 3), devis contextualisé par offre, catalogue contextuel, e-mail `sales@printcom.ma`, SEO dans le HTML initial. Aucun contenu de collection rédigé, aucune offre, aucun pack, aucun visuel ni aucune promesse inventés. La landing Ramadan, première landing dédiée, attend son brief et ses contenus validés.
 - **C2 A, exécution.** Faite le 23/12/2026 sur accord explicite du propriétaire (section 1, mise à jour).
 
 ## 6. Éléments attendus de Printcom (indépendants des décisions)
 
-1. Brief commercial et UI/UX de la landing Ramadan, première landing dédiée : structure, direction artistique et stratégie commerciale. Aucune implémentation avant sa réception.
+1. Brief commercial et UI/UX de la landing Ramadan, première landing dédiée : structure, direction artistique et stratégie commerciale, puis textes validés (fiche de la section 4). Aucune implémentation de cette landing avant leur réception.
 2. Segments et compositions des offres et des bundles : ils doivent être approuvés par Printcom (CDC §8). Les exemples du CDC (fan zone café, retail, entreprise, hôtel, agence, niveaux Essential, Business, Signature) ne sont pas validés.
 3. Dates réelles de chaque saison : le Nouvel An amazigh (mi-janvier) et Ramadan (début février 2027 environ) sont trop proches pour le calendrier indicatif du CDC (publication environ trois mois avant). Le choix de la première saison visée revient à Printcom.
 4. Visuels et preuves de droits, pour les collections comme pour le catalogue, qui n'a aujourd'hui aucune image.

@@ -16,7 +16,8 @@ export const paths = {
   about: () => '/a-propos',
   /** Pages légales : la clé de la liste fermée est l'adresse (src/lib/legal.ts). */
   legal: (page: LegalPageKey) => `/${page}`,
-  quote: (params?: { produit?: string; collection?: string }) => {
+  /** `offre` : offre d'une collection (slug de son nom), avec `collection` seulement. */
+  quote: (params?: { produit?: string; collection?: string; offre?: string }) => {
     const query = new URLSearchParams(
       Object.entries(params ?? {}).filter((entry): entry is [string, string] => Boolean(entry[1])),
     ).toString()
