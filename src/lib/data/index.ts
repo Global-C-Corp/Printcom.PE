@@ -9,6 +9,7 @@ import type { TechnicalDetail, TechnicalTerm } from '../product/technical.ts'
 import { LEGAL_PAGES, type LegalPageKey } from '../legal'
 import { normalizeQuery } from '../search'
 import { hasCategoryContent } from '../category-content/index.ts'
+import { inUse, linkedIds } from '../facets.ts'
 import { hasProductContent } from '../product-content/index.ts'
 import { familyEmpty } from '../seo/metadata.ts'
 import { paths } from '../urls'
@@ -109,15 +110,24 @@ export type CatalogueFacets = {
   usages: Term[]
 }
 
+/**
+ * Familles et filtres du catalogue. Supports, finitions et usages : seuls les termes publiés reliés
+ * à au moins un produit publié (calcul dynamique, `src/lib/facets.ts`) ; les familles restent toutes
+ * listées (navigation vers leurs pages). Cinq requêtes en parallèle, mises en cache ensemble ; le tag
+ * des produits actualise les filtres à chaque publication ou dépublication d'une fiche.
+ */
 export async function getCatalogueFacets(): Promise<CatalogueFacets> {
   'use cache'
   cacheLife('hours')
-  cacheTag(collectionTag('categories'), collectionTag('materials'), collectionTag('finishes'), collectionTag('tags'))
+  cacheTag(
+    collectionTag('categories'),
+    collectionTag('materials'),
+    collectionTag('finishes'),
+    collectionTag('tags'),
+    collectionTag('products'),
+  )
   const client = await payload()
-  const list = async (
-    collection: 'categories' | 'materials' | 'finishes' | 'tags',
-    where?: Where,
-  ): Promise<Term[]> => {
+  const list = async (collection: 'categories' | 'materials' | 'finishes' | 'tags', where?: Where) => {
     const result = await client.find({
       collection,
       ...PUBLIC,
@@ -127,15 +137,28 @@ export async function getCatalogueFacets(): Promise<CatalogueFacets> {
       sort: collection === 'categories' ? ['order', 'title'] : 'title',
       select: collection === 'categories' ? { title: true, slug: true } : { title: true, slug: true, group: true },
     })
-    return terms(result.docs)
+    return result.docs
   }
-  const [categories, materials, finishes, usages] = await Promise.all([
+  const [categories, materials, finishes, usages, products] = await Promise.all([
     list('categories'),
     list('materials'),
     list('finishes'),
     list('tags', { group: { in: ['objectif', 'contexte'] } }),
+    // Produits affichables (même lecture publique que le catalogue) : identifiants de leurs termes seulement.
+    client.find({
+      collection: 'products',
+      ...PUBLIC,
+      depth: 0,
+      pagination: false,
+      select: { materials: true, finishes: true, tags: true },
+    }),
   ])
-  return { categories, materials, finishes, usages }
+  return {
+    categories: terms(categories),
+    materials: terms(inUse(materials, linkedIds(products.docs, 'materials'))),
+    finishes: terms(inUse(finishes, linkedIds(products.docs, 'finishes'))),
+    usages: terms(inUse(usages, linkedIds(products.docs, 'tags'))),
+  }
 }
 
 export const CATALOGUE_PAGE_SIZE = 24

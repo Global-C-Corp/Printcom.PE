@@ -206,7 +206,7 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 | SEO | HTML initial | Termes, variantes et conditions rendus côté serveur dans la grille Bento. |
 | SEO | Données structurées | `material` du JSON-LD : matières sans condition seulement ; 79 fiches en déclarent au moins une ; 26 matières conditionnelles restent visibles mais non déclarées. |
 | SEO | Synonymes | 23 synonymes et anciens libellés, pour la recherche interne seulement, jamais affichés. |
-| SEO | Termes sans fiche | 14 termes ne sont reliés à aucune fiche ; ceux en brouillon ne sont pas publiés et n’apparaissent pas dans les filtres ; les cinq termes publiés sans fiche restent publiés (R5) : quatre d’entre eux (supports et finitions) figurent dans les filtres du catalogue sans résultat, pages filtrées non indexables. |
+| SEO | Termes sans fiche | 14 termes ne sont reliés à aucune fiche ; ceux en brouillon ne sont pas publiés et n’apparaissent pas dans les filtres ; les cinq termes publiés sans fiche restent publiés (R5) : les filtres du catalogue ne proposent que les termes reliés à au moins une fiche publiée (calcul dynamique, décision du 23/12/2026) : ils n’y apparaissent donc pas. |
 | SEO | Libellés dans les filtres et le JSON-LD | Libellés de papier explicites (T1) : Papier offset, Papier texturé, Papier recyclé ; plus de confusion avec la technologie Impression offset dans les filtres à plat et le JSON-LD. |
 
 **Contradiction résolue.** E4 affichait « Carton compact (adapté au contact alimentaire, sous réserve documentaire) », contraire à la consigne ultérieure excluant toute conformité réglementaire sans justificatif : résolue par T2 (relation non importée, mention au registre).
