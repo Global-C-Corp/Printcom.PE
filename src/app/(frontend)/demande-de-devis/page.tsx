@@ -48,7 +48,7 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
           </Link>
         </p>
       )}
-      <div className="mt-32">
+      <div className="mt-32 min-h-screen">
         <QuoteForm
           quotesOpen={quotesOpen()}
           contextOptions={contextOptions}
@@ -75,7 +75,15 @@ export default function QuotePage({ searchParams }: { searchParams: SearchParams
       <p className="mt-12 text-muted">
         Un ou plusieurs produits, ou simplement votre besoin : une seule demande, sans prix ni engagement d’achat.
       </p>
-      <Suspense fallback={<div className="mt-32"><Skeleton lines={5} /></div>}>
+      {/* Hauteur minimale identique à l'attente et au formulaire : le pied de page reste sous la ligne de
+          flottaison pendant le chargement (CLS mesuré sur la preview, comme pour le catalogue). */}
+      <Suspense
+        fallback={
+          <div className="mt-32 min-h-screen">
+            <Skeleton lines={5} />
+          </div>
+        }
+      >
         <Content searchParams={searchParams} />
       </Suspense>
     </Container>
