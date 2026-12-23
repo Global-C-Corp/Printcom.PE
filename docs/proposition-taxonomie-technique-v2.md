@@ -206,7 +206,7 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 | SEO | HTML initial | Termes, variantes et conditions rendus côté serveur dans la grille Bento. |
 | SEO | Données structurées | `material` du JSON-LD : matières sans condition seulement ; 79 fiches en déclarent au moins une ; 26 matières conditionnelles restent visibles mais non déclarées. |
 | SEO | Synonymes | 23 synonymes et anciens libellés, pour la recherche interne seulement, jamais affichés. |
-| SEO | Termes sans fiche | 14 termes ne sont reliés à aucune fiche ; avec R5, ils ne sont pas publiés et n’apparaissent pas dans les filtres. |
+| SEO | Termes sans fiche | 14 termes ne sont reliés à aucune fiche ; ceux en brouillon ne sont pas publiés et n’apparaissent pas dans les filtres ; les cinq termes publiés sans fiche restent publiés (R5) : quatre d’entre eux (supports et finitions) figurent dans les filtres du catalogue sans résultat, pages filtrées non indexables. |
 | SEO | Libellés dans les filtres et le JSON-LD | Libellés de papier explicites (T1) : Papier offset, Papier texturé, Papier recyclé ; plus de confusion avec la technologie Impression offset dans les filtres à plat et le JSON-LD. |
 
 **Contradiction résolue.** E4 affichait « Carton compact (adapté au contact alimentaire, sous réserve documentaire) », contraire à la consigne ultérieure excluant toute conformité réglementaire sans justificatif : résolue par T2 (relation non importée, mention au registre).
@@ -231,7 +231,7 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 - Mugs personnalisés : finitions.
 - Stylos personnalisés : finitions.
 
-**Termes publiés en production sans aucune fiche après import** (concernés par R5) : Carton kraft, Dorure argent, Débossage, Découpe laser, Impression sur supports rigides.
+**Termes publiés en production sans aucune fiche après import** (concernés par R5, conservés publiés par décision du propriétaire du 23/12/2026) : Carton kraft, Dorure argent, Débossage, Découpe laser, Impression sur supports rigides.
 
 ## 5. Points transverses (tranchés le 23/12/2026)
 
@@ -247,7 +247,7 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 | R2 | Modèle de données : champ `variants` sur les trois référentiels, champ `technicalDetails` sur les produits (terme, variante, conditions de la liste fermée), validation côté serveur ; nouvelle valeur de groupe `faconnage`. Migration additive, sans perte de données. | Validé. |
 | R3 | Affichage dans la grille Bento : terme, variantes de la fiche, conditions entre parenthèses, dans le HTML initial ; `material` du JSON-LD limité aux matières sans condition ; descriptions des termes neutres (sans support particulier), rédigées et validées par Printcom, jamais générées. | Validé. |
 | R4 | Import idempotent des 558 relations validées (529 sans condition, 29 conditionnelles), sur les fiches sans relation technique ; mentions non résolues et capacités à étudier non importées, conservées dans ce registre. | Validé. |
-| R5 | Publication des seuls termes reliés à une fiche publiée, par l’administrateur ; dépublication, au même moment, des 5 termes publiés sans fiche (section 4). Aucun terme supprimé. Dépendances des 5 termes vérifiées avant toute dépublication ; aucune dépublication ni suppression sans accord administratif. | Validé. |
+| R5 | Publication des seuls termes reliés à une fiche publiée, par l’administrateur. Les 5 termes publiés sans fiche (section 4) restent publiés : dépendances vérifiées en production, aucune ; décision du propriétaire du 23/12/2026 (la recommandation initiale prévoyait leur dépublication). Aucun terme supprimé ; toute dépublication ou suppression ultérieure exige un accord administratif. | Validé ; termes conservés publiés. |
 
 ## 7. Référentiel final : 91 termes
 
@@ -637,8 +637,8 @@ Contrôles exécutés automatiquement sur l’ensemble du référentiel et des 9
 3. Données, migration idempotente `phase05_taxonomy_v2_data` : 33 nouveaux termes en brouillon, 6 libellés retenus (renommés seulement s’ils portent encore l’ancien libellé), synonymes et variantes (ajoutés seulement à un terme qui n’en a pas) ; identifiants, slugs et statuts existants inchangés ; aucune publication, dépublication ni suppression.
 4. Relations : 558 relations validées et leurs précisions (variantes et conditions), sur les fiches sans relation technique ni précision (fiche et dernière version) ; les mentions du registre ne sont pas importées.
 5. Affichage : grille technique « Terme — variantes (conditions) » dans le HTML initial ; JSON-LD `material` limité aux matières sans condition ; seuls les termes publiés sont affichés.
-6. Publication des termes (R5) : action de l’administrateur. Sur la preview, les termes reliés à une fiche sont publiés pour la recette seulement. Aucune dépublication des cinq termes publiés sans fiche sans accord administratif. En production, rien n’est modifié avant la fusion autorisée par le propriétaire, précédée d’une sauvegarde Neon.
-7. Recette sur la preview (23/12/2026) : 92 fiches en 200 ; 558 termes affichés à l’identique de l’annexe, dont 29 avec leur condition ; registre non affiché ; aucune fuite de brouillon ; JSON-LD conforme ; filtres du catalogue conformes ; contrôle SEO sans problème ; Lighthouse mobile 94 à 97, desktop 100, accessibilité 100, CLS 0. Dépendances des cinq termes publiés sans fiche : aucune (production, lecture seule).
+6. Publication des termes (R5) : action de l’administrateur. Sur la preview, les termes reliés à une fiche sont publiés pour la recette seulement. Les cinq termes publiés sans fiche restent publiés (décision du propriétaire du 23/12/2026). En production, rien n’est modifié avant la fusion autorisée par le propriétaire, précédée d’une sauvegarde Neon.
+7. Recette sur la preview (23/12/2026) : 92 fiches en 200 ; 558 termes affichés à l’identique de l’annexe, dont 29 avec leur condition ; registre non affiché ; aucune fuite de brouillon ; JSON-LD conforme ; filtres du catalogue conformes ; contrôle SEO sans problème ; Lighthouse mobile 94 à 97, desktop 100, accessibilité 100, CLS 0. Dépendances des cinq termes publiés sans fiche : aucune (production, lecture seule) ; ils restent publiés.
 
 ## Annexe : grille technique par fiche
 
