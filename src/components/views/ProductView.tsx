@@ -9,17 +9,20 @@ import { MediaImage } from '@/components/MediaImage'
 import { CardCarousel } from '@/components/product/CardCarousel'
 import { TechnicalBento } from '@/components/product/TechnicalBento'
 import { AddToRequest } from '@/components/rfq/AddToRequest'
-import { RichText } from '@/components/RichText'
 import { TrackViewItem } from '@/components/TrackViewItem'
 import { getProduct } from '@/lib/data'
 import { env } from '@/lib/env'
+import { getProductContent } from '@/lib/product-content'
 import { technicalCards } from '@/lib/product/technical'
 import { breadcrumbList, graph, productPage } from '@/lib/seo/jsonld'
 import { absoluteUrl, paths } from '@/lib/urls'
 
 /**
- * Fiche produit V5.1 (CDC T7, 23/12/2026) : gabarit unique des 92 produits, piloté par les données
- * Payload publiées. Sections, dans cet ordre ; une section optionnelle vide n'est pas rendue :
+ * Fiche produit V5.1 (CDC MOD-002.A.R2) : gabarit unique des 92 produits, architecture hybride du
+ * 23/12/2026. Textes éditoriaux (introduction, description et applications, FAQ) depuis Git
+ * (src/lib/product-content/), indexés par slug ; identité, taxonomie, caractéristiques techniques,
+ * produits associés, collections et images depuis Payload (publiés seulement). Sections, dans cet
+ * ordre ; une section optionnelle vide n'est pas rendue :
  * 1. Hero : nom, introduction, visuels, « Obtenir mon devis » (produit présélectionné) et
  *    « Ajouter à ma demande » (liste multiproduit) ;
  * 2. Description et applications, puis « Explorer le catalogue » ;
@@ -32,6 +35,7 @@ import { absoluteUrl, paths } from '@/lib/urls'
 export async function ProductView({ slug }: { slug: string }) {
   const product = await getProduct(slug)
   if (!product) notFound()
+  const content = getProductContent(product.slug)
   const path = paths.product(product.slug)
   const crumbs = [
     { name: 'Accueil', href: paths.home() },
@@ -49,7 +53,7 @@ export async function ProductView({ slug }: { slug: string }) {
             siteUrl: env.siteUrl,
             url: absoluteUrl(env.siteUrl, path),
             name: product.title,
-            description: product.seo.description || product.intro || undefined,
+            description: content?.seo.description,
             imageUrls: product.images.map((image) => new URL(image.url, env.siteUrl).toString()),
             familyName: product.family?.title,
             materials: product.materials.map((term) => term.title),
@@ -82,7 +86,7 @@ export async function ProductView({ slug }: { slug: string }) {
               </Link>
             )}
             <h1 className="mt-4 text-40 font-semibold">{product.title}</h1>
-            {product.intro && <p className="mt-16 whitespace-pre-line text-19 text-muted">{product.intro}</p>}
+            {content && <p className="mt-16 text-19 text-muted">{content.intro}</p>}
           </header>
           <TrackViewItem slug={product.slug} title={product.title} family={product.family?.title ?? null} />
           <div className="flex flex-col gap-16 rounded-xl border border-border p-16 md:p-24">
@@ -104,12 +108,22 @@ export async function ProductView({ slug }: { slug: string }) {
       </div>
 
       {/* 2. Description et applications */}
-      {Boolean(product.content) && (
+      {content && (
         <section aria-labelledby="description" className="mt-64">
           <h2 id="description" className="text-28 font-semibold">
             Description et applications
           </h2>
-          <RichText data={product.content} className="mt-16" nested />
+          <div className="prose-pc mt-16">
+            {content.description.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+            <h3>{content.description.applications.title}</h3>
+            <ul>
+              {content.description.applications.items.map((text) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ul>
+          </div>
           <Link
             href={paths.catalogue()}
             className="mt-32 inline-flex min-h-48 items-center rounded-full border border-border-strong px-24 text-17 hover:bg-surface-alt"
@@ -130,7 +144,7 @@ export async function ProductView({ slug }: { slug: string }) {
       <CardCarousel id="collections" title="Collections" cards={product.collections} />
 
       {/* 7. FAQ, juste avant le pied de page global */}
-      <Faq id="faq" title="Questions fréquentes" items={product.faq} />
+      <Faq id="faq" title="Questions fréquentes" items={content?.faq ?? []} />
     </>
   )
 }

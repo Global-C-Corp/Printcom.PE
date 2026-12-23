@@ -6,13 +6,13 @@ import { isAdmin } from '../lib/access'
  * Métadonnées SEO éditoriales (T14 : Payload possède titres, descriptions et images OG).
  * Canonical, robots, sitemap et JSON-LD restent calculés par le code, jamais saisis.
  */
-export const seoField = (): GroupField => ({
+export const seoField = (
+  description = 'Vide : des valeurs par défaut sont calculées depuis la fiche.',
+): GroupField => ({
   name: 'seo',
   label: 'Référencement',
   type: 'group',
-  admin: {
-    description: 'Vide : des valeurs par défaut sont calculées depuis la fiche.',
-  },
+  admin: { description },
   fields: [
     {
       name: 'title',

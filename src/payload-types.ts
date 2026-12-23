@@ -261,12 +261,12 @@ export interface Product {
   order?: number | null;
   category: number | Category;
   /**
-   * Haut de fiche, sous le nom du produit : texte propre au produit. Sert aussi de description pour les moteurs de recherche si celle du référencement est vide. Aucun prix, délai, capacité ni engagement.
+   * Non affiché sur le site : l’introduction des fiches produits est définie dans le code (src/lib/product-content/, CDC MOD-002.A.R2). Champ conservé, sans effet.
    */
   intro?: string | null;
   images?: (number | Media)[] | null;
   /**
-   * Section 2 de la fiche : description, usages professionnels et applications (titres de niveau 3 possibles).
+   * Non affiché sur le site : la description et les applications des fiches produits sont définies dans le code (src/lib/product-content/, CDC MOD-002.A.R2). Champ conservé, sans effet.
    */
   content?: {
     root: {
@@ -289,7 +289,7 @@ export interface Product {
   tags?: (number | Tag)[] | null;
   relatedProducts?: (number | Product)[] | null;
   /**
-   * Section 7 de la fiche, propre au produit. Réponses vérifiées uniquement.
+   * Non affiché sur le site : la FAQ des fiches produits est définie dans le code (src/lib/product-content/, CDC MOD-002.A.R2). Champ conservé, sans effet.
    */
   faq?:
     | {
@@ -344,7 +344,7 @@ export interface Product {
       }[]
     | null;
   /**
-   * Vide : des valeurs par défaut sont calculées depuis la fiche.
+   * Titre et description SEO non affichés sur le site : ceux des fiches produits sont définis dans le code (src/lib/product-content/, CDC MOD-002.A.R2). Image de partage et exclusion des moteurs : utilisées.
    */
   seo?: {
     /**

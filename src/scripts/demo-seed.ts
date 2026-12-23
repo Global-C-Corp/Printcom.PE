@@ -2,8 +2,9 @@
  * Contenus de démonstration « [DÉMO] » (autorisation du propriétaire, 19/12/2026) : en local et sur
  * les previews protégées uniquement, jamais en production. Exécuté par `pnpm run demo` (étape du
  * build Vercel, après les migrations). Idempotent : un document déjà présent (même slug) est
- * laissé tel quel, sauf les champs de la fiche produit V5.1 encore vides sur les produits [DÉMO]
- * (introduction, FAQ, produits associés), complétés une seule fois. Ne modifie aucun terme réel de
+ * laissé tel quel, sauf les produits associés encore vides du produit configurable [DÉMO], complétés
+ * une seule fois (fiche produit V5.1). Les textes des fiches produits viennent de Git
+ * (src/lib/product-content/) : les fiches [DÉMO] n'en ont pas. Ne modifie aucun terme réel de
  * la taxonomie : crée seulement des fiches
  * préfixées [DÉMO] et des visuels géométriques sans texte (illustratifs). Aucun prix, délai,
  * capacité ni texte commercial.
@@ -153,11 +154,6 @@ const complete = async (payload: Payload, id: number, fields: Record<string, unk
   })
 }
 
-const INTRO = '[DÉMO] Introduction de démonstration du produit, non contractuelle. Absente de la production.'
-const FAQ = [
-  { question: '[DÉMO] Première question de démonstration ?', answer: NOTE },
-  { question: '[DÉMO] Seconde question de démonstration ?', answer: NOTE },
-]
 
 const payload = await getPayload({ config })
 
@@ -246,9 +242,8 @@ const etude = await ensure(payload, 'products', 'demo-produit-sur-etude', {
   relatedProducts: [configurable],
 })
 
-// Fiche produit V5.1 : toutes les sections remplies sur les deux produits [DÉMO].
-await complete(payload, configurable, { intro: INTRO, faq: FAQ, relatedProducts: [etude] })
-await complete(payload, etude, { intro: INTRO, faq: FAQ.slice(0, 1) })
+// Fiche produit V5.1 : produits associés et collections visibles sur les deux produits [DÉMO].
+await complete(payload, configurable, { relatedProducts: [etude] })
 
 await ensure(payload, 'campaigns', 'demo-collection-de-demonstration', {
   title: '[DÉMO] Collection de démonstration',

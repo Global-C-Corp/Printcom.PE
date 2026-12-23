@@ -40,9 +40,11 @@ const hooks = contentHooks([
 /**
  * Produits du catalogue (Partie III). Les relations techniques (supports, finitions, technologies)
  * restent vides tant qu'elles ne sont pas validées produit par produit : aucune compatibilité déduite.
- * Fiche produit V5.1 (CDC T7, 23/12/2026) : introduction (section 1), description et applications
- * (section 2), caractéristiques validées (section 3), produits associés (section 5) et FAQ
- * (section 7) ; une section vide n'est pas affichée.
+ * Fiche produit V5.1 (CDC MOD-002.A.R2), architecture hybride du 23/12/2026 : Payload fournit
+ * l'identité, la famille, les caractéristiques validées (section 3), les produits associés
+ * (section 5), les images et l'image de partage. Les textes éditoriaux (introduction, description et
+ * applications, FAQ, title et meta description) sont définis dans src/lib/product-content/ : les
+ * champs Payload correspondants sont conservés, sans effet sur le site.
  */
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -86,7 +88,7 @@ export const Products: CollectionConfig = {
       type: 'textarea',
       admin: {
         description:
-          'Haut de fiche, sous le nom du produit : texte propre au produit. Sert aussi de description pour les moteurs de recherche si celle du référencement est vide. Aucun prix, délai, capacité ni engagement.',
+          'Non affiché sur le site : l’introduction des fiches produits est définie dans le code (src/lib/product-content/, CDC MOD-002.A.R2). Champ conservé, sans effet.',
       },
     },
     {
@@ -102,7 +104,7 @@ export const Products: CollectionConfig = {
       type: 'richText',
       admin: {
         description:
-          'Section 2 de la fiche : description, usages professionnels et applications (titres de niveau 3 possibles).',
+          'Non affiché sur le site : la description et les applications des fiches produits sont définies dans le code (src/lib/product-content/, CDC MOD-002.A.R2). Champ conservé, sans effet.',
       },
     },
     {
@@ -159,7 +161,8 @@ export const Products: CollectionConfig = {
       type: 'array',
       admin: {
         initCollapsed: true,
-        description: 'Section 7 de la fiche, propre au produit. Réponses vérifiées uniquement.',
+        description:
+          'Non affiché sur le site : la FAQ des fiches produits est définie dans le code (src/lib/product-content/, CDC MOD-002.A.R2). Champ conservé, sans effet.',
       },
       fields: [
         { name: 'question', label: 'Question', type: 'text', required: true },
@@ -168,7 +171,9 @@ export const Products: CollectionConfig = {
     },
     configurationField(),
     synonymsField(),
-    seoField(),
+    seoField(
+      'Titre et description SEO non affichés sur le site : ceux des fiches produits sont définis dans le code (src/lib/product-content/, CDC MOD-002.A.R2). Image de partage et exclusion des moteurs : utilisées.',
+    ),
     {
       // Recherche du catalogue sans accents ni casse (T14) : recalculé à chaque enregistrement.
       name: 'searchText',

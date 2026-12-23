@@ -79,12 +79,6 @@
     font-weight: 600;
     margin-top: calc(var(--spacing) * 28);
   }
-  .prose-pc h4 {
-    font-size: var(--text-19);
-    line-height: var(--text-19--line-height);
-    font-weight: 600;
-    margin-top: calc(var(--spacing) * 24);
-  }
   .prose-pc ul {
     list-style: disc;
     padding-left: calc(var(--spacing) * 24);

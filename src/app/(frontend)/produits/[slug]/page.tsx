@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Container } from '@/components/Container'
 import { ProductView } from '@/components/views/ProductView'
 import { getProduct, getPublishedSlugs, RESERVED_PARAM } from '@/lib/data'
+import { getProductContent } from '@/lib/product-content'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { SLUG_PATTERN } from '@/lib/slugify'
 import { paths } from '@/lib/urls'
@@ -21,13 +22,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!SLUG_PATTERN.test(slug)) return {}
   const product = await getProduct(slug)
   if (!product) return {}
+  // Title complet et meta description validés, définis dans Git (MOD-002.A.R2) ; image de partage et
+  // exclusion des moteurs depuis Payload. Sans contenu dans Git : nom du produit, page non indexable.
+  const content = getProductContent(product.slug)
   return pageMetadata({
-    title: product.seo.title || product.title,
-    // Description propre au produit : celle du référencement, sinon l'introduction du hero.
-    description: product.seo.description || product.intro,
+    title: content?.seo.title ?? product.title,
+    absoluteTitle: Boolean(content),
+    description: content?.seo.description,
     path: paths.product(product.slug),
     image: product.seo.image ?? product.images[0],
     noindex: product.seo.noindex,
+    empty: !content,
   })
 }
 

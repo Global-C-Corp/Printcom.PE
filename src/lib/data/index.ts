@@ -9,6 +9,7 @@ import type { TechnicalTerm } from '../product/technical.ts'
 import { LEGAL_PAGES, type LegalPageKey } from '../legal'
 import { normalizeQuery } from '../search'
 import { hasCategoryContent } from '../category-content/index.ts'
+import { hasProductContent } from '../product-content/index.ts'
 import { familyEmpty } from '../seo/metadata.ts'
 import { paths } from '../urls'
 
@@ -238,23 +239,25 @@ export async function getFamily(slug: string): Promise<FamilyPage | null> {
 
 // --- Produits -----------------------------------------------------------------------------------
 
-/** Fiche produit V5.1 (CDC T7) : données Payload publiées de chaque section. */
+/**
+ * Fiche produit V5.1 (CDC MOD-002.A.R2) : données Payload publiées seulement. Les textes éditoriaux
+ * (introduction, description et applications, FAQ, title et meta description) viennent de Git
+ * (src/lib/product-content/) ; les champs éditoriaux de Payload ne sont pas lus.
+ */
 export type ProductPage = {
   id: number
   slug: string
   title: string
   updatedAt: string
   family: { slug: string; title: string; href: string } | null
-  intro: string | null
   images: ConfigImage[]
-  content: unknown
   materials: TechnicalTerm[]
   finishes: TechnicalTerm[]
   technologies: TechnicalTerm[]
   related: Card[]
   collections: Card[]
-  faq: { question: string; answer: string }[]
-  seo: Seo
+  /** Image de partage et exclusion des moteurs (les title et description SEO viennent de Git). */
+  seo: Pick<Seo, 'image' | 'noindex'>
 }
 
 /** Termes techniques publiés, avec leur visuel de la médiathèque (réutilisé, jamais dupliqué). */
@@ -293,15 +296,12 @@ export async function getProduct(slug: string): Promise<ProductPage | null> {
       slug: true,
       updatedAt: true,
       category: true,
-      intro: true,
       images: true,
-      content: true,
       materials: true,
       finishes: true,
       technologies: true,
       relatedProducts: true,
-      faq: true,
-      seo: true,
+      seo: { image: true, noindex: true },
     },
     populate: {
       media: MEDIA,
@@ -340,9 +340,7 @@ export async function getProduct(slug: string): Promise<ProductPage | null> {
     family: populated<{ slug: string; title: string }>(category)
       ? { slug: category.slug, title: category.title, href: paths.category(category.slug) }
       : null,
-    intro: product.intro?.trim() || null,
     images: (product.images ?? []).map(toImage).filter((image): image is ConfigImage => Boolean(image)),
-    content: product.content ?? null,
     materials: technicalTerms(product.materials),
     finishes: technicalTerms(product.finishes),
     technologies: technicalTerms(product.technologies),
@@ -353,12 +351,7 @@ export async function getProduct(slug: string): Promise<ProductPage | null> {
       href: paths.campaign(doc.slug),
       image: toImage(doc.heroImage),
     })),
-    faq: (product.faq ?? []).flatMap((item) =>
-      item.question?.trim() && item.answer?.trim()
-        ? [{ question: item.question.trim(), answer: item.answer.trim() }]
-        : [],
-    ),
-    seo: toSeo(product.seo),
+    seo: { image: toImage(product.seo?.image), noindex: product.seo?.noindex },
   }
 }
 
@@ -539,7 +532,7 @@ export async function getPublishedSlugs(collection: 'products' | 'categories' | 
 }
 
 export type SitemapSource = {
-  products: { slug: string; updatedAt: string; noindex: boolean }[]
+  products: { slug: string; updatedAt: string; noindex: boolean; empty: boolean }[]
   families: { slug: string; updatedAt: string; noindex: boolean; empty: boolean }[]
   campaigns: { slug: string; updatedAt: string; noindex: boolean }[]
 }
@@ -562,7 +555,13 @@ export async function getSitemapSource(): Promise<SitemapSource> {
     products.docs.map((doc) => (typeof doc.category === 'object' && doc.category ? doc.category.id : doc.category)),
   )
   return {
-    products: products.docs.map((doc) => ({ slug: doc.slug, updatedAt: doc.updatedAt, noindex: noindexOf(doc.seo) })),
+    // Produit sans contenu éditorial dans Git : affiché, mais pas indexable (même règle que les familles).
+    products: products.docs.map((doc) => ({
+      slug: doc.slug,
+      updatedAt: doc.updatedAt,
+      noindex: noindexOf(doc.seo),
+      empty: !hasProductContent(doc.slug),
+    })),
     families: categories.docs.map((doc) => ({
       slug: doc.slug,
       updatedAt: doc.updatedAt,
