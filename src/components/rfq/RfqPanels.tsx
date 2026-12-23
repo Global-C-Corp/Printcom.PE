@@ -1,39 +1,23 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 
 import { useConsentState } from '@/components/Consent'
 import { countLabel } from '@/lib/rfq'
 import { paths } from '@/lib/urls'
 
 import { RfqBasket } from './RfqBasket'
+import { StickyColumn } from './StickyColumn'
 import { useHydrated, useRfqItems } from './store'
 
-/**
- * Colonne droite du catalogue interactif (desktop, CDC T7) : la liste reste visible sous l'en-tête
- * fixe pendant le défilement. La hauteur de l'en-tête varie (familles publiées sur une ou deux
- * lignes) : elle est mesurée plutôt que supposée.
- */
-export function RfqDesktopPanel() {
-  const [top, setTop] = useState(16)
-  useEffect(() => {
-    const header = document.querySelector<HTMLElement>('body > header')
-    if (!header) return
-    const update = () => setTop(header.offsetHeight + 16)
-    update()
-    const observer = new ResizeObserver(update)
-    observer.observe(header)
-    return () => observer.disconnect()
-  }, [])
+/** Colonne droite du catalogue interactif (desktop, CDC T7) : liste fixe pendant le défilement. */
+export function RfqDesktopPanel({ previewNotes }: { previewNotes: boolean }) {
   return (
     <aside aria-labelledby="ma-demande" className="hidden lg:block">
-      <div
-        className="sticky overflow-y-auto rounded-xl border border-border p-16"
-        style={{ top, maxHeight: `calc(100dvh - ${top + 16}px)` }}
-      >
-        <RfqBasket headingId="ma-demande" />
-      </div>
+      <StickyColumn className="rounded-xl border border-border p-16">
+        <RfqBasket headingId="ma-demande" previewNotes={previewNotes} />
+      </StickyColumn>
     </aside>
   )
 }
@@ -44,7 +28,7 @@ export function RfqDesktopPanel() {
  * bannière de consentement occupe le bas de l'écran, la barre s'efface pour ne jamais masquer un
  * élément focalisé (WCAG 2.4.11) ; « Obtenir mon devis » et le compteur restent dans l'en-tête.
  */
-export function RfqMobileBar() {
+export function RfqMobileBar({ previewNotes }: { previewNotes: boolean }) {
   const items = useRfqItems()
   const hydrated = useHydrated()
   const consent = useConsentState()
@@ -90,7 +74,7 @@ export function RfqMobileBar() {
               Fermer
             </button>
           </div>
-          <RfqBasket headingId="ma-demande-mobile" onContinue={close} />
+          <RfqBasket headingId="ma-demande-mobile" previewNotes={previewNotes} />
         </div>
       </dialog>
     </>

@@ -5,18 +5,21 @@ import { useRef } from 'react'
 
 import { countLabel } from '@/lib/rfq'
 import { paths } from '@/lib/urls'
+import { WHATSAPP_NUMBER, whatsappHref } from '@/lib/whatsapp'
 
 import { rfq, useHydrated, useRfqItems } from './store'
 
 /**
  * Liste « Ma demande » (RFQBasket, CDC T7, T11) : produits sélectionnés, retrait explicite, puis
- * « Obtenir mon devis » / « Continuer ma sélection ». Non transactionnelle : ni prix, ni quantité
- * imposée, ni engagement d'achat. Utilisée dans la colonne droite du catalogue et dans le panneau
- * mobile. Après un retrait, le focus passe au produit suivant, sinon au titre de la liste.
+ * « Obtenir mon devis » / « Continuer sur WhatsApp » (décision du propriétaire, 23/12/2026 : remplace
+ * « Continuer ma sélection »). Non transactionnelle : ni prix, ni quantité imposée, ni engagement
+ * d'achat. Utilisée dans la colonne droite du catalogue et dans le panneau mobile. Après un retrait,
+ * le focus passe au produit suivant, sinon au titre de la liste.
  */
-export function RfqBasket({ headingId, onContinue }: { headingId: string; onContinue?: () => void }) {
+export function RfqBasket({ headingId, previewNotes }: { headingId: string; previewNotes: boolean }) {
   const items = useRfqItems()
   const hydrated = useHydrated()
+  const whatsapp = whatsappHref(WHATSAPP_NUMBER, hydrated ? items : [])
   const headingRef = useRef<HTMLHeadingElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
 
@@ -72,21 +75,22 @@ export function RfqBasket({ headingId, onContinue }: { headingId: string; onCont
         >
           Obtenir mon devis
         </Link>
-        {onContinue ? (
-          <button
-            type="button"
-            onClick={onContinue}
-            className="inline-flex min-h-44 items-center justify-center rounded-full border border-border-strong px-20 text-14 hover:bg-surface-alt"
-          >
-            Continuer ma sélection
-          </button>
-        ) : (
+        {whatsapp ? (
+          // Lien simple vers WhatsApp : le message prérempli reprend la liste (produits et quantités).
           <a
-            href="#produits"
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-44 items-center justify-center rounded-full border border-border-strong px-20 text-14 hover:bg-surface-alt"
           >
-            Continuer ma sélection
+            Continuer sur WhatsApp<span className="sr-only"> (nouvelle fenêtre)</span>
           </a>
+        ) : (
+          previewNotes && (
+            <p className="rounded-full border border-dashed border-border-strong px-20 py-8 text-center text-12 text-muted">
+              [À VALIDER] « Continuer sur WhatsApp » : numéro officiel à fournir
+            </p>
+          )
         )}
       </div>
       <p className="text-12 text-muted">Liste sans prix ni engagement d’achat.</p>

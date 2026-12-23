@@ -10,6 +10,8 @@ Destinée au juriste (Phase 05, étape 1). Cette fiche décrit le fonctionnement
 | Avec la demande : référence `DV-…`, date, statut de suivi, page d'origine, page d'arrivée sur le site (chemin sans paramètres), site d'origine (nom de domaine seul), identifiant technique anti-doublon | À l'envoi du formulaire | Idem | Idem | Idem |
 | Comptes de l'équipe : e-mail, rôle, empreinte du mot de passe (jamais le mot de passe), sessions, tentatives de connexion | Création par l'admin, connexion | Base de données Neon | Admin ; chacun voit son propre compte | Jusqu'à suppression du compte |
 
+« Continuer sur WhatsApp » (liste « Ma demande », 23/12/2026, actif dès que le numéro officiel est fourni) : simple lien qui ouvre WhatsApp chez le visiteur, avec un message prérempli contenant les produits et quantités de sa liste. Le site ne transmet rien à WhatsApp lui-même et n'enregistre ni le clic ni la conversation ; c'est le visiteur qui choisit d'envoyer le message, depuis son propre compte WhatsApp (Meta).
+
 Le site n'enregistre pas l'adresse IP des visiteurs, ne reçoit aucun fichier client (envoi de fichiers reporté), n'envoie aucun e-mail et n'a ni compte client, ni newsletter, ni paiement.
 
 ## 2. Stockage dans le navigateur du visiteur
@@ -37,6 +39,7 @@ Le site n'enregistre pas l'adresse IP des visiteurs, ne reçoit aucun fichier cl
 | Neon (États-Unis) | Base de données | AWS Francfort (Allemagne) |
 | Google (États-Unis) | Google Analytics 4, Google Tag Manager, Search Console | Traitement mondial |
 | GitHub (États-Unis) | Code source du site, aucune donnée de visiteur | — |
+| WhatsApp, Meta Platforms (États-Unis, Irlande pour l'Europe) | Messagerie ouverte par le visiteur depuis « Continuer sur WhatsApp » ; aucune intégration côté site | Traitement par WhatsApp |
 
 Toutes les données sont hébergées hors du Maroc. Le transfert international est à qualifier par le juriste (formalités CNDP).
 

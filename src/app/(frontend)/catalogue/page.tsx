@@ -9,6 +9,7 @@ import { Container } from '@/components/Container'
 import { Pagination } from '@/components/Pagination'
 import { ProductCard, SelectGrid } from '@/components/ProductCard'
 import { RfqDesktopPanel, RfqMobileBar } from '@/components/rfq/RfqPanels'
+import { StickyColumn } from '@/components/rfq/StickyColumn'
 import { Skeleton } from '@/components/Skeleton'
 import {
   getCatalogueFacets,
@@ -17,6 +18,7 @@ import {
   type CatalogueQuery,
   type Term,
 } from '@/lib/data'
+import { isProduction } from '@/lib/launch'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { SLUG_PATTERN } from '@/lib/slugify'
 import { paths } from '@/lib/urls'
@@ -157,9 +159,14 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
     // Trois zones sur desktop (T7, proportions indicatives 20/55/25 à valider sur la preview) : filtres,
     // produits, « Ma demande ». Mobile et tablette : grille, filtres repliables, barre « Ma demande ».
     // Hauteur minimale identique à l'attente : le pied de page ne remonte ni ne saute (CLS mesuré en Phase 04).
-    <div className="mt-32 min-h-screen lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,11fr)_minmax(0,5fr)] lg:items-start lg:gap-24 xl:gap-32">
+    // Colonnes étirées sur toute la hauteur de la grille : leur contenu fixe (sticky) a la place de rester visible.
+    <div className="mt-32 min-h-screen lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,11fr)_minmax(0,5fr)] lg:gap-24 xl:gap-32">
+      {/* Filtres et « Ma demande » restent fixes : seuls les produits défilent (demande du 23/12/2026). */}
       <aside aria-label="Filtres" className="hidden lg:block">
-        <Filters facets={facets} query={query} prefix="filtres" />
+        {/* Marge intérieure compensée : le contour de focus n'est pas rogné par le défilement interne. */}
+        <StickyColumn className="-m-4 p-4">
+          <Filters facets={facets} query={query} prefix="filtres" />
+        </StickyColumn>
       </aside>
       <div id="produits" className="@container scroll-mt-160">
         <details className="mb-24 rounded-md border border-border lg:hidden">
@@ -200,8 +207,9 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
         )}
         <Pagination page={results.page} totalPages={results.totalPages} hrefFor={(page) => hrefFor(query, page)} />
       </div>
-      <RfqDesktopPanel />
-      <RfqMobileBar />
+      {/* Emplacements [À VALIDER] signalés en local et sur les previews, jamais en production. */}
+      <RfqDesktopPanel previewNotes={!isProduction()} />
+      <RfqMobileBar previewNotes={!isProduction()} />
     </div>
   )
 }
