@@ -2,7 +2,7 @@
 
 Chantier lancé le 23/12/2026 à la demande du propriétaire. C'est la dernière étape des contenus commerciaux de la Phase 05 (axe 2), après les familles, les fiches produits et le référentiel technique (CDC, Partie V, « Contenus commerciaux »).
 
-Références normatives : CDC Partie II §8 (MOD-008), T6 (routes), T10 (landing), T14 (SEO), Partie V. Ce document ne contient aucun contenu commercial : il dit ce qu'il faut fournir et ce qu'il faut décider. Aucun code, modèle CMS ni donnée n'est modifié avant les décisions ci-dessous.
+Références normatives : CDC Partie II §8 (MOD-008), T6 (routes), T10 (landing), T14 (SEO), Partie V. Ce document ne contient aucun contenu commercial : il dit ce qu'il faut fournir. Décisions du propriétaire du 23/12/2026 : C1 B, C2 A, C3 A et C4 A (section 5). Le gabarit est mis en œuvre sur la branche de travail, preview uniquement (README, Phase 05, « Collections »).
 
 ## 1. État constaté (production, lecture seule, 23/12/2026)
 
@@ -28,26 +28,26 @@ Constats :
 - Hub `/collections` : non indexable tant qu'aucune collection n'est publiée.
 - Demande de devis depuis une collection : le bouton ouvre `/demande-de-devis?collection=<slug>` et la collection d'origine est enregistrée avec la demande. Les leads par collection sont donc déjà mesurables (MOD-008).
 
-## 3. Architecture proposée de la landing (décision C4)
+## 3. Architecture de la landing (décision C4 A)
 
-Sections tirées de la liste du CDC (§8 et T10), dans cet ordre. Une section vide n'est pas affichée, comme sur les fiches produits.
+Sections tirées de la liste du CDC (§8 et T10), dans cet ordre. Une section vide n'est pas affichée, comme sur les fiches produits. « Code » : texte du fichier validé, intégré à l'identique dans `src/lib/campaign-content/` ; « admin » : saisi dans Payload.
 
-| # | Section | Contenu | Existe aujourd'hui |
+| # | Section | Contenu | Source |
 |---|---|---|---|
-| 01 | Hero orienté résultat | H1, accroche, bouton « Obtenir mon devis » (collection d'origine enregistrée), visuel principal | oui (sans accroche dédiée) |
-| 02 | Opportunité | Contexte de la saison ou du besoin, visuels contextuels | dans le contenu riche seulement |
-| 03 | Offres et bundles | Offres par besoin ou segment approuvé ; bundles prédéfinis composés de produits du catalogue ; aucun prix ni remise | oui |
-| 04 | Personnalisation sur étude | Ce qui peut être adapté sur demande, sans capacité ni délai non validés | non |
-| 05 | Réassurance vérifiée | Faits vérifiés seulement | non |
-| 06 | Produits de la collection | Produits du catalogue cités ; section secondaire, jamais la structure principale | oui |
-| 07 | FAQ | Questions et réponses de la collection | oui |
-| 08 | Appel au devis final | Rappel du bouton « Obtenir mon devis » | non |
+| 01 | Hero orienté résultat | H1, accroche, dates, bouton « Obtenir mon devis » (collection d'origine enregistrée), visuel principal | code (H1, accroche) ; admin (dates, visuel) |
+| 02 | Opportunité | Contexte de la saison ou du besoin, utile aussi hors saison | code |
+| 03 | Offres et bundles | Offres par besoin ou segment approuvé ; bundles prédéfinis composés de produits du catalogue ; aucun prix ni remise | admin (offres, bundles) ; code (titre et introduction facultatifs) |
+| 04 | Personnalisation sur étude | Ce qui peut être adapté sur demande, sans capacité ni délai non validés | code |
+| 05 | Réassurance vérifiée | Faits vérifiés seulement | code |
+| 06 | Produits de la collection | Produits du catalogue cités ; section secondaire, jamais la structure principale | admin (produits) ; code (titre et introduction facultatifs) |
+| 07 | FAQ | Questions et réponses de la collection | code |
+| 08 | Appel au devis final | Rappel du bouton « Obtenir mon devis » | code (texte générique du site sans contenu) |
 
-Indexation proposée (après le lancement) : même principe que les familles. Une collection n'est indexable et au sitemap que si elle est publiée et a son contenu validé ; sinon elle reste non indexable. Le hub n'est indexable qu'avec au moins une collection complète.
+Indexation (après le lancement), même principe que les familles : une collection n'est indexable et au sitemap que si elle est publiée et a son contenu validé dans le code ; sinon elle reste affichée en version réduite, non indexable. Le hub n'est indexable qu'avec au moins une collection complète.
 
 ## 4. Fiche de préparation (une par collection)
 
-À remplir par Printcom pour Coupe du monde, Ramadan et Nouvel An amazigh. Brand Activation viendra plus tard, une fois l'offre validée. Les champs marqués « admin » restent modifiables dans l'admin quel que soit le choix C3 ; les autres suivent la décision C3.
+À remplir par Printcom pour Coupe du monde, Ramadan et Nouvel An amazigh. Brand Activation viendra plus tard, une fois l'offre validée. Les champs marqués « admin » restent modifiables dans l'admin, pour les mises à jour de saison sans déploiement ; les autres sont livrés dans le fichier validé (décision C3 A).
 
 | Champ | Section | Obligatoire | Consignes |
 |---|---|---|---|
@@ -55,47 +55,27 @@ Indexation proposée (après le lancement) : même principe que les familles. Un
 | Accroche orientée résultat | 01 | oui | Une ou deux phrases sur le résultat attendu par le client |
 | Dates réelles de la saison (admin) | 01 | non | Début et fin si utiles ; sinon page permanente avec contenu utile hors saison |
 | Visuel principal (admin) | 01 | oui | 16:10, au moins 1600 × 1000 px, texte alternatif, preuve des droits |
-| Opportunité | 02 | oui | Contexte et besoin du client ; contenu utile aussi hors saison |
-| Visuels contextuels (admin) | 02 | non | Mêmes exigences de droits ; aucun logo ni nom protégé sans autorisation |
+| Opportunité | 02 | oui | Titre et texte : contexte et besoin du client ; contenu utile aussi hors saison |
 | Offres (admin) | 03 | oui | Pour chaque offre : nom, besoin ou segment approuvé par Printcom |
 | Bundles (admin) | 03 | oui | Nom, description, composition en produits parmi les 92 du catalogue, précision facultative ; aucun prix, remise ni quantité minimale |
-| Personnalisation sur étude | 04 | non | Ce qui est adaptable sur demande |
-| Réassurance | 05 | non | Uniquement des faits vérifiables par Printcom |
+| Personnalisation sur étude | 04 | non | Titre et texte : ce qui est adaptable sur demande |
+| Réassurance | 05 | non | Titre et éléments : uniquement des faits vérifiables par Printcom |
 | Produits mis en avant (admin) | 06 | non | Produits du catalogue |
 | FAQ | 07 | conseillé | Questions et réponses propres à la collection |
+| Appel au devis final | 08 | non | Titre et texte ; sinon texte générique du site |
 | Title et meta description | SEO | oui | Comme pour les familles et les fiches |
+| Hub /collections | — | non | H1, introduction, title et meta description de la page qui liste les collections |
+
+Visuels contextuels de la section 02 : non prévus. Ils demanderaient un nouveau champ dans l'admin, donc une migration de schéma, exclue par la décision C3 A ; à décider séparément si le besoin se confirme.
 
 Interdits, comme pour les autres contenus : prix, remises, délais, capacités ou garanties non validés, certifications sans justificatif, contenu fictif, marques ou visuels d'événements sans droits vérifiés (CDC §8 et T10).
 
-## 5. Décisions à prendre
+## 5. Décisions prises (23/12/2026)
 
-### C1 — Collections au lancement
-
-- **A.** Le lancement attend les trois collections initiales complètes.
-- **B (recommandé).** Le lancement exige au moins une collection complète. Les autres restent en brouillon jusqu'à ce qu'elles soient prêtes, puis sont publiées par l'administrateur.
-
-Conséquence : avec B, les collections ne bloquent pas le lancement au-delà d'une seule. Brand Activation reste en brouillon dans les deux cas (CDC T6). Un lancement sans aucune collection laisserait le lien « Collections » de la navigation mener à une page vide, contraire au CDC : non proposé.
-
-### C2 — Collections vides publiées en production
-
-- **A (recommandé).** Les quatre collections repassent en brouillon dès maintenant, sans suppression et de façon réversible : soit par l'administrateur dans l'admin, soit par moi sur votre accord explicite. Chacune est republiée quand elle est complète.
-- **B.** Elles restent publiées jusqu'au lancement, la production restant non indexée et le devis fermé.
-
-Conséquence : A met la production en conformité avec le CDC (Brand Activation en brouillon, aucune page vide accessible). Le hub devient vide, donc non indexable, comme prévu.
-
-### C3 — Mode de livraison des textes
-
-- **A (recommandé).** Même principe que les familles et les fiches : les textes (accroche, opportunité, personnalisation, réassurance, FAQ, title, meta description) arrivent dans un fichier validé, intégré à l'identique dans le code, avec relecture sur la preview. Offres, bundles, produits, dates et visuels restent dans l'admin, pour les mises à jour de saison sans déploiement.
-- **B.** Tout dans l'admin (modèle actuel). Les sections 02, 04 et 05 se rédigent alors dans le champ « Contenu ».
-
-Conséquence : A demande un petit développement (lecture des textes depuis le code, sans migration de schéma). B ne demande aucun code, mais la qualité et la structure des textes reposent sur la saisie.
-
-### C4 — Architecture de la landing et indexation
-
-- **A (recommandé).** Valider l'architecture de la section 3 (huit sections ordonnées, sections vides omises) et la règle d'indexation « publiée et contenu validé », comme pour les familles.
-- **B.** Conserver la landing actuelle (en-tête, contenu, offres, produits, FAQ) et sa règle d'indexation.
-
-Conséquence : A demande un développement limité (sections 04, 05 et 08, règle d'indexation), sans nouvelle dépendance ni migration de schéma si C3 est A. B ne demande aucun code, mais une collection publiée incomplète serait indexée après le lancement.
+- **C1 B.** Le lancement exige au moins une collection complète. Les autres restent en brouillon jusqu'à ce qu'elles soient prêtes, puis sont publiées par l'administrateur. Brand Activation reste en brouillon (CDC T6).
+- **C2 A.** Les quatre collections vides publiées en production repassent en brouillon, sans suppression et de façon réversible : par l'administrateur dans l'admin, ou par l'agent sur accord explicite pour cette écriture en production. Chacune est republiée quand elle est complète. Le hub devient vide, donc non indexable, comme prévu.
+- **C3 A.** Architecture hybride, comme les familles et les fiches produits : structure, UI/UX, textes éditoriaux et SEO dans le code ; offres, bundles, relations produits, dates, médias et statuts de publication dans Payload. Composants existants réutilisés ; aucun page builder, aucune refonte du CMS, aucune migration de schéma.
+- **C4 A.** Architecture de la section 3 (huit sections ordonnées, sections vides omises) et règle d'indexation « publiée et contenu validé ».
 
 ## 6. Éléments attendus de Printcom (indépendants des décisions)
 

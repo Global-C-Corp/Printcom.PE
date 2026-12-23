@@ -8,6 +8,7 @@ import { toImage, type ConfigImage } from '../configurator/index.ts'
 import type { TechnicalDetail, TechnicalTerm } from '../product/technical.ts'
 import { LEGAL_PAGES, type LegalPageKey } from '../legal'
 import { normalizeQuery } from '../search'
+import { hasCampaignContent } from '../campaign-content/index.ts'
 import { hasCategoryContent } from '../category-content/index.ts'
 import { inUse, linkedIds } from '../facets.ts'
 import { hasProductContent } from '../product-content/index.ts'
@@ -440,20 +441,23 @@ export async function getCampaigns(): Promise<CampaignCard[]> {
   }))
 }
 
+/**
+ * Données Payload d'une landing Collection (architecture hybride, CDC T10) : les textes, la FAQ et
+ * les métadonnées viennent de src/lib/campaign-content ; les champs « Contenu » et « Questions
+ * fréquentes » de l'admin ne sont plus lus.
+ */
 export type CampaignPage = {
   slug: string
   title: string
   startDate: string | null
   endDate: string | null
   image: ConfigImage | null
-  content: unknown
   products: Card[]
   offers: {
     title: string
     need: string | null
     bundles: { title: string; description: string | null; items: { product: Card; note: string | null }[] }[]
   }[]
-  faq: { question: string; answer: string }[]
   seo: Seo
 }
 
@@ -474,10 +478,8 @@ export async function getCampaign(slug: string): Promise<CampaignPage | null> {
       startDate: true,
       endDate: true,
       heroImage: true,
-      content: true,
       products: true,
       offers: true,
-      faq: true,
       seo: true,
     },
     populate: {
@@ -495,7 +497,6 @@ export async function getCampaign(slug: string): Promise<CampaignPage | null> {
     startDate: campaign.startDate ?? null,
     endDate: campaign.endDate ?? null,
     image: toImage(campaign.heroImage),
-    content: campaign.content ?? null,
     products: cards(campaign.products),
     offers: (campaign.offers ?? []).map((offer) => ({
       title: offer.title,
@@ -508,7 +509,6 @@ export async function getCampaign(slug: string): Promise<CampaignPage | null> {
         ),
       })),
     })),
-    faq: (campaign.faq ?? []).map(({ question, answer }) => ({ question, answer })),
     seo: toSeo(campaign.seo),
   }
 }
@@ -591,7 +591,7 @@ export async function getPublishedSlugs(collection: 'products' | 'categories' | 
 export type SitemapSource = {
   products: { slug: string; updatedAt: string; noindex: boolean; empty: boolean }[]
   families: { slug: string; updatedAt: string; noindex: boolean; empty: boolean }[]
-  campaigns: { slug: string; updatedAt: string; noindex: boolean }[]
+  campaigns: { slug: string; updatedAt: string; noindex: boolean; empty: boolean }[]
 }
 
 const noindexOf = (seo: unknown): boolean => Boolean((seo as { noindex?: boolean | null } | null)?.noindex)
@@ -625,7 +625,13 @@ export async function getSitemapSource(): Promise<SitemapSource> {
       noindex: noindexOf(doc.seo),
       empty: familyEmpty({ hasProducts: filled.has(doc.id), editorial: hasCategoryContent(doc.slug) }),
     })),
-    campaigns: campaigns.docs.map((doc) => ({ slug: doc.slug, updatedAt: doc.updatedAt, noindex: noindexOf(doc.seo) })),
+    // Collection sans contenu validé dans Git : affichée, mais pas indexable (décision C4 A).
+    campaigns: campaigns.docs.map((doc) => ({
+      slug: doc.slug,
+      updatedAt: doc.updatedAt,
+      noindex: noindexOf(doc.seo),
+      empty: !hasCampaignContent(doc.slug),
+    })),
   }
 }
 

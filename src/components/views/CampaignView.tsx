@@ -1,30 +1,55 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Breadcrumb } from '@/components/Breadcrumb'
+import { CampaignOffers, TextSection } from '@/components/campaign/CampaignSections'
+import {
+  BusinessApplications,
+  CategoryCTA,
+  CategoryHero,
+  ProductShowcase,
+} from '@/components/category/CategorySections'
 import { Faq } from '@/components/Faq'
 import { JsonLd } from '@/components/JsonLd'
-import { MediaImage } from '@/components/MediaImage'
-import { CardGrid, ProductCard } from '@/components/ProductCard'
-import { RichText } from '@/components/RichText'
-import { getCampaign } from '@/lib/data'
+import { getCampaignContent } from '@/lib/campaign-content'
+import { getCampaign, getNavigation } from '@/lib/data'
 import { env } from '@/lib/env'
 import { breadcrumbList, campaignPage, graph } from '@/lib/seo/jsonld'
 import { absoluteUrl, paths } from '@/lib/urls'
 
 const formatDate = (value: string) =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Casablanca' }).format(
-    new Date(value),
-  )
+  new Intl.DateTimeFormat('fr-FR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Africa/Casablanca',
+  }).format(new Date(value))
+
+const period = (start: string | null, end: string | null): string | null => {
+  if (start && end) return `Du ${formatDate(start)} au ${formatDate(end)}`
+  if (start) return `À partir du ${formatDate(start)}`
+  if (end) return `Jusqu’au ${formatDate(end)}`
+  return null
+}
 
 /**
- * Landing de Collection (T10, MOD-009) : visuel, contenu, offres et bundles prédéfinis, produits,
- * FAQ, demande de devis. Aucun prix : une « offre » est un regroupement éditorial, jamais un tarif.
+ * Landing de Collection (CDC §8, T10 ; décisions C3 A et C4 A du 23/12/2026), gabarit unique en
+ * huit sections ordonnées, une section vide étant omise : 01 Hero orienté résultat, 02 Opportunité,
+ * 03 Offres et bundles, 04 Personnalisation sur étude, 05 Réassurance vérifiée, 06 Produits
+ * (secondaire), 07 FAQ, 08 Appel au devis final. Textes, FAQ et métadonnées dans
+ * src/lib/campaign-content ; offres, bundles, produits, dates, visuel et statut depuis Payload.
+ * Une collection publiée sans contenu dans le code garde le même gabarit, réduit, et n'est pas
+ * indexable. Aucun prix : une « offre » est un regroupement éditorial, jamais un tarif.
  */
 export async function CampaignView({ slug }: { slug: string }) {
-  const campaign = await getCampaign(slug)
+  const [campaign, navigation] = await Promise.all([getCampaign(slug), getNavigation()])
   if (!campaign) notFound()
+  const content = getCampaignContent(campaign.slug)
+  // Cibles publiées des liens contextuels : lecture partagée et mise en cache avec la navigation.
+  const published = new Set(
+    navigation.flatMap((item) => [item.href, ...item.products.map((p) => p.href)]),
+  )
   const path = paths.campaign(campaign.slug)
+  const quote = paths.quote({ collection: campaign.slug })
   const crumbs = [
     { name: 'Accueil', href: paths.home() },
     { name: 'Collections', href: paths.campaigns() },
@@ -34,97 +59,76 @@ export async function CampaignView({ slug }: { slug: string }) {
     <>
       <JsonLd
         data={graph(
-          breadcrumbList(crumbs.map((c) => ({ name: c.name, url: absoluteUrl(env.siteUrl, c.href) }))),
+          breadcrumbList(
+            crumbs.map((c) => ({ name: c.name, url: absoluteUrl(env.siteUrl, c.href) })),
+          ),
           campaignPage({
             url: absoluteUrl(env.siteUrl, path),
-            name: campaign.title,
-            description: campaign.seo.description ?? undefined,
+            name: content?.hero.title ?? campaign.title,
+            description: content?.seo.description ?? campaign.seo.description ?? undefined,
             productUrls: campaign.products.map((p) => absoluteUrl(env.siteUrl, p.href)),
           }),
         )}
       />
       <Breadcrumb items={crumbs} />
-      <header className="mt-24 grid items-center gap-32 lg:grid-cols-2">
-        <div>
-          <h1 className="text-48 font-semibold">{campaign.title}</h1>
-          {(campaign.startDate || campaign.endDate) && (
-            <p className="mt-12 text-17 text-muted">
-              {campaign.startDate && <>Du {formatDate(campaign.startDate)} </>}
-              {campaign.endDate && <>au {formatDate(campaign.endDate)}</>}
-            </p>
-          )}
-          <Link
-            href={paths.quote({ collection: campaign.slug })}
-            className="mt-24 inline-flex min-h-48 items-center rounded-full bg-action px-24 text-17 text-on-action hover:bg-action-hover"
-          >
-            Obtenir mon devis
-          </Link>
-        </div>
-        {campaign.image && (
-          <div className="overflow-hidden rounded-xl bg-surface-alt">
-            <MediaImage image={campaign.image} sizes="(min-width: 1069px) 560px, 100vw" priority />
-          </div>
-        )}
-      </header>
-
-      {Boolean(campaign.content) && <RichText data={campaign.content} className="mt-48" />}
-
+      <CategoryHero
+        title={content?.hero.title ?? campaign.title}
+        intro={content?.hero.intro}
+        note={period(campaign.startDate, campaign.endDate)}
+        image={campaign.image}
+        published={published}
+        actions={[{ href: quote, label: 'Obtenir mon devis' }]}
+      />
+      {content && (
+        <TextSection
+          id="opportunite"
+          title={content.opportunity.title}
+          paragraphs={content.opportunity.paragraphs}
+          published={published}
+        />
+      )}
       {campaign.offers.length > 0 && (
-        <section aria-labelledby="offres" className="mt-64">
-          <h2 id="offres" className="text-28 font-semibold">
-            Offres
-          </h2>
-          <div className="mt-24 flex flex-col gap-32">
-            {campaign.offers.map((offer, index) => (
-              <article key={`${offer.title}-${index}`} className="rounded-xl border border-border p-24">
-                <h3 className="text-21 font-semibold">{offer.title}</h3>
-                {offer.need && <p className="mt-8 text-muted">{offer.need}</p>}
-                {offer.bundles.length > 0 && (
-                  <ul className="mt-16 grid gap-16 md:grid-cols-2">
-                    {offer.bundles.map((bundle, bundleIndex) => (
-                      <li key={`${bundle.title}-${bundleIndex}`} className="rounded-lg bg-surface-alt p-16">
-                        <h4 className="text-17 font-medium">{bundle.title}</h4>
-                        {bundle.description && <p className="mt-4 text-14 text-muted">{bundle.description}</p>}
-                        {bundle.items.length > 0 && (
-                          <ul className="mt-12 flex flex-col gap-4 text-14">
-                            {bundle.items.map((item, itemIndex) => (
-                              <li key={`${item.product.slug}-${itemIndex}`}>
-                                <Link href={item.product.href} className="underline underline-offset-2">
-                                  {item.product.title}
-                                </Link>
-                                {item.note && <span className="text-muted"> : {item.note}</span>}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
+        <CampaignOffers
+          title={content?.offers?.title ?? 'Offres'}
+          intro={content?.offers?.intro}
+          offers={campaign.offers}
+          published={published}
+        />
       )}
-
+      {content?.customization && (
+        <TextSection
+          id="personnalisation"
+          title={content.customization.title}
+          paragraphs={content.customization.paragraphs}
+          published={published}
+        />
+      )}
+      {content?.reassurance && content.reassurance.items.length > 0 && (
+        <BusinessApplications
+          id="reassurance"
+          title={content.reassurance.title}
+          intro={content.reassurance.intro}
+          items={content.reassurance.items}
+          published={published}
+        />
+      )}
       {campaign.products.length > 0 && (
-        <section aria-labelledby="produits" className="mt-64">
-          <h2 id="produits" className="text-28 font-semibold">
-            Produits
-          </h2>
-          <div className="mt-24">
-            <CardGrid>
-              {campaign.products.map((card) => (
-                <li key={card.slug}>
-                  <ProductCard card={card} />
-                </li>
-              ))}
-            </CardGrid>
-          </div>
-        </section>
+        <ProductShowcase
+          title={content?.products?.title ?? 'Produits de la collection'}
+          intro={content?.products?.intro}
+          products={campaign.products}
+          published={published}
+        />
       )}
-
-      <Faq id="faq" title="Questions fréquentes" items={campaign.faq} />
+      {content?.faq && <Faq id="faq" title={content.faq.title} items={content.faq.items} />}
+      <CategoryCTA
+        title={content?.conversion?.title ?? 'Parlons de votre projet'}
+        text={
+          content?.conversion?.text ??
+          'Décrivez votre besoin dans une demande de devis : nous l’étudions et revenons vers vous avec une proposition adaptée.'
+        }
+        href={quote}
+      />
     </>
   )
 }

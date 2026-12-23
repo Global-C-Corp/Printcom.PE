@@ -575,6 +575,9 @@ export interface Campaign {
   startDate?: string | null;
   endDate?: string | null;
   heroImage?: (number | null) | Media;
+  /**
+   * Non affiché sur le site : les textes des landing pages Collections sont définis dans le code (src/lib/campaign-content/, CDC T10). Champ conservé, sans effet.
+   */
   content?: {
     root: {
       type: string;
@@ -616,7 +619,7 @@ export interface Campaign {
       }[]
     | null;
   /**
-   * Réponses vérifiées uniquement.
+   * Non affiché sur le site : la FAQ des landing pages Collections est définie dans le code (src/lib/campaign-content/, CDC T10). Champ conservé, sans effet.
    */
   faq?:
     | {

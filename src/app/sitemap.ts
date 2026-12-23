@@ -21,16 +21,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const campaigns = source.campaigns.filter((c) => inSitemap(c))
   const entries: MetadataRoute.Sitemap = []
   if (inSitemap({ empty: source.products.length === 0 })) {
-    entries.push({ url: url(paths.catalogue()), lastModified: latest(source.products.map((p) => p.updatedAt)) })
+    entries.push({
+      url: url(paths.catalogue()),
+      lastModified: latest(source.products.map((p) => p.updatedAt)),
+    })
   }
   entries.push(
-    ...families.map((f) => ({ url: url(paths.category(f.slug)), lastModified: new Date(f.updatedAt) })),
-    ...products.map((p) => ({ url: url(paths.product(p.slug)), lastModified: new Date(p.updatedAt) })),
+    ...families.map((f) => ({
+      url: url(paths.category(f.slug)),
+      lastModified: new Date(f.updatedAt),
+    })),
+    ...products.map((p) => ({
+      url: url(paths.product(p.slug)),
+      lastModified: new Date(p.updatedAt),
+    })),
   )
-  if (inSitemap({ empty: source.campaigns.length === 0 })) {
-    entries.push({ url: url(paths.campaigns()), lastModified: latest(source.campaigns.map((c) => c.updatedAt)) })
+  // Hub des Collections : indexable avec au moins une collection complète (décision C4 A).
+  if (inSitemap({ empty: campaigns.length === 0 })) {
+    entries.push({
+      url: url(paths.campaigns()),
+      lastModified: latest(source.campaigns.map((c) => c.updatedAt)),
+    })
   }
-  entries.push(...campaigns.map((c) => ({ url: url(paths.campaign(c.slug)), lastModified: new Date(c.updatedAt) })))
-  entries.push(...legal.map((page) => ({ url: url(page.href), lastModified: new Date(page.updatedAt) })))
+  entries.push(
+    ...campaigns.map((c) => ({
+      url: url(paths.campaign(c.slug)),
+      lastModified: new Date(c.updatedAt),
+    })),
+  )
+  entries.push(
+    ...legal.map((page) => ({ url: url(page.href), lastModified: new Date(page.updatedAt) })),
+  )
   return entries
 }

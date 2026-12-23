@@ -8,6 +8,9 @@ import { contentHooks, drafts, editorialAccess } from './shared'
  * Collections commerciales (MOD-008) : Collection → Offre → Bundle prédéfini → produits existants.
  * Slug interne « campaigns » pour éviter la confusion avec les collections Payload ;
  * la route publique reste /collections. Aucun prix, remise ni configurateur de campagne.
+ * Architecture hybride (décisions C3 A et C4 A du 23/12/2026) : structure, textes et SEO des landing
+ * pages dans le code (src/lib/campaign-content/) ; offres, bundles, produits, dates, médias et
+ * statuts de publication ici. Les champs « Contenu » et « Questions fréquentes » restent sans effet.
  */
 export const Campaigns: CollectionConfig = {
   slug: 'campaigns',
@@ -51,7 +54,15 @@ export const Campaigns: CollectionConfig = {
       ],
     },
     { name: 'heroImage', label: 'Visuel principal', type: 'upload', relationTo: 'media' },
-    { name: 'content', label: 'Contenu', type: 'richText' },
+    {
+      name: 'content',
+      label: 'Contenu',
+      type: 'richText',
+      admin: {
+        description:
+          'Non affiché sur le site : les textes des landing pages Collections sont définis dans le code (src/lib/campaign-content/, CDC T10). Champ conservé, sans effet.',
+      },
+    },
     {
       name: 'products',
       label: 'Produits mis en avant',
@@ -101,7 +112,11 @@ export const Campaigns: CollectionConfig = {
       label: 'Questions fréquentes',
       labels: { singular: 'Question', plural: 'Questions' },
       type: 'array',
-      admin: { initCollapsed: true, description: 'Réponses vérifiées uniquement.' },
+      admin: {
+        initCollapsed: true,
+        description:
+          'Non affiché sur le site : la FAQ des landing pages Collections est définie dans le code (src/lib/campaign-content/, CDC T10). Champ conservé, sans effet.',
+      },
       fields: [
         { name: 'question', label: 'Question', type: 'text', required: true },
         { name: 'answer', label: 'Réponse', type: 'textarea', required: true },

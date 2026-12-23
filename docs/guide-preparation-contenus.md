@@ -73,14 +73,14 @@ Le configurateur public est supprimé depuis le 22/12/2026 (CDC V1.3, T9) : le v
 | Nom | oui | déjà saisi |
 | Début, fin | non | dates réelles de la saison, si utiles |
 | Visuel principal | conseillé | voir tableau des images |
-| Contenu | conseillé | contexte et résultat attendu pour le client |
+| Contenu | — | non affiché : les textes des landing pages sont livrés dans un fichier validé, intégré dans le code (décision C3 A du 23/12/2026) |
 | Produits mis en avant | non | produits du catalogue |
 | Offres | non | nom, besoin ou segment, et bundles (nom, description, composition en produits) |
-| Questions fréquentes | non | question et réponse, affichées sur la landing |
+| Questions fréquentes | — | non affichées : la FAQ est livrée avec les textes, dans le fichier validé |
 
 Aucun prix ni remise dans les offres et les bundles.
 
-Préparation détaillée (état, architecture proposée de la landing, fiche par collection, décisions) : `docs/preparation-collections.md`.
+Préparation détaillée (état, architecture de la landing en huit sections, fiche par collection, décisions C1 B, C2 A, C3 A et C4 A) : `docs/preparation-collections.md`.
 
 ## 8. Charte graphique (axe 1)
 

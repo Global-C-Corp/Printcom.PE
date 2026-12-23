@@ -8,8 +8,9 @@ import type { Card } from '@/lib/data'
 import { paths } from '@/lib/urls'
 
 /**
- * Sections partagées des landing pages familles V5 (CDC MOD-002.A.R1). Composition visuelle
- * provisoire : composants et tokens existants, UI/UX définitive reportée. Server Components.
+ * Sections partagées des landing pages familles V5 (CDC MOD-002.A.R1), reprises par les landing
+ * pages Collections (T10). Composition visuelle provisoire : composants et tokens existants, UI/UX
+ * définitive reportée. Server Components.
  */
 
 const primary =
@@ -21,10 +22,17 @@ const secondary =
  * Texte éditorial avec liens contextuels natifs. Un lien n'est rendu que si sa cible est publiée
  * (`published` : URL des familles et produits publiés) ; sinon son texte reste affiché sans lien.
  */
-export function EditorialText({ paragraph, published }: { paragraph: Paragraph; published: ReadonlySet<string> }) {
+export function EditorialText({
+  paragraph,
+  published,
+}: {
+  paragraph: Paragraph
+  published: ReadonlySet<string>
+}) {
   return paragraph.map((segment, index) => {
     if (typeof segment === 'string') return segment
-    const href = 'product' in segment ? paths.product(segment.product) : paths.category(segment.family)
+    const href =
+      'product' in segment ? paths.product(segment.product) : paths.category(segment.family)
     return published.has(href) ? (
       <Link key={index} href={href} className="text-text underline underline-offset-2">
         {segment.text}
@@ -35,20 +43,34 @@ export function EditorialText({ paragraph, published }: { paragraph: Paragraph; 
   })
 }
 
-/** 1. Hero : H1 descriptif, introduction, deux actions. */
+type Action = { href: string; label: string }
+
+/** Actions du hero famille (hiérarchie CTA du CDC) : « Découvrir les produits », « Obtenir mon devis ». */
+const FAMILY_ACTIONS: readonly Action[] = [
+  { href: '#produits', label: 'Découvrir les produits' },
+  { href: paths.quote(), label: 'Obtenir mon devis' },
+]
+
+/** 1. Hero : H1 descriptif, introduction, mention facultative (dates), actions (la première en principal). */
 export function CategoryHero({
   title,
   intro,
+  note,
   image,
   published,
+  actions = FAMILY_ACTIONS,
 }: {
   title: string
   intro?: Paragraph | null
+  note?: string | null
   image: ConfigImage | null
   published: ReadonlySet<string>
+  actions?: readonly Action[]
 }) {
   return (
-    <header className={`mt-24 ${image ? 'grid items-center gap-32 lg:grid-cols-2' : 'max-w-reading'}`}>
+    <header
+      className={`mt-24 ${image ? 'grid items-center gap-32 lg:grid-cols-2' : 'max-w-reading'}`}
+    >
       <div>
         <h1 className="text-40 font-semibold md:text-48">{title}</h1>
         {intro && intro.length > 0 && (
@@ -56,13 +78,23 @@ export function CategoryHero({
             <EditorialText paragraph={intro} published={published} />
           </p>
         )}
+        {note && <p className="mt-12 text-17 text-muted">{note}</p>}
         <div className="mt-24 flex flex-wrap gap-12">
-          <a href="#produits" className={primary}>
-            Découvrir les produits
-          </a>
-          <Link href={paths.quote()} className={secondary}>
-            Obtenir mon devis
-          </Link>
+          {actions.map((action, index) =>
+            action.href.startsWith('#') ? (
+              <a key={action.href} href={action.href} className={index === 0 ? primary : secondary}>
+                {action.label}
+              </a>
+            ) : (
+              <Link
+                key={action.href}
+                href={action.href}
+                className={index === 0 ? primary : secondary}
+              >
+                {action.label}
+              </Link>
+            ),
+          )}
         </div>
       </div>
       {image && (
@@ -118,26 +150,30 @@ export function ProductShowcase({
   )
 }
 
-/** 3. Benefits & Business Applications : besoins, usages et liens contextuels. */
+/** 3. Benefits & Business Applications : besoins, usages et liens contextuels (blocs H3). */
 export function BusinessApplications({
+  id = 'applications',
   title,
   intro,
   items,
   published,
 }: {
+  id?: string
   title: string
-  intro: Paragraph
+  intro?: Paragraph | null
   items: readonly { title: string; text: Paragraph }[]
   published: ReadonlySet<string>
 }) {
   return (
-    <section aria-labelledby="applications" className="mt-64">
-      <h2 id="applications" className="text-28 font-semibold">
+    <section aria-labelledby={id} className="mt-64">
+      <h2 id={id} className="text-28 font-semibold">
         {title}
       </h2>
-      <p className="mt-12 max-w-reading text-17 text-muted">
-        <EditorialText paragraph={intro} published={published} />
-      </p>
+      {intro && intro.length > 0 && (
+        <p className="mt-12 max-w-reading text-17 text-muted">
+          <EditorialText paragraph={intro} published={published} />
+        </p>
+      )}
       <div className="mt-24 grid gap-16 md:grid-cols-2 md:gap-24">
         {items.map((item) => (
           <article key={item.title} className="rounded-xl border border-border p-24">
@@ -173,15 +209,23 @@ export function BrandValue() {
   )
 }
 
-/** 5. Conversion CTA : vers le parcours de devis existant, avant la FAQ. */
-export function CategoryCTA({ title, text }: { title: string; text: string }) {
+/** 5. Conversion CTA : vers le parcours de devis existant. */
+export function CategoryCTA({
+  title,
+  text,
+  href = paths.quote(),
+}: {
+  title: string
+  text: string
+  href?: string
+}) {
   return (
     <section aria-labelledby="devis" className="mt-64 rounded-xl border border-border p-24 md:p-40">
       <h2 id="devis" className="text-28 font-semibold">
         {title}
       </h2>
       <p className="mt-8 max-w-reading text-17 text-muted">{text}</p>
-      <Link href={paths.quote()} className={`${primary} mt-24`}>
+      <Link href={href} className={`${primary} mt-24`}>
         Obtenir mon devis
       </Link>
     </section>
