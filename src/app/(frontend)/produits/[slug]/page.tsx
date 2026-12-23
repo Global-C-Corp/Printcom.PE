@@ -23,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return {}
   return pageMetadata({
     title: product.seo.title || product.title,
-    description: product.seo.description,
+    // Description propre au produit : celle du référencement, sinon l'introduction du hero.
+    description: product.seo.description || product.intro,
     path: paths.product(product.slug),
     image: product.seo.image ?? product.images[0],
     noindex: product.seo.noindex,

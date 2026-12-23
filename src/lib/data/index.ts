@@ -5,6 +5,7 @@ import { getPayload, type Where } from 'payload'
 import { QUOTE_CONTEXT_GROUPS } from '../../collections/QuoteRequests'
 import { collectionTag, documentTag } from '../cache-tags'
 import { toImage, type ConfigImage } from '../configurator/index.ts'
+import type { TechnicalTerm } from '../product/technical.ts'
 import { LEGAL_PAGES, type LegalPageKey } from '../legal'
 import { normalizeQuery } from '../search'
 import { hasCategoryContent } from '../category-content/index.ts'
@@ -237,20 +238,34 @@ export async function getFamily(slug: string): Promise<FamilyPage | null> {
 
 // --- Produits -----------------------------------------------------------------------------------
 
+/** Fiche produit V5.1 (CDC T7) : données Payload publiées de chaque section. */
 export type ProductPage = {
   id: number
   slug: string
   title: string
   updatedAt: string
   family: { slug: string; title: string; href: string } | null
+  intro: string | null
   images: ConfigImage[]
   content: unknown
-  materials: Term[]
-  finishes: Term[]
-  technologies: Term[]
+  materials: TechnicalTerm[]
+  finishes: TechnicalTerm[]
+  technologies: TechnicalTerm[]
   related: Card[]
+  collections: Card[]
+  faq: { question: string; answer: string }[]
   seo: Seo
 }
+
+/** Termes techniques publiés, avec leur visuel de la médiathèque (réutilisé, jamais dupliqué). */
+const technicalTerms = (values: unknown): TechnicalTerm[] =>
+  (Array.isArray(values) ? values : []).filter(populated<Term & { image?: unknown }>).map((term) => ({
+    slug: term.slug,
+    title: term.title,
+    group: term.group ?? null,
+    description: term.description ?? null,
+    image: toImage(term.image),
+  }))
 
 export async function getProduct(slug: string): Promise<ProductPage | null> {
   'use cache'
@@ -278,20 +293,22 @@ export async function getProduct(slug: string): Promise<ProductPage | null> {
       slug: true,
       updatedAt: true,
       category: true,
+      intro: true,
       images: true,
       content: true,
       materials: true,
       finishes: true,
       technologies: true,
       relatedProducts: true,
+      faq: true,
       seo: true,
     },
     populate: {
       media: MEDIA,
       categories: { title: true, slug: true },
-      materials: { title: true, slug: true },
-      finishes: { title: true, slug: true },
-      technologies: { title: true, slug: true },
+      materials: { title: true, slug: true, group: true, description: true, image: true },
+      finishes: { title: true, slug: true, group: true, description: true, image: true },
+      technologies: { title: true, slug: true, description: true },
       products: { title: true, slug: true, images: true },
       campaigns: { title: true, slug: true },
     },
@@ -299,6 +316,22 @@ export async function getProduct(slug: string): Promise<ProductPage | null> {
   const product = found.docs[0]
   if (!product) return null
   const category = product.category as Related
+  // Collections publiées qui citent ce produit (liste de produits ou bundle) : une requête.
+  const campaigns = await client.find({
+    collection: 'campaigns',
+    ...PUBLIC,
+    where: {
+      or: [
+        { products: { equals: product.id } },
+        { 'offers.bundles.items.product': { equals: product.id } },
+      ],
+    },
+    depth: 1,
+    pagination: false,
+    sort: 'title',
+    select: { title: true, slug: true, heroImage: true },
+    populate: { media: MEDIA },
+  })
   return {
     id: product.id,
     slug: product.slug,
@@ -307,12 +340,24 @@ export async function getProduct(slug: string): Promise<ProductPage | null> {
     family: populated<{ slug: string; title: string }>(category)
       ? { slug: category.slug, title: category.title, href: paths.category(category.slug) }
       : null,
+    intro: product.intro?.trim() || null,
     images: (product.images ?? []).map(toImage).filter((image): image is ConfigImage => Boolean(image)),
     content: product.content ?? null,
-    materials: terms(product.materials),
-    finishes: terms(product.finishes),
-    technologies: terms(product.technologies),
+    materials: technicalTerms(product.materials),
+    finishes: technicalTerms(product.finishes),
+    technologies: technicalTerms(product.technologies),
     related: cards(product.relatedProducts),
+    collections: campaigns.docs.map((doc) => ({
+      slug: doc.slug,
+      title: doc.title,
+      href: paths.campaign(doc.slug),
+      image: toImage(doc.heroImage),
+    })),
+    faq: (product.faq ?? []).flatMap((item) =>
+      item.question?.trim() && item.answer?.trim()
+        ? [{ question: item.question.trim(), answer: item.answer.trim() }]
+        : [],
+    ),
     seo: toSeo(product.seo),
   }
 }

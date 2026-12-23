@@ -2,7 +2,9 @@
  * Contenus de démonstration « [DÉMO] » (autorisation du propriétaire, 19/12/2026) : en local et sur
  * les previews protégées uniquement, jamais en production. Exécuté par `pnpm run demo` (étape du
  * build Vercel, après les migrations). Idempotent : un document déjà présent (même slug) est
- * laissé tel quel. Ne modifie aucun terme réel de la taxonomie : crée seulement des fiches
+ * laissé tel quel, sauf les champs de la fiche produit V5.1 encore vides sur les produits [DÉMO]
+ * (introduction, FAQ, produits associés), complétés une seule fois. Ne modifie aucun terme réel de
+ * la taxonomie : crée seulement des fiches
  * préfixées [DÉMO] et des visuels géométriques sans texte (illustratifs). Aucun prix, délai,
  * capacité ni texte commercial.
  */
@@ -130,6 +132,33 @@ const ensure = async (
   return doc.id as number
 }
 
+/** Complète une fiche [DÉMO] existante : seuls les champs encore vides sont renseignés. */
+const complete = async (payload: Payload, id: number, fields: Record<string, unknown>) => {
+  const doc = (await payload.findByID({
+    collection: 'products',
+    id,
+    draft: true,
+    depth: 0,
+    ...system(),
+  })) as unknown as Record<string, unknown>
+  const empty = (value: unknown) =>
+    value === null || value === undefined || value === '' || (Array.isArray(value) && value.length === 0)
+  const data = Object.fromEntries(Object.entries(fields).filter(([key]) => empty(doc[key])))
+  if (Object.keys(data).length === 0) return
+  await payload.update({
+    collection: 'products',
+    id,
+    data: { ...data, _status: 'published' } as never,
+    ...system(),
+  })
+}
+
+const INTRO = '[DÉMO] Introduction de démonstration du produit, non contractuelle. Absente de la production.'
+const FAQ = [
+  { question: '[DÉMO] Première question de démonstration ?', answer: NOTE },
+  { question: '[DÉMO] Seconde question de démonstration ?', answer: NOTE },
+]
+
 const payload = await getPayload({ config })
 
 const images = {
@@ -216,6 +245,10 @@ const etude = await ensure(payload, 'products', 'demo-produit-sur-etude', {
   technologies: [technologie],
   relatedProducts: [configurable],
 })
+
+// Fiche produit V5.1 : toutes les sections remplies sur les deux produits [DÉMO].
+await complete(payload, configurable, { intro: INTRO, faq: FAQ, relatedProducts: [etude] })
+await complete(payload, etude, { intro: INTRO, faq: FAQ.slice(0, 1) })
 
 await ensure(payload, 'campaigns', 'demo-collection-de-demonstration', {
   title: '[DÉMO] Collection de démonstration',

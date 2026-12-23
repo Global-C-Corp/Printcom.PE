@@ -260,7 +260,14 @@ export interface Product {
    */
   order?: number | null;
   category: number | Category;
+  /**
+   * Haut de fiche, sous le nom du produit : texte propre au produit. Sert aussi de description pour les moteurs de recherche si celle du référencement est vide. Aucun prix, délai, capacité ni engagement.
+   */
+  intro?: string | null;
   images?: (number | Media)[] | null;
+  /**
+   * Section 2 de la fiche : description, usages professionnels et applications (titres de niveau 3 possibles).
+   */
   content?: {
     root: {
       type: string;
@@ -281,6 +288,16 @@ export interface Product {
   technologies?: (number | Technology)[] | null;
   tags?: (number | Tag)[] | null;
   relatedProducts?: (number | Product)[] | null;
+  /**
+   * Section 7 de la fiche, propre au produit. Réponses vérifiées uniquement.
+   */
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
   configurationSteps?:
     | {
         dimension:
@@ -835,6 +852,7 @@ export interface ProductsSelect<T extends boolean = true> {
   slug?: T;
   order?: T;
   category?: T;
+  intro?: T;
   images?: T;
   content?: T;
   materials?: T;
@@ -842,6 +860,13 @@ export interface ProductsSelect<T extends boolean = true> {
   technologies?: T;
   tags?: T;
   relatedProducts?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   configurationSteps?:
     | T
     | {

@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { slugField } from '../fields/slug'
 import { synonymsField } from '../fields/synonyms'
+import { MATERIAL_GROUPS } from '../lib/taxonomy'
 import { contentHooks, drafts, referenceAccess, usedByProducts } from './shared'
 
 /** Supports et matériaux (Partie III §11). Données CMS, pas de page publique autonome. */
@@ -29,12 +30,7 @@ export const Materials: CollectionConfig = {
       required: true,
       index: true,
       admin: { position: 'sidebar' },
-      options: [
-        { label: 'Papier', value: 'papier' },
-        { label: 'Carton', value: 'carton' },
-        { label: 'Supports souples', value: 'supports_souples' },
-        { label: 'Supports rigides', value: 'supports_rigides' },
-      ],
+      options: MATERIAL_GROUPS.map(({ label, value }) => ({ label, value })),
     },
     { name: 'description', label: 'Description', type: 'textarea' },
     { name: 'image', label: 'Image', type: 'upload', relationTo: 'media' },

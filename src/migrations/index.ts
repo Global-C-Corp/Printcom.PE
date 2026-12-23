@@ -7,6 +7,7 @@ import * as migration_20261219_174349_phase04_readiness from './20261219_174349_
 import * as migration_20261220_155553_phase05_legal_pages from './20261220_155553_phase05_legal_pages';
 import * as migration_20261222_215729_phase05_goodies_products from './20261222_215729_phase05_goodies_products';
 import * as migration_20261222_234952_phase05_rfq_items from './20261222_234952_phase05_rfq_items';
+import * as migration_20261223_023146_phase05_product_v51 from './20261223_023146_phase05_product_v51';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261222_234952_phase05_rfq_items.up,
     down: migration_20261222_234952_phase05_rfq_items.down,
-    name: '20261222_234952_phase05_rfq_items'
+    name: '20261222_234952_phase05_rfq_items',
+  },
+  {
+    up: migration_20261223_023146_phase05_product_v51.up,
+    down: migration_20261223_023146_phase05_product_v51.down,
+    name: '20261223_023146_phase05_product_v51'
   },
 ];

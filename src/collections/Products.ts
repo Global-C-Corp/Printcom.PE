@@ -40,6 +40,9 @@ const hooks = contentHooks([
 /**
  * Produits du catalogue (Partie III). Les relations techniques (supports, finitions, technologies)
  * restent vides tant qu'elles ne sont pas validées produit par produit : aucune compatibilité déduite.
+ * Fiche produit V5.1 (CDC T7, 23/12/2026) : introduction (section 1), description et applications
+ * (section 2), caractéristiques validées (section 3), produits associés (section 5) et FAQ
+ * (section 7) ; une section vide n'est pas affichée.
  */
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -78,13 +81,30 @@ export const Products: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     {
+      name: 'intro',
+      label: 'Introduction',
+      type: 'textarea',
+      admin: {
+        description:
+          'Haut de fiche, sous le nom du produit : texte propre au produit. Sert aussi de description pour les moteurs de recherche si celle du référencement est vide. Aucun prix, délai, capacité ni engagement.',
+      },
+    },
+    {
       name: 'images',
       label: 'Images',
       type: 'upload',
       relationTo: 'media',
       hasMany: true,
     },
-    { name: 'content', label: 'Contenu', type: 'richText' },
+    {
+      name: 'content',
+      label: 'Description et applications',
+      type: 'richText',
+      admin: {
+        description:
+          'Section 2 de la fiche : description, usages professionnels et applications (titres de niveau 3 possibles).',
+      },
+    },
     {
       type: 'collapsible',
       label: 'Caractéristiques validées',
@@ -131,6 +151,20 @@ export const Products: CollectionConfig = {
       relationTo: 'products',
       hasMany: true,
       filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
+    },
+    {
+      name: 'faq',
+      label: 'Questions fréquentes',
+      labels: { singular: 'Question', plural: 'Questions' },
+      type: 'array',
+      admin: {
+        initCollapsed: true,
+        description: 'Section 7 de la fiche, propre au produit. Réponses vérifiées uniquement.',
+      },
+      fields: [
+        { name: 'question', label: 'Question', type: 'text', required: true },
+        { name: 'answer', label: 'Réponse', type: 'textarea', required: true },
+      ],
     },
     configurationField(),
     synonymsField(),

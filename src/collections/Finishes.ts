@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { slugField } from '../fields/slug'
 import { synonymsField } from '../fields/synonyms'
+import { FINISH_GROUPS } from '../lib/taxonomy'
 import { contentHooks, drafts, referenceAccess, usedByProducts } from './shared'
 
 /** Finitions (Partie III §11). Données CMS, pas de page publique autonome. */
@@ -29,13 +30,7 @@ export const Finishes: CollectionConfig = {
       required: true,
       index: true,
       admin: { position: 'sidebar' },
-      options: [
-        { label: 'Pelliculage', value: 'pelliculage' },
-        { label: 'Vernis', value: 'vernis' },
-        { label: 'Ennoblissement', value: 'ennoblissement' },
-        { label: 'Découpe', value: 'decoupe' },
-        { label: 'Reliure', value: 'reliure' },
-      ],
+      options: FINISH_GROUPS.map(({ label, value }) => ({ label, value })),
     },
     { name: 'description', label: 'Description', type: 'textarea' },
     { name: 'image', label: 'Image', type: 'upload', relationTo: 'media' },

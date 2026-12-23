@@ -316,6 +316,7 @@ MUST : performance, sécurité, rate limiting distribué, SEO technique, accessi
 | MOD-001.R1 | Domaine unique, Print et Expo, navigation globale et contextuelle |
 | MOD-002.A | Catalogue interactif B2B, filtres, sélection et liste RFQ (T7) |
 | MOD-002.A.R1 (R3, 22/12/2026) | Neuf landing pages catégories V5 hard-coded Next.js, produits dynamiques Payload ; aucune exception Goodies (T7) |
+| MOD-002.A.R2 (23/12/2026) | Fiches produits V5.1 : gabarit unique des 92 produits piloté par Payload, grille Bento technique, offre partagée, carrousels associés et collections, FAQ produit (T7) |
 | MOD-002.B | Amendé le 20/12/2026 : page « À propos de nous » (Institutional Layer) à la place de la page Expertises ; structure et contenus définis séparément |
 | MOD-002.C | Amendé : ressources prépresse et opérations différées (voir MOD-012/013) |
 | MOD-002.D | Homepage suspendue jusqu'à la fin |
@@ -409,7 +410,7 @@ Barre globale fixe : identité Printcom, accès Print/Expo et éléments corpora
 
 Catalogue général (/catalogue) — Interactive Procurement Catalogue (IPC), décision du 22/12/2026 : trois zones desktop (filtres, produits, liste « Ma demande » persistante), proportions indicatives 20/55/25 à valider en preview. Mobile : grille, tiroir de filtres et barre RFQ persistante accessible. Recherche, filtres, tri sans prix et pagination serveur existants conservés. Les cartes permettent la sélection immédiate sans navigation ; action principale « Ajouter à ma demande », état sélectionné et retrait explicite. Nom et lien « Découvrir le produit » restent des liens HTML natifs vers /produits/[slug], distincts du bouton de sélection ; pas de contrôles imbriqués. La sélection survit aux filtres, pagination et navigation ; aucun prix ni engagement d'achat. Projection publiée paginée, aucune requête par carte. Les pages catégories V5 restent distinctes, sans obligation de reproduire les trois zones.
 
-Hiérarchie CTA : homepage et navigation globale « Obtenir mon devis » ; catalogue « Ajouter à ma demande » / « Découvrir le produit » ; catégorie « Découvrir les produits » / « Obtenir mon devis » ; fiche produit « Obtenir mon devis » / « Ajouter à ma demande » ; liste RFQ « Obtenir mon devis » / « Continuer ma sélection » (remplacé par « Continuer sur WhatsApp » le 23/12/2026, Partie V ; le formulaire garde son lien de retour au catalogue) ; formulaire « Envoyer ma demande ».
+Hiérarchie CTA : homepage et navigation globale « Obtenir mon devis » ; catalogue « Ajouter à ma demande » / « Découvrir le produit » ; catégorie « Découvrir les produits » / « Obtenir mon devis » ; fiche produit « Obtenir mon devis » / « Ajouter à ma demande », puis « Explorer le catalogue » sous la description (MOD-002.A.R2) ; liste RFQ « Obtenir mon devis » / « Continuer ma sélection » (remplacé par « Continuer sur WhatsApp » le 23/12/2026, Partie V ; le formulaire garde son lien de retour au catalogue) ; formulaire « Envoyer ma demande ».
 
 #### MOD-002.A.R1 — Architecture des pages catégories produits (R3, 22/12/2026)
 
@@ -436,6 +437,33 @@ Hiérarchie CTA : homepage et navigation globale « Obtenir mon devis » ; catal
 
 **Périmètre et acceptation.** Neuf pages V5 sans exception, 13 produits Goodies selon modèle standard, composants partagés, données publiées dynamiques, SEO/accessibilité/performance vérifiés. Aucune extension CMS (content/faq de catégorie, blocs, collection landing), migration de schéma, dépendance ou infrastructure nouvelle. Ne pas supprimer les champs existants utilisés ailleurs. UI/UX définitive et choix grille/carrousel reportés ; Rubik et tokens Printcom, responsive et accessibilité T11. Collections, procédures commerciales et gate de lancement inchangés. Le catalogue général et le parcours de devis sont amendés par T7/T9 ; le configurateur public est supprimé. Implémentation et création des entrées autorisées et réalisées le 22/12/2026 sur la branche de travail (contenus dans `src/lib/category-content/`, migration de données `phase05_goodies_products`), à valider sur la preview avant toute fusion.
 
+#### MOD-002.A.R2 — Architecture des fiches produits (Product Page V5.1, 23/12/2026)
+
+**Référence normative : Product Page V5.1**, approuvée par le propriétaire le 23/12/2026. Un gabarit unique, piloté par les données, pour les 92 produits de la Partie III, Goodies compris, sur `/produits/[slug]` (URL canoniques, sitemap et contrôles de publication existants conservés). Bandeau d'annonce et navigation globale conservés.
+
+**Sections, dans cet ordre :**
+
+| Ordre | Section | Source |
+|---|---|---|
+| 01 | Hero : nom (H1), introduction, visuels, CTA « Obtenir mon devis » (produit présélectionné) et « Ajouter à ma demande » (liste RFQ) | Payload, propre au produit (`intro`, `images`) |
+| 02 | Description et applications, puis CTA « Explorer le catalogue » vers `/catalogue` | Payload, propre au produit (`content`, titres décalés sous le H2 de section) |
+| 03 | Caractéristiques techniques : grille Bento dynamique | Payload, relations validées (supports, finitions, technologies) |
+| 04 | Offre commerciale partagée | Composant partagé : Brand Value des pages familles (texte approuvé, MOD-002.A.R1 §4) |
+| 05 | Produits associés, carrousel | Payload, `relatedProducts` publiés |
+| 06 | Collections, carrousel | Payload, collections publiées qui citent le produit (liste de produits ou bundle) |
+| 07 | FAQ, juste avant le pied de page global | Payload, propre au produit (`faq`) |
+| 08 | Pied de page global | Composant existant |
+
+Une section optionnelle vide (02, 03, 05, 06, 07) n'est pas rendue. Hero et offre partagée sont toujours présents.
+
+**Grille Bento technique.** Remplace les carrousels techniques imbriqués proposés ; inspirée de Magic UI, sans dépendance. Cartes générées depuis les relations validées et publiées du produit : une carte par groupe de supports et de finitions (groupes de la Partie III §11), puis une carte des technologies ; nombre de cartes et catégories variables. Noms, descriptions et options rendus côté serveur ; couche visuelle (largeurs, visuel de carte issu de la médiathèque) indépendante du contenu. Aucune configuration, sélection, prix ni logique de compatibilité. Les données de l'ancien configurateur (archivées le 22/12/2026) ne sont pas affichées. Compositions de cartes, visuels, animations et style définitifs : phase UI/UX.
+
+**Schéma.** Réutilisation des champs et relations existants ; ajouts strictement additifs (migration `phase05_product_v51`) : `intro` (introduction du hero, description de repli pour les moteurs de recherche) et `faq` (questions et réponses du produit). Aucun champ supprimé ni renommé.
+
+**SEO et performance (T12, T14).** Static-first, HTML sémantique rendu côté serveur, un H1, hiérarchie H2/H3 sans saut, liens internes natifs, breadcrumbs. Title et description propres au produit (champs de référencement, sinon introduction). JSON-LD BreadcrumbList et Service/Product fidèles au contenu visible ; aucun Offer, prix, stock ni avis. Images optimisées (priorité pour l'image principale seulement), carrousels en CSS sans JavaScript, accordéon FAQ natif ; JavaScript client limité à la liste « Ma demande » et à la mesure existante. Objectifs CWV de T12 inchangés.
+
+**Contenus.** Les 92 contenus éditoriaux (introductions, descriptions et applications, FAQ, visuels) et les relations techniques sont préparés et validés produit par produit, sans capacité technique inventée ; ils ne sont pas générés par cette évolution. Cartes de visite sert de référence de validation du gabarit. Les fiches [DÉMO] des previews montrent toutes les sections. Implémentation réalisée le 23/12/2026 sur la branche de travail, à valider sur la preview avant toute fusion.
+
 ### T8. Modèle CMS minimal (proposition de schéma)
 
 Les champs ci-dessous constituent un contrat logique, pas une migration SQL. Utiliser les relations Payload et ses fonctionnalités natives. N'ajouter un champ que s'il sert un template ou un besoin validé.
@@ -444,7 +472,7 @@ Les champs ci-dessous constituent un contrat logique, pas une migration SQL. Uti
 |---|---|---|
 | Users | email, rôle admin/éditeur si nécessaire | admin uniquement ; pas d'inscription publique |
 | Categories | title, slug, order, iconKey, image, description, seo, status | lecture publiée |
-| Products | title, slug, category, iconKey, images, content, materials, finishes, technologies, attributes, configuration, relatedProducts, seo, status | lecture publiée |
+| Products | title, slug, category, iconKey, intro, images, content, materials, finishes, technologies, attributes, configuration, relatedProducts, faq, seo, status | lecture publiée |
 | Materials | title, slug, group, description, image | lecture publiée |
 | Finishes | title, slug, group, description, image | lecture publiée |
 | Technologies | title, slug, description | lecture publiée |
@@ -627,6 +655,7 @@ Le socle peut être construit avec données de test privées. Le lancement comme
 |---|---|
 | WhatsApp (MOD-015) | Lancement sans WhatsApp. Bouton, intégration WhatsApp Business, webhooks et tracking associé reportés intégralement ; plus un prérequis au lancement |
 | WhatsApp dans la liste « Ma demande » (23/12/2026) | Reprise partielle de MOD-015 à la demande du propriétaire : le CTA secondaire de la liste RFQ devient « Continuer sur WhatsApp » (remplace « Continuer ma sélection » de la hiérarchie T7 ; le formulaire garde son lien de retour au catalogue). Lien wa.me avec message prérempli neutre (produits et quantités de la liste, aucune donnée personnelle), numéro officiel à fournir par le propriétaire. Ni WhatsApp Business Platform, ni webhook, ni bouton flottant, ni suivi : un clic ne prouve pas l'envoi et ne crée aucun lead ; l'événement de clic reste à spécifier (T15). Le reste de MOD-015 demeure différé |
+| Fiche produit V5.1 (23/12/2026) | Architecture approuvée par le propriétaire (MOD-002.A.R2) : huit sections ordonnées, grille Bento technique à la place des carrousels techniques imbriqués, sections vides omises, FAQ juste avant le pied de page. Section 04 « offre commerciale partagée » : le CDC ne définit pas d'autre bloc commercial partagé approuvé que Brand Value ; ce composant est réutilisé tel quel, à confirmer par le propriétaire. Champs additifs `intro` et `faq` ; aucun contenu des 92 produits généré, aucune capacité technique inventée ; aucun changement GA4/GTM |
 | Bandeau d'annonce commerciale (23/12/2026) | Ajout approuvé par le propriétaire, disposition inspirée de la référence fournie (texte à gauche, bouton à droite ; bouton sous le texte sur mobile). Texte : « Vous n’avez ni le temps ni la tête à configurer vos impressions ? On vous facilite la tâche. Envoyez-nous simplement vos besoins par e-mail. » CTA « Envoyer ma demande » vers `mailto:sales@printcom.ma`. Sur toutes les pages publiques, au-dessus de la navigation : visible à l'arrivée, masqué en descendant, réaffiché en remontant ou quand le clavier y place le focus ; navigation principale et barre Print restent fixes ; sans décalage de mise en page ; mouvement réduit respecté ; tokens provisoires et Rubik. Simple lien e-mail : aucune demande créée dans l'admin, aucun événement GA4/GTM, hiérarchie CTA et workflow de devis inchangés. Suit l'interrupteur de lancement comme le devis : local et previews, en production seulement après l'autorisation de lancement. Validé par le propriétaire sur la preview le 23/12/2026 |
 | Valeur de marque des pages familles (23/12/2026) | Le texte approuvé par le propriétaire pour la section 4 de MOD-002.A.R1 est conservé tel quel : « Vous connaissez votre besoin. Nous connaissons l’impression. », « Simplifions vos achats d’impression. » (remplace « Simplifiez vos achats d’impression avec Printcom. »), trois piliers et quatre valeurs. Le positionnement « Tout ce dont votre entreprise a besoin d’imprimer. » n'est pas affiché dans cette section |
 | Catalogue, colonnes fixes (23/12/2026) | Sur desktop, filtres et liste « Ma demande » restent fixes pendant le défilement ; seuls les produits défilent ; défilement interne si une colonne dépasse la hauteur de l'écran |

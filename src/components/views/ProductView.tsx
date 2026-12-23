@@ -2,36 +2,32 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Breadcrumb } from '@/components/Breadcrumb'
+import { BrandValue } from '@/components/category/CategorySections'
+import { Faq } from '@/components/Faq'
 import { JsonLd } from '@/components/JsonLd'
 import { MediaImage } from '@/components/MediaImage'
-import { CardGrid, ProductCard } from '@/components/ProductCard'
+import { CardCarousel } from '@/components/product/CardCarousel'
+import { TechnicalBento } from '@/components/product/TechnicalBento'
 import { AddToRequest } from '@/components/rfq/AddToRequest'
-import { TrackViewItem } from '@/components/TrackViewItem'
 import { RichText } from '@/components/RichText'
-import { getProduct, type Term } from '@/lib/data'
+import { TrackViewItem } from '@/components/TrackViewItem'
+import { getProduct } from '@/lib/data'
 import { env } from '@/lib/env'
+import { technicalCards } from '@/lib/product/technical'
 import { breadcrumbList, graph, productPage } from '@/lib/seo/jsonld'
 import { absoluteUrl, paths } from '@/lib/urls'
 
-/** Supports, finitions et technologies liés au produit : libellés seuls (la page Expertises n'existe plus). */
-const Specs = ({ label, terms }: { label: string; terms: Term[] }) =>
-  terms.length > 0 ? (
-    <div className="flex flex-col gap-4 py-12 md:flex-row md:gap-16">
-      <dt className="w-120 shrink-0 text-14 text-muted">{label}</dt>
-      <dd>
-        <ul className="flex flex-wrap gap-x-12 gap-y-4 text-14">
-          {terms.map((term) => (
-            <li key={term.slug}>{term.title}</li>
-          ))}
-        </ul>
-      </dd>
-    </div>
-  ) : null
-
 /**
- * Fiche produit (T6, T9) : landing page commerciale indexable, galerie, caractéristiques validées,
- * associés. Configurateur public supprimé (22/12/2026) : « Obtenir mon devis » (produit
- * présélectionné) et « Ajouter à ma demande » (liste multiproduit).
+ * Fiche produit V5.1 (CDC T7, 23/12/2026) : gabarit unique des 92 produits, piloté par les données
+ * Payload publiées. Sections, dans cet ordre ; une section optionnelle vide n'est pas rendue :
+ * 1. Hero : nom, introduction, visuels, « Obtenir mon devis » (produit présélectionné) et
+ *    « Ajouter à ma demande » (liste multiproduit) ;
+ * 2. Description et applications, puis « Explorer le catalogue » ;
+ * 3. Caractéristiques techniques : grille Bento des relations validées ;
+ * 4. Offre commerciale partagée : composant Brand Value des pages familles ;
+ * 5. Produits associés publiés ; 6. Collections publiées qui citent le produit ;
+ * 7. FAQ du produit, juste avant le pied de page global.
+ * Server Components ; seuls les boutons de la liste « Ma demande » et la mesure existante sont clients.
  */
 export async function ProductView({ slug }: { slug: string }) {
   const product = await getProduct(slug)
@@ -53,7 +49,7 @@ export async function ProductView({ slug }: { slug: string }) {
             siteUrl: env.siteUrl,
             url: absoluteUrl(env.siteUrl, path),
             name: product.title,
-            description: product.seo.description ?? undefined,
+            description: product.seo.description || product.intro || undefined,
             imageUrls: product.images.map((image) => new URL(image.url, env.siteUrl).toString()),
             familyName: product.family?.title,
             materials: product.materials.map((term) => term.title),
@@ -61,6 +57,8 @@ export async function ProductView({ slug }: { slug: string }) {
         )}
       />
       <Breadcrumb items={crumbs} />
+
+      {/* 1. Hero */}
       <div className="mt-24 grid gap-32 lg:grid-cols-2 lg:gap-48">
         <div className="flex flex-col gap-12">
           <div className="overflow-hidden rounded-xl bg-surface-alt">
@@ -84,14 +82,8 @@ export async function ProductView({ slug }: { slug: string }) {
               </Link>
             )}
             <h1 className="mt-4 text-40 font-semibold">{product.title}</h1>
+            {product.intro && <p className="mt-16 whitespace-pre-line text-19 text-muted">{product.intro}</p>}
           </header>
-          {(product.materials.length > 0 || product.finishes.length > 0 || product.technologies.length > 0) && (
-            <dl className="divide-y divide-border border-y border-border">
-              <Specs label="Supports" terms={product.materials} />
-              <Specs label="Finitions" terms={product.finishes} />
-              <Specs label="Technologies" terms={product.technologies} />
-            </dl>
-          )}
           <TrackViewItem slug={product.slug} title={product.title} family={product.family?.title ?? null} />
           <div className="flex flex-col gap-16 rounded-xl border border-border p-16 md:p-24">
             <p className="text-17">
@@ -110,30 +102,35 @@ export async function ProductView({ slug }: { slug: string }) {
           </div>
         </div>
       </div>
+
+      {/* 2. Description et applications */}
       {Boolean(product.content) && (
         <section aria-labelledby="description" className="mt-64">
           <h2 id="description" className="text-28 font-semibold">
-            Description
+            Description et applications
           </h2>
-          <RichText data={product.content} className="mt-16" />
+          <RichText data={product.content} className="mt-16" nested />
+          <Link
+            href={paths.catalogue()}
+            className="mt-32 inline-flex min-h-48 items-center rounded-full border border-border-strong px-24 text-17 hover:bg-surface-alt"
+          >
+            Explorer le catalogue
+          </Link>
         </section>
       )}
-      {product.related.length > 0 && (
-        <section aria-labelledby="associes" className="mt-64">
-          <h2 id="associes" className="text-28 font-semibold">
-            Produits associés
-          </h2>
-          <div className="mt-24">
-            <CardGrid>
-              {product.related.map((card) => (
-                <li key={card.slug}>
-                  <ProductCard card={card} />
-                </li>
-              ))}
-            </CardGrid>
-          </div>
-        </section>
-      )}
+
+      {/* 3. Caractéristiques techniques */}
+      <TechnicalBento cards={technicalCards(product)} />
+
+      {/* 4. Offre commerciale partagée */}
+      <BrandValue />
+
+      {/* 5 et 6. Produits associés, collections */}
+      <CardCarousel id="associes" title="Produits associés" cards={product.related} />
+      <CardCarousel id="collections" title="Collections" cards={product.collections} />
+
+      {/* 7. FAQ, juste avant le pied de page global */}
+      <Faq id="faq" title="Questions fréquentes" items={product.faq} />
     </>
   )
 }

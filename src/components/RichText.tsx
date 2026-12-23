@@ -17,34 +17,47 @@ const internalHref = (node: SerializedLinkNode): string | null => {
   return docPath(doc.relationTo, value.slug)
 }
 
-const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
-  ...defaultConverters,
-  link: ({ node, nodesToJSX }) => {
-    const link = node as SerializedLinkNode
-    const children = nodesToJSX({ nodes: link.children })
-    if (link.fields.linkType === 'internal') {
-      const href = internalHref(link)
-      return href ? <Link href={href}>{children}</Link> : <span>{children}</span>
-    }
-    const href = safeUrl(link.fields.url)
-    if (!href) return <span>{children}</span>
-    return link.fields.newTab ? (
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        {children}
-      </a>
-    ) : (
-      <a href={href}>{children}</a>
-    )
-  },
-})
+const converters =
+  (nested: boolean): JSXConvertersFunction =>
+  ({ defaultConverters }) => ({
+    ...defaultConverters,
+    // Texte placé sous un titre de section (H2) : ses titres descendent d'un niveau (H2 → H3, H3 → H4).
+    ...(nested && {
+      heading: ({ node, nodesToJSX }) => {
+        const children = nodesToJSX({ nodes: node.children })
+        const Tag = node.tag === 'h2' ? 'h3' : node.tag === 'h3' ? 'h4' : node.tag
+        return <Tag>{children}</Tag>
+      },
+    }),
+    link: ({ node, nodesToJSX }) => {
+      const link = node as SerializedLinkNode
+      const children = nodesToJSX({ nodes: link.children })
+      if (link.fields.linkType === 'internal') {
+        const href = internalHref(link)
+        return href ? <Link href={href}>{children}</Link> : <span>{children}</span>
+      }
+      const href = safeUrl(link.fields.url)
+      if (!href) return <span>{children}</span>
+      return link.fields.newTab ? (
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          {children}
+        </a>
+      ) : (
+        <a href={href}>{children}</a>
+      )
+    },
+  })
 
-/** Texte riche Payload (Lexical), rendu serveur, liens internes résolus par src/lib/urls.ts. */
-export function RichText({ data, className = '' }: { data: unknown; className?: string }) {
+/**
+ * Texte riche Payload (Lexical), rendu serveur, liens internes résolus par src/lib/urls.ts.
+ * `nested` : texte sous un H2 de la page, ses propres titres sont décalés d'un niveau.
+ */
+export function RichText({ data, className = '', nested = false }: { data: unknown; className?: string; nested?: boolean }) {
   if (!data || typeof data !== 'object') return null
   return (
     <LexicalRichText
       data={data as SerializedEditorState}
-      converters={converters}
+      converters={converters(nested)}
       className={`prose-pc ${className}`}
     />
   )
