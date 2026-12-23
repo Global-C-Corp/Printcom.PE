@@ -80,6 +80,8 @@ Le configurateur public est supprimé depuis le 22/12/2026 (CDC V1.3, T9) : le v
 
 Aucun prix ni remise dans les offres et les bundles.
 
+Préparation détaillée (état, architecture proposée de la landing, fiche par collection, décisions) : `docs/preparation-collections.md`.
+
 ## 8. Charte graphique (axe 1)
 
 À fournir par le designer, au format DTCG (fichier JSON de tokens), pour remplacer les valeurs de travail de `src/styles/tokens.css` sans modifier les composants :
