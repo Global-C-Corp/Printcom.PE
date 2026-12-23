@@ -263,6 +263,7 @@ Fiches produits V5.1 (CDC MOD-002.A.R2, approuvée le 23/12/2026, mise en œuvre
 - Admin, fiche produit : nouveaux champs « Introduction » (haut de fiche ; sert aussi de description pour les moteurs de recherche si celle du référencement est vide) et « Questions fréquentes » ; « Contenu » devient « Description et applications » (ses titres sont décalés d'un niveau sur la page). Migration additive `phase05_product_v51` (deux tables, deux colonnes, rien de supprimé).
 - Contenus des 92 fiches (introductions, descriptions, FAQ, visuels, relations techniques) : à préparer et valider produit par produit, jamais générés ni inventés. Sur les previews, les deux fiches [DÉMO] montrent toutes les sections (complétées par `pnpm demo`, sans toucher aux fiches réelles).
 - Contrôles automatiques (`pnpm test`) : largeurs de la grille et regroupement des caractéristiques techniques.
+- Statut (23/12/2026) : section 4 = composant Brand Value existant, conservé sans modification (décision du propriétaire). Intégration technique clôturée sur la preview : 92 fiches réelles et 2 fiches [DÉMO] contrôlées, `pnpm seo:check` sans problème, Lighthouse mobile 93 à 95 (LCP 2,8 à 3,2 s, CLS 0), desktop 100 (LCP 0,7 à 0,8 s), accessibilité 100. Mesures sur des fiches presque vides : validation finale SEO et Core Web Vitals (T12, T14) à refaire sur la preview après intégration des contenus et des visuels, avant toute fusion.
 
 Hors périmètre de développement : l'organisation interne, le personnel et les procédures commerciales de Printcom.
 
