@@ -250,6 +250,7 @@ Catalogue interactif et moteur de devis unifié (CDC V1.3 : T7, T9, T14, T15, MO
 - Hiérarchie des appels à l'action : en-tête « Obtenir mon devis » (avec le nombre de produits de la liste) ; cartes du catalogue « Ajouter à ma demande » / « Découvrir le produit » ; pages familles « Découvrir les produits » / « Obtenir mon devis » ; fiche produit « Obtenir mon devis » / « Ajouter à ma demande » ; liste « Obtenir mon devis » / « Continuer ma sélection » ; formulaire « Envoyer ma demande ».
 - Données : migration additive `phase05_rfq_items` (nouvelle table des lignes de demande, aucune colonne ni donnée existante modifiée). Une demande et un lead par envoi ; le premier produit reste aussi dans le champ « Produit » ; statuts, rôles, permissions et notification inchangés.
 - Pages familles V5 : inchangées, sans les trois zones ; leurs appels au devis mènent à `/demande-de-devis`.
+- Mesures sur la preview (23/12/2026, Lighthouse, réseau lent simulé ; mobile puis desktop : score, LCP, CLS, TBT) : catalogue 94, 2,9 s, 0, 80 ms / 97, 1,3 s, 0,001, 0 ms ; fiche produit 92, 3,1 s, 0, 120 ms / 100, 0,8 s, 0,001, 10 ms ; demande de devis 88 à 95, 2,7 à 3,6 s, 0, 150 ms / 100, 0,8 s, 0, 0 ms. Accessibilité 100 sur les trois pages. Catalogue mobile mesuré dans les mêmes conditions avant le changement : 82 à 86. Sur mobile, l'élément LCP est le texte de la bannière de consentement, affichée sur les previews.
 
 Hors périmètre de développement : l'organisation interne, le personnel et les procédures commerciales de Printcom.
 
