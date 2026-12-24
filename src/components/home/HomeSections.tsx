@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { ActionLink, Actions, secondary } from '@/components/campaign/CampaignSections'
 import { Faq } from '@/components/Faq'
+import { AutoCarousel } from '@/components/home/AutoCarousel'
 import { MediaImage } from '@/components/MediaImage'
 import type { ConfigImage } from '@/lib/configurator/index.ts'
 import { HOME, HOME_LINKS } from '@/lib/home-content'
@@ -63,14 +64,11 @@ export function HomeHero() {
 }
 
 /**
- * 02. Familles : carrousel horizontal (décision du propriétaire du 24/12/2026, remplace la grille
- * 3 × 3), même mécanique que le carrousel existant des fiches et des Collections (`CardCarousel`) :
- * liste HTML de liens natifs, défilement CSS (scroll-snap), sans JavaScript. Les neuf cartes sont dans
- * le HTML initial ; au clavier, chaque lien reçoit le focus et le navigateur fait défiler la carte.
- * Une carte suivante reste partiellement visible à chaque largeur (1 sur mobile, 2 sur tablette, 3 sur
- * desktop) pour signaler le défilement, y compris quand la barre de défilement est masquée.
- * Largeurs fixes et visuels à ratio fixe : aucun décalage. Si une famille n'a pas de lien (non
- * publiée), la liste reçoit elle-même le focus pour rester défilable au clavier.
+ * 02. Familles : carrousel (décisions du propriétaire du 24/12/2026, remplace la grille 3 × 3) à
+ * défilement automatique lent en boucle, avec flèches, pagination et bouton d'arrêt (`AutoCarousel`).
+ * Cartes entières à chaque largeur (une sur mobile, deux sur tablette, trois sur desktop), sans carte
+ * coupée ni barre de défilement. Les neuf cartes et leurs liens natifs sont rendus ici, côté serveur,
+ * dans le HTML initial ; largeurs fixes et visuels à ratio fixe : aucun décalage.
  */
 export function FamilyCarousel({
   families,
@@ -83,28 +81,31 @@ export function FamilyCarousel({
   })[]
 }) {
   const { families: section } = HOME
-  const scrollableByKeyboard = families.some((family) => !family.href)
   return (
-    <section aria-labelledby="familles" className="mt-64 md:mt-96">
-      <h2 id="familles" className={h2}>
-        {section.title}
-      </h2>
-      <p className="mt-12 max-w-reading text-17 text-muted">{section.intro}</p>
-      <ul
-        aria-labelledby={scrollableByKeyboard ? 'familles' : undefined}
-        tabIndex={scrollableByKeyboard ? 0 : undefined}
-        className="-mx-16 mt-24 flex snap-x snap-mandatory gap-16 overflow-x-auto scroll-px-16 px-16 pb-16 md:mx-0 md:scroll-px-0 md:px-0"
+    <section aria-labelledby="familles" aria-roledescription="carrousel" className="mt-64 md:mt-96">
+      <AutoCarousel
+        id="familles-liste"
+        count={families.length}
+        perView={[1, 2, 3]}
+        header={
+          <>
+            <h2 id="familles" className={h2}>
+              {section.title}
+            </h2>
+            <p className="mt-12 max-w-reading text-17 text-muted">{section.intro}</p>
+          </>
+        }
       >
         {families.map((family) => (
           <li
             key={family.slug}
-            className="w-[78%] shrink-0 snap-start md:w-[45%] lg:w-[calc((100%-48px)/3.25)]"
+            className="w-full shrink-0 snap-start md:w-[calc((100%-16px)/2)] lg:w-[calc((100%-32px)/3)]"
           >
             <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
               <Visual
                 image={family.image}
                 ratio="aspect-[4/3]"
-                sizes="(min-width: 1069px) 360px, (min-width: 735px) 45vw, 78vw"
+                sizes="(min-width: 1069px) 380px, (min-width: 735px) 50vw, 100vw"
               />
               <div className="p-16 md:p-24">
                 <h3 className="text-19 font-semibold md:text-21">
@@ -124,8 +125,8 @@ export function FamilyCarousel({
             </article>
           </li>
         ))}
-      </ul>
-      <div className="mt-8">
+      </AutoCarousel>
+      <div className="mt-16">
         <ActionLink
           action={{ href: HOME_LINKS.catalogue, label: section.cta }}
           className={secondary}
