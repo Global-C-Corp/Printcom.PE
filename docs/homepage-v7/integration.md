@@ -90,4 +90,14 @@ Local, base de test (24/12/2026) :
 - Desktop (1440 px), tablette (iPad) et mobile (iPhone 13) : tous les textes visibles, un H1, aucun débordement horizontal, aucune erreur dans la console, liens internes en 200, FAQ : cinq accordéons.
 - `pnpm seo:check` : sitemap de 106 adresses dont la homepage, `noindex, nofollow` en balise et en en-tête, aucune page orpheline, aucun problème.
 
-Preview déployée : voir le rapport de la branche (section suivante, complétée après déploiement).
+Preview déployée (adresse de la branche, commit du bloc e-mail en pleine largeur, 24/12/2026), quatre collections publiées sur la base de la preview :
+
+- Les 97 textes du document présents dans le HTML initial, sans JavaScript, et visibles en desktop, tablette et mobile ; un H1 ; hiérarchie H2/H3 conforme ; sept sections ; quatre cartes de collections dans l'ordre du document.
+- Grilles mesurées : familles 3 colonnes (desktop) et 2 (tablette, mobile) ; collections 4 et 2 ; univers 2, 2 et 1. Aucun débordement horizontal, aucune erreur dans la console de la page.
+- Liens : 17 destinations internes uniques en 200 (devis, catalogue, neuf familles, quatre collections, hub) et `mailto:sales@printcom.ma`. « Découvrir Expo » affiché sans lien.
+- Clavier : 26 éléments atteints dans l'ordre de lecture, focus visible sur chacun, « Découvrir Expo » non focalisable, accordéons de la FAQ ouverts avec Entrée.
+- Métadonnées : title, meta description et Open Graph du document, langue `fr-MA`, `noindex, nofollow` en balise et en en-tête ; JSON-LD limité à Organization et WebSite (aucun Product, Offer, FAQPage, avis ni prix) ; aucun contenu [DÉMO].
+- `pnpm seo:check` : robots.txt sans ligne Sitemap (avant lancement), sitemap de 108 adresses dont la homepage, 110 chemins parcourus, aucune page orpheline, aucun problème.
+- Lighthouse 12 (laboratoire, réseau lent simulé, pas une mesure terrain) : mobile 90, 94 et 98 sur trois passages (LCP 2,4 à 3,4 s, CLS 0, TBT 60 à 110 ms) ; desktop 100 (LCP 0,8 s, CLS 0, TBT 0 ms) ; accessibilité 100 ; bonnes pratiques 96. L'élément LCP est le titre H1 ; pendant la mesure, il s'affiche en environ 0,6 s (TTFB 0,23 s). Score SEO 58 attendu : `noindex` avant le lancement, et robots.txt lu par Lighthouse sans l'accès à la preview protégée. Mêmes ordres de grandeur que les autres pages (README, « Lancement, SEO et mesure »).
+- Non-régression : les quatre landings Collections restent identiques à leurs briefs (contrôle automatique section par section et dans l'ordre : conforme).
+- Correction apportée pendant le contrôle : le bouton « Envoyer ma demande par e-mail » passait sur deux lignes dans la colonne étroite du desktop ; le bloc e-mail est passé en pleine largeur sous les bénéfices.
