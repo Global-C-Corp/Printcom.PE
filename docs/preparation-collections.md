@@ -104,6 +104,8 @@ Interdits, comme pour les autres contenus : prix, remises, délais, capacités o
 
 ## 7. Landings des briefs éditoriaux (23/12/2026)
 
+**Chantier clôturé le 24/12/2026 par le propriétaire.** La validation porte uniquement sur la conformité des quatre landings. La validation commerciale des offres et packs, les dates, les visuels et les droits seront traités ultérieurement. Les quatre collections restent en l'état : publiées sur la preview, en brouillon en production. Aucune publication en production.
+
 Briefs du propriétaire : Ramadan V7, Nouvel An amazigh V1, Brand Activation V1, Coupe du monde V1. Intégration sur la branche de travail, preview uniquement.
 
 **Ce qui est en place.**
