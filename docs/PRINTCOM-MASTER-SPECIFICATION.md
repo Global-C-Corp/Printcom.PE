@@ -405,7 +405,7 @@ Payload est la source de vérité du schéma. Synchronisation en dev seulement. 
 | `/catalogue/[categorie]` | Proposition de route catégorie canonique, à confirmer avant indexation |
 | `/produits/[slug]` | Produit canonique et demande de devis |
 | `/catalogue/goodies` | Famille standard, fiches produits individuelles et règles communes de disponibilité, indexation et devis ; `/produits/goodies` redirige en 308 |
-| `/a-propos` | « À propos de nous », Institutional Layer, adresse définitive ; aucune redirection depuis `/expertises` ; Locked Baseline V5 (24/12/2026) intégrée en preview : neuf sections de l'Architecture V5, textes de l'Editorial V3, métadonnées et données structurées du Technical SEO V1 ; sections 05 et 07 masquées sans preuves authentiques ; suivi : `docs/a-propos/integration.md` |
+| `/a-propos` | « À propos de nous », Institutional Layer, adresse définitive ; aucune redirection depuis `/expertises` ; Locked Baseline V5 (24/12/2026) intégrée en preview : neuf sections de l'Architecture V5, textes de l'Editorial V3, métadonnées et données structurées du Technical SEO V1 ; sections 05 et 07 masquées sans preuves authentiques ; mode de validation structurelle `?validation=structure` réservé au local et aux previews (jamais en production) pour inspecter les neuf sections et les modèles 05 et 07 en placeholders identifiés ; suivi : `docs/a-propos/integration.md` |
 | `/collections` | Hub commercial |
 | `/collections/coupe-du-monde` | Landing campagne |
 | `/collections/ramadan` | Landing campagne |

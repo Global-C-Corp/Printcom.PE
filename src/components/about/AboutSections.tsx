@@ -21,10 +21,10 @@ import type { ConfigImage } from '@/lib/configurator/index.ts'
 
 const eyebrow = 'text-14 font-medium tracking-wide text-muted'
 const h2 = 'text-28 font-semibold md:text-32'
-const section = 'mt-64 md:mt-96'
+export const section = 'mt-64 md:mt-96'
 
 /** En-tête commun : eyebrow (texte), H2, introduction. */
-function SectionHeader({
+export function SectionHeader({
   id,
   content,
 }: {
@@ -44,14 +44,51 @@ function SectionHeader({
   )
 }
 
-/** Destination différée (route encore absente) : libellé conservé, aucun lien actif (comme la homepage). */
-function DeferredAction({ label }: { label: string }) {
+/**
+ * Destination différée (route encore absente) : libellé verrouillé conservé en simple texte atténué,
+ * sans lien, sans rôle de bouton, sans focus ni forme de bouton, pour ne pas le présenter comme
+ * fonctionnel (demande du propriétaire du 24/12/2026).
+ */
+export function DeferredAction({ label }: { label: string }) {
+  return (
+    <span data-inactive="" className="inline-flex min-h-48 items-center text-17 text-muted">
+      {label}
+    </span>
+  )
+}
+
+/**
+ * Emplacement média à dimensions réservées : image de la médiathèque quand elle existe, sinon aplat
+ * neutre décoratif (MediaImage), jamais présenté comme une réalisation. Lazy loading.
+ */
+export function MediaSlot({
+  image = null,
+  ratio = 'aspect-[4/3]',
+  sizes,
+}: {
+  image?: ConfigImage | null
+  ratio?: string
+  sizes: string
+}) {
+  return (
+    <div data-media-slot="" className={`relative overflow-hidden bg-surface-alt ${ratio}`}>
+      <MediaImage image={image} fill sizes={sizes} />
+    </div>
+  )
+}
+
+/**
+ * Emplacement d'icône des étiquettes sectorielles, taille réservée. Aucune icône dans le projet
+ * (Streamline, normatif au CDC, non fourni) : disque neutre décoratif, intégration différée.
+ */
+function IconSlot({ icon = null }: { icon?: React.ReactNode }) {
   return (
     <span
-      data-inactive=""
-      className="inline-flex min-h-48 items-center rounded-full border border-dashed border-border-strong px-24 text-17 text-muted"
+      aria-hidden="true"
+      data-icon-slot=""
+      className="inline-flex size-20 shrink-0 items-center justify-center rounded-full border border-border bg-surface-alt"
     >
-      {label}
+      {icon}
     </span>
   )
 }
@@ -82,14 +119,18 @@ export function AboutIntro() {
           </p>
         ))}
       </div>
-      <div aria-hidden="true" className="aspect-[4/3] overflow-hidden rounded-xl bg-surface-alt" />
+      <div className="overflow-hidden rounded-xl">
+        <MediaSlot sizes="(min-width: 1069px) 50vw, 100vw" />
+      </div>
     </section>
   )
 }
 
 /**
  * 02. Our Expertise : grille unique 3 × 2 (trois expertises Print puis trois Expo, sans séparation
- * structurelle). Lien seulement vers une destination existante ; Expo différé tant que `/expo` n'existe pas.
+ * structurelle). Chaque carte : emplacement média 4/3 réservé (aplat neutre en attendant la phase
+ * médias, même ratio que les cartes familles de la homepage), H3, texte, CTA. Lien seulement vers une
+ * destination existante ; Expo différé tant que `/expo` n'existe pas.
  */
 export function AboutExpertise({ hrefs }: { hrefs: readonly (string | null)[] }) {
   const { expertise } = ABOUT
@@ -103,16 +144,19 @@ export function AboutExpertise({ hrefs }: { hrefs: readonly (string | null)[] })
             <li
               key={item.title}
               data-universe={item.universe}
-              className="flex flex-col rounded-xl border border-border p-24"
+              className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface"
             >
-              <h3 className="text-19 font-semibold md:text-21">{item.title}</h3>
-              <p className="mt-8 text-muted">{item.text}</p>
-              <div className="mt-auto pt-24">
-                {href ? (
-                  <ActionLink action={{ href, label: item.cta }} className={secondary} />
-                ) : (
-                  <DeferredAction label={item.cta} />
-                )}
+              <MediaSlot sizes="(min-width: 1069px) 380px, (min-width: 735px) 50vw, 100vw" />
+              <div className="flex flex-1 flex-col p-24">
+                <h3 className="text-19 font-semibold md:text-21">{item.title}</h3>
+                <p className="mt-8 text-muted">{item.text}</p>
+                <div className="mt-auto pt-24">
+                  {href ? (
+                    <ActionLink action={{ href, label: item.cta }} className={secondary} />
+                  ) : (
+                    <DeferredAction label={item.cta} />
+                  )}
+                </div>
               </div>
             </li>
           )
@@ -122,7 +166,10 @@ export function AboutExpertise({ hrefs }: { hrefs: readonly (string | null)[] })
   )
 }
 
-/** 03. Industries We Serve : étiquettes compactes non cliquables (sans icône, provisoire accepté). */
+/**
+ * 03. Industries We Serve : Compact Icon Tags non cliquables. Structure prête (emplacement d'icône à
+ * taille réservée) ; icônes différées faute de jeu d'icônes dans le projet.
+ */
 export function AboutIndustries() {
   const { industries } = ABOUT
   return (
@@ -130,7 +177,11 @@ export function AboutIndustries() {
       <SectionHeader id="secteurs" content={industries} />
       <ul className="mt-24 flex flex-wrap gap-8">
         {industries.items.map((name) => (
-          <li key={name} className="rounded-full border border-border px-16 py-8 text-14">
+          <li
+            key={name}
+            className="inline-flex items-center gap-8 rounded-full border border-border py-8 pr-16 pl-8 text-14"
+          >
+            <IconSlot />
             {name}
           </li>
         ))}
@@ -175,6 +226,49 @@ export type SocialProof =
 
 const formatRating = (value: number) => value.toLocaleString('fr-MA', { maximumFractionDigits: 1 })
 
+/** Gabarit de carte de validation sociale, partagé par le rendu réel et le mode de validation structurelle. */
+export function ProofCard({
+  image,
+  badge,
+  title,
+  indicator,
+  action,
+  placeholder = false,
+}: {
+  image: ConfigImage | null
+  badge: string
+  title: React.ReactNode
+  indicator?: React.ReactNode
+  action: React.ReactNode
+  placeholder?: boolean
+}) {
+  return (
+    <li
+      data-placeholder={placeholder ? '' : undefined}
+      className={`relative flex flex-col overflow-hidden rounded-xl border bg-surface ${placeholder ? 'border-dashed border-border-strong' : 'border-border'}`}
+    >
+      <MediaSlot image={image} sizes="(min-width: 735px) 33vw, 100vw" />
+      <div className="flex flex-1 flex-col p-24">
+        <p className="text-14 font-medium text-muted">{badge}</p>
+        <h3 className="mt-8 text-19 font-semibold">{title}</h3>
+        {indicator}
+        <div className="mt-auto pt-24">{action}</div>
+      </div>
+    </li>
+  )
+}
+
+/** Indicateur des cinq étoiles (ID 027) ; `value` absent : étoiles vides, aucune note affichée. */
+export function Stars({ value }: { value?: number }) {
+  const full = value === undefined ? 0 : Math.round(value)
+  return (
+    <span aria-hidden="true">
+      {'★'.repeat(full)}
+      {'☆'.repeat(5 - full)}
+    </span>
+  )
+}
+
 /**
  * 05. Social Validation (conditionnelle) : modèles de cartes ID 027 (Star Rating), 030 (Best Seller) et
  * 048 (Most Popular). Section entièrement masquée sans preuve authentique : rien n'est inventé.
@@ -191,40 +285,31 @@ export function AboutPreferences({ items }: { items: readonly SocialProof[] }) {
       <SectionHeader id="preferences-clients" content={preferences} />
       <ul className="mt-24 grid gap-16 md:grid-cols-3">
         {items.map((proof) => (
-          <li
+          <ProofCard
             key={`${proof.model}-${proof.product.href}`}
-            className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
-              <MediaImage image={proof.product.image} fill sizes="(min-width: 735px) 33vw, 100vw" />
-            </div>
-            <div className="flex flex-1 flex-col p-24">
-              <p className="text-14 font-medium text-muted">
-                {preferences.badges[proof.model].label}
-              </p>
-              <h3 className="mt-8 text-19 font-semibold">{proof.product.title}</h3>
-              {proof.model === 'rating' ? (
+            image={proof.product.image}
+            badge={preferences.badges[proof.model].label}
+            title={proof.product.title}
+            indicator={
+              proof.model === 'rating' ? (
                 <p className="mt-8 text-14">
-                  <span aria-hidden="true">
-                    {'★'.repeat(Math.round(proof.rating.value))}
-                    {'☆'.repeat(5 - Math.round(proof.rating.value))}
-                  </span>{' '}
+                  <Stars value={proof.rating.value} />{' '}
                   <span>
                     {formatRating(proof.rating.value)}/5 ({proof.rating.count})
                   </span>
                 </p>
-              ) : null}
-              <div className="mt-auto pt-24">
-                <Link
-                  href={proof.product.href}
-                  aria-label={`${preferences.cta} : ${proof.product.title}`}
-                  className={secondary}
-                >
-                  {preferences.cta}
-                </Link>
-              </div>
-            </div>
-          </li>
+              ) : null
+            }
+            action={
+              <Link
+                href={proof.product.href}
+                aria-label={`${preferences.cta} : ${proof.product.title}`}
+                className={secondary}
+              >
+                {preferences.cta}
+              </Link>
+            }
+          />
         ))}
       </ul>
     </section>
@@ -274,6 +359,24 @@ export type Testimonial = {
   authorization: string
 }
 
+/** Gabarit de carte de témoignage, partagé par le rendu réel et le mode de validation structurelle. */
+export function TestimonialCard({
+  children,
+  placeholder = false,
+}: {
+  children: React.ReactNode
+  placeholder?: boolean
+}) {
+  return (
+    <li
+      data-placeholder={placeholder ? '' : undefined}
+      className={`rounded-xl border p-24 ${placeholder ? 'border-dashed border-border-strong' : 'border-border'}`}
+    >
+      {children}
+    </li>
+  )
+}
+
 /** 07. Customer Testimonials (conditionnelle) : section entièrement masquée sans témoignage authentique. */
 export function AboutTestimonials({ items }: { items: readonly Testimonial[] }) {
   if (items.length === 0) return null
@@ -283,10 +386,7 @@ export function AboutTestimonials({ items }: { items: readonly Testimonial[] }) 
       <SectionHeader id="temoignages" content={testimonials} />
       <ul className="mt-24 grid gap-16 md:grid-cols-3">
         {items.map((item) => (
-          <li
-            key={`${item.author}-${item.company}`}
-            className="rounded-xl border border-border p-24"
-          >
+          <TestimonialCard key={`${item.author}-${item.company}`}>
             <figure>
               <blockquote className="text-17">{item.quote}</blockquote>
               <figcaption className="mt-16 text-14 text-muted">
@@ -294,7 +394,7 @@ export function AboutTestimonials({ items }: { items: readonly Testimonial[] }) 
                 {item.role ? `, ${item.role}` : null}, {item.company}
               </figcaption>
             </figure>
-          </li>
+          </TestimonialCard>
         ))}
       </ul>
     </section>
