@@ -33,7 +33,7 @@ Next.js App Router, React, TypeScript, Tailwind CSS, Payload CMS 3 intégré à 
 
 Ne jamais inventer ni finaliser : prix, offres, capacités de production, délais et livraison, textes légaux, copywriting commercial, contenu homepage, contenu Expo, tokens design Printcom, entrées de taxonomie absentes du CDC.
 
-Aucun prix public, panier, paiement ni compte client. Toute donnée de démonstration est identifiée `[DÉMO]`, reste en local ou sur les previews protégées et n'atteint jamais la production.
+Aucun prix public, panier, paiement ni compte client. Toute donnée de démonstration est identifiée `[DÉMO]`, reste en local ou sur les previews protégées et n'atteint jamais la production ; sur les previews, elle reste en brouillon, jamais visible sur le site (décision du 24/12/2026).
 
 ## Règles d'ingénierie
 

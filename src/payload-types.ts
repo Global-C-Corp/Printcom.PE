@@ -221,7 +221,7 @@ export interface Media {
    */
   alt: string;
   /**
-   * Affichée sous le visuel sur le site quand elle est renseignée. Uniquement le texte exigé par la licence (ex. : « Photo : Nom / Licence »). Laisser vide si aucune attribution n’est exigée. Jamais d’information interne : la placer dans « Droits et licence (interne) ».
+   * Affichée sous le visuel sur le site quand elle est renseignée. Uniquement le texte exigé par la licence, affiché après « Crédit : » (ex. : Nom de l’auteur, CC BY 4.0). Laisser vide si aucune attribution n’est exigée. Jamais d’information interne : la placer dans « Droits et licence (interne) ».
    */
   credit?: string | null;
   /**

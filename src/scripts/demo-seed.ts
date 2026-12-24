@@ -8,6 +8,11 @@
  * la taxonomie : crée seulement des fiches
  * préfixées [DÉMO] et des visuels géométriques sans texte (illustratifs). Aucun prix, délai,
  * capacité ni texte commercial.
+ *
+ * Statut (décision du propriétaire, 24/12/2026) : sur les previews, où les contenus réels sont
+ * publiés, les fiches [DÉMO] restent en brouillon, visibles dans l'admin seulement, jamais dans la
+ * navigation ni les pages publiques ; une fiche [DÉMO] déjà publiée y repasse en brouillon (rien
+ * n'est supprimé, l'historique est conservé). En local, elles restent publiées pour le développement.
  */
 import sharp from 'sharp'
 import { getPayload, type CollectionSlug, type Payload } from 'payload'
@@ -34,6 +39,9 @@ if (!onVercel) {
 // Contexte neuf à chaque opération : le plugin de stockage y laisse un drapeau (skipCloudStorage)
 // qui, partagé, empêchait l'envoi vers Blob de tous les fichiers suivant le premier.
 const system = () => ({ overrideAccess: true, context: { skipRevalidate: true } }) as const
+
+/** Statut des fiches [DÉMO] : brouillon sur les previews, publiées en local (voir en-tête). */
+const demoStatus = onVercel ? 'draft' : 'published'
 
 /** Texte riche Lexical minimal : un paragraphe. */
 const paragraph = (text: string) => ({
@@ -109,7 +117,10 @@ const media = async (payload: Payload, index: number, name: string, alt: string)
   return doc.id
 }
 
-/** Crée et publie une fiche [DÉMO] si son slug est absent. */
+/**
+ * Crée une fiche [DÉMO] si son slug est absent, au statut de la démo. Sur les previews, une fiche
+ * [DÉMO] existante encore publiée repasse en brouillon (dépublication, sans suppression).
+ */
 const ensure = async (
   payload: Payload,
   collection: CollectionSlug,
@@ -125,10 +136,29 @@ const ensure = async (
     select: {},
     ...system(),
   })
-  if (found.docs[0]) return found.docs[0].id as number
+  const existing = found.docs[0]
+  if (existing) {
+    if (demoStatus === 'draft') {
+      const published = await payload.count({
+        collection,
+        where: { and: [{ id: { equals: existing.id } }, { _status: { equals: 'published' } }] },
+        ...system(),
+      })
+      if (published.totalDocs > 0) {
+        await payload.update({
+          collection,
+          id: existing.id,
+          data: { _status: 'draft' } as never,
+          ...system(),
+        })
+        payload.logger.info(`Démo : ${collection}/${slug} repassé en brouillon (preview).`)
+      }
+    }
+    return existing.id as number
+  }
   const doc = await payload.create({
     collection,
-    data: { ...data, slug, _status: 'published' } as never,
+    data: { ...data, slug, _status: demoStatus } as never,
     ...system(),
   })
   return doc.id as number
@@ -150,7 +180,7 @@ const complete = async (payload: Payload, id: number, fields: Record<string, unk
   await payload.update({
     collection: 'products',
     id,
-    data: { ...data, _status: 'published' } as never,
+    data: { ...data, _status: demoStatus } as never,
     ...system(),
   })
 }
@@ -299,7 +329,7 @@ const demoCampaign = await ensure(payload, 'campaigns', 'demo-collection-de-demo
         ...(offerImage
           ? { offers: offers.map((offer, i) => (i === 0 ? { ...offer, image: images.d } : offer)) }
           : {}),
-        _status: 'published',
+        _status: demoStatus,
       } as never,
       ...system(),
     })
