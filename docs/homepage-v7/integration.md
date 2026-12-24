@@ -19,7 +19,7 @@ Le test `src/lib/home-content/content.test.ts` compare les textes du code au doc
 | Barre d'annonce et navigation | Globaux (`SiteHeader`) | Inchangés | Inchangés | — |
 | 01 Hero | `HomeHero` | Split 50/50 : texte, visuel | Empilé (texte, puis visuel) | Texte : Git ; visuel : aplat neutre |
 | 02 Familles | `FamilyGrid` | Grille 3 × 3 | 2 colonnes (tablette comprise) | Textes : Git ; lien et image : familles publiées dans Payload |
-| 03 Brand Value | `BrandValueHome` | Indicateurs 9/1/0 sur une ligne ; quatre bénéfices en 2 × 2 et bloc e-mail à droite | Empilé | Git |
+| 03 Brand Value | `BrandValueHome` | Indicateurs 9/1/0 sur une ligne ; quatre bénéfices en 2 × 2 ; bloc e-mail pleine largeur (bouton et adresse à droite) | Empilé | Git |
 | 04 Print & Expo | `Universes` | Deux panneaux de même poids | Empilés | Git ; visuels : aplats neutres |
 | 05 Collections | `CollectionCards` | Quatre cartes | 2 × 2 | Textes : Git ; lien et image : collections publiées et complètes dans Payload |
 | 06 Conversion | `HomeConversion` | Bloc pleine largeur, deux colonnes | Empilé | Git |

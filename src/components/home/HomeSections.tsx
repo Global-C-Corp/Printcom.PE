@@ -118,7 +118,7 @@ export function FamilyGrid({
   )
 }
 
-/** 03. Brand Value : indicateurs 9/1/0, quatre bénéfices en 2 × 2, bloc e-mail (sales@printcom.ma). */
+/** 03. Brand Value : indicateurs 9/1/0, quatre bénéfices en 2 × 2, bloc e-mail pleine largeur (sales@printcom.ma). */
 export function BrandValueHome() {
   const { brand } = HOME
   return (
@@ -142,29 +142,30 @@ export function BrandValueHome() {
           </li>
         ))}
       </ul>
-      <div className="mt-16 grid gap-16 lg:grid-cols-3">
-        <ul className="grid gap-16 md:grid-cols-2 lg:col-span-2">
-          {brand.benefits.map((benefit) => (
-            <li key={benefit.title} className="rounded-xl bg-surface p-24">
-              <h3 className="text-21 font-semibold">{benefit.title}</h3>
-              <p className="mt-8 text-muted">{benefit.text}</p>
-            </li>
-          ))}
-        </ul>
-        <div
-          aria-labelledby="cahier-des-charges"
-          role="group"
-          className="flex flex-col rounded-xl border border-border-strong bg-surface p-24"
-        >
+      <ul className="mt-16 grid gap-16 md:grid-cols-2">
+        {brand.benefits.map((benefit) => (
+          <li key={benefit.title} className="rounded-xl bg-surface p-24">
+            <h3 className="text-21 font-semibold">{benefit.title}</h3>
+            <p className="mt-8 text-muted">{benefit.text}</p>
+          </li>
+        ))}
+      </ul>
+      {/* Bloc e-mail en pleine largeur : texte, puis bouton et adresse (à droite sur desktop). */}
+      <div
+        aria-labelledby="cahier-des-charges"
+        role="group"
+        className="mt-16 grid gap-8 rounded-xl border border-border-strong bg-surface p-24 md:p-40 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-40"
+      >
+        <div>
           <h3 id="cahier-des-charges" className="text-21 font-semibold">
             {brand.email.title}
           </h3>
           <p className="mt-8 font-medium">{brand.email.lead}</p>
-          <p className="mt-8 text-muted">{brand.email.text}</p>
-          <div className="mt-auto">
-            <Actions actions={[{ href: HOME_LINKS.email, label: brand.email.cta }]} />
-            <p className="mt-12 text-14 text-muted">{brand.email.address}</p>
-          </div>
+          <p className="mt-8 max-w-reading text-muted">{brand.email.text}</p>
+        </div>
+        <div>
+          <Actions actions={[{ href: HOME_LINKS.email, label: brand.email.cta }]} />
+          <p className="mt-12 text-14 text-muted">{brand.email.address}</p>
         </div>
       </div>
     </section>
