@@ -2,6 +2,26 @@
 
 Chantier ouvert le 24/12/2026 (CDC, Partie V). Cette phase couvre l'architecture fonctionnelle, sémantique et responsive. Ce n'est pas une validation graphique : la direction artistique et la production des visuels attendent l'approbation de la preview par le propriétaire.
 
+## Clôture du chantier (24/12/2026)
+
+Chantier clôturé le 24/12/2026 sur la preview, à la demande du propriétaire : recette limitée aux vérifications fonctionnelles essentielles, aucun défaut fonctionnel bloquant ; refonte graphique et interactive (direction artistique, visuels, perfectionnement des interactions) reportée à la fin du projet. Homepage en preview seulement, aucune publication en production ; `noindex` et règles de lancement inchangés.
+
+Recette sur la preview (commit `a634dac`, desktop 1440 × 900, tablette 810 × 1080, mobile 390 × 844) :
+
+- Navigation et liens : 110 liens internes de la page, tous en 200 ; menu mobile ouvrable ; `seo:check` sans problème, aucune page orpheline, slug inconnu en 404.
+- Carrousel des familles : 9 liens dans le HTML initial ; défilement automatique d'une page, flèche « Suivant » fonctionnelle, aux trois largeurs.
+- CTA et parcours RFQ : deux CTA « Obtenir mon devis » vers `/demande-de-devis` ; « Ajouter à ma demande » depuis le catalogue, produit repris dans le formulaire ; envoi à vide refusé par le serveur (422, quatre erreurs par champ, aucune demande créée).
+- FAQ : cinq questions, accordéons ouverts et refermés.
+- Responsive : aucun débordement horizontal aux trois largeurs.
+- SEO technique : HTML initial avec `lang` `fr-MA`, title, meta description, canonical, viewport, un H1 et six H2, Open Graph, JSON-LD Organization et WebSite sans offre ni prix, 127 Ko ; `noindex, nofollow` voulu avant le lancement (balise et en-tête) ; `robots.txt` (admin et API exclus, sans ligne Sitemap avant le lancement), sitemap valide ; HTTP redirigé vers HTTPS (308), HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy et Permissions-Policy présents ; aucun `[DÉMO]`, aucun `pushState`. Lighthouse mobile : performance 97, LCP 2,4 s, CLS 0, TBT 70 ms, accessibilité 100.
+
+Défauts mineurs, non bloquants, reportés à la refonte graphique et interactive :
+
+1. Interactions du carrousel non perfectionnées : rythme (6 secondes), apparence des contrôles et réglage des pauses (survol, toucher, focus).
+2. Console de la preview : une ressource en 404 relevée par Lighthouse (bonnes pratiques 96), sans lien avec la homepage ; absente de la recette fonctionnelle.
+3. Sur desktop, le menu déroulant de la navigation recouvre le haut du contenu pendant son survol (comportement du composant global).
+4. Écarts et décisions ouverts ci-dessous (transcription, apostrophes, `/print`, Expo, visuels, pied de page, `CardCarousel`) : décisions de contenu ou de périmètre, non bloquantes pour l'architecture.
+
 ## Sources
 
 | Document | Statut | Usage |
