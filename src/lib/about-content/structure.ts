@@ -71,7 +71,7 @@ export const STRUCTURE_SECTIONS: readonly StructureSection[] = [
       ['real', 'Lien packaging : famille publiée lue dans Payload'],
       [
         'implemented',
-        'CTA différés en texte sans lien : trois CTA Expo (/expo absente) ; aucun faux lien',
+        'Trois CTA Expo vers /expo hors production ; en production, texte sans lien avant validation',
       ],
     ],
   },

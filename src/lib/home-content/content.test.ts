@@ -4,6 +4,7 @@ import { test } from 'node:test'
 
 import { CAMPAIGN_CONTENTS } from '../campaign-content/index.ts'
 import { CATEGORY_CONTENTS } from '../category-content/index.ts'
+import { expoAvailable } from '../expo-content/index.ts'
 import { HOME, HOME_LINKS, homeCollections, homeFamilies } from './index.ts'
 
 const doc = (name: string) =>
@@ -76,11 +77,11 @@ test('Homepage V7 : neuf familles et quatre collections de la taxonomie, aucun s
   for (const item of HOME.collections.items) assert.ok(collections.has(item.slug), item.slug)
 })
 
-test('Homepage V7 : destinations existantes, Expo sans lien tant que la route n’est pas publique', () => {
+test('Homepage V7 : destinations existantes, Expo seulement là où la landing est servie', () => {
   assert.equal(HOME_LINKS.quote, '/demande-de-devis')
   assert.equal(HOME_LINKS.catalogue, '/catalogue')
   assert.equal(HOME_LINKS.print, '/catalogue')
-  assert.equal(HOME_LINKS.expo, null)
+  assert.equal(HOME_LINKS.expo, expoAvailable() ? '/expo' : null)
   assert.equal(HOME_LINKS.email, 'mailto:sales@printcom.ma')
 })
 

@@ -130,7 +130,7 @@ export function AboutIntro() {
  * 02. Our Expertise : grille unique 3 × 2 (trois expertises Print puis trois Expo, sans séparation
  * structurelle). Chaque carte : emplacement média 4/3 réservé (aplat neutre en attendant la phase
  * médias, même ratio que les cartes familles de la homepage), H3, texte, CTA. Lien seulement vers une
- * destination existante ; Expo différé tant que `/expo` n'existe pas.
+ * destination existante ; Expo vers `/expo` là où la landing est servie, sinon texte sans lien.
  */
 export function AboutExpertise({ hrefs }: { hrefs: readonly (string | null)[] }) {
   const { expertise } = ABOUT

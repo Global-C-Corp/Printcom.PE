@@ -5,6 +5,7 @@ import {
   breadcrumbList,
   campaignPage,
   collectionPage,
+  expoPage,
   graph,
   ids,
   organization,
@@ -110,4 +111,29 @@ test('page famille : ItemList seulement si des produits sont visibles', () => {
   assert.ok(!('mainEntity' in collectionPage({ url, name: 'Goodies', itemUrls: [] })))
   const node = collectionPage({ url, name: 'Goodies', itemUrls: [PRODUCT_URL] })
   assert.equal((node.mainEntity as { '@type': string })['@type'], 'ItemList')
+})
+
+test('landing Expo : WebPage, Service et BreadcrumbList reliés au graphe, sans Offer ni zone desservie', () => {
+  const url = 'https://printcom.ma/expo'
+  const nodes = expoPage({
+    url,
+    siteUrl: SITE,
+    homeUrl: SITE,
+    name: 'Expo',
+    description: 'Description',
+    serviceName: 'Service',
+  })
+  assert.deepEqual(
+    nodes.map((node) => node['@type']),
+    ['WebPage', 'Service', 'BreadcrumbList'],
+  )
+  const [page, service, breadcrumb] = nodes
+  assert.deepEqual(page.isPartOf, { '@id': ids.website(SITE) })
+  assert.deepEqual(page.about, { '@id': ids.service(url) })
+  assert.deepEqual(page.breadcrumb, { '@id': breadcrumb['@id'] })
+  assert.deepEqual(service.provider, { '@id': ids.organization(SITE) })
+  const { keys, types } = collectKeys(graph(...nodes))
+  for (const key of FORBIDDEN) assert.ok(!keys.has(key), key)
+  for (const type of ['Offer', 'Organization', 'WebSite', 'FAQPage'])
+    assert.ok(!types.has(type), type)
 })

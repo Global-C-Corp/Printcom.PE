@@ -190,7 +190,7 @@ export function BrandValueHome() {
   )
 }
 
-/** 04. Print & Expo : deux panneaux de même poids ; Expo sans lien actif tant que /expo n'est pas public. */
+/** 04. Print & Expo : deux panneaux de même poids ; Expo vers /expo là où la landing est servie, sinon sans lien. */
 export function Universes() {
   const { universes } = HOME
   const panels = [

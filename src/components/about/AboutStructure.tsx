@@ -14,6 +14,7 @@ import {
   STRUCTURE_KINDS,
   STRUCTURE_SECTIONS,
   type StructureKind,
+  type StructureSection,
   structureModeActive,
 } from '@/lib/about-content/structure'
 import { paths } from '@/lib/urls'
@@ -57,7 +58,8 @@ const kindClass: Record<StructureKind, string> = {
   gap: 'border-dashed border-border bg-surface text-muted',
 }
 
-function KindTag({ kind }: { kind: StructureKind }) {
+/** Statut d'un élément (légende du mode), partagé avec la landing Expo. */
+export function KindTag({ kind }: { kind: StructureKind }) {
   return (
     <span
       className={`inline-flex shrink-0 items-center rounded-full border px-8 text-12 font-medium ${kindClass[kind]}`}
@@ -97,9 +99,18 @@ export function StructureBanner() {
   )
 }
 
-/** Repère placé avant chaque section : identifiant, section et composant de l'Architecture V5, statuts. */
-export function StructureMarker({ id }: { id: string }) {
-  const entry = STRUCTURE_SECTIONS.find((item) => item.id === id)
+/**
+ * Repère placé avant chaque section : identifiant, section et composant de l'architecture, statuts.
+ * `sections` : repères de la page (par défaut ceux de « À propos » ; la landing Expo passe les siens).
+ */
+export function StructureMarker({
+  id,
+  sections = STRUCTURE_SECTIONS,
+}: {
+  id: string
+  sections?: readonly StructureSection[]
+}) {
+  const entry = sections.find((item) => item.id === id)
   if (!entry) return null
   return (
     <div

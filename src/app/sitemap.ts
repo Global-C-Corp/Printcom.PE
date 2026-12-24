@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 
 import { ABOUT } from '@/lib/about-content'
 import { getLegalPages, getSitemapSource } from '@/lib/data'
+import { EXPO, expoAvailable } from '@/lib/expo-content'
 import { env } from '@/lib/env'
 import { indexingEnabled } from '@/lib/launch'
 import { inSitemap } from '@/lib/seo/metadata'
@@ -55,6 +56,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // « À propos » (Technical SEO V1) : hors sitemap en local, en preview et en production avant le
   // lancement ; ensuite, sa canonical de production.
   if (indexingEnabled()) entries.push({ url: ABOUT.seo.canonical })
+  // Landing Expo : seulement en production après le lancement et la validation de ses contenus.
+  if (indexingEnabled() && expoAvailable()) entries.push({ url: EXPO.seo.canonical })
   entries.push(
     ...legal.map((page) => ({ url: url(page.href), lastModified: new Date(page.updatedAt) })),
   )

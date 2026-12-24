@@ -10,9 +10,11 @@
  *
  * Destinations (décision du propriétaire du 24/12/2026) : uniquement des routes existantes et
  * pertinentes ; `href: null` = destination différée tant que la route n'existe pas (libellé conservé,
- * aucun lien actif). `family` : lien vers la famille seulement si elle est publiée.
+ * aucun lien actif). `family` : lien vers la famille seulement si elle est publiée. Les trois CTA
+ * Expo mènent à `/expo` là où la landing est servie (hors production avant validation).
  */
 
+import { expoAvailable } from '../expo-content/index.ts'
 import { paths } from '../urls.ts'
 
 export type Universe = 'print' | 'expo'
@@ -254,6 +256,9 @@ export const destinationHref = (
   if (destination.kind === 'catalogue') return paths.catalogue()
   if (destination.kind === 'family')
     return publishedFamilies.find((family) => family.slug === destination.slug)?.href ?? null
+  // Landing Expo (24/12/2026) : lien actif seulement là où `/expo` est servie (hors production avant
+  // la validation de ses contenus) ; sinon libellé sans lien.
+  if (destination.route === paths.expo() && expoAvailable()) return destination.route
   return null
 }
 

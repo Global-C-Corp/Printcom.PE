@@ -162,6 +162,47 @@ export const aboutPage = (args: {
   mainEntity: { '@id': ids.organization(args.siteUrl) },
 })
 
+/**
+ * Landing Expo V5 (24/12/2026) : WebPage, Service et BreadcrumbList, reliés aux `@id` Organization et
+ * WebSite du layout, sans entité concurrente. Service : intitulé du H1 (provisoire), prestataire
+ * Printcom ; jamais Offer, prix, zone desservie, avis ni capacité.
+ */
+export const expoPage = (args: {
+  url: string
+  siteUrl: string
+  homeUrl: string
+  name: string
+  description: string
+  serviceName: string
+}): Node[] => [
+  {
+    '@type': 'WebPage',
+    '@id': `${args.url}#webpage`,
+    url: args.url,
+    name: args.name,
+    description: args.description,
+    inLanguage: 'fr-MA',
+    isPartOf: { '@id': ids.website(args.siteUrl) },
+    about: { '@id': ids.service(args.url) },
+    breadcrumb: { '@id': `${args.url}#breadcrumb` },
+  },
+  {
+    '@type': 'Service',
+    '@id': ids.service(args.url),
+    name: args.serviceName,
+    serviceType: args.serviceName,
+    url: args.url,
+    provider: { '@id': ids.organization(args.siteUrl) },
+  },
+  {
+    '@id': `${args.url}#breadcrumb`,
+    ...breadcrumbList([
+      { name: 'Accueil', url: args.homeUrl },
+      { name: 'Expo', url: args.url },
+    ]),
+  },
+]
+
 export const graph = (...nodes: Node[]): Node => ({
   '@context': 'https://schema.org',
   '@graph': nodes,

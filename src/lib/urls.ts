@@ -14,10 +14,15 @@ export const paths = {
   campaign: (slug: string) => `/collections/${slug}`,
   /** « À propos de nous », Institutional Layer (MOD-002.B amendé, 20/12/2026). */
   about: () => '/a-propos',
+  /** Landing Expo V5 (24/12/2026) : servie hors production tant que ses contenus ne sont pas validés. */
+  expo: () => '/expo',
   /** Pages légales : la clé de la liste fermée est l'adresse (src/lib/legal.ts). */
   legal: (page: LegalPageKey) => `/${page}`,
-  /** `offre` : offre d'une collection (slug de son nom), avec `collection` seulement. */
-  quote: (params?: { produit?: string; collection?: string; offre?: string }) => {
+  /**
+   * `offre` : offre d'une collection (slug de son nom), avec `collection` seulement. `univers` :
+   * contexte Expo de la demande (landing `/expo`), reconnu seulement là où `/expo` est servie.
+   */
+  quote: (params?: { produit?: string; collection?: string; offre?: string; univers?: 'expo' }) => {
     const query = new URLSearchParams(
       Object.entries(params ?? {}).filter((entry): entry is [string, string] => Boolean(entry[1])),
     ).toString()

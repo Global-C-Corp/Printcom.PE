@@ -1,3 +1,4 @@
+import { expoAvailable } from '../expo-content/index.ts'
 import { paths } from '../urls.ts'
 
 /**
@@ -235,8 +236,9 @@ export const HOME = {
 
 /**
  * Destinations (propositions techniques du document, 24/12/2026). `/print` n'existe pas : « Découvrir
- * Print » mène au catalogue en preview, écart signalé. `/expo` n'est pas public : `expo` reste `null`,
- * le panneau Expo est affiché sans lien actif, sans page Expo créée ; arbitrage avant le lancement.
+ * Print » mène au catalogue en preview, écart signalé. Expo : lien vers la landing `/expo` là où elle
+ * est servie (hors production avant la validation de ses contenus, 24/12/2026) ; sinon `null`, panneau
+ * affiché sans lien actif.
  */
 export const HOME_LINKS: {
   quote: string
@@ -248,7 +250,7 @@ export const HOME_LINKS: {
   quote: paths.quote(),
   catalogue: paths.catalogue(),
   print: paths.catalogue(),
-  expo: null,
+  expo: expoAvailable() ? paths.expo() : null,
   email: `mailto:${HOME.brand.email.address}`,
 }
 

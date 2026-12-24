@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
 import { CATEGORY_CONTENTS } from '../category-content/index.ts'
+import { expoAvailable } from '../expo-content/index.ts'
 import { ABOUT, ABOUT_LINKS, destinationHref } from './index.ts'
 
 const doc = (name: string) =>
@@ -77,10 +78,22 @@ test('À propos : équilibre Print / Expo et volumes de l’Architecture V5', ()
   assert.deepEqual(ABOUT.process.logistics.carriers, ['El Ghazala Trans', 'SDTM', 'SAT', 'SNTL'])
 })
 
-test('À propos : destinations existantes seulement, routes absentes différées', () => {
+test('À propos : destinations existantes seulement, Expo seulement là où la landing est servie', () => {
   const families = CATEGORY_CONTENTS.map((c) => ({ slug: c.slug, href: `/catalogue/${c.slug}` }))
   const hrefs = ABOUT.expertise.items.map((item) => destinationHref(item.destination, families))
-  assert.deepEqual(hrefs, ['/catalogue', '/catalogue/packaging', '/catalogue', null, null, null])
+  const expo = expoAvailable() ? '/expo' : null
+  assert.deepEqual(hrefs, ['/catalogue', '/catalogue/packaging', '/catalogue', expo, expo, expo])
+  // Production avant validation des contenus Expo : CTA Expo sans lien.
+  const previous = process.env.VERCEL_ENV
+  try {
+    process.env.VERCEL_ENV = 'production'
+    assert.equal(destinationHref({ kind: 'deferred', route: '/expo' }, families), null)
+  } finally {
+    if (previous === undefined) delete process.env.VERCEL_ENV
+    else process.env.VERCEL_ENV = previous
+  }
+  // Route absente : aucun lien.
+  assert.equal(destinationHref({ kind: 'deferred', route: '/contact' }, families), null)
   // Famille non publiée : aucun lien.
   assert.equal(destinationHref({ kind: 'family', slug: 'packaging' }, []), null)
   assert.equal(ABOUT_LINKS.quote, '/demande-de-devis')
