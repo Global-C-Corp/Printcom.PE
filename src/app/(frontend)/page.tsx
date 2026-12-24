@@ -4,7 +4,7 @@ import { Container } from '@/components/Container'
 import {
   BrandValueHome,
   CollectionCards,
-  FamilyGrid,
+  FamilyCarousel,
   HomeConversion,
   HomeFaq,
   HomeHero,
@@ -43,7 +43,7 @@ export default async function HomePage() {
   return (
     <Container className="py-32 md:py-64">
       <HomeHero />
-      <FamilyGrid families={homeFamilies(families)} />
+      <FamilyCarousel families={homeFamilies(families)} />
       <BrandValueHome />
       <Universes />
       <CollectionCards collections={homeCollections(campaigns, hasCampaignContent)} />

@@ -18,7 +18,7 @@ Le test `src/lib/home-content/content.test.ts` compare les textes du code au doc
 |---|---|---|---|---|
 | Barre d'annonce et navigation | Globaux (`SiteHeader`) | Inchangés | Inchangés | — |
 | 01 Hero | `HomeHero` | Split 50/50 : texte, visuel | Empilé (texte, puis visuel) | Texte : Git ; visuel : aplat neutre |
-| 02 Familles | `FamilyGrid` | Grille 3 × 3 | 2 colonnes (tablette comprise) | Textes : Git ; lien et image : familles publiées dans Payload |
+| 02 Familles | `FamilyCarousel` | Carrousel horizontal (décision du 24/12/2026, remplace la grille 3 × 3) : trois cartes et le début de la quatrième | Carrousel : une carte et le début de la suivante (deux sur tablette) | Textes : Git ; lien et image : familles publiées dans Payload |
 | 03 Brand Value | `BrandValueHome` | Indicateurs 9/1/0 sur une ligne ; quatre bénéfices en 2 × 2 ; bloc e-mail pleine largeur (bouton et adresse à droite) | Empilé | Git |
 | 04 Print & Expo | `Universes` | Deux panneaux de même poids | Empilés | Git ; visuels : aplats neutres |
 | 05 Collections | `CollectionCards` | Quatre cartes | 2 × 2 | Textes : Git ; lien et image : collections publiées et complètes dans Payload |
@@ -55,6 +55,14 @@ Règles d'affichage :
 - Indexation : `noindex, nofollow` (balise et en-tête) jusqu'au lancement ; homepage ajoutée au sitemap, déclaré dans `robots.txt` seulement après le lancement.
 - Rendu serveur et statique (cache d'une heure, invalidé par les publications), textes et réponses de la FAQ dans le HTML initial, liens natifs.
 
+Familles en carrousel (décision du propriétaire du 24/12/2026, remplace la grille 3 × 3 du brief) :
+
+- Même mécanique que le carrousel existant des fiches et des Collections : liste HTML, défilement horizontal en CSS (`scroll-snap`), sans JavaScript ni bibliothèque. Aucun effet sur l'INP (aucun script ajouté).
+- Exploration : les neuf cartes, leurs textes et leurs neuf liens `<a href>` vers `/catalogue/<famille>` sont dans le HTML initial, sur mobile comme sur desktop ; les cartes hors champ restent dans la page (ni masquées, ni chargées à la demande). Les familles restent à un clic de la homepage.
+- Stabilité : largeurs de cartes fixes et visuels à ratio fixe, aucun décalage de mise en page ; aucun débordement horizontal de la page.
+- Repère de défilement : une carte suivante reste partiellement visible à chaque largeur (trois cartes et le début de la quatrième sur desktop, deux sur tablette, une sur mobile), y compris quand la barre de défilement est masquée.
+- Clavier : chaque lien reçoit le focus dans l'ordre et le navigateur fait défiler la carte. Limite constatée dans Chromium : une carte déjà partiellement visible reçoit le focus sans défilement complet ; le focus reste visible (WCAG 2.2 AA, critère 2.4.11). Même comportement que les carrousels existants des fiches. Si une famille n'avait pas de lien, la liste deviendrait elle-même focalisable pour rester défilable au clavier.
+
 ## Écarts et décisions ouvertes
 
 1. **Transcription** : le document indique que le contenu a été transcrit sans comparaison mot à mot avec le bloc original verrouillé. Intégré tel quel ; une relecture du propriétaire confirme le texte de référence.
@@ -66,7 +74,9 @@ Règles d'affichage :
 7. **Visuels des collections** : les cartes réutilisent le visuel principal de chaque collection (aussi utilisé par sa landing), recadré en 4:3. Un visuel propre aux cartes demanderait un champ supplémentaire.
 8. **Pied de page** : écarts avec la section 08 du document, sans refonte globale dans ce chantier : signature « Printcom.ma — Impression professionnelle… » absente ; groupes « Nos univers » (Print, Expo, Collections) et « Catalogue » (neuf familles) absents ; page Contact inexistante ; adresses contact@printcom.ma et sales@printcom.ma absentes ; libellé « À propos de nous » au lieu de « À propos ». Les pages légales n'y figurent que publiées, comme demandé. Mise à jour du composant global à décider.
 9. **Liens « Découvrir la collection »** (Nouvel An amazigh, Coupe du monde) : libellé générique hors contexte. Le nom de la carte leur est associé pour les technologies d'assistance (`aria-describedby`) ; l'ancre reste générique pour les moteurs.
-10. **Cartes sur deux colonnes en mobile** (familles, collections) : appliqué comme demandé ; densité de texte à évaluer sur la preview.
+10. **Cartes sur deux colonnes en mobile** (collections) : appliqué comme demandé ; densité de texte à évaluer sur la preview. Les familles sont passées en carrousel (décision du 24/12/2026).
+11. **Flèches du carrousel des familles** : sans flèches, le défilement se fait au toucher, au pavé tactile, à la barre de défilement ou au clavier. Des flèches demanderaient un petit script côté navigateur, qui corrigerait aussi le défilement au clavier des cartes partiellement visibles. À décider avec la direction artistique.
+12. **Carrousel existant des fiches et des Collections** (`CardCarousel`, hors périmètre) : sa largeur tablette utilise un point de rupture `sm` absent des tokens du projet (seuls md, lg et xl existent) ; sur tablette, les cartes gardent la largeur mobile (78 %). Non modifié, car il sert aux landings Collections validées ; correction à autoriser.
 
 ## Inventaire des visuels manquants
 
@@ -101,3 +111,5 @@ Preview déployée (adresse de la branche, commit du bloc e-mail en pleine large
 - Lighthouse 12 (laboratoire, réseau lent simulé, pas une mesure terrain) : mobile 90, 94 et 98 sur trois passages (LCP 2,4 à 3,4 s, CLS 0, TBT 60 à 110 ms) ; desktop 100 (LCP 0,8 s, CLS 0, TBT 0 ms) ; accessibilité 100 ; bonnes pratiques 96. L'élément LCP est le titre H1 ; pendant la mesure, il s'affiche en environ 0,6 s (TTFB 0,23 s). Score SEO 58 attendu : `noindex` avant le lancement, et robots.txt lu par Lighthouse sans l'accès à la preview protégée. Mêmes ordres de grandeur que les autres pages (README, « Lancement, SEO et mesure »).
 - Non-régression : les quatre landings Collections restent identiques à leurs briefs (contrôle automatique section par section et dans l'ordre : conforme).
 - Correction apportée pendant le contrôle : le bouton « Envoyer ma demande par e-mail » passait sur deux lignes dans la colonne étroite du desktop ; le bloc e-mail est passé en pleine largeur sous les bénéfices.
+
+Familles en carrousel, local (24/12/2026) : `pnpm typecheck`, `pnpm lint`, `pnpm test` (78 tests) et `pnpm build` réussis. Mesuré en desktop, tablette et mobile : liste en `flex` avec défilement horizontal et `scroll-snap` obligatoire, neuf cartes de même hauteur, neuf liens dans le HTML initial ; cartes entièrement visibles : 3, 2 et 1, plus le début de la suivante ; aucun débordement de la page, aucune erreur dans la console, liens en 200 ; au clavier, neuf liens atteints dans l'ordre avec focus visible.
