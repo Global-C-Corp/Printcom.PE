@@ -124,7 +124,7 @@ Avant de l'activer (Phase 05, axe 5) : charte Printcom et finitions UI/UX intég
 
 **SEO** :
 
-- Pages indexables après lancement : produits, familles, collections, catalogue et ses pages (`?page=n`, canonical propre), pages légales publiées. « À propos de nous » reste en `noindex` et hors sitemap tant qu'elle n'a pas de contenu.
+- Pages indexables après lancement : produits, familles, collections, catalogue et ses pages (`?page=n`, canonical propre), pages légales publiées. « À propos » (Locked Baseline V5) : indexable et au sitemap seulement après le lancement, avec sa canonical de production `https://printcom.ma/a-propos`.
 - `noindex, follow` : catalogue filtré ou recherché, `/demande-de-devis`, page sans contenu publié, et case `noindex` du bloc SEO dans l'admin.
 - `robots.txt` : tout est autorisé sauf `/admin` et `/api`.
 - `sitemap.xml` : pages indexables seulement, avec la date de dernière modification ; mis à jour à chaque publication. Vide en production tant que rien n'est publié.
@@ -201,7 +201,7 @@ Arbitrages du 20/12/2026 (détail : CDC, Partie V) :
 
 - WhatsApp (MOD-015) : lancement sans WhatsApp. Bouton, WhatsApp Business, webhooks et tracking reportés ; plus un prérequis au lancement.
 - Ressources Artwork & Prepress et Commercial Operations (MOD-012/013) : reportées jusqu'à leur préparation éditoriale, hors Payload. Aucun modèle CMS, page, navigation, template ni migration.
-- « À propos de nous » (MOD-002.B) remplace la page Expertises : `/a-propos`, adresse définitive, shell en attendant la structure éditoriale ; contenus institutionnels produits plus tard. Global Expertise archivé, données conservées. Taxonomies techniques et relations du catalogue inchangées.
+- « À propos de nous » (MOD-002.B) remplace la page Expertises : `/a-propos`, adresse définitive ; Locked Baseline V5 intégrée en preview le 24/12/2026 (voir « À propos » ci-dessous). Global Expertise archivé, données conservées. Taxonomies techniques et relations du catalogue inchangées.
 - Pilotage : deux KPI, trafic organique et leads (voir « Lancement, SEO et mesure »).
 - Architecture SEO (validation de l'étape 1) : aucune redirection depuis l'ancienne route `/expertises` du nouveau projet. Anciennes adresses du site printcom.ma actuel traitées au lancement (axe 5) : redirection 301 uniquement vers un équivalent pertinent, jamais de renvoi systématique vers l'accueil, pour préserver le capital SEO.
 - Commercial Operations, au sens du traitement des demandes et distinct des ressources MOD-013 (étape 2) : modèle de vente devis seul, clientèle B2B, champ Entreprise obligatoire ; conditions commerciales hors site. Le système actuel de réception et de suivi des demandes est conservé tel quel : statuts, rôles et permissions inchangés sauf nécessité de sécurité ou de conformité démontrée. Aucun champ responsable, attribution, workflow d'approbation ni notification supplémentaire ; Payload n'est ni un CRM ni un ERP.
@@ -214,7 +214,7 @@ Arbitrages du 20/12/2026 (détail : CDC, Partie V) :
 | 1. Design system et UI/UX | Tokens Printcom (DTCG) dans `src/styles/tokens.css`, icônes Streamline dans le registre local par `iconKey`, favicon tiré du logo (absent aujourd'hui), finalisation visuelle des gabarits existants ; liste des éléments à fournir dans `docs/guide-preparation-contenus.md` | Reporté le 20/12/2026 : interface, composants et tokens provisoires conservés sans modification ; repris avant le lancement commercial |
 | 2. Contenus commerciaux | Catalogue, familles, produits, collections, saisis dans l'admin ; guide champ par champ et formats d'image dans `docs/guide-preparation-contenus.md` | En cours : préparation progressive hors site, famille par famille (familles, puis fiches produits, référentiels techniques, collections) ; aucune modification du code, du modèle CMS ni de la base ; aucune publication automatique. Familles, fiches produits et référentiel technique intégrés sur la preview ; Collections : décisions C1 B, C2 A, C3 A et C4 A du 23/12/2026, landing dédiée par collection (mécanismes hybrides de publication, d'indexation et de devis en place sur la preview), collections vides de la production repassées en brouillon, socle de l'architecture de référence en place sur la preview (huit sections réutilisables, devis contextualisé par offre) ; première landing dédiée (Ramadan) en attente de son brief commercial et UI/UX et de ses contenus validés (`docs/preparation-collections.md`) |
 | 3. Pages légales et conformité | En place : fiche de faits pour le juriste (`docs/fiche-donnees-personnelles.md`), quatre pages légales gérées dans l'admin, mention du formulaire liée à la page Confidentialité, retrait du consentement depuis le pied de page. Reste : textes du juriste, texte du bandeau | Attend le juriste |
-| 4. À propos, homepage, Expo | `/a-propos` en place (shell) ; homepage V7 intégrée en preview le 24/12/2026 (architecture, contenu verrouillé du propriétaire) ; `/expo` selon la structure éditoriale et les contenus fournis | Homepage : attend l'approbation de la preview avant la direction artistique et les visuels ; À propos et Expo : attendent la structure et les contenus |
+| 4. À propos, homepage, Expo | `/a-propos` : Locked Baseline V5 intégrée en preview le 24/12/2026, en attente de validation ; homepage V7 intégrée en preview le 24/12/2026 (architecture, contenu verrouillé du propriétaire) ; `/expo` selon la structure éditoriale et les contenus fournis | Homepage : attend l'approbation de la preview avant la direction artistique et les visuels ; À propos : validation de la preview ; Expo : attend la structure et les contenus |
 | 5. Préparatifs techniques du lancement | Nettoyage des données de test ; previews isolées de la production (R1) avec un store Blob dédié ; forfait Pro et règles WAF ; réglages GA4 confirmés ; domaine, `SITE_URL`, redirections 301 des anciennes adresses vers leur équivalent pertinent ; recette ; PR de lancement ; contrôles après lancement | Accord à chaque point |
 
 Store Blob dédié aux previews : regroupé avec la levée de R1 (axe 5). L'adaptateur Blob calcule l'adresse des médias à partir du store du jeton : changer le store d'une preview existante casserait ses images tant que sa base n'est pas recréée et la démo relancée.
@@ -226,7 +226,7 @@ Anciennes adresses du site printcom.ma actuel (relevé du 20/12/2026, par les li
 1. Charte : tokens Printcom (DTCG) et icônes Streamline (sélection et licence).
 2. Contenus commerciaux et SEO des 9 familles, des 92 entrées produits cibles, des référentiels techniques et des collections du CDC, offres, bundles, contenus de conversion et métadonnées SEO compris.
 3. Juridique : textes du juriste pour les quatre pages, la mention du formulaire et le bandeau ; réponses aux questions de la fiche de faits.
-4. Structure et contenus de « À propos de nous » et de l'univers Expo ; pour la homepage V7, approbation de la preview, puis direction artistique et visuels.
+4. Validation de la preview « À propos » ; structure et contenus de l'univers Expo ; pour la homepage V7, approbation de la preview, puis direction artistique et visuels.
 5. Au lancement : accord pour le forfait Vercel Pro, le forfait Neon avant les premières données clients réelles, l'accès DNS et l'export Search Console des anciennes adresses.
 
 Goodies : décision du 22/12/2026 (CDC, Partie III et V), mise en œuvre le 22/12/2026 sur la branche de travail. Famille standard de treize produits, mêmes règles que les autres familles ; exceptions historiques retirées du code (règle `familyEmpty`, demande sur étude) ; `/catalogue/goodies` canonique et redirection 308 depuis `/produits/goodies` conservées ; treize produits créés en brouillon (migration `phase05_goodies_products`).
@@ -307,6 +307,15 @@ Homepage V7 (chantier ouvert et clôturé le 24/12/2026 sur la preview, CDC Part
 - Destinations : devis `/demande-de-devis`, catalogue `/catalogue`, e-mail `mailto:sales@printcom.ma` ; « Découvrir Print » vers `/catalogue` tant que `/print` n'existe pas ; « Découvrir Expo » sans lien tant que `/expo` n'est pas public.
 - SEO : un H1, H2 par section, H3 pour les familles, bénéfices, bloc e-mail, univers, collections et questions ; graphe Organization et WebSite du layout réutilisé, sans entité ajoutée ; langue `fr-MA` (CDC T16) ; homepage au sitemap, indexable seulement après le lancement ; aucune image Open Graph tant qu'aucun média réel n'est validé.
 - Suivi, contrôles, inventaire des visuels et décisions ouvertes : `docs/homepage-v7/integration.md`.
+
+« À propos » — Locked Baseline V5 (24/12/2026, CDC MOD-002.B et Partie V), preview uniquement, en attente de validation :
+
+- Sources verrouillées dans `docs/a-propos/` : Architecture V5, Editorial V3 (textes recopiés à l'identique dans `src/lib/about-content/index.ts`, test de correspondance exacte `content.test.ts`), Technical SEO V1 (métadonnées, structure HTML, données structurées, 20 critères d'acceptation).
+- Composition : `src/components/about/AboutSections.tsx` (01 introduction en split, 02 expertises en grille unique 3 × 2, trois Print et trois Expo, 03 secteurs en étiquettes, 04 bénéfices 3 × 2, 05 validation sociale conditionnelle, 06 six étapes et bannière logistique avec bandeau des transporteurs `LogoMarquee.tsx`, 07 témoignages conditionnels, 08 bloc de conversion), page `src/app/(frontend)/a-propos/page.tsx` ; pied de page global inchangé.
+- Sections 05 et 07 masquées : aucune note, vente réelle, popularité documentée ni témoignage autorisé dans Payload, aucune collection créée.
+- Destinations existantes seulement : catalogue, famille packaging si publiée, devis, `mailto:sales@printcom.ma` ; CTA Expo et « Nous contacter » sans lien tant que les pages n'existent pas.
+- SEO : canonical `https://printcom.ma/a-propos` (référentiel), `AboutPage` reliée aux entités Organization et WebSite du layout ; Launch Gate inchangé ; hors sitemap avant le lancement.
+- Écarts, éléments conditionnels, médias reportés et contrôles : `docs/a-propos/integration.md`.
 
 Backlog post-lancement (améliorations non bloquantes, traitées après le lancement commercial, chacune sur demande du propriétaire) :
 

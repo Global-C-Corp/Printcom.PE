@@ -1,7 +1,9 @@
 import type { MetadataRoute } from 'next'
 
+import { ABOUT } from '@/lib/about-content'
 import { getLegalPages, getSitemapSource } from '@/lib/data'
 import { env } from '@/lib/env'
+import { indexingEnabled } from '@/lib/launch'
 import { inSitemap } from '@/lib/seo/metadata'
 import { absoluteUrl, paths } from '@/lib/urls'
 
@@ -50,6 +52,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(c.updatedAt),
     })),
   )
+  // « À propos » (Technical SEO V1) : hors sitemap en local, en preview et en production avant le
+  // lancement ; ensuite, sa canonical de production.
+  if (indexingEnabled()) entries.push({ url: ABOUT.seo.canonical })
   entries.push(
     ...legal.map((page) => ({ url: url(page.href), lastModified: new Date(page.updatedAt) })),
   )

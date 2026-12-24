@@ -92,3 +92,13 @@
     text-underline-offset: 3px;
   }
 }
+
+/*
+ * Bandeau des transporteurs (À propos, section 06) : défilement continu par `transform`, sans recalcul
+ * de mise en page ; appliqué seulement sans préférence de mouvement réduit (`motion-safe`).
+ */
+@keyframes pc-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

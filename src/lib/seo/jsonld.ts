@@ -141,6 +141,27 @@ export const campaignPage = (args: {
     mentions: args.productUrls.map((url) => ({ '@id': ids.product(url) })),
   })
 
+/**
+ * Page « À propos » (Technical SEO V1) : AboutPage reliée au graphe du layout, dont elle réutilise les
+ * `@id` Organization et WebSite réels, sans entité concurrente ni propriété non vérifiée
+ * (parentOrganization, legalName, logo, sameAs, contactPoint seulement après confirmation).
+ */
+export const aboutPage = (args: {
+  url: string
+  siteUrl: string
+  name: string
+  description: string
+}): Node => ({
+  '@type': 'AboutPage',
+  '@id': `${args.url}#webpage`,
+  url: args.url,
+  name: args.name,
+  description: args.description,
+  inLanguage: 'fr-MA',
+  isPartOf: { '@id': ids.website(args.siteUrl) },
+  mainEntity: { '@id': ids.organization(args.siteUrl) },
+})
+
 export const graph = (...nodes: Node[]): Node => ({
   '@context': 'https://schema.org',
   '@graph': nodes,
