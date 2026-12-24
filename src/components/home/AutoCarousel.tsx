@@ -20,7 +20,9 @@ import {
  *
  * Accessibilité (WCAG 2.2.2) : bouton d'arrêt et de reprise placé avant les cartes, seul arrêt
  * durable ; pauses temporaires pendant le survol des cartes à la souris, le toucher et le focus
- * clavier dans les cartes ; flèches et points relancent le délai sans arrêter ; aucun défilement
+ * clavier dans les cartes. Le survol ne compte que si la souris bouge au-dessus des cartes, sur un
+ * appareil à pointeur fin : un curseur immobile sous lequel la page défile (molette) ou le survol
+ * fictif laissé par un toucher sur mobile ne mettent pas le carrousel en pause ; flèches et points relancent le délai sans arrêter ; aucun défilement
  * automatique par défaut si l'utilisateur a réduit les animations (le bouton permet de le lancer) ;
  * pause hors écran et onglet masqué. Une carte qui reçoit le focus est amenée entièrement à l'écran.
  */
@@ -30,6 +32,7 @@ const INTERVAL = 6000
 type Geometry = { ul: HTMLUListElement; items: HTMLElement[]; shown: number; positions: number[] }
 
 const reducedQuery = '(prefers-reduced-motion: reduce)'
+const hoverQuery = '(hover: hover) and (pointer: fine)'
 const subscribeReduced = (onChange: () => void) => {
   const query = window.matchMedia(reducedQuery)
   query.addEventListener('change', onChange)
@@ -237,15 +240,23 @@ export function AutoCarousel({
       <ul
         id={id}
         ref={list}
-        onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(true)}
-        onPointerLeave={(event) => event.pointerType === 'mouse' && setHovered(false)}
+        onPointerMove={(event) => {
+          if (
+            !hovered &&
+            event.pointerType === 'mouse' &&
+            (event.movementX !== 0 || event.movementY !== 0) &&
+            window.matchMedia(hoverQuery).matches
+          )
+            setHovered(true)
+        }}
+        onPointerLeave={() => setHovered(false)}
         onTouchStart={() => {
           stopAnimation()
           setTouching(true)
         }}
         onTouchEnd={() => setTouching(false)}
         onTouchCancel={() => setTouching(false)}
-        onWheel={stopAnimation}
+        onWheel={(event) => Math.abs(event.deltaX) > Math.abs(event.deltaY) && stopAnimation()}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false)
         }}
