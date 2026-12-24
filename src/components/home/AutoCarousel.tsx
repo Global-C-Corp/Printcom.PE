@@ -10,14 +10,18 @@ import {
 } from 'react'
 
 /**
- * Carrousel à défilement automatique (homepage V7, familles ; décision du propriétaire du 24/12/2026).
+ * Carrousel à défilement automatique (homepage V7, familles ; décisions du propriétaire du 24/12/2026).
  * Amélioration progressive d'une liste rendue côté serveur : les cartes et leurs liens restent dans le
  * HTML initial ; sans script, la liste défile au toucher. Le script ajoute le défilement automatique
  * lent en boucle, les flèches, la pagination et le bouton d'arrêt.
  *
- * Accessibilité (WCAG 2.2.2, motif « carousel » de l'APG) : bouton d'arrêt et de reprise placé avant
- * les cartes ; pause au survol ; arrêt dès que le focus, le toucher, une flèche ou un point de
- * pagination est utilisé ; aucun défilement automatique si l'utilisateur a réduit les animations ;
+ * Défilement : animation propre (requestAnimationFrame, aimantation suspendue pendant l'animation),
+ * identique dans tous les navigateurs, plutôt que le défilement doux natif.
+ *
+ * Accessibilité (WCAG 2.2.2) : bouton d'arrêt et de reprise placé avant les cartes, seul arrêt
+ * durable ; pauses temporaires pendant le survol des cartes à la souris, le toucher et le focus
+ * clavier dans les cartes ; flèches et points relancent le délai sans arrêter ; aucun défilement
+ * automatique par défaut si l'utilisateur a réduit les animations (le bouton permet de le lancer) ;
  * pause hors écran et onglet masqué. Une carte qui reçoit le focus est amenée entièrement à l'écran.
  */
 
@@ -31,6 +35,7 @@ const subscribeReduced = (onChange: () => void) => {
   query.addEventListener('change', onChange)
   return () => query.removeEventListener('change', onChange)
 }
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 
 const control =
   'inline-flex size-48 items-center justify-center rounded-full border border-border-strong hover:bg-surface-alt'
@@ -71,10 +76,12 @@ export function AutoCarousel({
 }) {
   const list = useRef<HTMLUListElement>(null)
   const current = useRef(0)
-  const rotation = useRef<HTMLButtonElement>(null)
+  const animation = useRef(0)
   const [page, setPage] = useState(0)
   const [choice, setChoice] = useState<boolean | null>(null)
   const [hovered, setHovered] = useState(false)
+  const [touching, setTouching] = useState(false)
+  const [focused, setFocused] = useState(false)
   const [visible, setVisible] = useState(false)
   // Côté serveur : aucune animation tant que la préférence n'est pas connue.
   const reduced = useSyncExternalStore(
@@ -99,18 +106,43 @@ export function AutoCarousel({
     return { ul, items, shown, positions }
   }, [])
 
+  const stopAnimation = useCallback(() => {
+    if (!animation.current) return
+    cancelAnimationFrame(animation.current)
+    animation.current = 0
+    if (list.current) list.current.style.scrollSnapType = ''
+  }, [])
+
   const goTo = useCallback(
     (target: number) => {
       const g = geometry()
       if (!g) return
       const n = g.positions.length
-      const p = ((target % n) + n) % n
-      g.ul.scrollTo({
-        left: g.positions[p],
-        behavior: window.matchMedia(reducedQuery).matches ? 'auto' : 'smooth',
-      })
+      const left = g.positions[((target % n) + n) % n]
+      stopAnimation()
+      const start = g.ul.scrollLeft
+      const delta = left - start
+      if (Math.abs(delta) < 1) return
+      if (window.matchMedia(reducedQuery).matches) {
+        g.ul.scrollLeft = left
+        return
+      }
+      // Aimantation suspendue pendant l'animation, rétablie sur la position finale (aucun saut).
+      const duration = Math.min(1200, 600 + Math.abs(delta) * 0.1)
+      const t0 = performance.now()
+      g.ul.style.scrollSnapType = 'none'
+      const frame = (now: number) => {
+        const t = Math.min(1, (now - t0) / duration)
+        g.ul.scrollLeft = start + delta * easeInOut(t)
+        if (t < 1) animation.current = requestAnimationFrame(frame)
+        else {
+          animation.current = 0
+          g.ul.style.scrollSnapType = ''
+        }
+      }
+      animation.current = requestAnimationFrame(frame)
     },
-    [geometry],
+    [geometry, stopAnimation],
   )
 
   // Page courante déduite de la position de défilement (flèches, toucher, clavier, défilement automatique).
@@ -142,43 +174,36 @@ export function AutoCarousel({
     }
   }, [geometry])
 
-  // Pause hors écran.
+  // Pause hors écran ; animation interrompue au démontage.
   useEffect(() => {
     const ul = list.current
     if (!ul) return
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
-      threshold: 0.5,
+      threshold: 0.3,
     })
     observer.observe(ul)
-    return () => observer.disconnect()
-  }, [])
+    return () => {
+      observer.disconnect()
+      stopAnimation()
+    }
+  }, [stopAnimation])
 
-  const running = playing && !hovered && visible
+  // Une page toutes les 6 secondes ; le délai repart à chaque changement de page (flèches, points, toucher).
+  const running = playing && visible && !hovered && !touching && !focused
   useEffect(() => {
     if (!running) return
     const timer = window.setInterval(() => {
       if (!document.hidden) goTo(current.current + 1)
     }, INTERVAL)
     return () => window.clearInterval(timer)
-  }, [running, goTo])
-
-  const navigate = (target: number) => {
-    setChoice(false)
-    goTo(target)
-  }
+  }, [running, page, goTo])
 
   return (
-    <div
-      onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(true)}
-      onPointerLeave={(event) => event.pointerType === 'mouse' && setHovered(false)}
-      // Focus entré dans le carrousel (flèches, points, cartes) : arrêt, sauf sur le bouton d'arrêt lui-même.
-      onFocus={(event) => (event.target as Element) !== rotation.current && setChoice(false)}
-    >
+    <div>
       <div className="flex flex-wrap items-end justify-between gap-16">
         <div>{header}</div>
         <div className="flex gap-8">
           <button
-            ref={rotation}
             type="button"
             aria-controls={id}
             aria-label={
@@ -193,7 +218,7 @@ export function AutoCarousel({
             type="button"
             aria-controls={id}
             aria-label="Précédent"
-            onClick={() => navigate(page - 1)}
+            onClick={() => goTo(page - 1)}
             className={control}
           >
             <Icon path="M15 5l-7 7 7 7" />
@@ -202,7 +227,7 @@ export function AutoCarousel({
             type="button"
             aria-controls={id}
             aria-label="Suivant"
-            onClick={() => navigate(page + 1)}
+            onClick={() => goTo(page + 1)}
             className={control}
           >
             <Icon path="M9 5l7 7-7 7" />
@@ -212,8 +237,20 @@ export function AutoCarousel({
       <ul
         id={id}
         ref={list}
-        onPointerDown={(event) => event.pointerType !== 'mouse' && setChoice(false)}
+        onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(true)}
+        onPointerLeave={(event) => event.pointerType === 'mouse' && setHovered(false)}
+        onTouchStart={() => {
+          stopAnimation()
+          setTouching(true)
+        }}
+        onTouchEnd={() => setTouching(false)}
+        onTouchCancel={() => setTouching(false)}
+        onWheel={stopAnimation}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false)
+        }}
         onFocus={(event) => {
+          setFocused(true)
           // Carte focalisée amenée entièrement à l'écran (le navigateur laisse une carte partiellement visible).
           const g = geometry()
           const li = (event.target as HTMLElement).closest('li')
@@ -243,7 +280,7 @@ export function AutoCarousel({
               aria-controls={id}
               aria-label={`Afficher la page ${i + 1}`}
               aria-current={page === i ? 'true' : undefined}
-              onClick={() => navigate(i)}
+              onClick={() => goTo(i)}
               className={`inline-flex size-24 items-center justify-center ${i >= Math.ceil(count / perView[0]) ? 'hidden' : ''} ${hidden}`}
             >
               <span
