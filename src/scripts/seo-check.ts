@@ -80,7 +80,10 @@ async function main() {
     }
     const canonicalTag = page.body.match(/<link\b[^>]*rel="canonical"[^>]*>/)?.[0]
     const canonical = canonicalTag ? decode(attr(canonicalTag, 'href') ?? '') : null
-    if (canonical !== url) fail(`${label} : canonical ${canonical ?? 'absente'} ≠ ${url}`)
+    // Comparaison d'URL normalisées : la racine sans barre finale (écrite ainsi par Next.js) est la même
+    // adresse que la racine avec barre finale (RFC 3986, §6.2.3).
+    if (!canonical || new URL(canonical).href !== new URL(url).href)
+      fail(`${label} : canonical ${canonical ?? 'absente'} ≠ ${url}`)
     const robotsTag = page.body.match(/<meta\b[^>]*name="robots"[^>]*>/)?.[0]
     const robotsMeta = robotsTag ? attr(robotsTag, 'content') : null
     const noindex = /noindex/.test(`${robotsMeta ?? ''} ${page.robotsHeader ?? ''}`)

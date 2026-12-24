@@ -1,0 +1,93 @@
+# Homepage V7 — Suivi d'intégration (preview)
+
+Chantier ouvert le 24/12/2026 (CDC, Partie V). Cette phase couvre l'architecture fonctionnelle, sémantique et responsive. Ce n'est pas une validation graphique : la direction artistique et la production des visuels attendent l'approbation de la preview par le propriétaire.
+
+## Sources
+
+| Document | Statut | Usage |
+|---|---|---|
+| `editorial.md` | Contenu verrouillé par le propriétaire | Recopié à l'identique dans `src/lib/home-content/index.ts`, sections 01 à 07 |
+| `technical-seo.md` | Spécifications de travail | Métadonnées, hiérarchie des titres, données structurées, performance, contrôles |
+| `marketing-angle-research-paper.md` | Étude conceptuelle, validation empirique en attente | Contexte seulement ; aucune affirmation, aucun chiffre ni message repris sur le site |
+
+Le test `src/lib/home-content/content.test.ts` compare les textes du code au document, dans l'ordre et dans les deux sens. Il échoue si un texte est ajouté, retiré ou reformulé. Les titres techniques du document (« Hero », « Brand Value », « Collections », « Footer global ») ne sont pas des titres publics.
+
+## Architecture
+
+| Section | Composant | Desktop | Mobile | Données |
+|---|---|---|---|---|
+| Barre d'annonce et navigation | Globaux (`SiteHeader`) | Inchangés | Inchangés | — |
+| 01 Hero | `HomeHero` | Split 50/50 : texte, visuel | Empilé (texte, puis visuel) | Texte : Git ; visuel : aplat neutre |
+| 02 Familles | `FamilyGrid` | Grille 3 × 3 | 2 colonnes (tablette comprise) | Textes : Git ; lien et image : familles publiées dans Payload |
+| 03 Brand Value | `BrandValueHome` | Indicateurs 9/1/0 sur une ligne ; quatre bénéfices en 2 × 2 et bloc e-mail à droite | Empilé | Git |
+| 04 Print & Expo | `Universes` | Deux panneaux de même poids | Empilés | Git ; visuels : aplats neutres |
+| 05 Collections | `CollectionCards` | Quatre cartes | 2 × 2 | Textes : Git ; lien et image : collections publiées et complètes dans Payload |
+| 06 Conversion | `HomeConversion` | Bloc pleine largeur, deux colonnes | Empilé | Git |
+| 07 FAQ | `Faq` (partagé) | Accordéons natifs | 1 colonne | Git |
+| 08 Pied de page | `SiteFooter` (global) | Inchangé | Inchangé | — |
+
+Règles d'affichage :
+
+- Familles : les neuf cartes du document, dans son ordre. Lien seulement vers une famille publiée ; sinon carte sans lien.
+- Collections : seulement les collections publiées qui ont aussi leur landing dans le code (décision C4 A), dans l'ordre du document. Une collection publiée sans texte dans le document n'est pas présentée. Sans collection : section masquée, lien vers le hub compris. Aucune collection n'est publiée pour remplir la homepage.
+- Visuels : image de la médiathèque quand elle existe (familles, collections), sinon aplat neutre décoratif à ratio fixe. Aucun visuel prioritaire tant que le hero n'a pas d'image.
+
+## Destinations
+
+| Bouton | Destination | Remarque |
+|---|---|---|
+| Obtenir mon devis (01, 06) | `/demande-de-devis` | Parcours existant, multiproduit avec « Ma demande », sans configuration |
+| Découvrir les produits (01), Explorer tout le catalogue (02) | `/catalogue` | — |
+| Familles (02) | `/catalogue/<famille>` | Familles publiées seulement |
+| Envoyer ma demande par e-mail (03, 06) | `mailto:sales@printcom.ma` | Adresse affichée sous le bouton en 03 |
+| Découvrir Print (04) | `/catalogue` | `/print` n'existe pas : écart signalé |
+| Découvrir Expo (04) | Aucun lien | `/expo` n'est pas public ; libellé affiché sans lien actif ; aucune page Expo créée |
+| Collections (05) | `/collections/<slug>` | Collections publiées et complètes seulement |
+| Explorer toutes les collections (05) | `/collections` | Affiché avec la section |
+
+## SEO et technique
+
+- Title « Impression professionnelle au Maroc | Printcom », meta description et titre Open Graph du document ; description reprise en Open Graph ; type `website` ; aucune image Open Graph tant qu'aucun média réel n'est validé.
+- Canonical : la racine. Next.js l'écrit sans barre finale (`https://printcom.ma`), même adresse que `https://printcom.ma/` (RFC 3986, §6.2.3) ; le sitemap annonce `https://printcom.ma/`. Le contrôle `pnpm seo:check` compare désormais des adresses normalisées.
+- Langue `fr-MA` sur tout le site (attribut `lang` du layout et `inLanguage` du WebSite), selon la locale proposée par le CDC T16. C'est le seul changement global.
+- Un H1 (Hero), un H2 par section de 02 à 07, H3 pour les familles, les bénéfices, le bloc e-mail, les univers, les collections et les questions. Les indicateurs 9/1/0 ne sont pas des titres.
+- Données structurées : le graphe Organization et WebSite du layout est réutilisé, avec ses `@id` ; aucune entité ajoutée, ni Product, Offer, FAQPage, avis, adresse ou capacité.
+- Indexation : `noindex, nofollow` (balise et en-tête) jusqu'au lancement ; homepage ajoutée au sitemap, déclaré dans `robots.txt` seulement après le lancement.
+- Rendu serveur et statique (cache d'une heure, invalidé par les publications), textes et réponses de la FAQ dans le HTML initial, liens natifs.
+
+## Écarts et décisions ouvertes
+
+1. **Transcription** : le document indique que le contenu a été transcrit sans comparaison mot à mot avec le bloc original verrouillé. Intégré tel quel ; une relecture du propriétaire confirme le texte de référence.
+2. **Apostrophes** : le document utilise l'apostrophe droite ('), le reste du site et les noms des familles dans Payload l'apostrophe typographique (’), par exemple « Papeterie d'entreprise » sur la homepage et « Papeterie d’entreprise » dans la navigation. Conservé à l'identique ; harmonisation typographique possible sur accord, sans changer un mot.
+3. **« 92 produits »** : 92 fiches publiées sur la preview ; 79 en production aujourd'hui. Les 13 produits Goodies arrivent en brouillon avec la fusion et seront publiés par l'administrateur. Le texte n'est exact en production qu'avec 92 fiches publiées : à vérifier avant le lancement.
+4. **Découvrir Print** : `/print` n'existe pas ; le bouton mène au catalogue. À arbitrer : créer `/print` ou conserver le catalogue.
+5. **Découvrir Expo** : libellé sans lien tant que `/expo` n'est pas public. Arbitrage du bouton avant le lancement.
+6. **Visuels de la homepage** : aucun emplacement dans l'admin pour le hero, les panneaux Print et Expo et l'image Open Graph. Les ajouter demande un petit ajout additif au modèle (par exemple un global « Homepage » avec emplacements de visuels), à autoriser. Sans cela, ces visuels seraient placés dans le code.
+7. **Visuels des collections** : les cartes réutilisent le visuel principal de chaque collection (aussi utilisé par sa landing), recadré en 4:3. Un visuel propre aux cartes demanderait un champ supplémentaire.
+8. **Pied de page** : écarts avec la section 08 du document, sans refonte globale dans ce chantier : signature « Printcom.ma — Impression professionnelle… » absente ; groupes « Nos univers » (Print, Expo, Collections) et « Catalogue » (neuf familles) absents ; page Contact inexistante ; adresses contact@printcom.ma et sales@printcom.ma absentes ; libellé « À propos de nous » au lieu de « À propos ». Les pages légales n'y figurent que publiées, comme demandé. Mise à jour du composant global à décider.
+9. **Liens « Découvrir la collection »** (Nouvel An amazigh, Coupe du monde) : libellé générique hors contexte. Le nom de la carte leur est associé pour les technologies d'assistance (`aria-describedby`) ; l'ancre reste générique pour les moteurs.
+10. **Cartes sur deux colonnes en mobile** (familles, collections) : appliqué comme demandé ; densité de texte à évaluer sur la preview.
+
+## Inventaire des visuels manquants
+
+| Emplacement | Nombre | Ratio affiché | Taille conseillée | Où le saisir | Sujet |
+|---|---|---|---|---|---|
+| Hero (01) | 1 | 4:3, colonne droite | 1600 × 1200 px | Aucun emplacement (décision 6) | À définir par la direction artistique ; deviendra l'image LCP, chargée en priorité |
+| Familles (02) | 9 | 4:3 | 1200 × 900 px | Champ « Image » de chaque famille (existant) | Un produit représentatif de la famille |
+| Print (04) | 1 | 16:9 | 1600 × 900 px | Aucun emplacement (décision 6) | Supports imprimés professionnels |
+| Expo (04) | 1 | 16:9 | 1600 × 900 px | Aucun emplacement (décision 6) | Supports d'exposition, salon professionnel |
+| Collections (05) | 4 | 4:3 | 1200 × 900 px | « Visuel principal » de chaque collection (existant, partagé avec la landing) | Visuel de la collection (droits vérifiés) |
+| Open Graph | 1 | 1200 × 630 | 1200 × 630 px | Aucun emplacement (décision 6) | Image de partage validée |
+
+Les formats d'image et la mention d'attribution suivent `docs/guide-preparation-contenus.md` (champ « Mention d'attribution (publique) », droits internes dans « Droits et licence (interne) »).
+
+## Contrôles
+
+Local, base de test (24/12/2026) :
+
+- `pnpm typecheck`, `pnpm lint`, `pnpm test` (78 tests, dont six pour la homepage) et `pnpm build` : réussis ; `/` est rendue en statique.
+- Zéro collection publiée : section 05 masquée, aucun lien vers le hub. Deux collections publiées (Ramadan, Brand Activation) : deux cartes dans l'ordre du document, liens en 200. Cas de une à quatre couverts par les tests.
+- Desktop (1440 px), tablette (iPad) et mobile (iPhone 13) : tous les textes visibles, un H1, aucun débordement horizontal, aucune erreur dans la console, liens internes en 200, FAQ : cinq accordéons.
+- `pnpm seo:check` : sitemap de 106 adresses dont la homepage, `noindex, nofollow` en balise et en en-tête, aucune page orpheline, aucun problème.
+
+Preview déployée : voir le rapport de la branche (section suivante, complétée après déploiement).

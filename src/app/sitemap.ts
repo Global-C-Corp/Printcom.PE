@@ -19,7 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = source.products.filter((p) => inSitemap(p))
   const families = source.families.filter((f) => inSitemap(f))
   const campaigns = source.campaigns.filter((c) => inSitemap(c))
-  const entries: MetadataRoute.Sitemap = []
+  // Homepage V7 (24/12/2026) : contenu éditorial dans le code, indexable après le lancement.
+  const entries: MetadataRoute.Sitemap = [{ url: url(paths.home()) }]
   if (inSitemap({ empty: source.products.length === 0 })) {
     entries.push({
       url: url(paths.catalogue()),

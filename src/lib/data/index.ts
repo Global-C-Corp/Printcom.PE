@@ -112,6 +112,29 @@ export async function getNavigation(): Promise<NavFamily[]> {
   }))
 }
 
+/** Familles publiées avec leur image (médiathèque) : cartes de la homepage V7, une requête. */
+export async function getFamilyCards(): Promise<Card[]> {
+  'use cache'
+  cacheLife('hours')
+  cacheTag(collectionTag('categories'), collectionTag('media'))
+  const client = await payload()
+  const result = await client.find({
+    collection: 'categories',
+    ...PUBLIC,
+    depth: 1,
+    pagination: false,
+    sort: ['order', 'title'],
+    select: { title: true, slug: true, image: true },
+    populate: { media: MEDIA },
+  })
+  return result.docs.map((doc) => ({
+    slug: doc.slug,
+    title: doc.title,
+    href: paths.category(doc.slug),
+    image: toImage(doc.image),
+  }))
+}
+
 // --- Catalogue ----------------------------------------------------------------------------------
 
 export type CatalogueFacets = {

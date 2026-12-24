@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function FrontendLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={rubik.variable}>
+    <html lang="fr-MA" className={rubik.variable}>
       <body className="flex min-h-dvh flex-col bg-surface font-sans text-text antialiased">
         {/* Consentement et mesure en premier : initialisés avant tout événement de la page. */}
         <Analytics />

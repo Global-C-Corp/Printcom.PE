@@ -48,15 +48,15 @@ export function BlockVisual({
   )
 }
 
-const primary =
+export const primary =
   'inline-flex min-h-48 items-center rounded-full bg-action px-24 text-17 text-on-action hover:bg-action-hover'
-const secondary =
+export const secondary =
   'inline-flex min-h-48 items-center rounded-full border border-border-strong px-24 text-17 hover:bg-surface-alt'
 
 export type Action = { href: string; label: string }
 
-/** Lien d'action : ancre de la page, page du site ou courriel (mailto). */
-function ActionLink({ action, className }: { action: Action; className: string }) {
+/** Lien d'action : ancre de la page, page du site ou courriel (mailto). Partagé avec la homepage. */
+export function ActionLink({ action, className }: { action: Action; className: string }) {
   return action.href.startsWith('/') ? (
     <Link href={action.href} className={className}>
       {action.label}
@@ -68,7 +68,7 @@ function ActionLink({ action, className }: { action: Action; className: string }
   )
 }
 
-function Actions({ actions, inverse = false }: { actions: readonly Action[]; inverse?: boolean }) {
+export function Actions({ actions, inverse = false }: { actions: readonly Action[]; inverse?: boolean }) {
   if (actions.length === 0) return null
   return (
     <div className="mt-24 flex flex-wrap gap-12">

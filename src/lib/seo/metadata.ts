@@ -8,7 +8,7 @@ export type RobotsInput = {
   launched: boolean
   /** Exclusion éditoriale (champ admin `seo.noindex`). */
   noindex?: boolean | null
-  /** Page sans contenu publié : catalogue ou famille vides, hub sans collection, accueil en shell. */
+  /** Page sans contenu publié : catalogue ou famille vides, hub sans collection. */
   empty?: boolean
   /** Variante non destinée à l'index : catalogue filtré ou recherché, page utilitaire. */
   variant?: boolean

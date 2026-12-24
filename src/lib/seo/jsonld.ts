@@ -56,7 +56,7 @@ export const website = (args: { siteUrl: string; name: string }): Node => ({
   '@id': ids.website(args.siteUrl),
   name: args.name,
   url: `${base(args.siteUrl)}/`,
-  inLanguage: 'fr',
+  inLanguage: 'fr-MA',
   publisher: { '@id': ids.organization(args.siteUrl) },
 })
 
