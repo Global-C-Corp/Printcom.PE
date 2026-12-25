@@ -1,6 +1,6 @@
 # RFQ Commercial Qualification — plan d'implémentation
 
-Plan établi le 25/12/2026 après les arbitrages du propriétaire du même jour (`docs/rfq/ajustements-cibles.md`, § 7). Rien n'est encore modifié : ni le code, ni le schéma, ni les données. Mise en œuvre sur la branche de travail et la preview seulement, après validation de ce plan. Aucun merge dans `main`, aucune modification de la production ni de GA4/GTM.
+Plan établi le 25/12/2026 après les arbitrages du propriétaire du même jour (`docs/rfq/ajustements-cibles.md`, § 7), validé le même jour avec deux corrections : cause de perte conservée quand la demande quitte « Perdu » ; canal non renseigné pour les demandes existantes dont l'origine n'est pas établie. Lot 1 lancé sur la branche de travail et la preview seulement ; lot 2 soumis à une validation séparée. Aucun merge dans `main`, aucune modification de la production ni de GA4/GTM.
 
 Exclus : CRM, ERP, scoring, historique complexe, automatisation commerciale. Les neuf statuts, les rôles, les permissions existantes, le moteur de devis unifié et les données existantes restent inchangés.
 
@@ -17,15 +17,15 @@ Champs existants conservés tels quels : référence, statut (neuf valeurs), ide
 
 ### Nouveaux champs
 
-| Champ (nom technique) | Libellé dans l'admin | Type                 | Valeurs (libellé — valeur stockée)                                                                                                                                                                                                                                                                           | Rempli par                          | Obligatoire                       |
-| --------------------- | -------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- | --------------------------------- |
-| `fileStatus`          | Statut fichier       | Liste                | Fichiers prêts — `pret` ; En préparation — `en-preparation` ; Besoin d'accompagnement — `accompagnement` ; Indéterminé — `indetermine`                                                                                                                                                                       | Prospect (formulaire) ; équipe      | Non                               |
-| `timing`              | Délai                | Liste                | Pas de date définie — `aucune-date` ; Dès que possible — `des-que-possible` ; J'ai une date précise — `date-precise`                                                                                                                                                                                         | Prospect ; équipe                   | Non                               |
-| `desiredDate`         | Date souhaitée       | Date (jour seul)     | —                                                                                                                                                                                                                                                                                                            | Prospect (si date précise) ; équipe | Non                               |
-| `internalNotes`       | Notes internes       | Texte long           | —                                                                                                                                                                                                                                                                                                            | Équipe                              | Non                               |
-| `lossReason`          | Cause de perte       | Liste                | Prix — `prix` ; Délai — `delai` ; Faisabilité technique — `faisabilite-technique` ; Concurrent retenu — `concurrent-retenu` ; Conditions commerciales — `conditions-commerciales` ; Projet abandonné — `projet-abandonne` ; Absence de réponse — `absence-reponse` ; Autre — `autre` ; Inconnue — `inconnue` | Équipe                              | Oui au statut « Perdu » seulement |
-| `channel`             | Canal de réception   | Liste, lecture seule | Formulaire du site — `site` ; E-mail — `email`                                                                                                                                                                                                                                                               | Serveur                             | Oui (rempli automatiquement)      |
-| `declaredSource`      | Source déclarée      | Liste                | Google — `google` ; LinkedIn — `linkedin` ; Prospection directe — `prospection-directe` ; Recommandation — `recommandation` ; Client existant — `client-existant` ; Autre — `autre` ; Inconnue — `inconnue`                                                                                                  | Équipe                              | Non                               |
+| Champ (nom technique) | Libellé dans l'admin | Type                 | Valeurs (libellé — valeur stockée)                                                                                                                                                                                                                                                                           | Rempli par                          | Obligatoire                                                                                                                       |
+| --------------------- | -------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `fileStatus`          | Statut fichier       | Liste                | Fichiers prêts — `pret` ; En préparation — `en-preparation` ; Besoin d'accompagnement — `accompagnement` ; Indéterminé — `indetermine`                                                                                                                                                                       | Prospect (formulaire) ; équipe      | Non                                                                                                                               |
+| `timing`              | Délai                | Liste                | Pas de date définie — `aucune-date` ; Dès que possible — `des-que-possible` ; J'ai une date précise — `date-precise`                                                                                                                                                                                         | Prospect ; équipe                   | Non                                                                                                                               |
+| `desiredDate`         | Date souhaitée       | Date (jour seul)     | —                                                                                                                                                                                                                                                                                                            | Prospect (si date précise) ; équipe | Non                                                                                                                               |
+| `internalNotes`       | Notes internes       | Texte long           | —                                                                                                                                                                                                                                                                                                            | Équipe                              | Non                                                                                                                               |
+| `lossReason`          | Cause de perte       | Liste                | Prix — `prix` ; Délai — `delai` ; Faisabilité technique — `faisabilite-technique` ; Concurrent retenu — `concurrent-retenu` ; Conditions commerciales — `conditions-commerciales` ; Projet abandonné — `projet-abandonne` ; Absence de réponse — `absence-reponse` ; Autre — `autre` ; Inconnue — `inconnue` | Équipe                              | Oui au statut « Perdu » ; dernière cause conservée si le statut change                                                            |
+| `channel`             | Canal de réception   | Liste, lecture seule | Formulaire du site — `site` ; E-mail — `email`                                                                                                                                                                                                                                                               | Serveur                             | Pour toute nouvelle demande (rempli automatiquement) ; non renseigné pour une demande antérieure dont l'origine n'est pas établie |
+| `declaredSource`      | Source déclarée      | Liste                | Google — `google` ; LinkedIn — `linkedin` ; Prospection directe — `prospection-directe` ; Recommandation — `recommandation` ; Client existant — `client-existant` ; Autre — `autre` ; Inconnue — `inconnue`                                                                                                  | Équipe                              | Non                                                                                                                               |
 
 Les libellés sont ceux des arbitrages du 25/12/2026, avec une majuscule initiale. Les valeurs stockées sont stables : renommer un libellé ne demande aucune migration ; ajouter une valeur demande une migration additive.
 
@@ -39,7 +39,7 @@ Les libellés sont ceux des arbitrages du 25/12/2026, avec une majuscule initial
 
 ### Présentation dans l'admin
 
-- **Colonne latérale** : Référence, Statut, Cause de perte (affichée au statut « Perdu »), Canal de réception, Source déclarée, puis l'attribution technique et le produit.
+- **Colonne latérale** : Référence, Statut, Cause de perte (affichée au statut « Perdu » ou dès qu'une cause est renseignée), Canal de réception, Source déclarée, puis l'attribution technique et le produit.
 - **Zone principale** : coordonnées ; besoin ; réponses du prospect (Statut fichier, Délai, Date souhaitée) ; produits demandés ; qualification interne (étiquettes) ; Notes internes.
 - **Liste** : colonnes Référence, Entreprise, Produit, Statut, Canal, Date ; filtres natifs par statut, canal, cause et source.
 
@@ -50,7 +50,7 @@ Descriptions d'aide, sans changement de schéma :
 
 ## 3. Migration additive `phase05_rfq_qualification`
 
-Générée par Payload (`pnpm payload migrate:create`), relue, puis complétée à la main pour le remplissage du canal. Payload régénère `payload-types.ts`.
+Générée par Payload (`pnpm payload migrate:create`) et relue. Payload régénère `payload-types.ts`.
 
 ```sql
 CREATE TYPE "public"."enum_quote_requests_file_status" AS ENUM('pret', 'en-preparation', 'accompagnement', 'indetermine');
@@ -64,12 +64,12 @@ ALTER TABLE "quote_requests" ADD COLUMN "desired_date" timestamp(3) with time zo
 ALTER TABLE "quote_requests" ADD COLUMN "internal_notes" varchar;
 ALTER TABLE "quote_requests" ADD COLUMN "loss_reason" "enum_quote_requests_loss_reason";
 ALTER TABLE "quote_requests" ADD COLUMN "declared_source" "enum_quote_requests_declared_source";
--- Remplissage : toutes les demandes existantes viennent du formulaire du site.
-ALTER TABLE "quote_requests" ADD COLUMN "channel" "enum_quote_requests_channel" DEFAULT 'site' NOT NULL;
-ALTER TABLE "quote_requests" ALTER COLUMN "channel" DROP DEFAULT;
+-- Aucun remplissage : canal non renseigné pour les demandes existantes (correction du 25/12/2026).
+ALTER TABLE "quote_requests" ADD COLUMN "channel" "enum_quote_requests_channel";
 ```
 
 - **Aucune donnée existante modifiée.** Aucune colonne, table ni relation supprimée ; les étiquettes de contexte déjà liées restent en place.
+- **Canal des demandes existantes : non renseigné** (correction du propriétaire du 25/12/2026). Leur origine ne peut pas être établie avec certitude : l'identifiant d'envoi n'en est pas une preuve exclusive, car le script de contrôle `verify-content` en crée aussi. La colonne accepte donc l'absence de valeur ; le hook garantit un canal à toute nouvelle demande.
 - **Retour arrière** (`down`) : suppression des sept colonnes et des cinq types ; seules les valeurs saisies dans les nouveaux champs seraient perdues.
 - **Où et quand** :
   - la collection n'a pas de versions, donc aucune table de versions n'est concernée ;
@@ -109,7 +109,7 @@ Appliquées par un hook unique, avec la référence et le statut initial existan
 2. **Modification** : le canal reprend toujours sa valeur d'origine (immuable, y compris par l'API).
 3. **Cause de perte** :
    - obligatoire quand le statut est « Perdu » (message : « Cause de perte obligatoire au statut Perdu ») ;
-   - effacée quand la demande quitte ce statut, les précisions restant dans les notes.
+   - conservée quand la demande quitte ce statut (dernière cause renseignée, correction du 25/12/2026). Elle n'est comptée comme perte active qu'au statut « Perdu » : le comptage mensuel filtre toujours sur le statut, puis sur la cause.
 4. **Aucune règle de passage entre statuts** : les transitions sont documentées dans le guide, pas imposées (§ 6).
 
 ## 5. Permissions
@@ -202,15 +202,15 @@ Principe autorisé le 25/12/2026 : un e-mail interne vers `sales@printcom.ma`, s
 
 À la mise en œuvre : amendement de D8 dans le CDC (T9, Partie V), README et CLAUDE.md.
 
-## 8. Points résiduels à confirmer
+## 8. Points résiduels (décisions du 25/12/2026)
 
-| #   | Point                                                                                                                                                               | Proposition |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| P1  | Premier choix vide « À préciser » dans les deux listes : non renseigné, distinct de « Indéterminé » et « Pas de date définie »                                      | Conserver   |
-| P2  | Borne technique de la date souhaitée : trois ans au plus après l'envoi (contre les saisies erronées, sans portée commerciale)                                       | Trois ans   |
-| P3  | Les 13 étiquettes de la Partie III, et pas seulement « Gabarit requis » et « BAT requis », deviennent la qualification interne de l'équipe ; aucune n'est supprimée | Oui         |
-| P4  | Canal attribué automatiquement (site ou e-mail) plutôt que choisi par l'équipe, puisque seule la saisie des e-mails est autorisée                                   | Oui         |
-| P5  | Cause de perte effacée si la demande quitte « Perdu »                                                                                                               | Oui         |
+| #   | Point                                                                                                                                                               | Décision                                                                                                              |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| P1  | Premier choix vide « À préciser » dans les deux listes : non renseigné, distinct de « Indéterminé » et « Pas de date définie »                                      | Validé : conservé                                                                                                     |
+| P2  | Borne technique de la date souhaitée : trois ans au plus après l'envoi (contre les saisies erronées, sans portée commerciale)                                       | Validé : trois ans                                                                                                    |
+| P3  | Les 13 étiquettes de la Partie III, et pas seulement « Gabarit requis » et « BAT requis », deviennent la qualification interne de l'équipe ; aucune n'est supprimée | Validé                                                                                                                |
+| P4  | Canal attribué automatiquement (site ou e-mail) plutôt que choisi par l'équipe, puisque seule la saisie des e-mails est autorisée                                   | Validé                                                                                                                |
+| P5  | Cause de perte effacée si la demande quitte « Perdu »                                                                                                               | Corrigé : dernière cause conservée, obligatoire au statut « Perdu », comptée comme perte active seulement à ce statut |
 
 ## 9. Tests et contrôles
 
@@ -223,21 +223,21 @@ Principe autorisé le 25/12/2026 : un e-mail interne vers `sales@printcom.ma`, s
    - une demande minimale d'aujourd'hui reste valide.
 2. **Règles de qualification** (nouveau module pur `src/lib/quote/qualification.ts` et son test) :
    - listes et libellés identiques aux arbitrages, dans l'ordre ;
-   - canal à la création et immuable ensuite ;
-   - cause exigée au statut « Perdu » et effacée en le quittant.
+   - canal à la création et immuable ensuite, y compris l'absence de valeur d'une demande antérieure ;
+   - cause exigée au statut « Perdu » et conservée en le quittant.
 3. **Message de notification** (lot 2) : construit seulement à partir de la référence, du nombre de produits, de la page d'origine et du lien ; aucune donnée personnelle possible.
 
 **Intégration** (`pnpm verify:content`, base locale neuve) :
 
 1. Création anonyme par l'API locale : canal « site », statut « Nouveau », champs internes retirés.
 2. Création par l'équipe : canal « e-mail » ; tentative de changement du canal sans effet.
-3. « Perdu » sans cause refusé, avec cause accepté ; retour à « Négociation » : cause effacée.
+3. « Perdu » sans cause refusé, avec cause accepté ; retour à « Négociation » : cause conservée.
 4. Étiquettes de contexte existantes conservées après modification.
 
 **Contrôles locaux** :
 
 - `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` ;
-- migration sur une base neuve et sur la base locale existante : colonnes ajoutées, demandes existantes au canal « site », relations intactes (comptages avant et après) ;
+- migration sur une base neuve et sur la base locale existante : colonnes ajoutées, canal non renseigné pour les demandes existantes, relations intactes (comptages avant et après) ;
 - formulaire en mode production avec Playwright :
   - options exactes, plus de tranche de quantité ;
   - date affichée seulement pour une date précise ;
