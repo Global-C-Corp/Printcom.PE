@@ -1,6 +1,6 @@
 # Page Contact — état des lieux et contraintes
 
-Chantier « Commercial & Operational Foundation » ouvert le 25/12/2026 par le propriétaire, en commençant par la page Contact. Décision prise depuis : option A, aucun formulaire sur la page (25/12/2026, § 7, décision 4). Ce document est une analyse préalable : **rien n'est construit** avant la validation, par le propriétaire, de l'architecture et du contenu éditorial de `/contact`. Règles inchangées : preview exclusivement, design et médias différés, aucun nouveau système de gestion commerciale, aucun merge dans `main`, aucune modification GA4/GTM.
+Chantier « Commercial & Operational Foundation » ouvert le 25/12/2026 par le propriétaire, en commençant par la page Contact. Décisions prises depuis : option A, aucun formulaire sur la page (25/12/2026, § 7, décision 4) ; puis Contact V1 du propriétaire (25/12/2026, `docs/contact/contact-v1.md`), qui tranche les décisions 1 à 10 du § 7 ; intégration suivie dans `docs/contact/integration.md`. Ce document est une analyse préalable : **rien n'est construit** avant la validation, par le propriétaire, de l'architecture et du contenu éditorial de `/contact`. Règles inchangées : preview exclusivement, design et médias différés, aucun nouveau système de gestion commerciale, aucun merge dans `main`, aucune modification GA4/GTM.
 
 ## 1. Cadre du CDC
 

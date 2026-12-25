@@ -86,7 +86,7 @@ Limites connues :
 
 ## Site public et devis (Phase 03)
 
-Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]`, `/catalogue/goodies` (famille standard, mêmes règles que les autres ; `/produits/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/a-propos` (« À propos de nous », adresse définitive), `/demande-de-devis`, et les pages légales `/mentions-legales`, `/confidentialite`, `/cookies`, `/conditions-commerciales`. Elles n'affichent que le contenu publié. La homepage suit l'architecture V7 en preview (Phase 05) ; « À propos de nous » reste un shell technique ; `/print`, `/expo` et contact restent à faire.
+Pages : `/catalogue`, `/catalogue/[famille]`, `/produits/[slug]`, `/catalogue/goodies` (famille standard, mêmes règles que les autres ; `/produits/goodies` redirige en 308), `/collections`, `/collections/[slug]`, `/a-propos` (« À propos de nous », adresse définitive), `/contact` (Contact V1, preview), `/demande-de-devis`, et les pages légales `/mentions-legales`, `/confidentialite`, `/cookies`, `/conditions-commerciales`. Elles n'affichent que le contenu publié. La homepage suit l'architecture V7 en preview (Phase 05) ; « À propos de nous » reste un shell technique ; `/print` reste à faire ; `/expo` et `/contact` sont en preview.
 
 Dans l'admin :
 
@@ -227,7 +227,7 @@ Anciennes adresses du site printcom.ma actuel (relevé du 20/12/2026, par les li
 2. Contenus commerciaux et SEO des 9 familles, des 92 entrées produits cibles, des référentiels techniques et des collections du CDC, offres, bundles, contenus de conversion et métadonnées SEO compris.
 3. Juridique : textes du juriste pour les quatre pages, la mention du formulaire et le bandeau ; réponses aux questions de la fiche de faits.
 4. Expo : chantier clôturé le 25/12/2026 ; restent les réalisations documentées et autorisées pour le Portfolio et les médias ; ouverture en production avec le lancement global (décision du 25/12/2026), voir `docs/expo/integration.md` ; pour la homepage V7, approbation de la preview, puis direction artistique et visuels.
-5. Commercial & Operational Foundation (ouvert le 25/12/2026) : page Contact, état des lieux et contraintes dans `docs/contact/etat-des-lieux.md` ; aucun formulaire sur la page (option A, 25/12/2026) ; architecture, contenu éditorial et coordonnées à valider par le propriétaire avant toute construction.
+5. Commercial & Operational Foundation (ouvert le 25/12/2026) : page Contact V1 intégrée en preview (`docs/contact/contact-v1.md`, suivi `docs/contact/integration.md`), aucun formulaire (option A) ; clôture après validation visuelle du propriétaire ; délivrabilité de `sales@printcom.ma` et `contact@printcom.ma` à vérifier avant le lancement.
 6. Au lancement : accord pour le forfait Vercel Pro, le forfait Neon avant les premières données clients réelles, l'accès DNS et l'export Search Console des anciennes adresses.
 
 Goodies : décision du 22/12/2026 (CDC, Partie III et V), mise en œuvre le 22/12/2026 sur la branche de travail. Famille standard de treize produits, mêmes règles que les autres familles ; exceptions historiques retirées du code (règle `familyEmpty`, demande sur étude) ; `/catalogue/goodies` canonique et redirection 308 depuis `/produits/goodies` conservées ; treize produits créés en brouillon (migration `phase05_goodies_products`).
@@ -316,9 +316,9 @@ Homepage V7 (chantier ouvert et clôturé le 24/12/2026 sur la preview, CDC Part
 - Sections 05 et 07 masquées : aucune note, vente réelle, popularité documentée ni témoignage autorisé dans Payload, aucune collection créée.
 - Mode de validation structurelle (24/12/2026) : `/a-propos?validation=structure` sur la preview (ou en local) affiche un bandeau, un repère avant chacune des neuf sections et les modèles 05 et 07 en placeholders identifiés (aucune donnée inventée). Jamais en production : le paramètre n'y est pas lu et la page reste statique (`src/lib/about-content/structure.ts`, testé).
 - Emplacements réservés : médias 4/3 du hero et des six cartes d'expertise, icônes 20 × 20 px des étiquettes sectorielles (aplats neutres, icônes différées) ; CTA indisponibles en texte simple, sans forme de bouton.
-- Destinations existantes seulement : catalogue, famille packaging si publiée, devis, `mailto:sales@printcom.ma` ; CTA Expo et « Nous contacter » sans lien tant que les pages n'existent pas.
+- Destinations existantes seulement : catalogue, famille packaging si publiée, devis, `mailto:sales@printcom.ma` ; CTA Expo vers `/expo` hors production ; « Nous contacter » vers `/contact` depuis le 25/12/2026 (Contact V1).
 - SEO : canonical `https://printcom.ma/a-propos` (référentiel), `AboutPage` reliée aux entités Organization et WebSite du layout ; Launch Gate inchangé ; hors sitemap avant le lancement.
-- Éléments reportés, non résolus, traités dans leurs chantiers respectifs : médias, icônes Streamline, logos des transporteurs, preuves sociales (05), témoignages (07), pied de page global, CTA Expo et « Nous contacter », écart de LCP mobile en laboratoire (2,8 à 3,0 s sur la preview, objectif 2,5 s ; production statique).
+- Éléments reportés, non résolus, traités dans leurs chantiers respectifs : médias, icônes Streamline, logos des transporteurs, preuves sociales (05), témoignages (07), pied de page global, CTA Expo, écart de LCP mobile en laboratoire (2,8 à 3,0 s sur la preview, objectif 2,5 s ; production statique).
 - Écarts, éléments reportés, décisions ouvertes et contrôles : `docs/a-propos/integration.md`.
 
 Landing Expo (CDC MOD-004 et Partie V), preview uniquement ; baselines définitives validées par le propriétaire le 25/12/2026 (Architecture V5, Editorial V2, Technical SEO V1 actualisé avec les métadonnées V2) ; chantier clôturé le 25/12/2026 après sa validation visuelle (mode de validation conservé hors production ; éléments reportés traités dans leurs chantiers) :
