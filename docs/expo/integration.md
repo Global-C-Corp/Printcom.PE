@@ -6,15 +6,15 @@ Chantier ouvert le 24/12/2026 par le propriétaire (mandat « Implémentation Ex
 
 - Baseline définitive : Architecture V5, Editorial V2, Technical SEO V1 actualisé avec les métadonnées V2.
 - Mode de validation structurelle conservé exclusivement hors production.
-- Éléments reportés, non résolus, traités dans leurs chantiers respectifs : réalisations documentées et autorisées du Portfolio, médias, icônes Streamline, image Open Graph et carte Twitter, design system et UI/UX définitifs, pied de page global, écart de LCP mobile en laboratoire (audit final), ouverture en production (`EXPO_VALIDATED`, PR avec accord du propriétaire).
-- Points ouverts consignés ci-dessous (« Écarts et décisions ouvertes »), dont le nombre de H3 annoncé par l'Editorial V2 : aucun n'est considéré comme résolu par la clôture.
+- Éléments reportés, non résolus, traités dans leurs chantiers respectifs : réalisations documentées et autorisées du Portfolio, médias, icônes Streamline, image Open Graph et carte Twitter, design system et UI/UX définitifs, pied de page global, écart de LCP mobile en laboratoire (audit final), ouverture en production avec le lancement global (`EXPO_VALIDATED`, décision du 25/12/2026).
+- Clôture structurelle confirmée par le propriétaire le 25/12/2026 ; nombre de H3 confirmé (26 hors Portfolio et navigation globale). Les autres points consignés ci-dessous (« Écarts et décisions ouvertes ») ne sont pas résolus par la clôture.
 
 ## Baselines définitives (25/12/2026)
 
 Le propriétaire a validé, le 25/12/2026, la baseline définitive de Printcom Expo et confirmé le périmètre des prestations commerciales présenté dans l'Editorial V2 :
 
 - **Architecture V5** : tableau des dix sections du mandat (`docs/expo/landing-v5.md`), dans l'ordre, sans section Project Process.
-- **Editorial V2** : `docs/expo/editorial-v2.md`, versionné à l'identique (fichier transmis par le propriétaire). Il remplace le contenu éditorial provisoire du mandat V5 et les emplacements « à fournir » de la décision du 24/12/2026.
+- **Editorial V2** : `docs/expo/editorial-v2.md`, versionné à l'identique (fichier transmis par le propriétaire), à une correction près demandée par le propriétaire le 25/12/2026 : nombre de H3 des instructions techniques porté à 26 hors Portfolio et navigation globale. Il remplace le contenu éditorial provisoire du mandat V5 et les emplacements « à fournir » de la décision du 24/12/2026.
 - **Technical SEO V1**, actualisé avec les métadonnées de l'Editorial V2 : title, meta description, canonical, Open Graph, `lang` et `og:locale`.
 
 En cas d'écart entre le mandat V5 et l'Editorial V2, l'exigence validée la plus récente prévaut : meta description, informations du Portfolio et règle de masquage du Portfolio suivent l'Editorial V2.
@@ -83,10 +83,10 @@ Accès « Expo » dans la barre globale (CDC T7, « accès Print/Expo »), entre
 
 ## Écarts et décisions ouvertes
 
-1. **Nombre de H3** : l'instruction technique de l'Editorial V2 indique « 22 H3 hors projets » ; le document contient 26 titres de niveau 3 (4 solutions, 6 prestations, 4 cas d'usage, 4 bénéfices, 3 familles, 5 questions). Les 26 titres sont intégrés en H3, tels que le document les présente. Point à confirmer par le propriétaire ; aucun titre n'a été retiré.
+1. **Nombre de H3** (résolu le 25/12/2026) : l'instruction technique de l'Editorial V2 indiquait « 22 H3 hors projets », alors que le document contient 26 titres de niveau 3 (4 solutions, 6 prestations, 4 cas d'usage, 4 bénéfices, 3 familles, 5 questions). Le propriétaire confirme 26 H3 hors Portfolio et navigation globale ; l'instruction est corrigée dans `docs/expo/editorial-v2.md`. Rendu inchangé.
 2. **Image Open Graph et carte Twitter** : image 1 200 × 630 px et carte `summary_large_image` à finaliser avec les médias réels (instruction de l'Editorial V2). En attendant, la carte Twitter reste celle émise aujourd'hui (`summary`), sans image.
 3. **Réalisations du Portfolio** : nom du projet et événement, secteur d'activité, superficie si documentée, objectifs du projet, solution réalisée, autorisation de publication et visuels. Le code accepte une liste de réalisations (`ExpoProject`) ; un stockage dans Payload demanderait un accord (aucune collection créée).
-4. **Ouverture en production** : `/expo` répond 404 en production ; l'accès « Expo » de la barre globale, « Découvrir Expo » de la homepage et les trois CTA Expo d'« À propos » y restent absents ou sans lien, tant que `EXPO_VALIDATED` vaut `false`. Passage à `true` par une PR, avec l'accord du propriétaire.
+4. **Ouverture en production** : `/expo` répond 404 en production ; l'accès « Expo » de la barre globale, « Découvrir Expo » de la homepage et les trois CTA Expo d'« À propos » y restent absents ou sans lien, tant que `EXPO_VALIDATED` vaut `false`. Décision du propriétaire du 25/12/2026 : aucune ouverture en production à ce stade ; Expo ouvrira avec le lancement global du site (passage à `true` dans la PR de lancement, avec l'accord du propriétaire).
 5. **Libellés techniques** (hors contenu commercial) : « Expo » dans la barre globale (nom de l'univers, CDC T7) ; « Univers : Expo » sur la page de devis ; « Accueil » et « Expo » dans le BreadcrumbList.
 6. **Ponctuation** : textes repris tels quels, apostrophes droites de l'Editorial V2 comprises (même question typographique qu'« À propos », point ouvert).
 7. **LCP mobile** : écart de laboratoire consigné pour l'audit final (objectif 2,5 s) ; mesures ci-dessous ; aucune prétention de validation terrain.

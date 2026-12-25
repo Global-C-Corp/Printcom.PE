@@ -233,7 +233,7 @@ Réutilisation du footer global existant.
 ## Instructions techniques — non affichées
 
 - Architecture V5 inchangée ; les intitulés numérotés du document sont des repères éditoriaux, pas des titres HTML publics.
-- Un H1, huit H2 avec portfolio (sept sans), 22 H3 hors projets si toutes les autres sections sont visibles. Eyebrows, signatures et CTA hors hiérarchie de titres.
+- Un H1, huit H2 avec portfolio (sept sans), 26 H3 hors Portfolio et navigation globale si toutes les autres sections sont visibles. Eyebrows, signatures et CTA hors hiérarchie de titres.
 - HTML initial serveur, FAQ accessible avec réponses dans le HTML, liens natifs vers destinations existantes, ancre stable pour solutions, grille solutions 4/2/1.
 - WebPage, Service, BreadcrumbList ; réutiliser les identifiants Organization et WebSite existants après vérification. Pas de prix, avis, offres fictifs ni LocalBusiness ajouté. Breadcrumb cohérent avec navigation.
 - OG type website ; image 1200 × 630 et Twitter summary_large_image à finaliser avec médias réels.
