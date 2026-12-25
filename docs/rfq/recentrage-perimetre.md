@@ -1,6 +1,6 @@
 # RFQ — périmètre recentré : analyse différentielle du lot 1
 
-Analyse établie le 25/12/2026, en attente de validation du propriétaire.
+Analyse établie le 25/12/2026. Périmètre recentré et option A validés par le propriétaire le même jour, avec autorisation explicite de la sauvegarde Neon et de l'annulation de la migration du lot 1 sur la seule preview. Mise en œuvre : § 10.
 
 **Décision du propriétaire (25/12/2026).** Le périmètre du RFQ est recentré sur les responsabilités du site Internet, conformément au CDC initial. Le lot 1 n'est pas validé.
 
@@ -161,9 +161,46 @@ Aucune donnée commerciale n'a été saisie, ni sur la preview ni en production.
   - formulaire contrôlé sans envoi ;
   - contrôle SEO.
 
-## 9. Décisions attendues
+## 9. Décisions (rendues le 25/12/2026)
 
 1. Valider le périmètre recentré (§ 2), y compris le traitement du champ Contexte historique.
 2. Choisir l'option de migration : A (recommandée) ou B. Avec l'option A, autoriser l'annulation de la migration du lot 1 sur la seule base de la preview, après sauvegarde Neon.
 
-Jusqu'à cette validation, le lot 1 reste sur la preview sans changement.
+Les deux décisions sont rendues : périmètre recentré validé, option A retenue, annulation autorisée sur la seule preview. Préalables exigés avant l'opération destructive : sept colonnes toujours vides, sauvegarde restaurable, migration jamais appliquée en production.
+
+## 10. Mise en œuvre (25/12/2026)
+
+**Code.**
+
+- `src/collections/QuoteRequests.ts` : retour à la version d'avant le lot 1, plus les trois champs du formulaire public. Le champ Contexte devient « Contexte (historique) », en lecture seule, affiché seulement s'il est renseigné.
+- `src/lib/quote/qualification.ts` : ne contient plus que les listes Statut fichier et Délai et les règles de date.
+- Formulaire, endpoint et validation : inchangés depuis le lot 1.
+
+**Migration.**
+
+- La migration `20261225_162820_phase05_rfq_qualification` est retirée du code.
+- Elle est remplacée par `20261225_181054_phase05_rfq_form`, générée par Payload : deux listes, trois colonnes facultatives, sans remplissage.
+
+**Contrôles locaux** (base neuve, jetable) :
+
+- `pnpm typecheck`, `pnpm lint` et `pnpm build` réussis ;
+- `pnpm test` : 103 sur 103 réussis, dont les tests de qualification et de validation du devis ;
+- `pnpm verify:content` : 21 contrôles réussis. Ils couvrent les réponses du prospect et le contexte historique préservé à la modification.
+- **Test de migration**, sur une base à l'état d'avant le lot 1 avec 31 demandes fictives, 30 lignes et 20 tags de contexte :
+  - empreinte des demandes identique avant la migration, après, après son annulation et après sa réapplication ;
+  - les trois colonnes restent vides ;
+  - neuf statuts et 13 tags inchangés.
+- **Formulaire** :
+  - listes exactes ;
+  - date proposée seulement avec une date précise, du jour même à trois ans ;
+  - aucun débordement à 1440 et 390 pixels.
+  - Envoi local enregistré avec les trois réponses.
+  - Envoi forgé : statut, contexte et anciens champs commerciaux ignorés.
+  - Dates passée, inexistante ou au-delà de trois ans refusées, comme une valeur hors liste (422).
+- **Admin** :
+  - aucun champ commercial, aucune colonne Canal ;
+  - réponses du prospect affichées ;
+  - Contexte absent à la création ;
+  - pour une demande historique, Contexte en lecture seule : les tags ne peuvent pas être retirés, la base les conserve.
+
+**Preview.** Sauvegarde, annulation et contrôles : voir le rapport de clôture du chantier, consigné ci-dessous après exécution.

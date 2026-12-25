@@ -5255,27 +5255,6 @@
           "notNull": true,
           "default": "'nouveau'"
         },
-        "loss_reason": {
-          "name": "loss_reason",
-          "type": "enum_quote_requests_loss_reason",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "channel": {
-          "name": "channel",
-          "type": "enum_quote_requests_channel",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "declared_source": {
-          "name": "declared_source",
-          "type": "enum_quote_requests_declared_source",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
         "submission_id": {
           "name": "submission_id",
           "type": "varchar",
@@ -5332,21 +5311,15 @@
           "primaryKey": false,
           "notNull": false
         },
-        "internal_notes": {
-          "name": "internal_notes",
-          "type": "varchar",
+        "product_id": {
+          "name": "product_id",
+          "type": "integer",
           "primaryKey": false,
           "notNull": false
         },
         "configuration": {
           "name": "configuration",
           "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "product_id": {
-          "name": "product_id",
-          "type": "integer",
           "primaryKey": false,
           "notNull": false
         },
@@ -10262,42 +10235,6 @@
         "annule"
       ]
     },
-    "public.enum_quote_requests_loss_reason": {
-      "name": "enum_quote_requests_loss_reason",
-      "schema": "public",
-      "values": [
-        "prix",
-        "delai",
-        "faisabilite-technique",
-        "concurrent-retenu",
-        "conditions-commerciales",
-        "projet-abandonne",
-        "absence-reponse",
-        "autre",
-        "inconnue"
-      ]
-    },
-    "public.enum_quote_requests_channel": {
-      "name": "enum_quote_requests_channel",
-      "schema": "public",
-      "values": [
-        "site",
-        "email"
-      ]
-    },
-    "public.enum_quote_requests_declared_source": {
-      "name": "enum_quote_requests_declared_source",
-      "schema": "public",
-      "values": [
-        "google",
-        "linkedin",
-        "prospection-directe",
-        "recommandation",
-        "client-existant",
-        "autre",
-        "inconnue"
-      ]
-    },
     "public.enum_quote_requests_file_status": {
       "name": "enum_quote_requests_file_status",
       "schema": "public",
@@ -10518,6 +10455,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "6771b80b-bcb6-407e-b7f5-bb8dd9aeeb03",
+  "id": "e88e4b24-7873-4731-90cd-ea7bbffc1fa9",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

@@ -13,7 +13,7 @@ import * as migration_20261223_181120_phase05_taxonomy_v2 from './20261223_18112
 import * as migration_20261223_181439_phase05_taxonomy_v2_data from './20261223_181439_phase05_taxonomy_v2_data';
 import * as migration_20261223_224448_phase05_campaign_visuals from './20261223_224448_phase05_campaign_visuals';
 import * as migration_20261223_230501_phase05_media_rights_note from './20261223_230501_phase05_media_rights_note';
-import * as migration_20261225_162820_phase05_rfq_qualification from './20261225_162820_phase05_rfq_qualification';
+import * as migration_20261225_181054_phase05_rfq_form from './20261225_181054_phase05_rfq_form';
 
 export const migrations = [
   {
@@ -92,8 +92,8 @@ export const migrations = [
     name: '20261223_230501_phase05_media_rights_note',
   },
   {
-    up: migration_20261225_162820_phase05_rfq_qualification.up,
-    down: migration_20261225_162820_phase05_rfq_qualification.down,
-    name: '20261225_162820_phase05_rfq_qualification'
+    up: migration_20261225_181054_phase05_rfq_form.up,
+    down: migration_20261225_181054_phase05_rfq_form.down,
+    name: '20261225_181054_phase05_rfq_form'
   },
 ];

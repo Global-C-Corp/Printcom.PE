@@ -1,7 +1,7 @@
 /**
- * Contrôles ciblés des gates Phase 02 / MOD-016 et Phase 03 (configurateur, devis), et de la
- * qualification commerciale des demandes (lot 1, 25/12/2026), sur une base locale fraîchement migrée,
- * sans démo.
+ * Contrôles ciblés des gates Phase 02 / MOD-016 et Phase 03 (configurateur, devis), et des réponses
+ * facultatives du formulaire de devis (RFQ recentré, 25/12/2026), sur une base locale fraîchement
+ * migrée, sans démo.
  * Usage : pnpm verify:content (DATABASE_URL doit pointer vers une base locale).
  * Crée des documents temporaires préfixés « zz-verif » puis les supprime.
  */
@@ -12,7 +12,6 @@ import { getPayload, type CollectionSlug, type Payload } from 'payload'
 
 import { up as seedTaxonomy } from '../migrations/20261219_041546_phase02_seed_taxonomy'
 import { up as seedGoodies } from '../migrations/20261222_215729_phase05_goodies_products'
-import { LOSS_REASON_REQUIRED } from '../lib/quote/qualification'
 import config from '../payload.config'
 
 const databaseUrl =
@@ -362,14 +361,10 @@ try {
         email: 'zz@example.invalid',
         status: 'gagne',
         submissionId,
-        // Réponses du prospect, conservées ; champs internes et canal, ignorés pour un envoi du site.
+        // Réponses facultatives du prospect (formulaire public), conservées.
         fileStatus: 'accompagnement',
         timing: 'date-precise',
         desiredDate: '2027-03-15T12:00:00.000Z',
-        internalNotes: 'ZZ note forgée',
-        lossReason: 'prix',
-        declaredSource: 'google',
-        channel: 'email',
       },
       ...anonymous,
       user: null,
@@ -398,156 +393,53 @@ try {
     )
   })
 
-  // --- Qualification commerciale (lot 1, arbitrages du 25/12/2026) ------------------------------
+  // --- Formulaire public et contexte historique (RFQ recentré, 25/12/2026) ------------------------
 
-  await check(
-    'devis : envoi du site, réponses conservées, champs internes retirés, canal « site »',
-    async () => {
-      const stored = await payload.findByID({
-        collection: 'quote-requests',
-        id: quote.id,
-        overrideAccess: true,
-      })
-      assert.equal(stored.fileStatus, 'accompagnement')
-      assert.equal(stored.timing, 'date-precise')
-      assert.equal(stored.desiredDate, '2027-03-15T12:00:00.000Z')
-      assert.equal(stored.channel, 'site')
-      assert.equal(stored.internalNotes ?? null, null)
-      assert.equal(stored.lossReason ?? null, null)
-      assert.equal(stored.declaredSource ?? null, null)
-    },
-  )
-
-  const emailQuote = track(
-    'quote-requests',
-    await payload.create({
-      collection: 'quote-requests',
-      data: {
-        name: 'ZZ Vérif',
-        company: 'ZZ Vérif e-mail',
-        email: 'zz@example.invalid',
-        status: 'qualifie',
-        channel: 'site',
-        declaredSource: 'recommandation',
-        internalNotes: '25/12 — ZZ — demande reçue sur sales@',
-      },
-      ...asEditor,
-    }),
-  )
-
-  await check(
-    'devis : saisie par l’équipe, canal « e-mail » imposé, champs internes enregistrés',
-    async () => {
-      assert.match(emailQuote.reference ?? '', /^DV-\d{8}-[A-Z2-9]{6}$/)
-      assert.equal(emailQuote.channel, 'email')
-      assert.equal(emailQuote.status, 'qualifie')
-      assert.equal(emailQuote.declaredSource, 'recommandation')
-      assert.equal(emailQuote.internalNotes, '25/12 — ZZ — demande reçue sur sales@')
-    },
-  )
-
-  await check('devis : canal immuable après création, absence de canal conservée', async () => {
-    const kept = await payload.update({
-      collection: 'quote-requests',
-      id: emailQuote.id,
-      data: { channel: 'site' },
-      ...asEditor,
-    })
-    assert.equal(kept.channel, 'email')
-    // Demande antérieure au lot 1 : canal non renseigné, jamais complété par une modification.
-    await payload.db.updateOne({
-      collection: 'quote-requests',
-      id: quote.id,
-      data: { channel: null },
-    })
-    const legacy = await payload.update({
-      collection: 'quote-requests',
-      id: quote.id,
-      data: { channel: 'site', internalNotes: 'ZZ relance' },
-      ...asEditor,
-    })
-    assert.equal(legacy.channel ?? null, null)
-    assert.equal(legacy.internalNotes, 'ZZ relance')
+  await check('devis : réponses facultatives du prospect conservées', async () => {
+    const stored = await payload.findByID({ collection: 'quote-requests', id: quote.id, overrideAccess: true })
+    assert.equal(stored.fileStatus, 'accompagnement')
+    assert.equal(stored.timing, 'date-precise')
+    assert.equal(stored.desiredDate, '2027-03-15T12:00:00.000Z')
+    assert.deepEqual(stored.context ?? [], [])
   })
 
-  await check(
-    'devis : cause de perte exigée au statut Perdu, conservée en le quittant',
-    async () => {
-      const message = await rejects(() =>
-        payload.update({
-          collection: 'quote-requests',
-          id: emailQuote.id,
-          data: { status: 'perdu' },
-          ...asEditor,
-        }),
-      )
-      assert.ok(message.includes(LOSS_REASON_REQUIRED), message)
-      const lost = await payload.update({
+  await check('devis : contexte historique (tags, brouillons compris) préservé à la modification', async () => {
+    const { docs: tags } = await payload.find({
+      collection: 'tags',
+      where: { group: { in: ['statut_fichier', 'quantite', 'delai'] } },
+      draft: true,
+      limit: 2,
+      depth: 0,
+      overrideAccess: true,
+    })
+    assert.equal(tags.length, 2)
+    const ids = tags.map((tag) => tag.id)
+    // Demande antérieure au 25/12/2026 : tags choisis avec l'ancien formulaire.
+    const legacy = track(
+      'quote-requests',
+      await payload.create({
         collection: 'quote-requests',
-        id: emailQuote.id,
-        data: { status: 'perdu', lossReason: 'concurrent-retenu' },
-        ...asEditor,
-      })
-      assert.equal(lost.lossReason, 'concurrent-retenu')
-      const back = await payload.update({
-        collection: 'quote-requests',
-        id: emailQuote.id,
-        data: { status: 'negociation' },
-        ...asEditor,
-      })
-      assert.equal(back.status, 'negociation')
-      assert.equal(back.lossReason, 'concurrent-retenu')
-      // Retour à « Perdu » : la cause conservée suffit ; la retirer à ce statut est refusé.
-      const again = await payload.update({
-        collection: 'quote-requests',
-        id: emailQuote.id,
-        data: { status: 'perdu' },
-        ...asEditor,
-      })
-      assert.equal(again.lossReason, 'concurrent-retenu')
-      await rejects(() =>
-        payload.update({
-          collection: 'quote-requests',
-          id: emailQuote.id,
-          data: { lossReason: null },
-          ...asEditor,
-        }),
-      )
-    },
-  )
-
-  await check(
-    'devis : qualification interne par les tags (brouillons compris) préservée',
-    async () => {
-      const { docs: tags } = await payload.find({
-        collection: 'tags',
-        where: { group: { in: ['statut_fichier', 'quantite', 'delai'] } },
-        draft: true,
-        limit: 2,
+        data: {
+          name: 'ZZ Vérif',
+          company: 'ZZ Vérif historique',
+          email: 'zz@example.invalid',
+          status: 'nouveau',
+          context: ids,
+        },
         depth: 0,
         overrideAccess: true,
-      })
-      assert.equal(tags.length, 2)
-      const ids = tags.map((tag) => tag.id)
-      const qualified = await payload.update({
-        collection: 'quote-requests',
-        id: emailQuote.id,
-        data: { context: ids },
-        depth: 0,
-        ...asEditor,
-      })
-      assert.deepEqual(qualified.context, ids)
-      const after = await payload.update({
-        collection: 'quote-requests',
-        id: emailQuote.id,
-        data: { status: 'differe' },
-        depth: 0,
-        ...asEditor,
-      })
-      assert.deepEqual(after.context, ids)
-      assert.equal(after.lossReason, 'concurrent-retenu')
-    },
-  )
+      }),
+    )
+    const after = await payload.update({
+      collection: 'quote-requests',
+      id: legacy.id,
+      data: { status: 'qualifie' },
+      depth: 0,
+      ...asEditor,
+    })
+    assert.equal(after.status, 'qualifie')
+    assert.deepEqual(after.context, ids)
+  })
 } finally {
   for (const { collection, id } of created) {
     if (collection === 'products') {

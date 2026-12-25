@@ -1,8 +1,8 @@
 /**
- * RFQ Commercial Qualification (CDC Partie V, arbitrages du 25/12/2026) : réponses facultatives du
- * prospect, qualification interne de l'équipe et origine d'une demande de devis. Listes fermées
- * validées par le propriétaire : les valeurs stockées sont stables, les libellés peuvent évoluer sans
- * migration ; une valeur nouvelle demande une migration additive. Aucun prix, délai ni engagement.
+ * Réponses facultatives du prospect dans le formulaire de devis (CDC T9, RFQ recentré du 25/12/2026).
+ * Listes fermées validées par le propriétaire : les valeurs stockées sont stables, les libellés peuvent
+ * évoluer sans migration ; une valeur nouvelle demande une migration additive. Aucun prix, délai ni
+ * engagement. Le suivi commercial relève du futur chantier Dolibarr, pas de ce module.
  * Module pur, sans dépendance : partagé par le formulaire, l'endpoint et la collection Payload.
  */
 
@@ -26,39 +26,8 @@ export const TIMING_OPTIONS = [
 /** Réponse qui ouvre le champ facultatif « Date souhaitée ». */
 export const TIMING_WITH_DATE = 'date-precise'
 
-/** Cause de perte (équipe) : obligatoire au statut « Perdu », dernière cause conservée ensuite. */
-export const LOSS_REASON_OPTIONS = [
-  { value: 'prix', label: 'Prix' },
-  { value: 'delai', label: 'Délai' },
-  { value: 'faisabilite-technique', label: 'Faisabilité technique' },
-  { value: 'concurrent-retenu', label: 'Concurrent retenu' },
-  { value: 'conditions-commerciales', label: 'Conditions commerciales' },
-  { value: 'projet-abandonne', label: 'Projet abandonné' },
-  { value: 'absence-reponse', label: 'Absence de réponse' },
-  { value: 'autre', label: 'Autre' },
-  { value: 'inconnue', label: 'Inconnue' },
-] as const satisfies readonly Option[]
-
-/** Canal de réception, attribué par le serveur : formulaire du site ou saisie de l'équipe. */
-export const CHANNEL_OPTIONS = [
-  { value: 'site', label: 'Formulaire du site' },
-  { value: 'email', label: 'E-mail' },
-] as const satisfies readonly Option[]
-
-/** Source d'acquisition déclarée par le prospect, renseignée par l'équipe. */
-export const DECLARED_SOURCE_OPTIONS = [
-  { value: 'google', label: 'Google' },
-  { value: 'linkedin', label: 'LinkedIn' },
-  { value: 'prospection-directe', label: 'Prospection directe' },
-  { value: 'recommandation', label: 'Recommandation' },
-  { value: 'client-existant', label: 'Client existant' },
-  { value: 'autre', label: 'Autre' },
-  { value: 'inconnue', label: 'Inconnue' },
-] as const satisfies readonly Option[]
-
 export type FileStatus = (typeof FILE_STATUS_OPTIONS)[number]['value']
 export type Timing = (typeof TIMING_OPTIONS)[number]['value']
-export type Channel = (typeof CHANNEL_OPTIONS)[number]['value']
 
 /** Options mutables pour un champ `select` de Payload (copie, sans `as const`). */
 export const selectOptions = (options: readonly Option[]): { value: string; label: string }[] =>
@@ -123,27 +92,3 @@ export const desiredDateProblem = (
 
 /** Stockage d'un jour seul à midi UTC : aucun décalage d'affichage selon le fuseau. */
 export const storedDay = (day: string): string => `${day}T12:00:00.000Z`
-
-// --- Règles de la collection ----------------------------------------------------------------------
-
-/**
- * Canal à enregistrer : attribué à la création (endpoint du site ou saisie de l'équipe), puis
- * immuable, y compris l'absence de valeur d'une demande antérieure dont l'origine n'est pas établie.
- */
-export const channelFor = (args: {
-  operation: 'create' | 'update'
-  staff: boolean
-  previous?: unknown
-}): Channel | null => {
-  if (args.operation === 'create') return args.staff ? 'email' : 'site'
-  return readOption(CHANNEL_OPTIONS, args.previous) ?? null
-}
-
-export const LOSS_REASON_REQUIRED = 'Cause de perte obligatoire au statut Perdu.'
-
-/**
- * Cause obligatoire au statut « Perdu ». Hors de ce statut, la dernière cause renseignée est
- * conservée et n'est pas une perte active : le comptage filtre toujours sur le statut.
- */
-export const lossReasonProblem = (status: unknown, lossReason: unknown): string | null =>
-  status === 'perdu' && !lossReason ? LOSS_REASON_REQUIRED : null

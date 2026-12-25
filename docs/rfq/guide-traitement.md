@@ -1,5 +1,7 @@
 # Guide de traitement des demandes de devis
 
+> **Reporté au futur chantier Dolibarr (RFQ recentré, décision du propriétaire du 25/12/2026).** Ce guide n'a aucun effet sur le site : les champs qu'il décrit (cause de perte, canal de réception, source déclarée, notes internes, qualification interne par tags) n'existent pas dans l'admin. Il est conservé comme document d'entrée du chantier Dolibarr. Référence : `docs/rfq/recentrage-perimetre.md`.
+
 Document de l'équipe commerciale, remis avec le lot 1 de la RFQ Commercial Qualification (arbitrages du propriétaire du 25/12/2026, `docs/rfq/ajustements-cibles.md` § 7, plan `docs/rfq/plan-implementation.md`).
 
 L'admin Payload (**Commercial > Demandes de devis**) est le registre unique des demandes, quel que soit leur canal. Ce n'est ni un CRM ni un ERP : pas de workflow imposé, pas de scoring, pas de relance automatique. Les règles ci-dessous sont des consignes de l'équipe. Le logiciel ne contrôle qu'une seule règle : la cause de perte au statut « Perdu ».

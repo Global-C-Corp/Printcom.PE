@@ -1,5 +1,7 @@
 # RFQ Commercial Qualification — étude des ajustements ciblés
 
+> **RFQ recentré (25/12/2026).** Le périmètre a été recentré sur les responsabilités du site : seule la simplification du formulaire public (axe 5) est mise en œuvre. Les axes 1 à 3 (statuts documentés, notes et causes de perte, saisie des e-mails, canal et source) sont reportés au futur chantier Dolibarr ; l'axe 4 (D8) relève du lot 2, non commencé. Référence : `docs/rfq/recentrage-perimetre.md`.
+
 Décision du propriétaire du 25/12/2026, après l'état des lieux (`docs/rfq/qualification-etat-des-lieux.md`) : le chantier n'est pas limité aux procédures hors site. L'étude d'ajustements ciblés du RFQ existant est autorisée, sans transformer Payload en CRM.
 
 Doctrine : **réduire l'effort du client sans réduire la rigueur commerciale.** Exclus : CRM, ERP, scoring, pipeline supplémentaire, automatisation complexe. La conservation des données relève du chantier juridique ; le nettoyage des demandes de test relève du chantier de lancement.
