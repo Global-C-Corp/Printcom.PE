@@ -203,4 +203,31 @@ Les deux décisions sont rendues : périmètre recentré validé, option A reten
   - Contexte absent à la création ;
   - pour une demande historique, Contexte en lecture seule : les tags ne peuvent pas être retirés, la base les conserve.
 
-**Preview.** Sauvegarde, annulation et contrôles : voir le rapport de clôture du chantier, consigné ci-dessous après exécution.
+**Preview** (25/12/2026, accord explicite du propriétaire) :
+
+1. **Préalables vérifiés juste avant l'opération**, en lecture seule :
+   - les sept colonnes du lot 1 sont vides sur la preview, colonne par colonne ;
+   - la production n'a ni migration RFQ ni colonne du lot 1 (dernière migration : `20261219_174349_phase04_readiness`, 0 demande).
+2. **Sauvegarde Neon** `backup/preview-avant-recentrage-rfq-2026-12-25` (`br-sparkling-cherry-bghmq7og`), branche de la preview. Elle est restaurable : on peut l'interroger, et ses données sont identiques à celles de la preview :
+   - même empreinte des demandes ;
+   - 94 produits, 31 tags, 5 collections, 16 migrations ;
+   - sept colonnes et migration du lot 1 présentes.
+
+   Elle est conservée ; sa suppression demandera l'accord du propriétaire.
+
+3. **Annulation de la migration du lot 1** sur la seule preview, en une transaction :
+   - un garde-fou interrompt tout si une colonne n'est pas vide ;
+   - suppression des sept colonnes et des cinq listes ;
+   - suppression de l'inscription de la migration.
+
+   Résultat : 31 demandes, 19 lignes, empreinte inchangée.
+
+4. **Envoi du code** (commit `c0d3617`) : construction Vercel réussie, nouvelle migration `20261225_181054_phase05_rfq_form` appliquée.
+5. **Contrôles après déploiement** :
+   - 31 demandes, 19 lignes et 0 relation, empreinte identique (`480a22d4…`) ;
+   - trois colonnes seulement, vides ;
+   - neuf statuts et 13 tags inchangés ;
+   - formulaire contrôlé sans envoi : listes exactes, date conditionnelle et bornée, aucun débordement à 1440 et 390 pixels ;
+   - contrôle SEO sans problème ;
+   - GA4/GTM non modifié ;
+   - production inchangée.
