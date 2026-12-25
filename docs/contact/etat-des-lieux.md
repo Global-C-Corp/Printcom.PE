@@ -1,6 +1,6 @@
 # Page Contact — état des lieux et contraintes
 
-Chantier « Commercial & Operational Foundation » ouvert le 25/12/2026 par le propriétaire, en commençant par la page Contact. Ce document est une analyse préalable : **rien n'est construit** avant la validation, par le propriétaire, de l'architecture et du contenu éditorial de `/contact`. Règles inchangées : preview exclusivement, design et médias différés, aucun nouveau système de gestion commerciale, aucun merge dans `main`, aucune modification GA4/GTM.
+Chantier « Commercial & Operational Foundation » ouvert le 25/12/2026 par le propriétaire, en commençant par la page Contact. Décision prise depuis : option A, aucun formulaire sur la page (25/12/2026, § 7, décision 4). Ce document est une analyse préalable : **rien n'est construit** avant la validation, par le propriétaire, de l'architecture et du contenu éditorial de `/contact`. Règles inchangées : preview exclusivement, design et médias différés, aucun nouveau système de gestion commerciale, aucun merge dans `main`, aucune modification GA4/GTM.
 
 ## 1. Cadre du CDC
 
@@ -61,7 +61,7 @@ Le nom « Commercial & Operational Foundation » ne figure pas dans le CDC. La p
 ## 6. Contraintes applicables à `/contact`
 
 1. **Contenu** : architecture et textes fournis et validés par le propriétaire, intégrés mot pour mot ; aucune coordonnée, horaire, délai, zone d'intervention ni engagement rédigé ou déduit ; aucun prix.
-2. **Aucun nouveau système** : pas de nouveau formulaire, endpoint, collection, champ, statut, type de demande, notification, e-mail automatique, CRM ni outil tiers. Un formulaire sur la page ne peut être que le formulaire de devis existant, sur le même moteur.
+2. **Aucun nouveau système** : pas de nouveau formulaire, endpoint, collection, champ, statut, type de demande, notification, e-mail automatique, CRM ni outil tiers. Décision du 25/12/2026 : aucun formulaire sur `/contact` (option A), liens vers `/demande-de-devis` et e-mails seulement.
 3. **Conversion** : hiérarchie CTA conservée (« Obtenir mon devis ») ; `/demande-de-devis` reste la page de capture unique, non indexable.
 4. **SEO** : un H1, hiérarchie cohérente, contenu dans le HTML initial ; title, meta description et canonical propres ; `noindex` jusqu'au lancement (Launch Gate), sitemap après le lancement selon la décision d'indexation ; JSON-LD relié aux `@id` Organization et WebSite existants (par exemple `ContactPage` et `BreadcrumbList`), `contactPoint`, téléphone ou adresse seulement s'ils sont confirmés et affichés ; aucun `LocalBusiness` ni Google Business Profile sans décision ; coordonnées identiques partout où elles apparaissent.
 5. **Mesure** : aucun nouvel événement ; un clic e-mail, téléphone ou WhatsApp n'est pas un lead.
@@ -77,7 +77,7 @@ Le nom « Commercial & Operational Foundation » ne figure pas dans le CDC. La p
 1. **Architecture** de la page : sections, ordre et composants.
 2. **Contenu éditorial** : textes, title, meta description, libellés des CTA.
 3. **Coordonnées à publier** : rôles respectifs de `contact@printcom.ma` et `sales@printcom.ma` ; téléphone ; adresse ; horaires ; numéro WhatsApp officiel ; profils sociaux officiels.
-4. **Formulaire** : (A) aucun formulaire sur la page, liens vers `/demande-de-devis` et e-mails ; ou (B) formulaire de devis existant intégré à la page, même moteur, page d'origine `/contact`, sans nouveau champ. Une demande hors devis (partenariat, presse, réclamation) demanderait un type de demande nouveau, donc un changement du modèle, exclu par les règles actuelles.
+4. **Formulaire** — **décidé le 25/12/2026 : option A**, aucun formulaire sur la page ; liens natifs vers `/demande-de-devis` (page de capture unique, inchangée) et vers les adresses e-mail confirmées. Option B (formulaire de devis intégré) écartée. Conséquences : aucune nouvelle surface d'envoi, aucune règle WAF, aucune donnée collectée sur `/contact`, aucun changement du moteur de devis ni de la page d'origine des demandes.
 5. **Indexation** après le lancement : page indexable ou non.
 6. **Navigation** : lien Contact dans le pied de page (prévu par les textes verrouillés, chantier du pied de page global) et/ou dans la barre globale (« éléments corporate validés »).
 7. **« Nous contacter »** d'« À propos » : vers `/contact` une fois la page en place (point 9 de `docs/a-propos/integration.md`).
