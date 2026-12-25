@@ -4,6 +4,8 @@ Préparée le 24/12/2026, à la clôture du chantier « À propos », à la dema
 
 > Mise à jour du 24/12/2026 : chantier ouvert par le propriétaire le même jour (mandat « Implémentation Expo Landing Page V5 », `docs/expo/landing-v5.md`). La landing `/expo` est intégrée en preview et les liens listés ci-dessous y mènent hors production ; en production, ils restent sans lien et `/expo` répond 404 jusqu'à la validation des contenus. Suivi : `docs/expo/integration.md`. Ce document reste l'état de la transition avant ouverture.
 
+> Mise à jour du 25/12/2026 : baselines définitives validées (Architecture V5, Editorial V2 `docs/expo/editorial-v2.md`, Technical SEO V1 actualisé) ; accès « Expo » ajouté à la barre globale hors production. Suivi : `docs/expo/integration.md`.
+
 ## Cadre du CDC
 
 - Positionnement (Partie II, « Trois parcours commerciaux ») : « Expo = project-led : landing commerciale et contact, contenu et navigation à définir en dernier ».
