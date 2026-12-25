@@ -61,7 +61,7 @@ Règles d'affichage :
 | Familles (02) | `/catalogue/<famille>` | Familles publiées seulement |
 | Envoyer ma demande par e-mail (03, 06) | `mailto:sales@printcom.ma` | Adresse affichée sous le bouton en 03 |
 | Découvrir Print (04) | `/catalogue` | `/print` n'existe pas : écart signalé |
-| Découvrir Expo (04) | Aucun lien | `/expo` n'est pas public ; libellé affiché sans lien actif ; aucune page Expo créée |
+| Découvrir Expo (04) | `/expo` hors production ; aucun lien en production | Landing Expo V5 en preview depuis le 24/12/2026 ; en production, libellé sans lien actif jusqu'à la validation des contenus Expo |
 | Collections (05) | `/collections/<slug>` | Collections publiées et complètes seulement |
 | Explorer toutes les collections (05) | `/collections` | Affiché avec la section |
 
@@ -89,7 +89,7 @@ Familles en carrousel (décisions du propriétaire du 24/12/2026 : carrousel à 
 2. **Apostrophes** : le document utilise l'apostrophe droite ('), le reste du site et les noms des familles dans Payload l'apostrophe typographique (’), par exemple « Papeterie d'entreprise » sur la homepage et « Papeterie d’entreprise » dans la navigation. Conservé à l'identique ; harmonisation typographique possible sur accord, sans changer un mot.
 3. **« 92 produits »** : 92 fiches publiées sur la preview ; 79 en production aujourd'hui. Les 13 produits Goodies arrivent en brouillon avec la fusion et seront publiés par l'administrateur. Le texte n'est exact en production qu'avec 92 fiches publiées : à vérifier avant le lancement.
 4. **Découvrir Print** : `/print` n'existe pas ; le bouton mène au catalogue. À arbitrer : créer `/print` ou conserver le catalogue.
-5. **Découvrir Expo** : libellé sans lien tant que `/expo` n'est pas public. Arbitrage du bouton avant le lancement.
+5. **Découvrir Expo** : lien vers `/expo` hors production depuis le 24/12/2026 (landing Expo V5, `docs/expo/integration.md`) ; libellé sans lien en production tant que les contenus Expo ne sont pas validés.
 6. **Visuels de la homepage** : aucun emplacement dans l'admin pour le hero, les panneaux Print et Expo et l'image Open Graph. Les ajouter demande un petit ajout additif au modèle (par exemple un global « Homepage » avec emplacements de visuels), à autoriser. Sans cela, ces visuels seraient placés dans le code.
 7. **Visuels des collections** : les cartes réutilisent le visuel principal de chaque collection (aussi utilisé par sa landing), recadré en 4:3. Un visuel propre aux cartes demanderait un champ supplémentaire.
 8. **Pied de page** : écarts avec la section 08 du document, sans refonte globale dans ce chantier : signature « Printcom.ma — Impression professionnelle… » absente ; groupes « Nos univers » (Print, Expo, Collections) et « Catalogue » (neuf familles) absents ; page Contact inexistante ; adresses contact@printcom.ma et sales@printcom.ma absentes ; libellé « À propos de nous » au lieu de « À propos ». Les pages légales n'y figurent que publiées, comme demandé. Mise à jour du composant global à décider.

@@ -2,6 +2,8 @@
 
 Préparée le 24/12/2026, à la clôture du chantier « À propos », à la demande du propriétaire. Chantier **non ouvert** : MOD-004 (« Expo landing suspendue jusqu'à la fin ; aucun configurateur Expo ») reste en vigueur jusqu'à son ouverture explicite par le propriétaire. Cette préparation ne crée ni code, ni route, ni contenu Expo.
 
+> Mise à jour du 24/12/2026 : chantier ouvert par le propriétaire le même jour (mandat « Implémentation Expo Landing Page V5 », `docs/expo/landing-v5.md`). La landing `/expo` est intégrée en preview et les liens listés ci-dessous y mènent hors production ; en production, ils restent sans lien et `/expo` répond 404 jusqu'à la validation des contenus. Suivi : `docs/expo/integration.md`. Ce document reste l'état de la transition avant ouverture.
+
 ## Cadre du CDC
 
 - Positionnement (Partie II, « Trois parcours commerciaux ») : « Expo = project-led : landing commerciale et contact, contenu et navigation à définir en dernier ».
