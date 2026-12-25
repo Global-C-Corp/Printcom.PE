@@ -2,7 +2,6 @@ import config from '@payload-config'
 import { cacheLife, cacheTag } from 'next/cache'
 import { getPayload, type Where } from 'payload'
 
-import { QUOTE_CONTEXT_GROUPS } from '../../collections/QuoteRequests'
 import { collectionTag, documentTag } from '../cache-tags'
 import { toImage, type ConfigImage } from '../configurator/index.ts'
 import type { TechnicalDetail, TechnicalTerm } from '../product/technical.ts'
@@ -700,28 +699,4 @@ export async function getQuoteProducts(slugs: string[]): Promise<QuoteProduct[]>
     select: { slug: true, title: true },
   })
   return result.docs.map((doc) => ({ id: doc.id, slug: doc.slug, title: doc.title }))
-}
-
-export type QuoteContextOption = { id: number; title: string; group: (typeof QUOTE_CONTEXT_GROUPS)[number] }
-
-/** Tags publiés qui décrivent une demande : statut fichier, quantité, délai (Partie III). */
-export async function getQuoteContext(): Promise<QuoteContextOption[]> {
-  'use cache'
-  cacheLife('hours')
-  cacheTag(collectionTag('tags'))
-  const client = await payload()
-  const result = await client.find({
-    collection: 'tags',
-    ...PUBLIC,
-    where: { group: { in: [...QUOTE_CONTEXT_GROUPS] } },
-    depth: 0,
-    pagination: false,
-    sort: 'title',
-    select: { title: true, group: true },
-  })
-  return result.docs.map((tag) => ({
-    id: tag.id,
-    title: tag.title,
-    group: tag.group as QuoteContextOption['group'],
-  }))
 }

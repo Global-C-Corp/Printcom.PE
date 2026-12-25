@@ -2,7 +2,7 @@
 
 Chantier ouvert le 25/12/2026 par le propriétaire, deuxième étape du Commercial & Operational Foundation (après la page Contact, clôturée le 25/12/2026). Objectif : qualifier efficacement les demandes de devis sans augmenter la friction d'achat ni imposer au client de maîtriser les spécifications techniques.
 
-Ce document est une **analyse en lecture seule**. Aucun code, schéma Payload, statut ni donnée n'a été modifié. Contraintes : aucun nouveau CRM, ERP, formulaire, scoring automatisé ni workflow complexe ; preview exclusivement ; aucun merge dans `main`, aucune modification de la production, de GA4 ni de GTM.
+Ce document est une **analyse en lecture seule**. Aucun code, schéma Payload, statut ni donnée n'a été modifié. État décrit : avant le lot 1 du 25/12/2026 (formulaire, champs de l'admin et canal modifiés depuis, voir `docs/rfq/plan-implementation.md` § 10). Contraintes : aucun nouveau CRM, ERP, formulaire, scoring automatisé ni workflow complexe ; preview exclusivement ; aucun merge dans `main`, aucune modification de la production, de GA4 ni de GTM.
 
 Sources : CDC maître (Partie I §3 et §5, Partie II §9, Partie III « Tags contrôlés », T5, T9, T13, T15, T16, Partie V), `src/collections/QuoteRequests.ts`, `src/components/QuoteForm.tsx`, `src/lib/quote/validate.ts`, `src/app/(frontend)/demande-de-devis/`, `src/lib/access.ts`, `src/lib/analytics.ts`, `docs/fiche-donnees-personnelles.md` ; comptages en lecture seule sur les bases (aucune donnée personnelle consultée).
 

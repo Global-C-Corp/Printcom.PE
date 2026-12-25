@@ -4,25 +4,19 @@ import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 
 import { readOrigin, track, trackLead } from '@/lib/analytics'
-import type { PrivacyNotice, QuoteContextOption } from '@/lib/data'
+import type { PrivacyNotice } from '@/lib/data'
+import { desiredDateBounds, FILE_STATUS_OPTIONS, TIMING_OPTIONS, TIMING_WITH_DATE } from '@/lib/quote/qualification'
 import { MESSAGE_MIN_WITHOUT_PRODUCT } from '@/lib/quote/validate'
 import { countLabel, withItem, type RfqItem } from '@/lib/rfq'
 import { paths } from '@/lib/urls'
 
 import { rfq, useHydrated, useRfqItems } from './rfq/store'
 
-/** Libellés des groupes de tags (Partie III), repris de la taxonomie. */
-const GROUP_LABELS: Record<QuoteContextOption['group'], string> = {
-  statut_fichier: 'Statut fichier',
-  quantite: 'Quantité',
-  delai: 'Délai',
-}
-
-type Errors = Partial<Record<'name' | 'company' | 'email' | 'phone' | 'message' | 'items' | 'form', string>>
+type Field = 'name' | 'company' | 'email' | 'phone' | 'message' | 'items' | 'fileStatus' | 'timing' | 'desiredDate'
+type Errors = Partial<Record<Field | 'form', string>>
 
 type Props = {
   quotesOpen: boolean
-  contextOptions: QuoteContextOption[]
   /** Mention validée par le juriste (page Confidentialité publiée), sinon emplacement à valider. */
   notice: PrivacyNotice | null
   source: string
@@ -41,17 +35,22 @@ const singleSlug = (items: RfqItem[]): string | null => (items.length === 1 ? it
 /**
  * Demande de devis unifiée (CDC T9, 22/12/2026) : produit présélectionné, liste multiproduit ou
  * demande générale. Quantité facultative par ligne, besoin libre, coordonnées professionnelles
- * (Entreprise obligatoire), aucun choix technique imposé. Validation serveur, référence affichée
+ * (Entreprise obligatoire), aucun choix technique imposé. Réponses facultatives (25/12/2026) :
+ * statut fichier et délai, date souhaitée seulement avec « J'ai une date précise ». Validation
+ * serveur, référence affichée
  * uniquement après enregistrement ; en cas d'erreur, la saisie et la liste sont conservées.
  * Libellés provisoires (copywriting en Phase 05). Aucun prix ni engagement de délai.
  */
-export function QuoteForm({ quotesOpen, contextOptions, notice, source, preselected = null }: Props) {
+export function QuoteForm({ quotesOpen, notice, source, preselected = null }: Props) {
   const id = useId()
   const stored = useRfqItems()
   const hydrated = useHydrated()
   const [errors, setErrors] = useState<Errors>({})
   const [sending, setSending] = useState(false)
   const [done, setDone] = useState<{ reference: string; items: RfqItem[] } | null>(null)
+  // Délai choisi : ouvre le champ facultatif « Date souhaitée » (bornes calculées à l'ouverture).
+  const [timing, setTiming] = useState('')
+  const [dateBounds, setDateBounds] = useState<{ min: string; max: string } | null>(null)
   // Identifiant d'envoi conservé entre deux tentatives : un double envoi ne crée qu'une demande.
   const submissionId = useRef<string | null>(null)
   const summaryRef = useRef<HTMLDivElement>(null)
@@ -91,9 +90,6 @@ export function QuoteForm({ quotesOpen, contextOptions, notice, source, preselec
     )
   }
 
-  const groups = (Object.keys(GROUP_LABELS) as QuoteContextOption['group'][])
-    .map((group) => ({ group, options: contextOptions.filter((o) => o.group === group) }))
-    .filter(({ options }) => options.length > 0)
   const needRequired = listReady && items.length === 0
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -118,10 +114,9 @@ export function QuoteForm({ quotesOpen, contextOptions, notice, source, preselec
           message: form.get('message'),
           website: form.get('website'),
           items: sent.map((item) => ({ slug: item.slug, quantity: item.quantity })),
-          context: groups.flatMap(({ group }) => {
-            const value = Number(form.get(`context-${group}`))
-            return Number.isInteger(value) && value > 0 ? [value] : []
-          }),
+          fileStatus: form.get('fileStatus'),
+          timing: form.get('timing'),
+          desiredDate: timing === TIMING_WITH_DATE ? form.get('desiredDate') : undefined,
           source,
           ...readOrigin(),
         }),
@@ -300,25 +295,53 @@ export function QuoteForm({ quotesOpen, contextOptions, notice, source, preselec
           {errorText('message')}
         </div>
 
-        {groups.length > 0 && (
-          <div className="grid gap-16 md:grid-cols-3">
-            {groups.map(({ group, options }) => (
-              <div key={group}>
-                <label htmlFor={`${id}-context-${group}`} className="text-14 font-medium">
-                  {GROUP_LABELS[group]} <span className="font-normal text-muted">(facultatif)</span>
-                </label>
-                <select id={`${id}-context-${group}`} name={`context-${group}`} defaultValue="" className={input}>
-                  <option value="">À préciser</option>
-                  {options.map((option) => (
-                    <option key={option.id} value={option.id}>
-                      {option.title}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            ))}
+        <div className="grid gap-16 md:grid-cols-2">
+          <div>
+            <label htmlFor={`${id}-fileStatus`} className="text-14 font-medium">
+              Statut fichier <span className="font-normal text-muted">(facultatif)</span>
+            </label>
+            <select {...field('fileStatus')} defaultValue="" className={input}>
+              <option value="">À préciser</option>
+              {FILE_STATUS_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            {errorText('fileStatus')}
           </div>
-        )}
+          <div>
+            <label htmlFor={`${id}-timing`} className="text-14 font-medium">
+              Délai <span className="font-normal text-muted">(facultatif)</span>
+            </label>
+            <select
+              {...field('timing')}
+              value={timing}
+              onChange={(event) => {
+                setTiming(event.target.value)
+                if (event.target.value === TIMING_WITH_DATE) setDateBounds(desiredDateBounds())
+              }}
+              className={input}
+            >
+              <option value="">À préciser</option>
+              {TIMING_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            {errorText('timing')}
+            {timing === TIMING_WITH_DATE && (
+              <div className="mt-16">
+                <label htmlFor={`${id}-desiredDate`} className="text-14 font-medium">
+                  Date souhaitée <span className="font-normal text-muted">(facultatif)</span>
+                </label>
+                <input {...field('desiredDate')} type="date" min={dateBounds?.min} max={dateBounds?.max} className={input} />
+                {errorText('desiredDate')}
+              </div>
+            )}
+          </div>
+        </div>
 
         <div className="grid gap-16 md:grid-cols-2">
           <div>

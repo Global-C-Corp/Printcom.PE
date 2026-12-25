@@ -1,6 +1,6 @@
 # RFQ Commercial Qualification — plan d'implémentation
 
-Plan établi le 25/12/2026 après les arbitrages du propriétaire du même jour (`docs/rfq/ajustements-cibles.md`, § 7), validé le même jour avec deux corrections : cause de perte conservée quand la demande quitte « Perdu » ; canal non renseigné pour les demandes existantes dont l'origine n'est pas établie. Lot 1 lancé sur la branche de travail et la preview seulement ; lot 2 soumis à une validation séparée. Aucun merge dans `main`, aucune modification de la production ni de GA4/GTM.
+Plan établi le 25/12/2026 après les arbitrages du propriétaire du même jour (`docs/rfq/ajustements-cibles.md`, § 7), validé le même jour avec deux corrections : cause de perte conservée quand la demande quitte « Perdu » ; canal non renseigné pour les demandes existantes dont l'origine n'est pas établie. Lot 1 mis en œuvre sur la branche de travail et la preview seulement (état et écarts : § 10) ; lot 2 soumis à une validation séparée. Aucun merge dans `main`, aucune modification de la production ni de GA4/GTM.
 
 Exclus : CRM, ERP, scoring, historique complexe, automatisation commerciale. Les neuf statuts, les rôles, les permissions existantes, le moteur de devis unifié et les données existantes restent inchangés.
 
@@ -260,3 +260,23 @@ Principe autorisé le 25/12/2026 : un e-mail interne vers `sales@printcom.ma`, s
 - README (guide de l'admin), CLAUDE.md ;
 - fiche données personnelles : notes, canal, source déclarée, réponses et date souhaitée ;
 - guide de traitement.
+
+## 10. État du lot 1 (25/12/2026)
+
+Lot 1 mis en œuvre sur la branche de travail, preview uniquement. Lot 2 non commencé.
+
+Réalisé :
+
+- listes fermées et règles pures : `src/lib/quote/qualification.ts` (tests `qualification.test.ts`) ;
+- collection : champs du § 2, accès des champs du § 5, hook de canal, contrôle de la cause de perte ;
+- migration `20261225_162820_phase05_rfq_qualification` : cinq types et sept colonnes facultatives, sans remplissage ni valeur par défaut ;
+- endpoint et validation (§ 4) ; formulaire public (§ 6) ; lecture des tags retirée de la page et de la couche de données ;
+- guide `docs/rfq/guide-traitement.md` ; CDC, README, CLAUDE.md et fiche données personnelles mis à jour.
+
+Écarts par rapport au plan, sans effet sur les décisions :
+
+1. **Cause de perte contrôlée par un hook de collection** (avant validation) plutôt que par la validation du champ : Payload ne valide pas un champ absent d'une modification partielle par l'API. Même règle et même message, contrôle plus sûr ; l'erreur s'affiche sous le champ dans l'admin.
+2. **Script `verify-content`** : deux comptages périmés depuis le référentiel technique V2 du 23/12/2026 (33 termes, 558 relations validées) corrigés pour que le script passe à nouveau sur une base neuve. Aucun changement de données.
+3. **Libellés** avec apostrophe typographique (« Besoin d’accompagnement », « J’ai une date précise »), comme le reste de l'interface.
+4. **Formulaire** : Statut fichier et Délai sur deux colonnes en desktop, Date souhaitée sous Délai ; une colonne sur mobile.
+5. **Format de la date** : le sélecteur natif du navigateur affiche la date dans la langue du navigateur du visiteur.

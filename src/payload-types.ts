@@ -672,7 +672,7 @@ export interface Campaign {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Demandes reçues depuis le site. Données personnelles : accès réservé à l’équipe. Aucun prix ni engagement de délai.
+ * Demandes reçues depuis le site ou saisies par l’équipe (demandes reçues par e-mail). Données personnelles : accès réservé à l’équipe. Aucun prix ni engagement de délai.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "quote-requests".
@@ -680,18 +680,49 @@ export interface Campaign {
 export interface QuoteRequest {
   id: number;
   reference?: string | null;
+  /**
+   * Définitions et transitions : guide de traitement des demandes. « Gagné » = devis accepté, ni commande exécutée ni chiffre d’affaires réalisé.
+   */
   status:
     'nouveau' | 'qualifie' | 'devis-envoye' | 'negociation' | 'gagne' | 'perdu' | 'differe' | 'non-qualifie' | 'annule';
+  /**
+   * Obligatoire au statut Perdu. Conservée si le statut change : comptée comme perte seulement au statut Perdu.
+   */
+  lossReason?:
+    | (
+        | 'prix'
+        | 'delai'
+        | 'faisabilite-technique'
+        | 'concurrent-retenu'
+        | 'conditions-commerciales'
+        | 'projet-abandonne'
+        | 'absence-reponse'
+        | 'autre'
+        | 'inconnue'
+      )
+    | null;
+  /**
+   * Automatique : formulaire du site, ou e-mail pour une demande saisie par l’équipe. Vide : demande antérieure au 25/12/2026, origine non établie.
+   */
+  channel?: ('site' | 'email') | null;
+  /**
+   * Comment le prospect a connu Printcom, selon sa déclaration. « Inconnue » : question posée sans réponse ; vide : non renseignée.
+   */
+  declaredSource?:
+    | ('google' | 'linkedin' | 'prospection-directe' | 'recommandation' | 'client-existant' | 'autre' | 'inconnue')
+    | null;
   submissionId?: string | null;
   name: string;
   company: string;
   email: string;
   phone?: string | null;
   message?: string | null;
+  fileStatus?: ('pret' | 'en-preparation' | 'accompagnement' | 'indetermine') | null;
   /**
-   * Décrit la demande. Ne constitue pas une promesse de délai.
+   * Réponse du prospect. Ne constitue pas une promesse de délai.
    */
-  context?: (number | Tag)[] | null;
+  timing?: ('aucune-date' | 'des-que-possible' | 'date-precise') | null;
+  desiredDate?: string | null;
   /**
    * Liste envoyée par le visiteur, dans son ordre. Le nom est celui de la fiche au moment de l’envoi. Vide : demande générale.
    */
@@ -704,9 +735,13 @@ export interface QuoteRequest {
       }[]
     | null;
   /**
-   * Premier produit de la demande (liste complète : « Produits demandés »).
+   * Réservée à l’équipe : statut fichier, quantité et délai selon la taxonomie (Gabarit requis, BAT requis…). Ne constitue pas une promesse de délai.
    */
-  product?: (number | null) | Product;
+  context?: (number | Tag)[] | null;
+  /**
+   * Échanges, relances, objections (« date — initiales — note »). Réservé à l’équipe : seulement ce qui sert au traitement de la demande.
+   */
+  internalNotes?: string | null;
   /**
    * Choix envoyés avec l’ancien configurateur, avant le 22/12/2026. Conservés tels quels.
    */
@@ -719,6 +754,13 @@ export interface QuoteRequest {
     | number
     | boolean
     | null;
+  /**
+   * Premier produit de la demande (liste complète : « Produits demandés »).
+   */
+  product?: (number | null) | Product;
+  /**
+   * Attribution technique, automatique pour les demandes du site.
+   */
   source?: string | null;
   entryPage?: string | null;
   /**
@@ -1074,13 +1116,18 @@ export interface CampaignsSelect<T extends boolean = true> {
 export interface QuoteRequestsSelect<T extends boolean = true> {
   reference?: T;
   status?: T;
+  lossReason?: T;
+  channel?: T;
+  declaredSource?: T;
   submissionId?: T;
   name?: T;
   company?: T;
   email?: T;
   phone?: T;
   message?: T;
-  context?: T;
+  fileStatus?: T;
+  timing?: T;
+  desiredDate?: T;
   items?:
     | T
     | {
@@ -1089,8 +1136,10 @@ export interface QuoteRequestsSelect<T extends boolean = true> {
         quantity?: T;
         id?: T;
       };
-  product?: T;
+  context?: T;
+  internalNotes?: T;
   configuration?: T;
+  product?: T;
   source?: T;
   entryPage?: T;
   referrerHost?: T;

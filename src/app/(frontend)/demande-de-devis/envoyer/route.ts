@@ -1,9 +1,10 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
-import { getQuoteContext, getQuoteProducts } from '@/lib/data'
+import { getQuoteProducts } from '@/lib/data'
 import { env } from '@/lib/env'
 import { quotesOpen } from '@/lib/quote/open'
+import { storedDay } from '@/lib/quote/qualification'
 import { MAX_BODY_BYTES, validateQuote, type QuoteErrors } from '@/lib/quote/validate.ts'
 
 /**
@@ -87,10 +88,6 @@ export async function POST(request: Request): Promise<Response> {
     return { product: product.id, title: product.title, quantity: item.quantity }
   })
 
-  // Seuls les tags publiés des groupes fichier, quantité et délai sont acceptés.
-  const allowed = new Set((await getQuoteContext()).map((tag) => tag.id))
-  const context = input.context.filter((id) => allowed.has(id))
-
   const payload = await getPayload({ config })
   try {
     const created = await payload.create({
@@ -106,7 +103,10 @@ export async function POST(request: Request): Promise<Response> {
         email: input.email,
         phone: input.phone,
         message: input.message,
-        context,
+        // Réponses facultatives du prospect ; canal attribué par la collection (formulaire du site).
+        fileStatus: input.fileStatus,
+        timing: input.timing,
+        desiredDate: input.desiredDate ? storedDay(input.desiredDate) : null,
         items: lines,
         product: lines[0]?.product ?? null,
         source: input.source,

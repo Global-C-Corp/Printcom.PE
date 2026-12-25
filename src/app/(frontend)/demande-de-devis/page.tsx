@@ -7,7 +7,7 @@ import { Container } from '@/components/Container'
 import { QuoteForm } from '@/components/QuoteForm'
 import { Skeleton } from '@/components/Skeleton'
 import { offerAnchor, offerSlug } from '@/lib/campaign/landing'
-import { getCampaign, getPrivacyNotice, getProduct, getQuoteContext } from '@/lib/data'
+import { getCampaign, getPrivacyNotice, getProduct } from '@/lib/data'
 import { expoAvailable } from '@/lib/expo-content'
 import { quotesOpen } from '@/lib/quote/open'
 import { pageMetadata } from '@/lib/seo/metadata'
@@ -41,10 +41,9 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
   const produit = slugParam(params.produit)
   const collection = slugParam(params.collection)
   const offre = slugParam(params.offre)
-  const [product, campaign, contextOptions, notice] = await Promise.all([
+  const [product, campaign, notice] = await Promise.all([
     produit ? getProduct(produit) : null,
     collection ? getCampaign(collection) : null,
-    getQuoteContext(),
     getPrivacyNotice(),
   ])
   // Offre reconnue seulement si elle figure dans la collection publiée (validation côté serveur).
@@ -77,7 +76,6 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
       <div className="mt-32 min-h-screen">
         <QuoteForm
           quotesOpen={quotesOpen()}
-          contextOptions={contextOptions}
           notice={notice}
           preselected={product ? { slug: product.slug, title: product.title } : null}
           source={

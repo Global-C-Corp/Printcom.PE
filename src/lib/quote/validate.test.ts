@@ -27,7 +27,8 @@ test('validateQuote : normalise une demande valide', () => {
   assert.equal(result.value.name, 'Test Démo')
   assert.equal(result.value.email, 'demo@example.com')
   assert.equal(result.value.message, 'Ligne 1\nLigne 2')
-  assert.deepEqual(result.value.context, [3, 5])
+  // Anciens tags de contexte : plus lus depuis le 25/12/2026 (qualification interne de l'équipe).
+  assert.equal('context' in result.value, false)
   assert.deepEqual(result.value.items, [
     { slug: 'cartes-de-visite', quantity: '500 ex.' },
     { slug: 'flyers', quantity: null },
@@ -88,8 +89,6 @@ test('validateQuote : rejette les entrées malformées ou excessives', () => {
     { ...valid, items: [{ slug: 'flyers', quantity: 500 }] },
     { ...valid, items: [{ slug: 'flyers', quantity: 'x'.repeat(41) }] },
     { ...valid, items: Array.from({ length: 31 }, (_, i) => ({ slug: `produit-${i}` })) },
-    { ...valid, context: ['1'] },
-    { ...valid, context: Array.from({ length: 11 }, (_, i) => i + 1) },
     { ...valid, source: 'https://ailleurs.example' },
     { ...valid, message: 'x'.repeat(4001) },
   ]) {
@@ -143,5 +142,114 @@ test('validateQuote : origine du lead conservée si valide, ignorée sinon, jama
       assert.equal(result.value.entryPage, null)
       assert.equal(result.value.referrerHost, null)
     }
+  }
+})
+
+// --- Réponses facultatives du prospect (arbitrages du 25/12/2026) ---------------------------------
+
+/** 25/12/2026, 10 h UTC : 11 h à Casablanca, même jour. */
+const NOW = new Date('2026-12-25T10:00:00Z')
+
+test('validateQuote : demande minimale sans réponse facultative, aucun champ obligatoire ajouté', () => {
+  const { context: _context, ...minimal } = valid
+  const result = validateQuote(minimal, NOW)
+  assert.equal(result.ok, true)
+  if (result.ok) {
+    assert.equal(result.value.fileStatus, null)
+    assert.equal(result.value.timing, null)
+    assert.equal(result.value.desiredDate, null)
+  }
+})
+
+test('validateQuote : statut fichier et délai, listes fermées', () => {
+  for (const fileStatus of ['pret', 'en-preparation', 'accompagnement', 'indetermine']) {
+    const result = validateQuote({ ...valid, fileStatus }, NOW)
+    assert.equal(result.ok && result.value.fileStatus, fileStatus)
+  }
+  for (const timing of ['aucune-date', 'des-que-possible', 'date-precise']) {
+    const result = validateQuote({ ...valid, timing }, NOW)
+    assert.equal(result.ok && result.value.timing, timing)
+  }
+  const empty = validateQuote({ ...valid, fileStatus: '', timing: null }, NOW)
+  assert.equal(empty.ok, true)
+  if (empty.ok) assert.deepEqual([empty.value.fileStatus, empty.value.timing], [null, null])
+  for (const [key, value] of [
+    ['fileStatus', 'fichier-pret'],
+    ['fileStatus', 'gabarit-requis'],
+    ['fileStatus', 3],
+    ['timing', 'urgent'],
+    ['timing', 'date-imperative'],
+  ] as const) {
+    const result = validateQuote({ ...valid, [key]: value }, NOW)
+    assert.equal(result.ok, false, `${key}=${value}`)
+    if (!result.ok) assert.ok(result.errors[key])
+  }
+})
+
+test('validateQuote : date souhaitée lue seulement avec « J’ai une date précise »', () => {
+  const withDate = (desiredDate: unknown, timing: unknown = 'date-precise') =>
+    validateQuote({ ...valid, timing, desiredDate }, NOW)
+  for (const day of ['2026-12-25', '2027-06-30', '2029-12-25']) {
+    const result = withDate(day)
+    assert.equal(result.ok && result.value.desiredDate, day, day)
+  }
+  for (const empty of ['', null, undefined]) {
+    const result = withDate(empty)
+    assert.equal(result.ok && result.value.desiredDate, null)
+  }
+  for (const [day, expected] of [
+    ['2026-12-24', 'passée'],
+    ['2029-12-26', 'lointaine'],
+    ['2027-02-30', 'invalide'],
+    ['25/12/2027', 'invalide'],
+    ['2027-12-25T10:00', 'invalide'],
+    [20271225, 'invalide'],
+  ] as const) {
+    const result = withDate(day)
+    assert.equal(result.ok, false, String(day))
+    if (!result.ok) assert.match(result.errors.desiredDate ?? '', new RegExp(expected))
+  }
+  // Autre délai : la date est ignorée, même malformée, et n'est jamais enregistrée.
+  for (const timing of ['aucune-date', 'des-que-possible', '']) {
+    const result = withDate('n’importe quoi', timing)
+    assert.equal(result.ok, true, timing)
+    if (result.ok) assert.equal(result.value.desiredDate, null)
+  }
+})
+
+test('validateQuote : jour de référence à Casablanca, pas en UTC', () => {
+  // 01/07/2026, 23 h 30 UTC : déjà le 02/07 à Casablanca (UTC+1 à cette date dans la base des fuseaux).
+  const late = new Date('2026-07-01T23:30:00Z')
+  const past = validateQuote({ ...valid, timing: 'date-precise', desiredDate: '2026-07-01' }, late)
+  assert.equal(past.ok, false)
+  const today = validateQuote({ ...valid, timing: 'date-precise', desiredDate: '2026-07-02' }, late)
+  assert.equal(today.ok, true)
+})
+
+test('validateQuote : champs internes et statut ignorés, jamais transmis', () => {
+  const result = validateQuote(
+    {
+      ...valid,
+      status: 'gagne',
+      internalNotes: 'note',
+      lossReason: 'prix',
+      channel: 'email',
+      declaredSource: 'google',
+      reference: 'DV-20260101-AAAAAA',
+    },
+    NOW,
+  )
+  assert.equal(result.ok, true)
+  if (!result.ok) return
+  for (const key of [
+    'status',
+    'internalNotes',
+    'lossReason',
+    'channel',
+    'declaredSource',
+    'reference',
+    'context',
+  ]) {
+    assert.equal(key in result.value, false, key)
   }
 })

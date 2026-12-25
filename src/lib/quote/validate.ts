@@ -1,10 +1,23 @@
 import { isProductSlug, QUANTITY_MAX_LENGTH, RFQ_MAX_ITEMS } from '../rfq.ts'
+import {
+  DESIRED_DATE_MAX_YEARS,
+  desiredDateProblem,
+  FILE_STATUS_OPTIONS,
+  readOption,
+  TIMING_OPTIONS,
+  TIMING_WITH_DATE,
+  type FileStatus,
+  type Timing,
+} from './qualification.ts'
 
 /**
  * Validation stricte d'une demande de devis reçue du navigateur (CDC T9, T13), sans dépendance.
  * Moteur unifié (22/12/2026) : zéro, un ou plusieurs produits, quantité facultative par ligne, aucun
  * choix technique imposé. Sans produit, le besoin décrit est obligatoire : c'est la demande.
- * Seules les coordonnées utiles sont demandées (Partie I §5). Tout champ inconnu est ignoré.
+ * Seules les coordonnées utiles sont demandées (Partie I §5). Tout champ inconnu est ignoré, dont les
+ * champs internes de l'équipe (statut, notes, cause de perte, canal, source déclarée) et les anciens
+ * tags de contexte. Réponses facultatives du prospect (25/12/2026) : statut fichier, délai et date
+ * souhaitée, lue seulement avec « J'ai une date précise ». Aucun champ obligatoire ajouté.
  */
 
 export const MAX_BODY_BYTES = 16 * 1024
@@ -21,7 +34,10 @@ export type QuoteInput = {
   phone: string | null
   message: string | null
   items: QuoteItemInput[]
-  context: number[]
+  fileStatus: FileStatus | null
+  timing: Timing | null
+  /** Jour seul AAAA-MM-JJ, présent seulement avec « J'ai une date précise ». */
+  desiredDate: string | null
   source: string | null
   entryPage: string | null
   referrerHost: string | null
@@ -75,6 +91,7 @@ const readItems = (raw: Record<string, unknown>): { items: QuoteItemInput[]; err
 
 export const validateQuote = (
   body: unknown,
+  now: Date = new Date(),
 ): { ok: true; value: QuoteInput } | { ok: false; errors: QuoteErrors; spam?: true } => {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return { ok: false, errors: { form: 'Demande illisible.' } }
@@ -112,18 +129,27 @@ export const validateQuote = (
       'Décrivez votre besoin (10 caractères au moins) ou ajoutez un produit à votre demande.'
   }
 
-  const rawContext = raw.context ?? []
-  const context: number[] = []
-  if (!Array.isArray(rawContext) || rawContext.length > 10) {
-    errors.form = 'Contexte invalide.'
-  } else {
-    for (const id of rawContext) {
-      if (!Number.isInteger(id) || (id as number) <= 0) {
-        errors.form = 'Contexte invalide.'
-        break
-      }
-      if (!context.includes(id as number)) context.push(id as number)
-    }
+  const fileStatus = readOption(FILE_STATUS_OPTIONS, raw.fileStatus)
+  if (fileStatus === undefined) errors.fileStatus = 'Statut fichier invalide.'
+
+  const timing = readOption(TIMING_OPTIONS, raw.timing)
+  if (timing === undefined) errors.timing = 'Délai invalide.'
+
+  // Date souhaitée : facultative, lue seulement avec « J'ai une date précise », ignorée sinon.
+  let desiredDate: string | null = null
+  if (
+    timing === TIMING_WITH_DATE &&
+    raw.desiredDate !== undefined &&
+    raw.desiredDate !== null &&
+    raw.desiredDate !== ''
+  ) {
+    const day = typeof raw.desiredDate === 'string' ? raw.desiredDate.trim() : ''
+    const problem = desiredDateProblem(day, now)
+    if (problem === 'format') errors.desiredDate = 'Date souhaitée invalide.'
+    else if (problem === 'past') errors.desiredDate = 'La date souhaitée ne peut pas être passée.'
+    else if (problem === 'far') {
+      errors.desiredDate = `Date souhaitée trop lointaine (${DESIRED_DATE_MAX_YEARS} ans au maximum).`
+    } else desiredDate = day
   }
 
   const source = text(raw.source)
@@ -144,7 +170,9 @@ export const validateQuote = (
       phone: phone || null,
       message: message || null,
       items,
-      context,
+      fileStatus: fileStatus ?? null,
+      timing: timing ?? null,
+      desiredDate,
       source: source || null,
       entryPage: PATH.test(entryPage) ? entryPage : null,
       referrerHost: HOST.test(referrerHost) ? referrerHost : null,
