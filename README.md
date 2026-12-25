@@ -226,8 +226,9 @@ Anciennes adresses du site printcom.ma actuel (relevé du 20/12/2026, par les li
 1. Charte : tokens Printcom (DTCG) et icônes Streamline (sélection et licence).
 2. Contenus commerciaux et SEO des 9 familles, des 92 entrées produits cibles, des référentiels techniques et des collections du CDC, offres, bundles, contenus de conversion et métadonnées SEO compris.
 3. Juridique : textes du juriste pour les quatre pages, la mention du formulaire et le bandeau ; réponses aux questions de la fiche de faits.
-4. Expo : chantier clôturé le 25/12/2026 ; restent les réalisations documentées et autorisées pour le Portfolio, les médias et l'ouverture en production sur accord, voir `docs/expo/integration.md` ; pour la homepage V7, approbation de la preview, puis direction artistique et visuels.
-5. Au lancement : accord pour le forfait Vercel Pro, le forfait Neon avant les premières données clients réelles, l'accès DNS et l'export Search Console des anciennes adresses.
+4. Expo : chantier clôturé le 25/12/2026 ; restent les réalisations documentées et autorisées pour le Portfolio et les médias ; ouverture en production avec le lancement global (décision du 25/12/2026), voir `docs/expo/integration.md` ; pour la homepage V7, approbation de la preview, puis direction artistique et visuels.
+5. Commercial & Operational Foundation (ouvert le 25/12/2026) : page Contact, état des lieux et contraintes dans `docs/contact/etat-des-lieux.md` ; architecture et contenu éditorial à valider par le propriétaire avant toute construction.
+6. Au lancement : accord pour le forfait Vercel Pro, le forfait Neon avant les premières données clients réelles, l'accès DNS et l'export Search Console des anciennes adresses.
 
 Goodies : décision du 22/12/2026 (CDC, Partie III et V), mise en œuvre le 22/12/2026 sur la branche de travail. Famille standard de treize produits, mêmes règles que les autres familles ; exceptions historiques retirées du code (règle `familyEmpty`, demande sur étude) ; `/catalogue/goodies` canonique et redirection 308 depuis `/produits/goodies` conservées ; treize produits créés en brouillon (migration `phase05_goodies_products`).
 
@@ -322,7 +323,7 @@ Homepage V7 (chantier ouvert et clôturé le 24/12/2026 sur la preview, CDC Part
 
 Landing Expo (CDC MOD-004 et Partie V), preview uniquement ; baselines définitives validées par le propriétaire le 25/12/2026 (Architecture V5, Editorial V2, Technical SEO V1 actualisé avec les métadonnées V2) ; chantier clôturé le 25/12/2026 après sa validation visuelle (mode de validation conservé hors production ; éléments reportés traités dans leurs chantiers) :
 
-- Sources : mandat V5 (architecture) recopié à l'identique dans `docs/expo/landing-v5.md` ; Editorial V2 versionné à l'identique dans `docs/expo/editorial-v2.md` ; textes dans `src/lib/expo-content/index.ts` (test de correspondance exacte et ordonnée `content.test.ts`) ; sections dans `src/components/expo/`, page `src/app/(frontend)/expo/page.tsx` ; pied de page global inchangé (section 10).
+- Sources : mandat V5 (architecture) recopié à l'identique dans `docs/expo/landing-v5.md` ; Editorial V2 versionné à l'identique dans `docs/expo/editorial-v2.md` (nombre de H3 corrigé par le propriétaire le 25/12/2026 : 26 hors Portfolio et navigation globale) ; textes dans `src/lib/expo-content/index.ts` (test de correspondance exacte et ordonnée `content.test.ts`) ; sections dans `src/components/expo/`, page `src/app/(frontend)/expo/page.tsx` ; pied de page global inchangé (section 10).
 - Rendu public : sections 01 à 05 et 07 à 09 ; Portfolio masqué intégralement tant qu'aucune réalisation documentée et autorisée n'est disponible, visible dans le seul mode de validation structurelle (`/expo?validation=structure`, hors production).
 - Navigation : accès « Expo » dans la barre globale (T7), seulement là où `/expo` est servie.
 - Destinations : devis unifié avec contexte Expo (`/demande-de-devis?univers=expo`, page d'origine `/expo`), ancre `#solutions`, familles publiées du cross-selling, `mailto:sales@printcom.ma`.
