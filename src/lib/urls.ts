@@ -16,6 +16,8 @@ export const paths = {
   about: () => '/a-propos',
   /** Landing Expo V5 (24/12/2026) : servie hors production tant que ses contenus ne sont pas validés. */
   expo: () => '/expo',
+  /** Page Contact V1 (25/12/2026) : canaux de contact, aucun formulaire (option A). */
+  contact: () => '/contact',
   /** Pages légales : la clé de la liste fermée est l'adresse (src/lib/legal.ts). */
   legal: (page: LegalPageKey) => `/${page}`,
   /**

@@ -403,7 +403,7 @@ export function AboutTestimonials({ items }: { items: readonly Testimonial[] }) 
 
 /**
  * 08. Commercial Conversion : bloc CTA unique. Devis vers `/demande-de-devis` ; « Nous contacter »
- * différé tant que la page Contact n'existe pas ; courriel direct `sales@printcom.ma` (mailto).
+ * vers `/contact` (Contact V1, décision du 25/12/2026) ; courriel direct `sales@printcom.ma` (mailto).
  */
 export function AboutConversion() {
   const { conversion } = ABOUT
@@ -431,7 +431,10 @@ export function AboutConversion() {
             action={{ href: ABOUT_LINKS.quote, label: conversion.primaryCta }}
             className={primary}
           />
-          <DeferredAction label={conversion.secondaryCta} />
+          <ActionLink
+            action={{ href: ABOUT_LINKS.contact, label: conversion.secondaryCta }}
+            className={secondary}
+          />
         </div>
         <p className="mt-24 text-17">
           {before}

@@ -203,6 +203,38 @@ export const expoPage = (args: {
   },
 ]
 
+/**
+ * Page Contact V1 (25/12/2026) : ContactPage et BreadcrumbList, reliés aux `@id` Organization et
+ * WebSite du layout, sans entité concurrente. Aucun contactPoint, téléphone, adresse ni LocalBusiness
+ * (Technical SEO V1 : aucune donnée de contact non validée, aucune duplication d'entité).
+ */
+export const contactPage = (args: {
+  url: string
+  siteUrl: string
+  homeUrl: string
+  name: string
+  description: string
+}): Node[] => [
+  {
+    '@type': 'ContactPage',
+    '@id': `${args.url}#webpage`,
+    url: args.url,
+    name: args.name,
+    description: args.description,
+    inLanguage: 'fr-MA',
+    isPartOf: { '@id': ids.website(args.siteUrl) },
+    about: { '@id': ids.organization(args.siteUrl) },
+    breadcrumb: { '@id': `${args.url}#breadcrumb` },
+  },
+  {
+    '@id': `${args.url}#breadcrumb`,
+    ...breadcrumbList([
+      { name: 'Accueil', url: args.homeUrl },
+      { name: 'Contact', url: args.url },
+    ]),
+  },
+]
+
 export const graph = (...nodes: Node[]): Node => ({
   '@context': 'https://schema.org',
   '@graph': nodes,

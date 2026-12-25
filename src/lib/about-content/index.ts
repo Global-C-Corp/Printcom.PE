@@ -224,7 +224,7 @@ export const ABOUT = {
       'Communiquez-nous vos besoins, vos objectifs et vos exigences. Nous étudions votre demande pour vous soumettre une proposition adaptée.',
     ],
     primaryCta: 'Obtenir mon devis',
-    // Page Contact inexistante : destination différée (libellé conservé, aucun lien actif).
+    // Vers la page Contact (Contact V1, décision du 25/12/2026).
     secondaryCta: 'Nous contacter',
     direct:
       'Votre cahier des charges est déjà prêt ? Transmettez-le directement à sales@printcom.ma.',
@@ -262,8 +262,12 @@ export const destinationHref = (
   return null
 }
 
-/** Destinations de la section 08 : devis (route existante) et courriel direct du Technical SEO V1. */
+/**
+ * Destinations de la section 08 : devis (route existante), page Contact (Contact V1, 25/12/2026) et
+ * courriel direct du Technical SEO V1.
+ */
 export const ABOUT_LINKS = {
   quote: paths.quote(),
+  contact: paths.contact(),
   email: `mailto:${ABOUT.conversion.email}`,
 } as const

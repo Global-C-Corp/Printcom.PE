@@ -93,10 +93,11 @@ test('À propos : destinations existantes seulement, Expo seulement là où la l
     else process.env.VERCEL_ENV = previous
   }
   // Route absente : aucun lien.
-  assert.equal(destinationHref({ kind: 'deferred', route: '/contact' }, families), null)
+  assert.equal(destinationHref({ kind: 'deferred', route: '/print' }, families), null)
   // Famille non publiée : aucun lien.
   assert.equal(destinationHref({ kind: 'family', slug: 'packaging' }, []), null)
   assert.equal(ABOUT_LINKS.quote, '/demande-de-devis')
+  assert.equal(ABOUT_LINKS.contact, '/contact')
   assert.equal(ABOUT_LINKS.email, 'mailto:sales@printcom.ma')
   assert.ok(ABOUT.conversion.direct.endsWith(`${ABOUT.conversion.email}.`))
 })

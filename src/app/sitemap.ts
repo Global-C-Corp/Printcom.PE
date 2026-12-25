@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { ABOUT } from '@/lib/about-content'
+import { CONTACT } from '@/lib/contact-content'
 import { getLegalPages, getSitemapSource } from '@/lib/data'
 import { EXPO, expoAvailable } from '@/lib/expo-content'
 import { env } from '@/lib/env'
@@ -58,6 +59,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (indexingEnabled()) entries.push({ url: ABOUT.seo.canonical })
   // Landing Expo : seulement en production après le lancement et la validation de ses contenus.
   if (indexingEnabled() && expoAvailable()) entries.push({ url: EXPO.seo.canonical })
+  // Page Contact (Technical SEO V1) : hors sitemap avant le lancement global ; ensuite, sa canonical.
+  if (indexingEnabled()) entries.push({ url: CONTACT.seo.canonical })
   entries.push(
     ...legal.map((page) => ({ url: url(page.href), lastModified: new Date(page.updatedAt) })),
   )

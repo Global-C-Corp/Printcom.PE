@@ -17,11 +17,13 @@ const LINKS: NavLink[] = [
   // Accès Expo de la barre globale (T7), seulement là où `/expo` est servie (src/lib/expo-content).
   ...(expoAvailable() ? [{ label: 'Expo', href: paths.expo() }] : []),
   { label: 'À propos de nous', href: paths.about() },
+  // Page Contact V1 (décision du 25/12/2026) : accès dans la navigation globale.
+  { label: 'Contact', href: paths.contact() },
 ]
 
 /**
  * En-tête (T7) : bandeau d'annonce commerciale (23/12/2026), barre globale fixe (identité, accès Expo,
- * « À propos de nous »), barre contextuelle Print, barre des familles
+ * « À propos de nous », Contact), barre contextuelle Print, barre des familles
  * avec mega menu. CTA principal « Obtenir mon devis » (hiérarchie CTA du 22/12/2026), avec le nombre
  * de produits de « Ma demande ». Le bandeau suit l'interrupteur du devis : local et previews, en
  * production seulement après le lancement (src/lib/launch.ts).

@@ -124,7 +124,7 @@ export const STRUCTURE_SECTIONS: readonly StructureSection[] = [
     component: 'CTA Block unique',
     notes: [
       ['implemented', 'Textes Editorial V3, devis vers /demande-de-devis, courriel direct'],
-      ['implemented', '« Nous contacter » différé en texte sans lien (page Contact absente)'],
+      ['implemented', '« Nous contacter » vers /contact (Contact V1, 25/12/2026)'],
     ],
   },
   {
