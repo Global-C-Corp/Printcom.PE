@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { getNavigation } from '@/lib/data'
+import { expoAvailable } from '@/lib/expo-content'
 import { liveFeaturesEnabled } from '@/lib/launch'
 import { paths } from '@/lib/urls'
 
@@ -13,12 +14,14 @@ import { SearchForm } from './SearchForm'
 const LINKS: NavLink[] = [
   { label: 'Catalogue', href: paths.catalogue() },
   { label: 'Collections', href: paths.campaigns() },
+  // Accès Expo de la barre globale (T7), seulement là où `/expo` est servie (src/lib/expo-content).
+  ...(expoAvailable() ? [{ label: 'Expo', href: paths.expo() }] : []),
   { label: 'À propos de nous', href: paths.about() },
 ]
 
 /**
- * En-tête (T7) : bandeau d'annonce commerciale (23/12/2026), barre globale fixe (identité, « À propos
- * de nous » ; accès Expo ajouté quand la page existera), barre contextuelle Print, barre des familles
+ * En-tête (T7) : bandeau d'annonce commerciale (23/12/2026), barre globale fixe (identité, accès Expo,
+ * « À propos de nous »), barre contextuelle Print, barre des familles
  * avec mega menu. CTA principal « Obtenir mon devis » (hiérarchie CTA du 22/12/2026), avec le nombre
  * de produits de « Ma demande ». Le bandeau suit l'interrupteur du devis : local et previews, en
  * production seulement après le lancement (src/lib/launch.ts).

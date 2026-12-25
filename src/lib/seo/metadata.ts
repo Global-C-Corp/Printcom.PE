@@ -44,6 +44,9 @@ export const pageMetadata = (args: {
   /** Title complet, affiché tel quel, sans le suffixe « | Printcom » du layout (familles V5). */
   absoluteTitle?: boolean
   description?: string | null
+  /** Title et description Open Graph propres, quand le référentiel de la page les distingue (Expo). */
+  ogTitle?: string
+  ogDescription?: string
   path: string
   image?: ConfigImage | null
   noindex?: boolean | null
@@ -57,8 +60,8 @@ export const pageMetadata = (args: {
     type: 'website',
     locale: 'fr_MA',
     siteName: 'Printcom',
-    title: args.title,
-    description: args.description || undefined,
+    title: args.ogTitle ?? args.title,
+    description: args.ogDescription ?? (args.description || undefined),
     url: args.path,
     images: args.image
       ? [{ url: args.image.url, width: args.image.width, height: args.image.height, alt: args.image.alt }]
