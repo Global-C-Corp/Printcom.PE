@@ -1,6 +1,13 @@
 # Landing Expo : suivi d'intégration
 
-Chantier ouvert le 24/12/2026 par le propriétaire (mandat « Implémentation Expo Landing Page V5 », `docs/expo/landing-v5.md`). Preview uniquement : aucune publication en production, aucun changement GA4/GTM, aucun merge dans `main`. Le chantier attend la validation visuelle du propriétaire ; il n'est pas clôturé.
+Chantier ouvert le 24/12/2026 par le propriétaire (mandat « Implémentation Expo Landing Page V5 », `docs/expo/landing-v5.md`). Preview uniquement : aucune publication en production, aucun changement GA4/GTM, aucun merge dans `main`. Chantier clôturé le 25/12/2026 après la validation visuelle du propriétaire sur la preview (code `ab78d83`), pour le périmètre actuel de construction du socle fonctionnel, éditorial et technique. Aucune modification fonctionnelle ou graphique à la clôture.
+
+## Clôture (25/12/2026)
+
+- Baseline définitive : Architecture V5, Editorial V2, Technical SEO V1 actualisé avec les métadonnées V2.
+- Mode de validation structurelle conservé exclusivement hors production.
+- Éléments reportés, non résolus, traités dans leurs chantiers respectifs : réalisations documentées et autorisées du Portfolio, médias, icônes Streamline, image Open Graph et carte Twitter, design system et UI/UX définitifs, pied de page global, écart de LCP mobile en laboratoire (audit final), ouverture en production (`EXPO_VALIDATED`, PR avec accord du propriétaire).
+- Points ouverts consignés ci-dessous (« Écarts et décisions ouvertes »), dont le nombre de H3 annoncé par l'Editorial V2 : aucun n'est considéré comme résolu par la clôture.
 
 ## Baselines définitives (25/12/2026)
 
