@@ -231,3 +231,27 @@ Les deux décisions sont rendues : périmètre recentré validé, option A reten
    - contrôle SEO sans problème ;
    - GA4/GTM non modifié ;
    - production inchangée.
+
+## 11. Clôture (25/12/2026)
+
+Le propriétaire a validé la preview corrigée et clôturé le chantier RFQ le 25/12/2026.
+
+**Baseline définitive :**
+
+- périmètre recentré (§ 2) ;
+- formulaire public avec trois questions facultatives (statut fichier, délai, date souhaitée bornée à trois ans), validées par le serveur ;
+- migration additive `phase05_rfq_form` ;
+- neuf statuts, demandes, relations et 13 tags inchangés ;
+- contexte historique en lecture seule.
+
+**Éléments reportés**, traités dans leurs chantiers :
+
+| Élément                                                                                         | Chantier                                            |
+| ----------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Gestion commerciale (§ 2), avec le guide `docs/rfq/guide-traitement.md` comme document d'entrée | Futur chantier Dolibarr                             |
+| Notification des nouvelles demandes (lot 2), D8 inchangée                                       | Décision séparée                                    |
+| Nettoyage des demandes de test, levée de R1                                                     | Gate de lancement                                   |
+| Conservation des données                                                                        | Chantier juridique                                  |
+| Sauvegarde `backup/preview-avant-recentrage-rfq-2026-12-25`, conservée                          | Suppression sur accord du propriétaire              |
+| Format de la date souhaitée, affiché selon la langue du navigateur                              | Design system et UI/UX                              |
+| Mise en production (devis fermé en production jusqu'au gate, D7)                                | Lancement global, fusion sur accord du propriétaire |
