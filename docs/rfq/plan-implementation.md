@@ -1,6 +1,6 @@
 # RFQ Commercial Qualification — plan d'implémentation
 
-Plan établi le 25/12/2026 après les arbitrages du propriétaire du même jour (`docs/rfq/ajustements-cibles.md`, § 7), validé le même jour avec deux corrections : cause de perte conservée quand la demande quitte « Perdu » ; canal non renseigné pour les demandes existantes dont l'origine n'est pas établie. Lot 1 mis en œuvre sur la branche de travail et la preview seulement (état et écarts : § 10) ; lot 2 soumis à une validation séparée. Aucun merge dans `main`, aucune modification de la production ni de GA4/GTM.
+Plan établi le 25/12/2026 après les arbitrages du propriétaire du même jour (`docs/rfq/ajustements-cibles.md`, § 7), validé le même jour avec deux corrections : cause de perte conservée quand la demande quitte « Perdu » ; canal non renseigné pour les demandes existantes dont l'origine n'est pas établie. Lot 1 mis en œuvre sur la branche de travail et la preview seulement (état et écarts : § 10) ; lot 2 soumis à une validation séparée. Recentrage du 25/12/2026 : lot 1 non validé, analyse différentielle dans `docs/rfq/recentrage-perimetre.md`. Aucun merge dans `main`, aucune modification de la production ni de GA4/GTM.
 
 Exclus : CRM, ERP, scoring, historique complexe, automatisation commerciale. Les neuf statuts, les rôles, les permissions existantes, le moteur de devis unifié et les données existantes restent inchangés.
 
