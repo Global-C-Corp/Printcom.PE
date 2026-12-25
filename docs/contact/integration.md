@@ -2,7 +2,15 @@
 
 Chantier Commercial & Operational Foundation, première page. Baselines du propriétaire du 25/12/2026, versionnées à l'identique dans `docs/contact/contact-v1.md` : Architecture V1, Editorial V1, Technical SEO V1, décisions fonctionnelles et mandat d'intégration. Analyse préalable : `docs/contact/etat-des-lieux.md`.
 
-Statut : intégrée sur la branche de travail, **preview uniquement** ; chantier ouvert jusqu'à la validation visuelle du propriétaire. Aucune ouverture en production : la page rejoint la production avec le lancement global.
+Statut : intégrée sur la branche de travail, **preview uniquement**. Aucune ouverture en production : la page rejoint la production avec le lancement global.
+
+## Clôture (25/12/2026)
+
+Chantier Contact clôturé le 25/12/2026 après validation visuelle du propriétaire sur la preview. Baseline définitive : Architecture V1, Editorial V1 et Technical SEO V1 (`docs/contact/contact-v1.md`), sans modification du rendu contrôlé (commit `0785020`).
+
+- Rien n'est publié en production ; aucun merge dans `main` ; GA4 et GTM inchangés.
+- Éléments reportés et non résolus, traités dans leurs chantiers : lien Contact du pied de page définitif (refonte du pied de page global), délivrabilité de `sales@printcom.ma` et `contact@printcom.ma` à vérifier par Printcom avant le lancement, `contactPoint` éventuel après cette vérification, favicon (identité visuelle), design system et UI/UX définitifs, icônes et médias, image Open Graph, droits des personnes dans les pages légales après validation juridique, mise en production avec le lancement global.
+- Écarts détaillés ci-dessous (« Écarts et décisions ouvertes »).
 
 ## Architecture et état de chaque section
 
