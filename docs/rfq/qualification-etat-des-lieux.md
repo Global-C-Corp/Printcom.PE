@@ -154,6 +154,8 @@ Ces points relèvent de Printcom et ne demandent aucun développement :
 
 ## 6. Décisions attendues du propriétaire
 
+Décision du 25/12/2026 sur le point 1 : le chantier n'est pas limité aux procédures hors site ; l'étude d'ajustements ciblés du RFQ existant est autorisée, sans transformer Payload en CRM. Les points 2 à 6 sont repris dans l'étude : `docs/rfq/ajustements-cibles.md`.
+
 1. **Périmètre** : chantier limité aux outils existants et aux procédures hors site, ou levée partielle de MOD-012/013 ou de la décision de l'étape 2 pour un ajustement ciblé.
 2. **E1** : publication des 13 étiquettes de contexte sur la preview par l'administrateur, pour recetter le formulaire tel qu'il sera au lancement.
 3. **Statuts** : validation de la lecture d'usage des neuf statuts (§ 3), statuts et valeurs inchangés.
