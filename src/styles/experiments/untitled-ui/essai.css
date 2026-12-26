@@ -1,0 +1,27 @@
+/*
+ * Essai Untitled UI : comportements de l'en-tête repris du site (src/app/(frontend)/globals.css),
+ * sans aucune valeur graphique. Le bandeau d'annonce est masqué en descendant par un déplacement de
+ * l'en-tête entier (`translate`, aucun recalcul de mise en page) ; le menu mobile dispose de la hauteur
+ * visible sous l'en-tête (barre `h-18` et bandeau). Variables publiées par le bandeau
+ * (src/components/experiments/untitled-ui/UuiChrome.tsx), mêmes noms que sur le site.
+ */
+@layer base {
+    html[data-announce="hidden"] {
+        --pc-announce-shift: var(--pc-announce-h, 0px);
+    }
+
+    body > header {
+        translate: 0 calc(-1 * var(--pc-announce-shift, 0px));
+        transition: translate 200ms ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        body > header {
+            transition: none;
+        }
+    }
+}
+
+@utility max-h-below-header {
+    max-height: calc(100dvh - --spacing(18) - var(--pc-announce-h, 0px) + var(--pc-announce-shift, 0px));
+}

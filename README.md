@@ -325,6 +325,13 @@ Essai de design system daisyUI (demande du propriétaire du 26/12/2026), preview
 - En-tête et pied de page de l'essai (troisième passe du 26/12/2026) : page déplacée dans le groupe de routes `src/app/(essais)` avec sa propre mise en page, en-tête (`navbar`, recherche jointe, mega menu, menu mobile) et pied de page (`footer`) en composants daisyUI, mêmes textes, liens et comportement que ceux du site ; en production, même page 404 qu'une adresse inconnue.
 - En-tête et pied de page du site, servis à toutes les autres pages, et typographie des autres pages inchangés. Détail, isolation, contrôles et retrait : `docs/design-system/essai-daisyui.md`.
 
+Essai de design system Untitled UI React, V1 (demande du propriétaire du 26/12/2026), preview uniquement, soumis à la validation visuelle du propriétaire, sans être déclaré design system définitif :
+
+- Page de travail `/essais/untitled-ui` : homepage reconstruite avec les fondations (thème, police Inter, palette native) et les composants gratuits d'Untitled UI (licence MIT), mêmes textes, liens, sections et titres que la homepage validée ; `/` inchangée. 404 en production, `noindex`, hors sitemap et navigation.
+- Mise en page racine et feuille de style propres (`src/app/(essai-untitled-ui)`, `src/styles/experiments/untitled-ui`) : feuille du site identique avant et après, aucune classe de l'essai sur les autres pages ni dans l'administration.
+- Dépendances ajoutées à la demande du propriétaire : `react-aria-components`, `tailwind-merge`, `@untitledui/icons`, `tailwindcss-react-aria-components` (développement). Licence des icônes à confirmer avant toute généralisation.
+- Product Discovery V3 : onglets `Tabs` d'Untitled UI, marquee de la version validée avec une couche visuelle Untitled UI (carrousel Embla étudié, non retenu). Détail, composants, compositions, contrôles, limitations et retrait : `docs/design-system/essai-untitled-ui.md`.
+
 « À propos » — Locked Baseline V5 (24/12/2026, CDC MOD-002.B et Partie V), preview uniquement ; conformité structurelle validée visuellement par le propriétaire et chantier clôturé le 24/12/2026. Baseline définitive : Architecture V5, Editorial V3, Technical SEO V1, positionnement 50 % Print / 50 % Expo.
 
 - Sources verrouillées dans `docs/a-propos/` : Architecture V5, Editorial V3 (textes recopiés à l'identique dans `src/lib/about-content/index.ts`, test de correspondance exacte `content.test.ts`), Technical SEO V1 (métadonnées, structure HTML, données structurées, 20 critères d'acceptation).

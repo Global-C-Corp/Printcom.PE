@@ -4,6 +4,14 @@
 @import '../../styles/experiments/daisyui.css';
 
 /*
+ * Essai Untitled UI (/essais/untitled-ui) : composants et fondations compilés par leur propre feuille
+ * (src/styles/experiments/untitled-ui), jamais par celle du site, dont l'unité d'espacement diffère.
+ * Les deux dossiers sont exclus : Tailwind lit aussi les fichiers CSS du projet.
+ */
+@source not '../../components/experiments/untitled-ui';
+@source not '../../styles/experiments/untitled-ui';
+
+/*
  * Essai de design system daisyUI (demande du propriétaire du 26/12/2026), page d'essai de la homepage
  * seulement, avec son en-tête et son pied de page (src/app/(essais)), jamais servie en production.
  * Isolation :

@@ -1,0 +1,83 @@
+/*
+ * Untitled UI React, styles/globals.css (licence MIT, github.com/untitleduico/react, commit 1d8cefc du
+ * 25/12/2026), avec theme.css et typography.css recopiés à l'identique. Feuille de la page d'essai
+ * /essais/untitled-ui seulement (demande du propriétaire du 26/12/2026), chargée par sa propre mise
+ * en page (src/app/(essai-untitled-ui)) : elle n'atteint ni les autres pages du site ni l'administration.
+ *
+ * Seules adaptations au fichier d'origine :
+ * - `source(none)` et `@source` : Tailwind ne lit que les fichiers de l'essai, jamais le reste du code
+ *   (la feuille du site garde ses propres tokens, avec une unité d'espacement de 1 px) ;
+ * - plugins `@tailwindcss/typography` et `tailwindcss-animate` non chargés : la page n'emploie ni texte
+ *   riche ni composant animé (infobulle, fenêtre), dépendances non installées ;
+ * - essai.css : comportements de l'en-tête repris du site, sans valeur graphique.
+ */
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@import "./typography.css";
+@import "./essai.css";
+
+@source "../../../components/experiments/untitled-ui";
+
+@plugin "tailwindcss-react-aria-components";
+
+@custom-variant dark (&:where(.dark-mode, .dark-mode *));
+@custom-variant label (& [data-label]);
+@custom-variant focus-input-within (&:has(input:focus));
+
+@utility scrollbar-hide {
+    /* For Webkit-based browsers (Chrome, Safari and Opera) */
+    &::-webkit-scrollbar {
+        display: none;
+        -webkit-appearance: none;
+    }
+
+    /* For IE, Edge and Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+
+@utility transition-inherit-all {
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-timing-function: inherit;
+}
+
+html,
+body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-variant-ligatures: contextual;
+    font-variant-ligatures: contextual;
+    -webkit-font-kerning: normal;
+    font-kerning: normal;
+}
+
+/* Hide the default expand arrow on Safari.  */
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Hide default arrows from number inputs. */
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+/* Firefox */
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Hide the default clear button (X) from search inputs. */
+input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+/* Hide the default outline on chart elements. */
+.recharts-surface,
+.recharts-surface g,
+.recharts-surface path {
+    outline: none;
+}
