@@ -38,6 +38,7 @@ export function ProductMarquee({
   count,
   children,
   footer,
+  buttonClassName,
 }: {
   /** Nom accessible de la liste (famille). */
   label: string
@@ -47,6 +48,8 @@ export function ProductMarquee({
   children: ReactNode
   /** Action de la famille, alignée avec les commandes. */
   footer: ReactNode
+  /** Style des boutons de défilement ; par défaut celui de la homepage V7 (page d'essai daisyUI). */
+  buttonClassName?: string
 }) {
   const viewport = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
@@ -173,6 +176,7 @@ export function ProductMarquee({
   const loop = mode !== 'static'
   const listClass = 'flex shrink-0 gap-24 pr-24'
   const button =
+    buttonClassName ??
     'inline-flex size-48 items-center justify-center border border-border-strong text-text hover:border-text hover:bg-surface-alt'
 
   return (

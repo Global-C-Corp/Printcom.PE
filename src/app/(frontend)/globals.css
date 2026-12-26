@@ -2,6 +2,25 @@
 @import '../../styles/tokens.css';
 
 /*
+ * Essai de design system daisyUI (demande du propriétaire du 26/12/2026), page d'essai de la homepage
+ * seulement (src/app/(frontend)/essais/daisyui), jamais servie en production. Isolation :
+ * - préfixe `d-` : aucune classe daisyUI ne peut coïncider avec une classe du site ou un utilitaire
+ *   Tailwind (`table`, `collapse`, `filter`…) ;
+ * - thème « light » de daisyUI, appliqué seulement sous `data-theme="light"` (sélecteur du thème
+ *   limité à l'attribut, contrôleur de thème exclu) ;
+ * - seuls les composants utilisés par l'essai sont chargés (liste `include`) : styles de base globaux
+ *   de daisyUI (couleur de la racine, barre de défilement, verrouillage du défilement, texture SVG)
+ *   et animations des autres composants absents ; les autres pages restent identiques.
+ */
+@plugin 'daisyui' {
+  prefix: 'd-';
+  themes: light;
+  include: properties, button, card, hero, menu, badge, collapse, join, stat, link;
+  exclude: themecontroller;
+  logs: false;
+}
+
+/*
  * Styles de base. Toutes les valeurs viennent des tokens (src/styles/tokens.css).
  */
 @layer base {
