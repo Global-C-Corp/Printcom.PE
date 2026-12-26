@@ -321,7 +321,8 @@ Essai de design system daisyUI (demande du propriétaire du 26/12/2026), preview
 
 - Page de travail `/essais/daisyui` : homepage rendue avec les composants et le thème « light » de daisyUI 5, mêmes textes, liens, sections et titres que la homepage validée ; `/` inchangée. 404 en production, `noindex`, hors sitemap et navigation.
 - Dépendance de développement `daisyui` 5.8.3 (plugin Tailwind CSS, préfixe `d-`, thème limité à `data-theme="light"`, composants utilisés seulement) : feuille de style des autres pages inchangée (aucune règle retirée ni modifiée).
-- En-tête et pied de page globaux et typographie inchangés. Détail, isolation, contrôles et retrait : `docs/design-system/essai-daisyui.md`.
+- Primitives propres à l'essai (deuxième passe du 26/12/2026, `src/styles/experiments/daisyui.css`, préfixe `dx-`) : sections en bandes pleine largeur, conteneur aligné sur l'en-tête, grille de 12 colonnes, échelle typographique et espacements de Tailwind CSS, boutons et onglets sans débordement de 320 à 1920 px.
+- En-tête et pied de page globaux et typographie des autres pages inchangés. Détail, isolation, contrôles et retrait : `docs/design-system/essai-daisyui.md`.
 
 « À propos » — Locked Baseline V5 (24/12/2026, CDC MOD-002.B et Partie V), preview uniquement ; conformité structurelle validée visuellement par le propriétaire et chantier clôturé le 24/12/2026. Baseline définitive : Architecture V5, Editorial V3, Technical SEO V1, positionnement 50 % Print / 50 % Expo.
 

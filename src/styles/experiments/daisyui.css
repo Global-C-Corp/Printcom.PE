@@ -1,0 +1,74 @@
+/*
+ * Primitives de l'essai daisyUI (page /essais/daisyui seulement, demande du propriétaire du
+ * 26/12/2026) : mise en page, grille, échelle typographique et espacements repris des valeurs par
+ * défaut de Tailwind CSS, le socle sur lequel daisyUI est construit. Aucune valeur Printcom inventée :
+ * les tokens du site (src/styles/tokens.css) restent inchangés et continuent de servir toutes les
+ * autres pages.
+ *
+ * Isolation : tous les noms sont préfixés `dx-` (utilitaires `text-dx-*`, `max-w-dx-*`,
+ * `tracking-dx-*`, `leading-dx-*`, classe `dx-marquee`) ; Tailwind ne génère un utilitaire que
+ * s'il est employé, donc seulement pour la page d'essai.
+ *
+ * Grille : 12 colonnes à partir de `md` (gouttière 24 px, 32 px à partir de `lg`), une colonne sur
+ * mobile ; conteneur aligné sur l'en-tête et le pied de page globaux (largeur T11 « wide » de 1200 px,
+ * marges 16 puis 24 px, src/components/Container.tsx) ; sections espacées de 64 px puis 96 px (py-16
+ * et py-24 de Tailwind). Espacements : multiples de 4 px (échelle de Tailwind), écrits en px par
+ * l'unité du site (`p-24` = 24 px).
+ * Points de rupture : ceux du site (md 735 px, lg 1069 px, xl 1440 px), communs à toutes les pages.
+ */
+@theme {
+  /* Échelle typographique de Tailwind CSS (text-xs à text-6xl) et interlignes associés. */
+  --text-dx-xs: 0.75rem;
+  --text-dx-xs--line-height: calc(1 / 0.75);
+  --text-dx-sm: 0.875rem;
+  --text-dx-sm--line-height: calc(1.25 / 0.875);
+  --text-dx-base: 1rem;
+  --text-dx-base--line-height: 1.5;
+  --text-dx-lg: 1.125rem;
+  --text-dx-lg--line-height: calc(1.75 / 1.125);
+  --text-dx-xl: 1.25rem;
+  --text-dx-xl--line-height: calc(1.75 / 1.25);
+  --text-dx-2xl: 1.5rem;
+  --text-dx-2xl--line-height: calc(2 / 1.5);
+  --text-dx-3xl: 1.875rem;
+  --text-dx-3xl--line-height: calc(2.25 / 1.875);
+  --text-dx-4xl: 2.25rem;
+  --text-dx-4xl--line-height: calc(2.5 / 2.25);
+  --text-dx-5xl: 3rem;
+  --text-dx-5xl--line-height: 1;
+  --text-dx-6xl: 3.75rem;
+  --text-dx-6xl--line-height: 1;
+
+  /* Interlignes et approches nommés de Tailwind CSS. */
+  --leading-dx-tight: 1.25;
+  --tracking-dx-tight: -0.025em;
+  --tracking-dx-wide: 0.025em;
+
+  /* Largeurs : texte courant (max-w-prose, 65 caractères), colonne étroite (max-w-3xl). */
+  --container-dx-prose: 65ch;
+  --container-dx-narrow: 48rem;
+}
+
+@layer components {
+  /*
+   * Rangée défilante des produits : bords en fondu plutôt qu'une carte coupée net. À l'arrêt (début de
+   * la rangée), fondu à droite seulement ; pendant le défilement, des deux côtés. Aucun fondu quand
+   * une carte a le focus clavier : l'indicateur de focus reste entièrement visible.
+   */
+  .dx-marquee .pc-marquee-viewport {
+    --dx-fade: 2rem;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--dx-fade),
+      #000 calc(100% - var(--dx-fade)),
+      transparent
+    );
+  }
+  .dx-marquee [data-marquee='static'] .pc-marquee-viewport {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--dx-fade)), transparent);
+  }
+  .dx-marquee .pc-marquee-viewport:focus-within {
+    mask-image: none;
+  }
+}

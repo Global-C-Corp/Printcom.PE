@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { Container } from '@/components/Container'
 import {
   DaisyBrandValue,
   DaisyCollections,
@@ -21,7 +20,8 @@ import { isProduction } from '@/lib/launch'
  * 26/12/2026). Local et previews seulement : 404 en production (décidé au build), jamais indexable,
  * absente du sitemap et de la navigation. La homepage `/` (V7 avec Product Discovery V3) reste la
  * référence validée et n'est pas modifiée. Retrait de l'essai : supprimer ce dossier,
- * src/components/experiments/daisyui, le bloc `@plugin 'daisyui'` de globals.css et la dépendance.
+ * src/components/experiments/daisyui, src/styles/experiments, le bloc `@plugin 'daisyui'` et l'import
+ * des primitives dans globals.css, puis la dépendance.
  */
 export async function generateMetadata(): Promise<Metadata> {
   if (isProduction()) notFound()
@@ -40,18 +40,20 @@ export default async function DaisyHomeTrial() {
   ])
   return (
     <div data-theme="light" className="bg-base-100 text-base-content">
-      <p role="note" className="bg-base-200 px-16 py-8 text-center text-14 md:px-24">
+      <p
+        role="note"
+        className="border-b border-base-300 px-16 py-8 text-center text-dx-sm text-pretty md:px-24"
+      >
         Essai de design system : daisyUI 5, thème « light ». Page de travail, hors production.
       </p>
-      <Container className="py-32 md:py-64">
-        <DaisyHero />
-        <DaisyDiscovery families={homeFamilies(families)} products={products} />
-        <DaisyBrandValue />
-        <DaisyUniverses />
-        <DaisyCollections collections={homeCollections(campaigns, hasCampaignContent)} />
-        <DaisyConversion />
-        <DaisyFaq />
-      </Container>
+      {/* Sections en bandes pleine largeur, chacune avec son conteneur de 1280 px (HomeDaisy). */}
+      <DaisyHero />
+      <DaisyDiscovery families={homeFamilies(families)} products={products} />
+      <DaisyBrandValue />
+      <DaisyUniverses />
+      <DaisyCollections collections={homeCollections(campaigns, hasCampaignContent)} />
+      <DaisyConversion />
+      <DaisyFaq />
     </div>
   )
 }

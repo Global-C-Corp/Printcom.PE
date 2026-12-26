@@ -1,11 +1,13 @@
 @import 'tailwindcss';
 @import '../../styles/tokens.css';
+/* Primitives de l'essai daisyUI (préfixe dx-), voir le commentaire du plugin ci-dessous. */
+@import '../../styles/experiments/daisyui.css';
 
 /*
  * Essai de design system daisyUI (demande du propriétaire du 26/12/2026), page d'essai de la homepage
  * seulement (src/app/(frontend)/essais/daisyui), jamais servie en production. Isolation :
  * - préfixe `d-` : aucune classe daisyUI ne peut coïncider avec une classe du site ou un utilitaire
- *   Tailwind (`table`, `collapse`, `filter`…) ;
+ *   Tailwind (noms génériques de daisyUI : tableau, accordéon, filtre…) ;
  * - thème « light » de daisyUI, appliqué seulement sous `data-theme="light"` (sélecteur du thème
  *   limité à l'attribut, contrôleur de thème exclu) ;
  * - seuls les composants utilisés par l'essai sont chargés (liste `include`) : styles de base globaux

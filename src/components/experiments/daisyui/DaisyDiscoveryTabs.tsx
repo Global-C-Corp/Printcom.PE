@@ -11,8 +11,10 @@ type Panel = {
 }
 
 /**
- * Essai daisyUI : onglets de Product Discovery V3 rendus avec le composant `menu` de daisyUI (liste
- * verticale sur desktop, rangée horizontale défilante sur mobile, élément actif `menu-active`).
+ * Essai daisyUI : onglets de Product Discovery V3 rendus avec le composant `menu` de daisyUI, tous
+ * visibles, sans défilement horizontal ni onglet coupé (élément actif `menu-active`) : une colonne sur
+ * mobile, deux colonnes au-dessus du panneau sur tablette, liste verticale sur 3 des 12 colonnes à
+ * partir de `lg` ; Expo, univers distinct, sur sa propre ligne.
  * Même comportement que src/components/home/ProductDiscoveryTabs.tsx, qui reste inchangé : tous les
  * panneaux dans le HTML initial, seule leur visibilité change ; clavier : flèches dans les deux axes,
  * Début et Fin, activation automatique (APG Tabs). Les `li` sont neutralisés (`role="none"`) pour que
@@ -28,12 +30,20 @@ export function DaisyDiscoveryTabs({
   const [active, setActive] = useState(0)
   const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>('vertical')
 
+  // Orientation annoncée : verticale en une colonne (mobile, desktop), horizontale sur deux colonnes
+  // (tablette) ; les flèches des deux axes fonctionnent dans tous les cas.
   useEffect(() => {
-    const desktop = matchMedia('(min-width: 735px)')
-    const update = () => setOrientation(desktop.matches ? 'vertical' : 'horizontal')
+    const tablet = matchMedia('(min-width: 735px)')
+    const desktop = matchMedia('(min-width: 1069px)')
+    const update = () =>
+      setOrientation(tablet.matches && !desktop.matches ? 'horizontal' : 'vertical')
     update()
+    tablet.addEventListener('change', update)
     desktop.addEventListener('change', update)
-    return () => desktop.removeEventListener('change', update)
+    return () => {
+      tablet.removeEventListener('change', update)
+      desktop.removeEventListener('change', update)
+    }
   }, [])
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -61,17 +71,21 @@ export function DaisyDiscoveryTabs({
   }
 
   return (
-    <div className="mt-32 md:grid md:grid-cols-12 md:gap-x-24 lg:gap-x-32">
+    <div className="mt-48 lg:grid lg:grid-cols-12 lg:gap-x-32">
       <ul
         role="tablist"
         aria-label={label}
         aria-orientation={orientation}
-        className="d-menu w-full flex-row flex-nowrap gap-4 overflow-x-auto rounded-box bg-base-200 [scrollbar-width:none] md:col-span-4 md:flex-col md:self-start md:overflow-visible lg:col-span-3"
+        className="d-menu grid w-full gap-4 rounded-box bg-base-200 p-8 md:grid-cols-2 lg:col-span-3 lg:grid-cols-1 lg:self-start"
       >
         {panels.map((panel, index) => {
           const selected = active === index
           return (
-            <li key={panel.slug} role="none" className={panel.index === null ? 'md:mt-16' : ''}>
+            <li
+              key={panel.slug}
+              role="none"
+              className={panel.index === null ? 'mt-8 md:col-span-2 lg:col-span-1 lg:mt-16' : ''}
+            >
               <button
                 id={'daisy-tab-' + panel.slug}
                 type="button"
@@ -82,12 +96,11 @@ export function DaisyDiscoveryTabs({
                 onClick={() => setActive(index)}
                 onKeyDown={(event) => navigate(event, index)}
                 className={
-                  'min-h-44 whitespace-nowrap text-17 md:whitespace-normal' +
-                  (selected ? ' d-menu-active' : '')
+                  'min-h-44 text-left text-dx-base wrap-break-word' + (selected ? ' d-menu-active' : '')
                 }
               >
                 {panel.index && (
-                  <span aria-hidden="true" className="text-12 tabular-nums opacity-70">
+                  <span aria-hidden="true" className="text-dx-xs tabular-nums opacity-70">
                     {panel.index}
                   </span>
                 )}
@@ -97,7 +110,7 @@ export function DaisyDiscoveryTabs({
           )
         })}
       </ul>
-      <div className="mt-32 min-w-0 md:col-span-8 md:mt-0 lg:col-span-9">
+      <div className="mt-40 min-w-0 lg:col-span-9 lg:mt-0">
         {panels.map((panel, index) => (
           <div
             key={panel.slug}
