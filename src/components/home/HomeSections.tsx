@@ -1,47 +1,76 @@
 import Link from 'next/link'
-import type { ReactNode } from 'react'
 
+import { ActionLink, Actions, secondary } from '@/components/campaign/CampaignSections'
+import { Faq } from '@/components/Faq'
 import { ProductDiscoveryTabs } from '@/components/home/ProductDiscoveryTabs'
 import { ProductMarquee } from '@/components/home/ProductMarquee'
 import { MediaImage } from '@/components/MediaImage'
 import type { ConfigImage } from '@/lib/configurator/index.ts'
 import type { Card } from '@/lib/data'
-import { HOME, HOME_LINKS, HOME_V8 } from '@/lib/home-content'
+import { HOME, HOME_DISCOVERY, HOME_LINKS } from '@/lib/home-content'
 import { paths } from '@/lib/urls'
 
 /**
- * Homepage V8 (26/12/2026) : direction « Corporate Serious × Swiss Layout × Printcom Identity ».
- * Grille de 12 colonnes dans un conteneur de 1600 px (tokens `max-w-grid`, `px-page`,
- * `gap-x-gutter`, `py-section`), Rubik, gris des tokens sans couleur de marque inventée, angles
- * droits, filets fins plutôt que cartes. Server Components ; seuls les onglets et le marquee de
- * Product Discovery sont des composants client. Textes repris de `HOME` (homepage V7 verrouillée),
- * sans réécriture ; libellés de Product Discovery V3 dans `HOME_V8`.
+ * Homepage V7 (24/12/2026) : architecture fonctionnelle, sémantique et responsive des sections 01 à
+ * 07 ; le pied de page (08) est le composant global. Proposition de layouts à évaluer en preview,
+ * sans direction artistique définitive : tokens existants, Rubik, composants partagés (actions des
+ * Collections, FAQ, médias). Server Components, textes dans le HTML initial, liens natifs.
  *
- * Hiérarchie : un H1 (01), un H2 par section de 02 à 07, H3 pour les familles et Expo, les
- * bénéfices, le bloc e-mail, les univers, les collections et les questions. Visuels : médiathèque
- * Payload quand ils existent, sinon aplat neutre à ratio fixe (aucun décalage), jamais une fausse
- * réalisation. Seule l'image du hero, quand elle sera fournie, est chargée en priorité.
+ * Hiérarchie : un H1 (01), un H2 par section de 02 à 07, H3 pour les familles, les bénéfices, le bloc
+ * e-mail, les univers, les collections et les questions. Visuels : médiathèque Payload quand ils
+ * existent (familles, collections), sinon aplat neutre décoratif à ratio fixe (aucun décalage) ;
+ * aucun visuel n'est chargé en priorité (pas d'image LCP tant que le hero n'a pas de visuel).
  */
 
 type WithMedia = { image: ConfigImage | null }
 
-/* --- Primitives V8 ------------------------------------------------------------------------------ */
-
-function Grid({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-grid px-page ${className}`}>{children}</div>
+/** Visuel à ratio fixe : image de la médiathèque, sinon aplat neutre (MediaImage). Lazy loading. */
+function Visual({ image, ratio, sizes }: WithMedia & { ratio: string; sizes: string }) {
+  return (
+    <div className={`relative overflow-hidden bg-surface-alt ${ratio}`}>
+      <MediaImage image={image} fill sizes={sizes} />
+    </div>
+  )
 }
 
-const cols = 'grid md:grid-cols-12 md:gap-x-gutter'
-const eyebrow = 'text-14 font-medium tracking-wider'
-const h2 = 'text-32 font-medium tracking-tight md:text-40 lg:text-48'
-const lead = 'text-19 text-muted'
+const eyebrow = 'text-14 font-medium tracking-wide text-muted'
+const h2 = 'text-28 font-semibold md:text-32'
 
-/** Actions : angles droits, cible de 48 px. Version inversée pour les fonds sombres. */
-const button = 'inline-flex min-h-48 items-center gap-12 px-24 text-17 font-medium'
-const primary = `${button} bg-action text-on-action hover:bg-action-hover`
-const primaryInverse = `${button} bg-surface text-text hover:bg-surface-strong`
-const secondaryInverse = `${button} border border-on-inverse text-on-inverse hover:bg-on-inverse hover:text-text`
-const textLink =
+/** 01. Hero : split 50/50 sur desktop (texte, visuel), empilé sur mobile. */
+export function HomeHero() {
+  const { hero } = HOME
+  return (
+    <section
+      aria-labelledby="accueil"
+      className="grid gap-32 lg:grid-cols-2 lg:items-center lg:gap-40"
+    >
+      <div>
+        <p className={eyebrow}>{hero.eyebrow}</p>
+        <h1 id="accueil" className="mt-12 text-40 font-semibold md:text-48">
+          {hero.title}
+        </h1>
+        <p className="mt-16 max-w-reading text-19 text-muted">{hero.intro}</p>
+        <p className="mt-16 text-19 font-semibold">{hero.tagline}</p>
+        <Actions
+          actions={[
+            { href: HOME_LINKS.quote, label: hero.primaryCta },
+            { href: HOME_LINKS.catalogue, label: hero.secondaryCta },
+          ]}
+        />
+      </div>
+      <div className="overflow-hidden rounded-xl">
+        <Visual image={null} ratio="aspect-[4/3]" sizes="(min-width: 1069px) 50vw, 100vw" />
+      </div>
+    </section>
+  )
+}
+
+/* --- 02. Product Discovery V3 (décision du propriétaire du 26/12/2026) ---------------------------- */
+
+type DiscoveryItem = { key: string; title: string; href: string | null; image: ConfigImage | null }
+
+/** Lien texte des panneaux (« Découvrir la catégorie », « Découvrir Printcom Expo »), flèche décorative. */
+const panelLink =
   'inline-flex min-h-48 items-center gap-12 text-17 font-medium underline decoration-1 underline-offset-8 hover:decoration-2'
 
 function Arrow() {
@@ -60,147 +89,41 @@ function Arrow() {
   )
 }
 
-type Action = { href: string | null; label: string }
-
-/** Lien d'action ; destination non publique : libellé conservé, sans lien actif (comportement V7). */
-function ActionLink({
-  action,
-  className,
+/** Action du panneau ; destination non publique (Expo en production) : libellé sans lien actif. */
+function PanelAction({
+  href,
+  label,
   describedBy,
 }: {
-  action: Action
-  className: string
-  describedBy?: string
+  href: string | null
+  label: string
+  describedBy: string
 }) {
-  if (!action.href) {
+  if (!href) {
     return (
       <span data-inactive="" className="inline-flex min-h-48 items-center text-17 text-muted">
-        {action.label}
+        {label}
       </span>
     )
   }
-  const content = (
-    <>
-      {action.label}
+  return (
+    <Link href={href} className={panelLink} aria-describedby={describedBy}>
+      {label}
       <Arrow />
-    </>
-  )
-  return action.href.startsWith('/') ? (
-    <Link href={action.href} className={className} aria-describedby={describedBy}>
-      {content}
     </Link>
-  ) : (
-    <a href={action.href} className={className} aria-describedby={describedBy}>
-      {content}
-    </a>
   )
 }
-
-/** Visuel à ratio fixe : image de la médiathèque, sinon aplat neutre (MediaImage). Lazy loading. */
-function Visual({ image, ratio, sizes }: WithMedia & { ratio: string; sizes: string }) {
-  return (
-    <div className={`relative overflow-hidden bg-surface-strong ${ratio}`}>
-      <MediaImage image={image} fill sizes={sizes} />
-    </div>
-  )
-}
-
-/** En-tête de section asymétrique : titre sur 7 colonnes, introduction et action à droite. */
-function SectionHeader({
-  id,
-  eyebrow: kicker,
-  title,
-  intro,
-  action,
-}: {
-  id: string
-  eyebrow?: string
-  title: string
-  intro: string
-  action?: Action
-}) {
-  return (
-    <div className={`${cols} gap-y-24`}>
-      <div className="md:col-span-7">
-        {kicker && <p className={`${eyebrow} text-muted`}>{kicker}</p>}
-        <h2 id={id} className={`${kicker ? 'mt-16' : ''} ${h2}`}>
-          {title}
-        </h2>
-      </div>
-      <div className="md:col-span-5 md:self-end lg:col-span-4 lg:col-start-9">
-        <p className={lead}>{intro}</p>
-        {action && (
-          <div className="mt-16">
-            <ActionLink action={action} className={textLink} />
-          </div>
-        )}
-      </div>
-    </div>
-  )
-}
-
-/* --- 01. Hero ----------------------------------------------------------------------------------- */
 
 /**
- * Hero éditorial pleine largeur : image de fond personnalisée (`HOME_MEDIA.hero`) sous un voile
- * uniforme qui garantit le contraste du texte blanc, quelle que soit la photographie ; sans image,
- * aplat sombre des tokens. Aucune carte latérale.
- */
-export function HomeHero({ image }: WithMedia) {
-  const { hero } = HOME
-  return (
-    <section
-      aria-labelledby="accueil"
-      className="relative isolate overflow-hidden bg-surface-inverse text-on-inverse"
-    >
-      {image && (
-        <>
-          <MediaImage image={image} fill priority sizes="100vw" className="-z-10" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-scrim" />
-        </>
-      )}
-      <Grid className={`${cols} pb-80 pt-96 md:pb-112 md:pt-128 lg:pb-128 lg:pt-160`}>
-        <div className="md:col-span-11 lg:col-span-10">
-          <p className={`${eyebrow} text-on-inverse-muted`}>{hero.eyebrow}</p>
-          <h1
-            id="accueil"
-            className="mt-24 text-40 font-medium tracking-tight md:text-56 lg:text-72"
-          >
-            {hero.title}
-          </h1>
-        </div>
-        <div className="mt-32 md:col-span-8 md:mt-48 lg:col-span-6">
-          <p className="text-19 text-on-inverse-muted">{hero.intro}</p>
-          <p className="mt-24 text-21 font-medium">{hero.tagline}</p>
-          <div className="mt-40 flex flex-wrap gap-16">
-            <ActionLink
-              action={{ href: HOME_LINKS.quote, label: hero.primaryCta }}
-              className={primaryInverse}
-            />
-            <ActionLink
-              action={{ href: HOME_LINKS.catalogue, label: hero.secondaryCta }}
-              className={secondaryInverse}
-            />
-          </div>
-        </div>
-      </Grid>
-    </section>
-  )
-}
-
-/* --- 02. Product Discovery V3 ------------------------------------------------------------------- */
-
-type DiscoveryItem = { key: string; title: string; href: string | null; image: ConfigImage | null }
-
-/**
- * Carte produit : photographie 4:3 dominante, nom dessous, lien HTML natif vers la fiche. Balise `<a>`
- * plutôt que `Link` : aucun préchargement déclenché par le défilement continu (chaque carte entre
- * dans la zone visible), moins de JavaScript à l'hydratation.
+ * Carte produit : photographie 4:3, nom dessous, lien HTML natif vers la fiche. Balise `<a>` plutôt
+ * que `Link` : aucun préchargement déclenché par le défilement continu, moins de JavaScript.
  */
 function DiscoveryCard({ item }: { item: DiscoveryItem }) {
   const body = (
     <>
-      <Visual image={item.image} ratio="aspect-photo" sizes="256px" />
+      <div className="relative aspect-photo overflow-hidden bg-surface-strong">
+        <MediaImage image={item.image} fill sizes="256px" />
+      </div>
       <span className="mt-12 block text-17 font-medium underline-offset-4 group-hover:underline">
         {item.title}
       </span>
@@ -215,7 +138,7 @@ function DiscoveryCard({ item }: { item: DiscoveryItem }) {
   )
 }
 
-/** Panneau de catégorie : titre (H3), description, tous les produits publiés, action. */
+/** Panneau : titre complet (H3), description, tous les produits publiés en une ligne défilante, action. */
 function CategoryPanel({
   id,
   title,
@@ -231,17 +154,17 @@ function CategoryPanel({
   text: string
   items: readonly DiscoveryItem[]
   listLabel: string
-  action: Action
+  action: { href: string | null; label: string }
 }) {
-  const footer = <ActionLink action={action} className={textLink} describedBy={id} />
+  const footer = <PanelAction href={action.href} label={action.label} describedBy={id} />
   return (
     <div>
-      <h3 id={id} className="text-28 font-medium tracking-tight md:text-40">
+      <h3 id={id} className="text-28 font-semibold">
         {title}
       </h3>
-      {subtitle && <p className="mt-16 text-19 font-medium">{subtitle}</p>}
-      <p className={`mt-16 max-w-reading ${lead}`}>{text}</p>
-      <div className="mt-40">
+      {subtitle && <p className="mt-8 text-19 font-medium">{subtitle}</p>}
+      <p className="mt-8 max-w-reading text-17 text-muted">{text}</p>
+      <div className="mt-32">
         {items.length > 0 ? (
           <ProductMarquee label={listLabel} count={items.length} footer={footer}>
             {items.map((item) => (
@@ -258,6 +181,11 @@ function CategoryPanel({
   )
 }
 
+/**
+ * 02. Product Discovery V3 : titre, introduction et CTA de la section V7 inchangés ; onglets
+ * verticaux (rangée horizontale sur mobile), neuf familles puis Expo ; tous les panneaux et liens dans
+ * le HTML initial ; tous les produits publiés de chaque famille ; Expo : solutions de la landing.
+ */
 export function ProductDiscovery({
   families,
   products,
@@ -267,7 +195,7 @@ export function ProductDiscovery({
 }) {
   const section = HOME.families
   const expo = HOME.universes.expo
-  const labels = HOME_V8.discovery
+  const labels = HOME_DISCOVERY
   const panels = [
     ...families.map((family, index) => ({
       slug: family.slug,
@@ -307,145 +235,124 @@ export function ProductDiscovery({
     },
   ]
   return (
-    <section aria-labelledby="familles" className="py-section">
-      <Grid>
-        <SectionHeader
-          id="familles"
-          title={section.title}
-          intro={section.intro}
+    <section aria-labelledby="familles" className="mt-64 md:mt-96">
+      <h2 id="familles" className={h2}>
+        {section.title}
+      </h2>
+      <p className="mt-12 max-w-reading text-17 text-muted">{section.intro}</p>
+      <ProductDiscoveryTabs label={labels.tabsLabel} panels={panels} />
+      <div className="mt-48">
+        <ActionLink
           action={{ href: HOME_LINKS.catalogue, label: section.cta }}
+          className={secondary}
         />
-        <ProductDiscoveryTabs label={labels.tabsLabel} panels={panels} />
-      </Grid>
+      </div>
     </section>
   )
 }
 
-/* --- 03. Brand Value ---------------------------------------------------------------------------- */
-
-/** Composition typographique : indicateurs 9 / 1 / 0 en grand, bénéfices en colonnes, bloc e-mail. */
+/** 03. Brand Value : indicateurs 9/1/0, quatre bénéfices en 2 × 2, bloc e-mail pleine largeur (sales@printcom.ma). */
 export function BrandValueHome() {
   const { brand } = HOME
   return (
-    <section aria-labelledby="valeur" className="bg-surface-alt py-section">
-      <Grid>
-        <div className={`${cols} gap-y-24`}>
-          <div className="md:col-span-7">
-            <p className={`${eyebrow} text-muted`}>{brand.eyebrow}</p>
-            <h2 id="valeur" className={`mt-16 ${h2}`}>
-              {brand.title}
-            </h2>
-          </div>
-          <p className={`md:col-span-5 md:self-end lg:col-span-4 lg:col-start-9 ${lead}`}>
-            {brand.intro}
-          </p>
+    <section
+      aria-labelledby="valeur"
+      className="mt-64 rounded-xl bg-surface-alt p-24 md:mt-96 md:p-40"
+    >
+      <p className={eyebrow}>{brand.eyebrow}</p>
+      <h2 id="valeur" className={`mt-12 max-w-reading ${h2}`}>
+        {brand.title}
+      </h2>
+      <p className="mt-12 max-w-reading text-17 text-muted">{brand.intro}</p>
+      <ul className="mt-32 grid gap-16 md:grid-cols-3">
+        {brand.indicators.map((indicator) => (
+          <li key={indicator.value} className="rounded-xl bg-surface p-24">
+            <p className="font-semibold">
+              <span className="block text-48">{indicator.value}</span>{' '}
+              <span className="block text-17">{indicator.label}</span>
+            </p>
+            <p className="mt-4 text-muted">{indicator.text}</p>
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-16 grid gap-16 md:grid-cols-2">
+        {brand.benefits.map((benefit) => (
+          <li key={benefit.title} className="rounded-xl bg-surface p-24">
+            <h3 className="text-21 font-semibold">{benefit.title}</h3>
+            <p className="mt-8 text-muted">{benefit.text}</p>
+          </li>
+        ))}
+      </ul>
+      {/* Bloc e-mail en pleine largeur : texte, puis bouton et adresse (à droite sur desktop). */}
+      <div
+        aria-labelledby="cahier-des-charges"
+        role="group"
+        className="mt-16 grid gap-8 rounded-xl border border-border-strong bg-surface p-24 md:p-40 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-40"
+      >
+        <div>
+          <h3 id="cahier-des-charges" className="text-21 font-semibold">
+            {brand.email.title}
+          </h3>
+          <p className="mt-8 font-medium">{brand.email.lead}</p>
+          <p className="mt-8 max-w-reading text-muted">{brand.email.text}</p>
         </div>
-        <ul className="mt-64 grid border-t border-text md:mt-96 md:grid-cols-3">
-          {brand.indicators.map((indicator, index) => (
-            <li
-              key={indicator.value}
-              className={`py-32 md:py-40 ${index > 0 ? 'border-t border-border md:border-l md:border-t-0 md:pl-gutter' : ''} md:pr-gutter`}
-            >
-              <p className="flex items-baseline gap-24 font-medium md:block">
-                <span className="w-64 shrink-0 text-72 tracking-tighter md:block md:w-auto md:text-120">
-                  {indicator.value}
-                </span>{' '}
-                <span className="text-21 md:mt-24 md:block">{indicator.label}</span>
-              </p>
-              <p className="mt-8 pl-88 text-muted md:pl-0">{indicator.text}</p>
-            </li>
-          ))}
-        </ul>
-        <ul className="mt-48 grid gap-x-gutter gap-y-40 md:mt-64 md:grid-cols-2 lg:grid-cols-4">
-          {brand.benefits.map((benefit) => (
-            <li key={benefit.title} className="border-t border-border-strong pt-24">
-              <h3 className="text-21 font-medium">{benefit.title}</h3>
-              <p className="mt-12 text-muted">{benefit.text}</p>
-            </li>
-          ))}
-        </ul>
-        {/* Bloc e-mail : texte sur 7 colonnes, action et adresse à droite. */}
-        <div
-          role="group"
-          aria-labelledby="cahier-des-charges"
-          className={`${cols} mt-64 gap-y-32 border-t border-text pt-40 md:mt-96`}
-        >
-          <div className="md:col-span-7">
-            <h3 id="cahier-des-charges" className="text-28 font-medium tracking-tight md:text-32">
-              {brand.email.title}
-            </h3>
-            <p className="mt-16 text-19 font-medium">{brand.email.lead}</p>
-            <p className={`mt-8 max-w-reading ${lead}`}>{brand.email.text}</p>
-          </div>
-          <div className="md:col-span-5 md:self-end lg:col-span-4 lg:col-start-9">
-            <ActionLink
-              action={{ href: HOME_LINKS.email, label: brand.email.cta }}
-              className={primary}
-            />
-            <p className="mt-16 text-14 text-muted">{brand.email.address}</p>
-          </div>
+        <div>
+          <Actions actions={[{ href: HOME_LINKS.email, label: brand.email.cta }]} />
+          <p className="mt-12 text-14 text-muted">{brand.email.address}</p>
         </div>
-      </Grid>
+      </div>
     </section>
   )
 }
 
-/* --- 04. Print & Expo --------------------------------------------------------------------------- */
-
-/** Deux compositions photographiques complémentaires : Print en paysage, Expo en portrait décalé. */
+/** 04. Print & Expo : deux panneaux de même poids ; Expo vers /expo là où la landing est servie, sinon sans lien. */
 export function Universes() {
   const { universes } = HOME
   const panels = [
-    {
-      ...universes.print,
-      href: HOME_LINKS.print,
-      ratio: 'aspect-photo',
-      span: 'md:col-span-7',
-      sizes: '(min-width: 735px) 58vw, 100vw',
-    },
-    {
-      ...universes.expo,
-      href: HOME_LINKS.expo,
-      ratio: 'aspect-portrait',
-      span: 'md:col-span-5 md:mt-128',
-      sizes: '(min-width: 735px) 42vw, 100vw',
-    },
+    { ...universes.print, href: HOME_LINKS.print },
+    { ...universes.expo, href: HOME_LINKS.expo },
   ]
   return (
-    <section aria-labelledby="univers" className="py-section">
-      <Grid>
-        <SectionHeader id="univers" title={universes.title} intro={universes.intro} />
-        <ul className={`${cols} mt-48 gap-y-64 md:mt-64`}>
-          {panels.map((panel) => (
-            <li key={panel.title} className={panel.span}>
-              <article aria-labelledby={`univers-${panel.title.toLowerCase()}`}>
-                <Visual image={null} ratio={panel.ratio} sizes={panel.sizes} />
-                <h3
-                  id={`univers-${panel.title.toLowerCase()}`}
-                  className="mt-32 text-40 font-medium tracking-tight"
-                >
-                  {panel.title}
-                </h3>
-                <p className="mt-12 text-21 font-medium">{panel.subtitle}</p>
-                <p className={`mt-12 max-w-reading ${lead}`}>{panel.text}</p>
-                <div className="mt-24">
-                  <ActionLink
-                    action={{ href: panel.href, label: panel.cta }}
-                    className={textLink}
-                  />
+    <section aria-labelledby="univers" className="mt-64 md:mt-96">
+      <h2 id="univers" className={h2}>
+        {universes.title}
+      </h2>
+      <p className="mt-12 max-w-reading text-17 text-muted">{universes.intro}</p>
+      <ul className="mt-24 grid gap-16 md:grid-cols-2">
+        {panels.map((panel) => (
+          <li key={panel.title}>
+            <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
+              <Visual image={null} ratio="aspect-[16/9]" sizes="(min-width: 735px) 50vw, 100vw" />
+              <div className="flex flex-1 flex-col p-24 md:p-40">
+                <h3 className="text-28 font-semibold">{panel.title}</h3>
+                <p className="mt-8 text-19 font-medium">{panel.subtitle}</p>
+                <p className="mt-8 text-muted">{panel.text}</p>
+                <div className="mt-auto pt-24">
+                  {panel.href ? (
+                    <ActionLink
+                      action={{ href: panel.href, label: panel.cta }}
+                      className={secondary}
+                    />
+                  ) : (
+                    // Destination suspendue (route non publique) : libellé conservé, aucun lien actif.
+                    <span
+                      data-inactive=""
+                      className="inline-flex min-h-48 items-center rounded-full border border-dashed border-border-strong px-24 text-17 text-muted"
+                    >
+                      {panel.cta}
+                    </span>
+                  )}
                 </div>
-              </article>
-            </li>
-          ))}
-        </ul>
-      </Grid>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
 
-/* --- 05. Collections ---------------------------------------------------------------------------- */
-
-/** Collections publiées et complètes seulement : grille équilibrée 2 × 2, visuels dominants 3:2. */
+/** 05. Collections : collections publiées et complètes seulement (quatre cartes, 2 × 2 sur mobile). */
 export function CollectionCards({
   collections,
 }: {
@@ -460,128 +367,86 @@ export function CollectionCards({
   if (collections.length === 0) return null
   const { collections: section } = HOME
   return (
-    <section aria-labelledby="collections" className="border-t border-border py-section">
-      <Grid>
-        <SectionHeader
-          id="collections"
-          eyebrow={section.eyebrow}
-          title={section.title}
-          intro={section.intro}
-          action={{ href: paths.campaigns(), label: section.cta }}
-        />
-        <ul className="mt-48 grid gap-x-gutter gap-y-64 md:mt-64 md:grid-cols-2">
-          {collections.map((collection) => (
-            <li key={collection.slug}>
-              <article className="group relative">
-                <Visual
-                  image={collection.image}
-                  ratio="aspect-landscape"
-                  sizes="(min-width: 735px) 50vw, 100vw"
-                />
+    <section aria-labelledby="collections" className="mt-64 md:mt-96">
+      <p className={eyebrow}>{section.eyebrow}</p>
+      <h2 id="collections" className={`mt-12 ${h2}`}>
+        {section.title}
+      </h2>
+      <p className="mt-12 max-w-reading text-17 text-muted">{section.intro}</p>
+      <ul className="mt-24 grid grid-cols-2 gap-12 md:gap-16 lg:grid-cols-4">
+        {collections.map((collection) => (
+          <li key={collection.slug}>
+            <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
+              <Visual
+                image={collection.image}
+                ratio="aspect-[4/3]"
+                sizes="(min-width: 1069px) 300px, 50vw"
+              />
+              <div className="flex flex-1 flex-col p-12 md:p-24">
                 <h3
                   id={`collection-${collection.slug}`}
-                  className="mt-24 text-28 font-medium tracking-tight"
+                  className="text-17 font-semibold md:text-21"
                 >
                   {collection.title}
                 </h3>
-                <p className={`mt-8 max-w-reading ${lead}`}>{collection.text}</p>
-                <p className="mt-16">
+                <p className="mt-4 text-14 text-muted md:text-17">{collection.text}</p>
+                <p className="mt-auto pt-16">
                   <Link
                     href={collection.href}
                     aria-describedby={`collection-${collection.slug}`}
-                    className={`${textLink} after:absolute after:inset-0 after:content-['']`}
+                    className="text-14 font-medium underline underline-offset-2 after:absolute after:inset-0 after:content-[''] md:text-17"
                   >
                     {collection.cta}
-                    <Arrow />
                   </Link>
                 </p>
-              </article>
-            </li>
-          ))}
-        </ul>
-      </Grid>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-24">
+        <ActionLink
+          action={{ href: paths.campaigns(), label: section.cta }}
+          className={secondary}
+        />
+      </div>
     </section>
   )
 }
 
-/* --- 06. Conversion ----------------------------------------------------------------------------- */
-
-/** Bloc de conversion pleine largeur sur fond sombre : devis multiproduit existant et e-mail direct. */
+/** 06. Conversion : bloc pleine largeur, devis (parcours multiproduit existant) et e-mail direct. */
 export function HomeConversion() {
   const { conversion } = HOME
   return (
-    <section aria-labelledby="devis" className="bg-surface-inverse py-section text-on-inverse">
-      <Grid className={`${cols} gap-y-48`}>
-        <div className="md:col-span-7">
-          <h2 id="devis" className="text-32 font-medium tracking-tight md:text-48 lg:text-56">
-            {conversion.title}
-          </h2>
-          <p className="mt-32 text-21 font-medium">{conversion.question}</p>
-          <p className="mt-16 max-w-reading text-19 text-on-inverse-muted">{conversion.text}</p>
-        </div>
-        <div className="md:col-span-5 md:self-end lg:col-span-4 lg:col-start-9">
-          <ul className="border-t border-border-inverse">
-            {conversion.points.map((point, index) => (
-              <li key={point} className="flex gap-16 border-b border-border-inverse py-16 text-17">
-                <span aria-hidden="true" className="text-14 tabular-nums text-on-inverse-muted">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                {point}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-40 flex flex-wrap gap-16">
-            <ActionLink
-              action={{ href: HOME_LINKS.quote, label: conversion.primaryCta }}
-              className={primaryInverse}
-            />
-            <ActionLink
-              action={{ href: HOME_LINKS.email, label: conversion.emailCta }}
-              className={secondaryInverse}
-            />
-          </div>
-        </div>
-      </Grid>
+    <section
+      aria-labelledby="devis"
+      className="mt-64 grid gap-24 rounded-xl border border-border p-24 md:mt-96 md:p-40 lg:grid-cols-2 lg:gap-40"
+    >
+      <div>
+        <h2 id="devis" className={h2}>
+          {conversion.title}
+        </h2>
+        <p className="mt-12 text-19 font-medium">{conversion.question}</p>
+        <p className="mt-12 text-17 text-muted">{conversion.text}</p>
+      </div>
+      <div>
+        <ul className="flex list-disc flex-col gap-8 pl-24 text-17">
+          {conversion.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        <Actions
+          actions={[
+            { href: HOME_LINKS.quote, label: conversion.primaryCta },
+            { href: HOME_LINKS.email, label: conversion.emailCta },
+          ]}
+        />
+      </div>
     </section>
   )
 }
 
-/* --- 07. FAQ ------------------------------------------------------------------------------------ */
-
-/**
- * Accordéon minimaliste : `<details>` natifs (clavier et lecteurs d'écran sans JavaScript), questions
- * en H3 dans le résumé, réponses dans le HTML initial, séparateurs fins.
- */
+/** 07. FAQ : accordéons natifs accessibles au clavier, réponses dans le HTML initial (composant partagé). */
 export function HomeFaq() {
-  const { faq } = HOME
-  return (
-    <section aria-labelledby="faq" className="pt-section">
-      <Grid className={`${cols} gap-y-40`}>
-        <h2 id="faq" className={`md:col-span-4 ${h2}`}>
-          {faq.title}
-        </h2>
-        <div className="border-t border-text md:col-span-8 lg:col-span-7 lg:col-start-6">
-          {faq.items.map((item) => (
-            <details key={item.question} className="group border-b border-border">
-              <summary className="flex min-h-48 list-none items-start justify-between gap-24 py-24 [&::-webkit-details-marker]:hidden">
-                <h3 className="text-19 font-medium md:text-21">{item.question}</h3>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="mt-4 size-20 shrink-0 transition-transform duration-200 group-open:rotate-45"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="square"
-                >
-                  <path d="M12 4v16M4 12h16" />
-                </svg>
-              </summary>
-              <p className={`max-w-reading pb-32 pr-48 ${lead}`}>{item.answer}</p>
-            </details>
-          ))}
-        </div>
-      </Grid>
-    </section>
-  )
+  return <Faq id="faq" title={HOME.faq.title} items={HOME.faq.items} />
 }

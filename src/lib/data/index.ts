@@ -136,7 +136,7 @@ export async function getFamilyCards(): Promise<Card[]> {
 }
 
 /**
- * Product Discovery V3 (homepage V8) : tous les produits publiés, groupés par slug de famille, avec
+ * Product Discovery V3 (homepage, section 02) : tous les produits publiés, groupés par slug de famille, avec
  * leur premier visuel. Une requête pour toute la section ; famille non publiée = relation non
  * peuplée, produits ignorés. Fiches [DÉMO] exclues par sécurité (brouillons sur les previews,
  * absentes de la production).

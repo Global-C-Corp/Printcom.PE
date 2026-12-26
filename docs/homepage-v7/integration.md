@@ -22,6 +22,10 @@ Défauts mineurs, non bloquants, reportés à la refonte graphique et interactiv
 3. Sur desktop, le menu déroulant de la navigation recouvre le haut du contenu pendant son survol (comportement du composant global).
 4. Écarts et décisions ouverts ci-dessous (transcription, apostrophes, `/print`, Expo, visuels, pied de page, `CardCarousel`) : décisions de contenu ou de périmètre, non bloquantes pour l'architecture.
 
+## Section 02 en Product Discovery V3 (26/12/2026)
+
+Décision du propriétaire du 26/12/2026 : la V7 est conservée telle qu'elle était ; seule la section catalogue (02) est remplacée par les onglets de Product Discovery V3 (onglets verticaux, tous les produits publiés de chaque famille en marquee d'une ligne, Expo sans page créée). La refonte V8 n'est pas retenue. Détail et contrôles : `docs/homepage-v8/integration.md`.
+
 ## Sources
 
 | Document | Statut | Usage |

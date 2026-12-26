@@ -8,8 +8,7 @@ import { EXPO, expoAvailable } from '../expo-content/index.ts'
 import {
   HOME,
   HOME_LINKS,
-  HOME_MEDIA,
-  HOME_V8,
+  HOME_DISCOVERY,
   discoveryGroups,
   homeCollections,
   homeFamilies,
@@ -134,21 +133,20 @@ test('Collections : de zéro à quatre publiées, ordre du document, complètes 
   assert.deepEqual(homeCollections(four, (slug) => slug !== 'ramadan').length, 3)
 })
 
-test('Homepage V8 : libellés du brief, solutions Expo de la landing, aucune image de hero inventée', () => {
-  assert.equal(HOME_V8.discovery.categoryCta, 'Découvrir la catégorie')
-  assert.equal(HOME_V8.discovery.expoCta, 'Découvrir Printcom Expo')
-  assert.deepEqual(HOME_V8.discovery.expoSolutions, [
+test('Product Discovery V3 : libellés du brief, solutions Expo reprises de la landing', () => {
+  assert.equal(HOME_DISCOVERY.categoryCta, 'Découvrir la catégorie')
+  assert.equal(HOME_DISCOVERY.expoCta, 'Découvrir Printcom Expo')
+  assert.deepEqual(HOME_DISCOVERY.expoSolutions, [
     'Stands sur mesure',
     'Stands modulaires',
     'Stands portables',
     'Espaces événementiels',
   ])
   assert.deepEqual(
-    HOME_V8.discovery.expoSolutions,
+    HOME_DISCOVERY.expoSolutions,
     EXPO.solutions.items.map((item) => item.title),
   )
-  assert.equal(HOME_V8.discovery.expoSolutionsHref, expoAvailable() ? '/expo#solutions' : null)
-  assert.equal(HOME_MEDIA.hero, null)
+  assert.equal(HOME_DISCOVERY.expoSolutionsHref, expoAvailable() ? '/expo#solutions' : null)
 })
 
 test('Product Discovery V3 : tous les produits publiés par famille, ordre conservé, sans [DÉMO]', () => {

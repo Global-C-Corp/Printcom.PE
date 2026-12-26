@@ -1,4 +1,3 @@
-import type { ConfigImage } from '../configurator/index.ts'
 import { EXPO, expoAvailable } from '../expo-content/index.ts'
 import { paths } from '../urls.ts'
 
@@ -256,29 +255,19 @@ export const HOME_LINKS: {
 }
 
 /**
- * Homepage V8 (brief du propriétaire du 26/12/2026, « Homepage V8 Design Implementation ») : libellés
- * d'action de Product Discovery V3 fixés par le brief, solutions Expo reprises de la landing Expo
- * (Editorial V2, mêmes titres), destinations existantes. Aucun texte éditorial nouveau : les titres,
- * descriptions et CTA des sections restent ceux de `HOME`.
+ * Product Discovery V3 (section 02 de la homepage V7, décision du propriétaire du 26/12/2026) :
+ * libellés d'action fixés par le brief V8, solutions Expo reprises de la landing Expo (Editorial V2,
+ * mêmes titres), destinations existantes. Aucun texte éditorial nouveau : titre, introduction et CTA
+ * de la section restent ceux de `HOME`.
  */
-export const HOME_V8 = {
-  discovery: {
-    tabsLabel: 'Familles de produits et Expo',
-    categoryCta: 'Découvrir la catégorie',
-    expoCta: 'Découvrir Printcom Expo',
-    expoSolutions: EXPO.solutions.items.map((item) => item.title),
-    /** Solutions Expo : section « Nos solutions » de la landing, là où elle est servie ; sinon sans lien. */
-    expoSolutionsHref: expoAvailable() ? `${paths.expo()}#solutions` : null,
-  },
+export const HOME_DISCOVERY = {
+  tabsLabel: 'Familles de produits et Expo',
+  categoryCta: 'Découvrir la catégorie',
+  expoCta: 'Découvrir Printcom Expo',
+  expoSolutions: EXPO.solutions.items.map((item) => item.title),
+  /** Solutions Expo : section « Nos solutions » de la landing, là où elle est servie ; sinon sans lien. */
+  expoSolutionsHref: expoAvailable() ? `${paths.expo()}#solutions` : null,
 } as const
-
-/**
- * Visuels de la homepage V8 sans emplacement dans Payload (aucun champ ni migration) : image de fond
- * du hero, pleine largeur. `null` tant qu'aucune photographie validée (droits compris) n'est fournie :
- * aplat sombre des tokens, texte lisible. À renseigner par Git et une preview (fichier servi par le
- * site ou média de la médiathèque, URL, dimensions et texte alternatif réels).
- */
-export const HOME_MEDIA: { hero: ConfigImage | null } = { hero: null }
 
 /**
  * Produits de Product Discovery V3, groupés par slug de famille dans l'ordre reçu (ordre du

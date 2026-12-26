@@ -25,47 +25,13 @@
   --pc-green-50: #edf7f0;
   --pc-red-700: #b42318;
   --pc-red-50: #fdf0ef;
-
   /*
-   * Grille V8 (Homepage V8, 26/12/2026, valeurs fixées par le propriétaire) : conteneur 1600 px,
-   * 12 colonnes, marge extérieure 64 px et gouttière 32 px sur desktop, unité de base 8 px,
-   * espacement vertical des sections 112 px. Réduction progressive par point de rupture ci-dessous.
+   * Product Discovery V3 (homepage, section 02, 26/12/2026) : cartes produits de largeur de
+   * référence 256 px ; défilement automatique de 9 s par carte (256 px + 24 px d'espacement),
+   * soit environ 30 px par seconde.
    */
-  --pc-page-x: 16px;
-  --pc-gutter: 16px;
-  --pc-section-y: 64px;
-  /* Cartes produits de Product Discovery V3 : largeur de référence 256 px, espacement 24 px. */
   --pc-card-w: 256px;
-  --pc-card-gap: 24px;
-  /* Défilement automatique : durée par carte (256 + 24 px), soit environ 30 px par seconde. */
   --pc-marquee-item-duration: 9s;
-  /*
-   * Voile du hero sur une photographie : contraste AA garanti quelle que soit l'image, même blanche
-   * (texte blanc 6,9:1, texte secondaire gris 200 4,9:1 sur le pire cas).
-   */
-  --pc-scrim: rgb(26 26 26 / 0.72);
-}
-
-@media (min-width: 735px) {
-  :root {
-    --pc-page-x: 32px;
-    --pc-gutter: 24px;
-    --pc-section-y: 88px;
-  }
-}
-
-@media (min-width: 1069px) {
-  :root {
-    --pc-page-x: 48px;
-    --pc-gutter: 32px;
-    --pc-section-y: 112px;
-  }
-}
-
-@media (min-width: 1440px) {
-  :root {
-    --pc-page-x: 64px;
-  }
 }
 
 /* --- Rôles exposés à Tailwind ----------------------------------------------------------------- */
@@ -90,12 +56,6 @@
   --color-success-surface: var(--pc-green-50);
   --color-error: var(--pc-red-700);
   --color-error-surface: var(--pc-red-50);
-  /* Surfaces inversées (hero sans photographie, conversion, pied de page) : mêmes gris, sans nouvelle couleur. */
-  --color-surface-inverse: var(--pc-gray-900);
-  --color-on-inverse: var(--pc-gray-0);
-  --color-on-inverse-muted: var(--pc-gray-200);
-  --color-border-inverse: var(--pc-gray-600);
-  --color-scrim: var(--pc-scrim);
 
   /* Espacement : 1 unité = 1 px, utiliser les valeurs T11 (p-16, gap-24, mt-48…). */
   --spacing: 1px;
@@ -111,13 +71,9 @@
   --container-standard: 980px;
   --container-wide: 1200px;
   --container-ultra: 1440px;
-  /* Conteneur de la grille V8 (homepage, pied de page). */
-  --container-grid: 1600px;
 
-  /* Ratios photographiques V8 : produits 4:3, paysage 3:2, portrait 4:5. */
+  /* Ratio des photographies produits de Product Discovery V3. */
   --aspect-photo: 4 / 3;
-  --aspect-landscape: 3 / 2;
-  --aspect-portrait: 4 / 5;
 
   /* Rayons T11. */
   --radius-*: initial;
@@ -153,11 +109,6 @@
   --text-48--line-height: 1.08;
   --text-56: 56px;
   --text-56--line-height: 1.07;
-  /* Tailles display V8 (valeurs de travail) : titre du hero et indicateurs de la valeur de marque. */
-  --text-72: 72px;
-  --text-72--line-height: 1.03;
-  --text-120: 120px;
-  --text-120--line-height: 0.9;
 
   /* Ombres, mouvement, plans. */
   --shadow-*: initial;
@@ -168,11 +119,9 @@
   --z-menu: 50;
 }
 
-/* Police : Rubik chargée par next/font (layout), repli système. Grille V8 : variables responsives. */
+/* Police : Rubik chargée par next/font (layout), repli système. */
 @theme inline {
-  --spacing-page: var(--pc-page-x);
-  --spacing-gutter: var(--pc-gutter);
-  --spacing-section: var(--pc-section-y);
-  --spacing-card: var(--pc-card-w);
   --font-sans: var(--font-rubik), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  /* Largeur des cartes de Product Discovery V3 (utilitaire w-card). */
+  --spacing-card: var(--pc-card-w);
 }

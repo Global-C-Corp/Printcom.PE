@@ -10,7 +10,7 @@ import {
 } from 'react'
 
 /**
- * Marquee des produits d'une famille (Product Discovery V3, homepage V8). Une seule ligne, tous les
+ * Marquee des produits d'une famille (Product Discovery V3, homepage, section 02). Une seule ligne, tous les
  * produits publiés. Les cartes sont rendues côté serveur dans le HTML initial (une seule liste, liens
  * natifs) ; la copie qui assure la boucle n'est ajoutée qu'après l'hydratation, `aria-hidden` et
  * `inert` : absente de l'arbre d'accessibilité, de la navigation au clavier et du HTML lu par les

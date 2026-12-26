@@ -11,7 +11,7 @@ type Panel = {
 }
 
 /**
- * Onglets verticaux de Product Discovery V3 (homepage V8). Tous les panneaux sont rendus côté serveur
+ * Onglets verticaux de Product Discovery V3 (homepage, section 02). Tous les panneaux sont rendus côté serveur
  * dans le HTML initial ; seule leur visibilité change. Aucune URL par onglet (une seule canonical).
  * Desktop : liste verticale (3 colonnes sur 12) ; mobile : rangée horizontale défilante. Clavier :
  * flèches dans les deux axes, Début et Fin ; activation automatique (APG Tabs).
@@ -59,12 +59,12 @@ export function ProductDiscoveryTabs({
   }
 
   return (
-    <div className="mt-48 md:mt-64 md:grid md:grid-cols-12 md:gap-x-gutter">
+    <div className="mt-32 md:grid md:grid-cols-12 md:gap-x-24 lg:gap-x-32">
       <div
         role="tablist"
         aria-label={label}
         aria-orientation={orientation}
-        className="-mx-page flex gap-x-24 overflow-x-auto border-b border-border px-page [scrollbar-width:none] md:col-span-4 md:mx-0 md:flex-col md:self-start md:overflow-visible md:border-b-0 md:px-0 lg:col-span-3"
+        className="-mx-16 flex gap-x-24 overflow-x-auto border-b border-border px-16 [scrollbar-width:none] md:col-span-4 md:mx-0 md:flex-col md:self-start md:overflow-visible md:border-b-0 md:px-0 lg:col-span-3"
       >
         {panels.map((panel, index) => {
           const selected = active === index

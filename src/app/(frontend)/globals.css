@@ -104,7 +104,7 @@
 }
 
 /*
- * Product Discovery V3 (homepage V8) : marquee des produits (src/components/home/ProductMarquee.tsx).
+ * Product Discovery V3 (homepage, section 02) : marquee des produits (src/components/home/ProductMarquee.tsx).
  * Défilement natif par défaut (HTML initial, mouvement réduit, prise de main) ; en mode `auto`, boucle
  * par `transform` sur la piste (deux listes identiques : -50 % = une liste), vitesse constante
  * (durée = nombre de cartes × durée par carte), reprise à la position atteinte (`--marquee-progress`).
