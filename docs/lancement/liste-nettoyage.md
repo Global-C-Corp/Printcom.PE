@@ -2,9 +2,21 @@
 
 Phase 05, axe 5. Décision L3 du propriétaire (26/12/2026) : la liste exacte des éléments à supprimer lui est présentée avant toute opération destructive. Aucune suppression de branche Neon, même temporaire, sans validation préalable.
 
-**Statut : liste définitive, soumise à la validation du propriétaire. Aucune opération exécutée.** Relevé du 26/12/2026, en lecture seule, complété le même jour par la vérification de la valeur résiduelle des sauvegardes (§ « Valeur résiduelle »). Chaque lot est validé séparément. Une suppression doit être considérée comme définitive. Juste avant l'exécution, je relis l'état et signale tout écart avec cette liste.
+**Statut : lot 1 exécuté le 26/12/2026 sur accord explicite du propriétaire, limité aux 5 sauvegardes listées. Lots 2 et 3 : liste définitive, chacun soumis à l'accord du propriétaire à son moment.** Relevé du 26/12/2026, en lecture seule, complété le même jour par la vérification de la valeur résiduelle des sauvegardes (§ « Valeur résiduelle »). Chaque lot est validé séparément. Une suppression doit être considérée comme définitive. Juste avant l'exécution, je relis l'état et signale tout écart avec cette liste.
 
-## Lot 1 — sauvegardes Neon obsolètes (proposé maintenant)
+## Lot 1 — sauvegardes Neon obsolètes (exécuté le 26/12/2026)
+
+Accord du propriétaire du 26/12/2026, limité aux 5 branches ci-dessous ; sauvegarde de production la plus récente conservée.
+
+Vérifications faites juste avant la suppression :
+
+- noms et identifiants identiques à ceux du tableau ;
+- aucune branche enfant ; aucune branche par défaut, principale ou protégée ; aucune restriction Neon ;
+- aucune opération Neon en cours ;
+- aucune référence dans les variables Vercel (pas de variable propre à une branche) ni dans le code ;
+- 4 sauvegardes sans point d'accès ; celui de la sauvegarde RFQ (`ep-frosty-bird-bgn42ycs`) était suspendu et a été supprimé avec elle.
+
+Résultat vérifié : **4 branches sur 10** (`main`, les 2 previews, la sauvegarde d'avant C2).
 
 Effet : libère 5 emplacements (9 branches sur 10, puis 4). Cela éloigne la limite de branches, première cause possible d'un repli des previews sur la production (`verifications-techniques.md`, § 1). Aucun effet sur le site ni sur les previews.
 
@@ -59,7 +71,7 @@ Conclusion : **aucune valeur résiduelle** pour les 5 sauvegardes du lot 1. La s
 
 ## Hors liste (non proposé)
 
-- `preview/claude/confident-newton-oqgvrf` (`br-purple-recipe-bgnl1fip`) : preview d'une autre branche de travail en cours. Elle contient des contenus `[DÉMO]` publiés par la démo de `main`, sur cette preview protégée seulement, et n'a pas la protection fail closed. Suppression à proposer à la fin de ce travail, par un accord séparé.
+- `preview/claude/confident-newton-oqgvrf` (`br-purple-recipe-bgnl1fip`) : preview d'une autre branche de travail en cours. Elle contient des contenus `[DÉMO]` publiés par la démo de `main`, sur cette preview protégée seulement, et n'a pas la protection fail closed. Le commit de la protection s'applique sans conflit sur sa branche Git (vérifié le 26/12/2026, `verifications-techniques.md`, § 1) : à intégrer avant son prochain envoi. Suppression à proposer à la fin de ce travail, par un accord séparé.
 - `main` : branche de production, protégée par Vercel contre la suppression.
 - Données de la production : 1 compte et 1 session de l'équipe, conservés ; 0 demande, 0 média, 0 fiche `[DÉMO]`.
 - Variables de base de données de l'intégration (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `PG*`, `POSTGRES_*`, `NEON_PROJECT_ID`) et variables du store Blob : nécessaires.
@@ -67,11 +79,12 @@ Conclusion : **aucune valeur résiduelle** pour les 5 sauvegardes du lot 1. La s
 
 ## Capacité Neon après chaque lot
 
-| Étape                                              | Branches  |
-| -------------------------------------------------- | --------- |
-| Aujourd'hui                                        | 9 / 10    |
-| Après le lot 1                                     | 4 / 10    |
-| Répétition (branche temporaire, puis supprimée)    | 5, puis 4 |
-| Sauvegarde du lancement (J2)                       | 5 / 10    |
-| Après le lot 2                                     | 4 / 10    |
-| Après le lot 3 (sauvegarde du lancement conservée) | 3 / 10    |
+| Étape                                                             | Branches  |
+| ----------------------------------------------------------------- | --------- |
+| Avant le lot 1                                                    | 9 / 10    |
+| Après le lot 1 (26/12/2026, vérifié)                              | 4 / 10    |
+| Copie temporaire du 26/12/2026 (créée, puis supprimée)            | 5, puis 4 |
+| Répétition par un build Vercel (copie temporaire, puis supprimée) | 5, puis 4 |
+| Sauvegarde du lancement (J2)                                      | 5 / 10    |
+| Après le lot 2                                                    | 4 / 10    |
+| Après le lot 3 (sauvegarde du lancement conservée)                | 3 / 10    |

@@ -2,7 +2,7 @@
 
 Phase 05, axe 5 (CDC T18). Ouvert le 25/12/2026 : après la clôture du chantier RFQ, le propriétaire a demandé de poursuivre les autres périmètres du CDC. Lot 2 (notification) en attente de sa décision, hors de ce document.
 
-**Statut : analyse en lecture seule (25/12/2026), arbitrages L1 à L3 rendus le 26/12/2026 (§ 5).** Aucune modification du code, du schéma, des données, des variables, de l'infrastructure, de la production ni de GA4/GTM. Chaque point de l'axe 5 demande l'accord du propriétaire avant exécution (README, Phase 05).
+**Statut : axe 5 en attente des contrôles finaux du lancement depuis le 26/12/2026.** Analyse en lecture seule (25/12/2026), arbitrages L1 à L3 rendus le 26/12/2026 (§ 5). Aucune modification du code, du schéma, des données, des variables, de l'infrastructure, de la production ni de GA4/GTM. Chaque point de l'axe 5 demande l'accord du propriétaire avant exécution (README, Phase 05).
 
 Suite du 26/12/2026 :
 
@@ -11,6 +11,8 @@ Suite du 26/12/2026 :
 - liste exacte du nettoyage à valider : `liste-nettoyage.md`.
 
 Isolation Preview/Production, traitée en priorité le 26/12/2026 à la demande du propriétaire : risque de repli confirmé dans son principe ; protection fail closed mise en œuvre sur la branche de travail et testée hors production ; valeur résiduelle des sauvegardes vérifiée ; liste du nettoyage définitive soumise à validation (`verifications-techniques.md`, § 1 et 4 ; `liste-nettoyage.md`).
+
+Suite du 26/12/2026, sur accord du propriétaire : lot 1 du nettoyage exécuté (5 sauvegardes, 4 branches Neon sur 10) ; répétition sur une copie Neon tentée (copie conforme, migrations impossibles depuis l'environnement de travail, copie supprimée), à faire par un build Vercel ; branches sans la protection inventoriées, intégration vérifiée sur `claude/confident-newton-oqgvrf`. L'axe 5 attend les contrôles finaux du lancement (`checklist-lancement.md`).
 
 ## 1. Cadre
 
@@ -70,7 +72,7 @@ Projet Neon :
 
   Une sauvegarde de `main` est obligatoire avant la fusion. Toute nouvelle branche Git envoyée sur Vercel crée aussi une branche Neon.
 
-  **Actualisation du 26/12/2026 : 9 branches sur 10.** L'intégration a créé le 25/12/2026 la preview d'une autre branche de travail (`preview/claude/confident-newton-oqgvrf`). Conséquences et options : `verifications-techniques.md`, § 2.
+  **Actualisation du 26/12/2026 : 9 branches sur 10, puis 4 sur 10 après le lot 1 du nettoyage, exécuté le même jour sur accord du propriétaire.** L'intégration a créé le 25/12/2026 la preview d'une autre branche de travail (`preview/claude/confident-newton-oqgvrf`). Conséquences et options : `verifications-techniques.md`, § 2.
 
 ### Vercel
 
@@ -166,7 +168,7 @@ Chaque étape attend l'accord du propriétaire ; l'ordre limite les risques et l
    - répétition de la fusion sur une copie de la production, sur une branche Neon temporaire supprimée ensuite : migrations, données et pages contrôlées sans toucher à `main`. Cette répétition consomme une branche, dans la limite de 10 ;
    - liste de recette du lancement, réutilisant les contrôles existants.
 
-   Fait le 26/12/2026 : vérification de l'isolation, répétition sur une copie locale fidèle à la production, étude de la restauration, checklist et plan de retour arrière. La répétition sur une copie Neon attend une décision sur la capacité (`verifications-techniques.md`, § 3).
+   Fait le 26/12/2026 : vérification de l'isolation, répétition sur une copie locale fidèle à la production, étude de la restauration, checklist et plan de retour arrière. La répétition sur une copie Neon, tentée après le lot 1, n'a pas pu s'exécuter depuis l'environnement de travail ; elle se fera par un build Vercel (`verifications-techniques.md`, § 3).
 
 2. **Nettoyage et isolation** (C), après accord sur la liste exacte.
 3. **Fusion technique dans `main`** (D), interrupteurs fermés : selon la décision L1 ci-dessous.
