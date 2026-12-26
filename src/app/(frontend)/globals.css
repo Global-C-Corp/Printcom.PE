@@ -102,3 +102,40 @@
     transform: translateX(-50%);
   }
 }
+
+/*
+ * Product Discovery V3 (homepage V8) : marquee des produits (src/components/home/ProductMarquee.tsx).
+ * Défilement natif par défaut (HTML initial, mouvement réduit, prise de main) ; en mode `auto`, boucle
+ * par `transform` sur la piste (deux listes identiques : -50 % = une liste), vitesse constante
+ * (durée = nombre de cartes × durée par carte), reprise à la position atteinte (`--marquee-progress`).
+ * La zone reste défilante pendant l'animation : un premier glissement au doigt est repris sans perte
+ * (conversion de la position animée en position de défilement au contact). Barre de défilement
+ * masquée : commandes précédent, pause et suivant à côté de la rangée.
+ */
+@layer components {
+  .pc-marquee-viewport {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .pc-marquee-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  [data-marquee='auto'] .pc-marquee-track {
+    animation: pc-marquee calc(var(--marquee-count) * var(--pc-marquee-item-duration)) linear
+      infinite;
+    animation-delay: calc(
+      var(--marquee-progress, 0) * -1 * var(--marquee-count) * var(--pc-marquee-item-duration)
+    );
+  }
+  @media (hover: hover) {
+    [data-marquee='auto'] .pc-marquee-viewport:hover .pc-marquee-track {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pc-marquee-track {
+      animation: none !important;
+    }
+  }
+}

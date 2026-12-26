@@ -10,6 +10,7 @@ import { normalizeQuery } from '../search'
 import { hasCampaignContent } from '../campaign-content/index.ts'
 import { hasCategoryContent } from '../category-content/index.ts'
 import { inUse, linkedIds } from '../facets.ts'
+import { discoveryGroups } from '../home-content/index.ts'
 import { hasProductContent } from '../product-content/index.ts'
 import { familyEmpty } from '../seo/metadata.ts'
 import { paths } from '../urls'
@@ -132,6 +133,34 @@ export async function getFamilyCards(): Promise<Card[]> {
     href: paths.category(doc.slug),
     image: toImage(doc.image),
   }))
+}
+
+/**
+ * Product Discovery V3 (homepage V8) : tous les produits publiés, groupés par slug de famille, avec
+ * leur premier visuel. Une requête pour toute la section ; famille non publiée = relation non
+ * peuplée, produits ignorés. Fiches [DÉMO] exclues par sécurité (brouillons sur les previews,
+ * absentes de la production).
+ */
+export async function getDiscoveryProducts(): Promise<Record<string, Card[]>> {
+  'use cache'
+  cacheLife('hours')
+  cacheTag(collectionTag('categories'), collectionTag('products'), collectionTag('media'))
+  const client = await payload()
+  const result = await client.find({
+    collection: 'products',
+    ...PUBLIC,
+    depth: 1,
+    pagination: false,
+    sort: ['order', 'title'],
+    select: { title: true, slug: true, images: true, category: true },
+    populate: { media: MEDIA, categories: { slug: true } },
+  })
+  return discoveryGroups(
+    result.docs.map((doc) => ({
+      family: populated<{ slug: string }>(doc.category) ? doc.category.slug : null,
+      card: toCard(doc),
+    })),
+  )
 }
 
 // --- Catalogue ----------------------------------------------------------------------------------

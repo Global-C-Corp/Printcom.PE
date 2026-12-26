@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 
-import { Container } from '@/components/Container'
 import {
   BrandValueHome,
   CollectionCards,
@@ -11,8 +10,8 @@ import {
   Universes,
 } from '@/components/home/HomeSections'
 import { hasCampaignContent } from '@/lib/campaign-content'
-import { getCampaigns, getFamilyCards } from '@/lib/data'
-import { HOME, homeCollections, homeFamilies } from '@/lib/home-content'
+import { getCampaigns, getDiscoveryProducts, getFamilyCards } from '@/lib/data'
+import { HOME, HOME_MEDIA, homeCollections, homeFamilies } from '@/lib/home-content'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { paths } from '@/lib/urls'
 
@@ -34,21 +33,27 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Homepage V7 (chantier du 24/12/2026) : textes verrouillés dans src/lib/home-content, familles et
+ * Homepage V8 (26/12/2026) : refonte visuelle de la homepage V7 (textes verrouillés dans
+ * src/lib/home-content, inchangés), grille de 12 colonnes pleine largeur par section, hero pleine
+ * largeur, Product Discovery V3 (tous les produits publiés par famille, depuis Payload). Familles et
  * collections publiées lues dans Payload. Barre d'annonce, navigation et pied de page globaux
- * inchangés (layout). Graphe JSON-LD Organization et WebSite du layout réutilisé, sans entité ajoutée.
+ * (layout). Graphe JSON-LD Organization et WebSite du layout réutilisé, sans entité ajoutée.
  */
 export default async function HomePage() {
-  const [families, campaigns] = await Promise.all([getFamilyCards(), getCampaigns()])
+  const [families, campaigns, products] = await Promise.all([
+    getFamilyCards(),
+    getCampaigns(),
+    getDiscoveryProducts(),
+  ])
   return (
-    <Container className="py-32 md:py-64">
-      <HomeHero />
-      <ProductDiscovery families={homeFamilies(families)} />
+    <>
+      <HomeHero image={HOME_MEDIA.hero} />
+      <ProductDiscovery families={homeFamilies(families)} products={products} />
       <BrandValueHome />
       <Universes />
       <CollectionCards collections={homeCollections(campaigns, hasCampaignContent)} />
       <HomeConversion />
       <HomeFaq />
-    </Container>
+    </>
   )
 }

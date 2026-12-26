@@ -84,11 +84,11 @@ export function AnnouncementBar() {
 
   return (
     <div ref={ref} className="border-b border-border bg-surface-alt">
-      <div className="mx-auto flex max-w-wide flex-wrap items-center justify-between gap-x-24 gap-y-8 px-16 py-8 md:px-24">
+      <div className="mx-auto flex max-w-grid flex-wrap items-center justify-between gap-x-24 gap-y-8 px-page py-8">
         <p className="min-w-0 flex-1 basis-448 text-14">{ANNOUNCEMENT.text}</p>
         <a
           href={ANNOUNCEMENT.href}
-          className="inline-flex min-h-36 shrink-0 items-center rounded-full border border-border-strong bg-surface px-16 text-14 font-medium hover:bg-surface-strong"
+          className="inline-flex min-h-36 shrink-0 items-center border border-border-strong bg-surface px-16 text-14 font-medium hover:bg-surface-strong"
         >
           {ANNOUNCEMENT.cta}
           {/* Distingue ce lien e-mail du bouton d'envoi du formulaire de devis, de même libellé. */}

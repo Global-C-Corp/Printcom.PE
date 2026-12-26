@@ -33,7 +33,7 @@ export async function SiteHeader() {
   return (
     <header className="sticky top-0 z-(--z-header) border-b border-border bg-surface">
       {liveFeaturesEnabled() && <AnnouncementBar />}
-      <div className="mx-auto flex h-56 max-w-wide items-center gap-16 px-16 md:px-24">
+      <div className="mx-auto flex h-56 max-w-grid items-center gap-16 px-page">
         <Link href={paths.home()} className="text-19 font-semibold">
           Printcom
         </Link>
@@ -54,7 +54,7 @@ export async function SiteHeader() {
           </div>
           <Link
             href={paths.quote()}
-            className="hidden min-h-44 shrink-0 items-center rounded-full bg-action px-20 text-14 text-on-action hover:bg-action-hover md:inline-flex"
+            className="hidden min-h-44 shrink-0 items-center bg-action px-20 text-14 font-medium text-on-action hover:bg-action-hover md:inline-flex"
           >
             Obtenir mon devis
             <RfqCount />

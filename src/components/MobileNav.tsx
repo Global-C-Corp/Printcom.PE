@@ -22,7 +22,7 @@ export function MobileNav({ links, families, quoteHref }: { links: NavLink[]; fa
   }
   return (
     <details ref={menu} className="group lg:hidden">
-      <summary className="inline-flex min-h-44 list-none items-center rounded-full border border-border-strong px-16 text-14 [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex min-h-44 list-none items-center border border-border-strong px-16 text-14 [&::-webkit-details-marker]:hidden">
         <span className="group-open:hidden">Menu</span>
         <span className="hidden group-open:inline">Fermer</span>
       </summary>

@@ -55,7 +55,7 @@ export function CategoryNav({ families }: { families: NavFamily[] }) {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(null)
       }}
     >
-      <ul className="mx-auto flex max-w-wide flex-wrap items-center gap-x-4 px-24">
+      <ul className="mx-auto flex max-w-grid flex-wrap items-center gap-x-4 px-page">
         {families.map((family) => {
           const panelId = `menu-${family.slug}`
           const expanded = open === family.slug
@@ -97,7 +97,7 @@ export function CategoryNav({ families }: { families: NavFamily[] }) {
                   if ((event.target as HTMLElement).closest('a')) setOpen(null)
                 }}
               >
-                <div className="mx-auto max-w-wide px-24 py-32">
+                <div className="mx-auto max-w-grid px-page py-32">
                   <Link href={family.href} className="text-17 font-medium hover:underline">
                     Toute la famille {family.title}
                   </Link>

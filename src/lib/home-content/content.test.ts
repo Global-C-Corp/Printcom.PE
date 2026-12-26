@@ -4,8 +4,16 @@ import { test } from 'node:test'
 
 import { CAMPAIGN_CONTENTS } from '../campaign-content/index.ts'
 import { CATEGORY_CONTENTS } from '../category-content/index.ts'
-import { expoAvailable } from '../expo-content/index.ts'
-import { HOME, HOME_LINKS, homeCollections, homeFamilies } from './index.ts'
+import { EXPO, expoAvailable } from '../expo-content/index.ts'
+import {
+  HOME,
+  HOME_LINKS,
+  HOME_MEDIA,
+  HOME_V8,
+  discoveryGroups,
+  homeCollections,
+  homeFamilies,
+} from './index.ts'
 
 const doc = (name: string) =>
   readFileSync(new URL(`../../../docs/homepage-v7/${name}`, import.meta.url), 'utf8')
@@ -124,4 +132,38 @@ test('Collections : de zéro à quatre publiées, ordre du document, complètes 
   assert.deepEqual(homeCollections([entry('collection-demo')], all), [])
   // Publiée mais incomplète (aucun contenu de landing dans le code) : non présentée.
   assert.deepEqual(homeCollections(four, (slug) => slug !== 'ramadan').length, 3)
+})
+
+test('Homepage V8 : libellés du brief, solutions Expo de la landing, aucune image de hero inventée', () => {
+  assert.equal(HOME_V8.discovery.categoryCta, 'Découvrir la catégorie')
+  assert.equal(HOME_V8.discovery.expoCta, 'Découvrir Printcom Expo')
+  assert.deepEqual(HOME_V8.discovery.expoSolutions, [
+    'Stands sur mesure',
+    'Stands modulaires',
+    'Stands portables',
+    'Espaces événementiels',
+  ])
+  assert.deepEqual(
+    HOME_V8.discovery.expoSolutions,
+    EXPO.solutions.items.map((item) => item.title),
+  )
+  assert.equal(HOME_V8.discovery.expoSolutionsHref, expoAvailable() ? '/expo#solutions' : null)
+  assert.equal(HOME_MEDIA.hero, null)
+})
+
+test('Product Discovery V3 : tous les produits publiés par famille, ordre conservé, sans [DÉMO]', () => {
+  const card = (title: string) => ({ title })
+  const groups = discoveryGroups([
+    { family: 'packaging', card: card('Boîtes') },
+    { family: 'signaletique', card: card('Enseignes') },
+    { family: 'packaging', card: card('Étuis') },
+    { family: null, card: card('Sans famille publiée') },
+    { family: 'packaging', card: card('[DÉMO] Produit') },
+  ])
+  assert.deepEqual(Object.keys(groups), ['packaging', 'signaletique'])
+  assert.deepEqual(
+    groups.packaging.map((c) => c.title),
+    ['Boîtes', 'Étuis'],
+  )
+  assert.deepEqual(discoveryGroups([]), {})
 })
