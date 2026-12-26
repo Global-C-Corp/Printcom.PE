@@ -101,6 +101,20 @@ async function main() {
     console.log(`  ${page.status} ${label} — robots : ${robotsMeta ?? '(aucun)'}${page.robotsHeader ? ` / en-tête : ${page.robotsHeader}` : ''}, h1 : ${h1}`)
   }
 
+  // Product Discovery V2 : vérifier les vrais éléments HTML, pas les données RSC sérialisées.
+  const home = await get(origin + '/')
+  const html = home.body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+  const slugs = ['papeterie-d-entreprise', 'supports-marketing', 'edition-et-documents',
+    'packaging', 'etiquettes-et-stickers', 'plv-et-supports-de-vente',
+    'affichage-et-grand-format', 'signaletique', 'goodies', 'expo']
+  if (home.status !== 200) fail('Product Discovery : accueil inaccessible')
+  for (const slug of slugs) {
+    const id = 'discovery-panel-' + slug
+    if (!html.includes('id="' + id + '"')) fail('Product Discovery : panneau SSR absent : ' + slug)
+    if (!html.includes('aria-controls="' + id + '"')) fail('Product Discovery : contrôle absent : ' + slug)
+  }
+  console.log('Product Discovery : contrôle des dix panneaux HTML initiaux')
+
   // Pages orphelines : parcours des liens internes depuis l'accueil (chemins sans paramètres).
   const seen = new Set<string>()
   const queue = ['/']
