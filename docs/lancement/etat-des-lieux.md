@@ -2,7 +2,13 @@
 
 Phase 05, axe 5 (CDC T18). Ouvert le 25/12/2026 : après la clôture du chantier RFQ, le propriétaire a demandé de poursuivre les autres périmètres du CDC. Lot 2 (notification) en attente de sa décision, hors de ce document.
 
-**Statut : analyse en lecture seule.** Aucune modification du code, du schéma, des données, des variables, de l'infrastructure, de la production ni de GA4/GTM. Chaque point de l'axe 5 demande l'accord du propriétaire avant exécution (README, Phase 05).
+**Statut : analyse en lecture seule (25/12/2026), arbitrages L1 à L3 rendus le 26/12/2026 (§ 5).** Aucune modification du code, du schéma, des données, des variables, de l'infrastructure, de la production ni de GA4/GTM. Chaque point de l'axe 5 demande l'accord du propriétaire avant exécution (README, Phase 05).
+
+Suite du 26/12/2026 :
+
+- vérifications de l'isolation, répétition de la migration et restauration : `verifications-techniques.md` ;
+- checklist de lancement et plan de retour arrière : `checklist-lancement.md` ;
+- liste exacte du nettoyage à valider : `liste-nettoyage.md`.
 
 ## 1. Cadre
 
@@ -55,12 +61,14 @@ Projet Neon :
 - forfait gratuit, historique de restauration de **6 heures** ;
 - région Francfort (`aws-eu-central-1`), alignée sur les fonctions Vercel (`fra1`, `vercel.json`) ;
 - calcul fixé à 0,25 unité ;
-- **8 branches sur 10 autorisées** :
+- **8 branches sur 10 autorisées** le 25/12/2026 :
   - `main` ;
   - la preview de la branche de travail ;
   - six sauvegardes : avant les phases 02, 03 et 04, avant la clôture de la phase 02, avant C2 du 23/12/2026, avant le recentrage RFQ.
 
-  Une sauvegarde de `main` est obligatoire avant la fusion. Elle portera le total à 9 sur 10. Toute nouvelle branche Git envoyée sur Vercel crée aussi une branche Neon.
+  Une sauvegarde de `main` est obligatoire avant la fusion. Toute nouvelle branche Git envoyée sur Vercel crée aussi une branche Neon.
+
+  **Actualisation du 26/12/2026 : 9 branches sur 10.** L'intégration a créé le 25/12/2026 la preview d'une autre branche de travail (`preview/claude/confident-newton-oqgvrf`). Conséquences et options : `verifications-techniques.md`, § 2.
 
 ### Vercel
 
@@ -89,7 +97,7 @@ Repris des chantiers clôturés, du README et du CDC. « Propriétaire » : él�
 | Prérequis                                                                                                                                   | Source                                   | État                                  |
 | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------- |
 | Tokens Printcom (DTCG), icônes Streamline (sélection et licence), logo pour le favicon                                                      | Axe 1, CDC T11, Partie V                 | Attendus                              |
-| Design system et UI/UX définitifs : direction artistique de la homepage, pied de page global définitif avec le lien Contact, icônes, médias | Axe 1, homepage, À propos, Expo, Contact | Reportés, repris avant le lancement   |
+| Design system et UI/UX définitifs : direction artistique de la homepage, pied de page global définitif avec le lien Contact, icônes, médias | Axe 1, homepage, À propos, Expo, Contact | En conception depuis le 26/12/2026    |
 | Images Open Graph (homepage, À propos, Expo, Contact, familles, produits)                                                                   | Chantiers clôturés                       | Attendues avec les visuels            |
 | Au moins une collection complète : composition commerciale, dates, visuels et droits validés (C1 B)                                         | Collections                              | Compositions en attente de validation |
 | Publication des 13 produits Goodies par l'administrateur, après la fusion ; « 92 produits » de la homepage exact seulement ensuite          | Goodies, homepage (point 3)              | Après la fusion                       |
@@ -155,14 +163,32 @@ Chaque étape attend l'accord du propriétaire ; l'ordre limite les risques et l
    - étude détaillée de l'isolation des previews (R1) et du store Blob dédié, avec les options et leurs effets ;
    - répétition de la fusion sur une copie de la production, sur une branche Neon temporaire supprimée ensuite : migrations, données et pages contrôlées sans toucher à `main`. Cette répétition consomme une branche, dans la limite de 10 ;
    - liste de recette du lancement, réutilisant les contrôles existants.
+
+   Fait le 26/12/2026 : vérification de l'isolation, répétition sur une copie locale fidèle à la production, étude de la restauration, checklist et plan de retour arrière. La répétition sur une copie Neon attend une décision sur la capacité (`verifications-techniques.md`, § 3).
+
 2. **Nettoyage et isolation** (C), après accord sur la liste exacte.
 3. **Fusion technique dans `main`** (D), interrupteurs fermés : selon la décision L1 ci-dessous.
 4. **Dépenses et domaine** (B), au moment choisi par le propriétaire.
 5. **Recette, puis PR de lancement**, une fois les prérequis A réunis.
 
-## 5. Décisions attendues du propriétaire
+## 5. Décisions du propriétaire
 
-Seules celles qui conditionnent le fonctionnement du site.
+**Arbitrages rendus le 26/12/2026 :**
+
+- **L1, fusion** : uniquement au lancement global, sans fusion anticipée dans `main` (option A ci-dessous).
+- **L2, infrastructure** :
+  - Vercel Pro avant la validation finale des protections de sécurité ;
+  - Neon payant avant la migration finale et l'ouverture commerciale ;
+  - aucune souscription sans son accord.
+- **L3, nettoyage** : la liste exacte est présentée avant toute opération destructive (`liste-nettoyage.md`). Aucune suppression de branche Neon, même temporaire, sans validation préalable.
+
+Le même jour, il a fixé le cadre de la suite :
+
+- l'axe 5 avance en parallèle du design (axe 1, en conception depuis le 26/12/2026), sans le bloquer ni modifier son périmètre ;
+- le RFQ reste clôturé et le lot 2 en attente ;
+- aucune modification de la production, aucune fusion dans `main`, aucune dépense ni modification de GA4/GTM.
+
+Texte des décisions tel que présenté le 25/12/2026 :
 
 1. **L1, moment de la fusion dans `main`.** Les décisions des chantiers prévoient une mise en production avec le lancement global.
    - **Option A, fusion au lancement** : fusion et PR de lancement le même jour. Conforme à la lettre de ces décisions. Les 86 commits et les 10 migrations arrivent en production en une fois, le jour du lancement.
