@@ -100,6 +100,14 @@ Fonctions conservées : navigation verticale par catégorie (index 01 à 09), on
 - HTML initial : 1 H1, 10 panneaux, 92 liens produits et 4 solutions Expo, 5 questions de FAQ, `noindex, nofollow`, aucun contenu `[DÉMO]`, aucun identifiant en double ; page absente du sitemap.
 - Build local en mode production : la page répond 404, avec le même texte qu'une adresse inconnue ; la réponse référence encore la feuille de l'essai (import de la mise en page, inclus par Next.js dès que la route existe), sans aucun contenu de l'essai ; homepage `/` inchangée.
 
+## Preview (code `e143e75`, déploiement prêt)
+
+- Build Vercel réussi : garde-fou de base de données en contexte preview, identité de la base de preview vérifiée ; `/essais/untitled-ui` statique.
+- Page en 200, `noindex, nofollow` (balise et en-tête), absente du sitemap ; 1 H1, 6 H2, 26 H3 (quatre collections publiées sur la preview : Ramadan, Nouvel An amazigh, Coupe du monde, Brand Activation), 10 panneaux, aucun contenu `[DÉMO]`.
+- Aucun débordement horizontal de 320 à 1920 px ; axe-core : 0 violation dans les mêmes états qu'en local ; interactions identiques au contrôle local, aucune erreur dans la console.
+- Accueil, catalogue, À propos, Contact, Expo, essai daisyUI, landing Ramadan et connexion à l'administration : ni la feuille ni aucune classe de l'essai.
+- Captures pleine page fournies au propriétaire : desktop 1440 px et mobile 390 px. Aucune demande de devis envoyée.
+
 ## Limitations
 
 - Licence des icônes à confirmer avant toute généralisation (voir plus haut).
