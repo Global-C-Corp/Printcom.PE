@@ -5,7 +5,8 @@
 
 /*
  * Essai de design system daisyUI (demande du propriétaire du 26/12/2026), page d'essai de la homepage
- * seulement (src/app/(frontend)/essais/daisyui), jamais servie en production. Isolation :
+ * seulement, avec son en-tête et son pied de page (src/app/(essais)), jamais servie en production.
+ * Isolation :
  * - préfixe `d-` : aucune classe daisyUI ne peut coïncider avec une classe du site ou un utilitaire
  *   Tailwind (noms génériques de daisyUI : tableau, accordéon, filtre…) ;
  * - thème « light » de daisyUI, appliqué seulement sous `data-theme="light"` (sélecteur du thème
@@ -17,7 +18,7 @@
 @plugin 'daisyui' {
   prefix: 'd-';
   themes: light;
-  include: properties, button, card, hero, menu, badge, collapse, join, stat, link;
+  include: properties, button, card, hero, menu, badge, collapse, join, stat, link, navbar, input, footer;
   exclude: themecontroller;
   logs: false;
 }

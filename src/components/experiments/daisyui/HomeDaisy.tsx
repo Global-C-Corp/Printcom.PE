@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 
 import { ActionLink, type Action } from '@/components/campaign/CampaignSections'
 import { DaisyDiscoveryTabs } from '@/components/experiments/daisyui/DaisyDiscoveryTabs'
+import { pageWidth } from '@/components/experiments/daisyui/primitives'
 import { ProductMarquee } from '@/components/home/ProductMarquee'
 import { MediaImage } from '@/components/MediaImage'
 import type { ConfigImage } from '@/lib/configurator/index.ts'
@@ -18,23 +19,17 @@ import { paths } from '@/lib/urls'
  *
  * Couche visuelle : composants et thème « light » de daisyUI (classes `d-`) ; primitives de
  * l'essai (src/styles/experiments/daisyui.css, utilitaires `dx-`) : sections en bandes pleine
- * largeur alternées, conteneur aligné sur l'en-tête du site, grille de 12 colonnes à partir de `md`, échelle
+ * largeur alternées, conteneur commun à la page (primitives.ts), grille de 12 colonnes à partir de `md`, échelle
  * typographique de Tailwind CSS, espacements multiples de 4 px. Aucun débordement de 320 à 1920 px :
  * boutons pleine largeur et texte replié sur mobile, titres équilibrés, onglets repliés sur plusieurs
- * lignes, bords de la rangée de produits en fondu. Police Rubik, en-tête et pied de page globaux
- * inchangés.
+ * lignes, bords de la rangée de produits en fondu. Police Rubik ; en-tête et pied de page de l'essai
+ * dans DaisySiteChrome.tsx, ceux du site inchangés.
  *
  * Server Components, textes et liens dans le HTML initial ; aplats neutres du thème à la place des
  * visuels manquants, à ratio fixe.
  */
 
 /* --- Primitives -------------------------------------------------------------------------------- */
-
-/**
- * Conteneur de page aligné sur l'en-tête et le pied de page globaux (src/components/Container.tsx,
- * largeur T11 « wide » de 1200 px, marges 16 puis 24 px) : bords gauche et droit communs à toute la page.
- */
-const pageWidth = 'mx-auto w-full max-w-wide px-16 md:px-24'
 
 const type = {
   h1: 'text-dx-3xl font-semibold leading-dx-tight tracking-dx-tight text-balance wrap-break-word md:text-dx-5xl lg:text-dx-6xl',

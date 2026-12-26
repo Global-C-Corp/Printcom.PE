@@ -11,7 +11,7 @@ import { MobileNav, type NavLink } from './MobileNav'
 import { RfqCount } from './rfq/RfqStatus'
 import { SearchForm } from './SearchForm'
 
-const LINKS: NavLink[] = [
+export const LINKS: NavLink[] = [
   { label: 'Catalogue', href: paths.catalogue() },
   { label: 'Collections', href: paths.campaigns() },
   // Accès Expo de la barre globale (T7), seulement là où `/expo` est servie (src/lib/expo-content).
