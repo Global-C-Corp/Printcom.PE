@@ -107,6 +107,13 @@ Contrôles locaux de la troisième passe (build de production, base locale de te
 - interactions des sections inchangées (défilement automatique, clavier des onglets, copies inertes, glissement tactile) ;
 - build local en mode production : la page d'essai répond 404, page identique à celle d'une adresse inconnue, sans thème ni classe daisyUI ; homepage `/` inchangée.
 
+Preview de la troisième passe (code `4a5afe5`, déploiement prêt) :
+
+- garde-fou de la base confirmé dans le journal de build (contexte preview, branche Neon de preview, identité vérifiée) ; page d'essai statique ;
+- aucun débordement aux onze largeurs, menus ouverts compris ; mega menu, menu mobile, recherche, compteur « Ma demande » et bandeau conformes au contrôle local, aucun message dans la console ;
+- axe-core : 0 violation (1600 et 390 px, onglets Papeterie et Expo, avec et sans mouvement réduit ; mega menu et menu mobile ouverts) ; interactions des sections inchangées ;
+- HTML : 1 H1, 6 H2, 26 H3, un seul en-tête de page, `noindex, nofollow`, aucune canonical, aucun contenu `[DÉMO]`, absente du sitemap ; homepage `/` : en-tête et pied de page du site, aucune classe daisyUI.
+
 ## Contrôles du 26/12/2026
 
 Local, build de production sur la base locale de test :
