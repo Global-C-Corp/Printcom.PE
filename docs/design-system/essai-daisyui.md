@@ -69,6 +69,13 @@ Contrôles locaux de la deuxième passe (build de production, base locale de tes
 - interactions inchangées (défilement automatique, pause et reprise sans saut, clavier, focus des cartes, copies inertes, glissement tactile), aucun message dans la console ; orientation des onglets : verticale sur mobile et desktop, horizontale sur tablette ;
 - Lighthouse mobile, laboratoire, deux mesures : performance 98 et 97, accessibilité 100, LCP 2,2 et 2,6 s, TBT 130 et 60 ms, CLS 0 ; seul message de console : favicon absent (404 connu sur tout le site).
 
+Preview de la deuxième passe (code `c33d59f`, déploiement prêt) :
+
+- garde-fou de la base confirmé dans le journal de build (contexte preview, branche Neon de preview, identité vérifiée) ; page d'essai statique ;
+- aucun débordement aux neuf largeurs, onglets compris ; orientation des onglets conforme (verticale à 390 et 1440 px, horizontale à 768 et 1024 px) ;
+- axe-core : 0 violation (1600 et 390 px, onglets Papeterie et Expo, avec et sans mouvement réduit) ; interactions identiques au contrôle local, aucun message dans la console ;
+- HTML : 1 H1, 6 H2, 26 H3, 10 panneaux, 92 liens produits, 4 collections, `noindex, nofollow`, aucun contenu `[DÉMO]`, absente du sitemap ; homepage `/` sans classe daisyUI.
+
 ## Contrôles du 26/12/2026
 
 Local, build de production sur la base locale de test :
