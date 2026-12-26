@@ -10,6 +10,8 @@ Suite du 26/12/2026 :
 - checklist de lancement et plan de retour arrière : `checklist-lancement.md` ;
 - liste exacte du nettoyage à valider : `liste-nettoyage.md`.
 
+Isolation Preview/Production, traitée en priorité le 26/12/2026 à la demande du propriétaire : risque de repli confirmé dans son principe ; protection fail closed mise en œuvre sur la branche de travail et testée hors production ; valeur résiduelle des sauvegardes vérifiée ; liste du nettoyage définitive soumise à validation (`verifications-techniques.md`, § 1 et 4 ; `liste-nettoyage.md`).
+
 ## 1. Cadre
 
 | Source                    | Exigence                                                                                                                                            |
