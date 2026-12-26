@@ -7,16 +7,15 @@ import { homeCollections } from '@/lib/home-content'
 import { liveFeaturesEnabled } from '@/lib/launch'
 import { paths } from '@/lib/urls'
 
-import { FamilyIcon } from './FamilyIcon'
 import { container } from './primitives'
 import {
   UuiAnnouncement,
   UuiCategoryNav,
   UuiConsentSettings,
   UuiMobileNav,
-  UuiRfqCount,
   UuiSearchForm,
 } from './UuiChrome'
+import { FamilyLink, QuoteButton } from './UuiLinks'
 import { Button } from './vendor/components/base/buttons/button'
 import { cx } from './vendor/utils/cx'
 
@@ -56,15 +55,7 @@ export async function UuiHeader() {
           <div className="hidden w-64 xl:block 2xl:w-80">
             <UuiSearchForm id="recherche" />
           </div>
-          <Button
-            href={paths.quote()}
-            color="primary"
-            size="md"
-            iconTrailing={<UuiRfqCount />}
-            className="hidden shrink-0 md:inline-flex"
-          >
-            Obtenir mon devis
-          </Button>
+          <QuoteButton href={paths.quote()} label="Obtenir mon devis" />
           <UuiMobileNav links={LINKS} families={families} quoteHref={paths.quote()} />
         </div>
       </div>
@@ -132,15 +123,9 @@ export async function UuiFooter() {
               <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {families.map((family) => (
                   <li key={family.slug}>
-                    <Button
-                      href={family.href}
-                      color="link-gray"
-                      size="lg"
-                      iconLeading={<FamilyIcon slug={family.slug} data-icon="leading" />}
-                      className={footerLink}
-                    >
+                    <FamilyLink href={family.href} slug={family.slug}>
                       {family.title}
-                    </Button>
+                    </FamilyLink>
                   </li>
                 ))}
               </ul>

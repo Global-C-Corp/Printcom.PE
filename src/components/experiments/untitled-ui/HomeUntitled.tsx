@@ -1,4 +1,4 @@
-import { ArrowRight, MinusCircle, PlusCircle } from '@untitledui/icons'
+import { MinusCircle, PlusCircle } from '@untitledui/icons'
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 
@@ -7,8 +7,9 @@ import type { Card } from '@/lib/data'
 import { HOME, HOME_DISCOVERY, HOME_LINKS } from '@/lib/home-content'
 import { paths } from '@/lib/urls'
 
-import { container, sectionSpacing, text, underlined } from './primitives'
+import { container, sectionSpacing, text } from './primitives'
 import { UuiDiscoveryTabs } from './UuiDiscoveryTabs'
+import { ArrowLink } from './UuiLinks'
 import { UuiProductMarquee } from './UuiProductMarquee'
 import { Button } from './vendor/components/base/buttons/button'
 import { cx } from './vendor/utils/cx'
@@ -102,36 +103,6 @@ function Visual({
 /** Boutons d'action : empilés pleine largeur sur mobile (texte replié), en ligne à partir de `sm`. */
 const ctaRow = 'mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-12'
 const ctaButton = 'w-full whitespace-normal text-center text-balance sm:w-auto'
-
-/**
- * Lien fléché souligné : bouton « link-color » d'Untitled UI, soulignement permanent (demande du
- * propriétaire du 26/12/2026 pour « Découvrir la catégorie », étendue aux autres liens fléchés) ;
- * libellé replié s'il dépasse sa colonne (le bouton l'interdit par défaut).
- */
-function ArrowLink({
-  href,
-  describedBy,
-  className,
-  children,
-}: {
-  href: string
-  describedBy?: string
-  className?: string
-  children: ReactNode
-}) {
-  return (
-    <Button
-      href={href}
-      color="link-color"
-      size="lg"
-      aria-describedby={describedBy}
-      iconTrailing={<ArrowRight data-icon="trailing" />}
-      className={cx(underlined, 'whitespace-normal text-left', className)}
-    >
-      {children}
-    </Button>
-  )
-}
 
 /** Destination non publique (Expo en production) : libellé conservé, sans lien actif. */
 function Inactive({ label }: { label: string }) {
