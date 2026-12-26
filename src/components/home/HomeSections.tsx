@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import { ActionLink, Actions, secondary } from '@/components/campaign/CampaignSections'
 import { Faq } from '@/components/Faq'
-import { AutoCarousel } from '@/components/home/AutoCarousel'
+import { ProductDiscoveryTabs } from '@/components/home/ProductDiscoveryTabs'
 import { MediaImage } from '@/components/MediaImage'
 import type { ConfigImage } from '@/lib/configurator/index.ts'
 import { HOME, HOME_LINKS } from '@/lib/home-content'
@@ -63,14 +63,8 @@ export function HomeHero() {
   )
 }
 
-/**
- * 02. Familles : carrousel (décisions du propriétaire du 24/12/2026, remplace la grille 3 × 3) à
- * défilement automatique lent en boucle, avec flèches, pagination et bouton d'arrêt (`AutoCarousel`).
- * Cartes entières à chaque largeur (une sur mobile, deux sur tablette, trois sur desktop), sans carte
- * coupée ni barre de défilement. Les neuf cartes et leurs liens natifs sont rendus ici, côté serveur,
- * dans le HTML initial ; largeurs fixes et visuels à ratio fixe : aucun décalage.
- */
-export function FamilyCarousel({
+/** 02. Product Discovery V2 : panneaux persistants, liens natifs, Expo hors taxonomie. */
+export function ProductDiscovery({
   families,
 }: {
   families: readonly (WithMedia & {
@@ -80,57 +74,34 @@ export function FamilyCarousel({
     href: string | null
   })[]
 }) {
-  const { families: section } = HOME
+  const section = HOME.families
+  const expo = HOME.universes.expo
+  const panels = [
+    ...families.map((family) => ({ ...family, subtitle: null, cta: `Découvrir : ${family.title}` })),
+    { slug: 'expo', title: expo.title, text: expo.text, subtitle: expo.subtitle,
+      href: HOME_LINKS.expo, image: null, cta: expo.cta },
+  ]
   return (
-    <section aria-labelledby="familles" aria-roledescription="carrousel" className="mt-64 md:mt-96">
-      <AutoCarousel
-        id="familles-liste"
-        count={families.length}
-        perView={[1, 2, 3]}
-        header={
-          <>
-            <h2 id="familles" className={h2}>
-              {section.title}
-            </h2>
-            <p className="mt-12 max-w-reading text-17 text-muted">{section.intro}</p>
-          </>
-        }
-      >
-        {families.map((family) => (
-          <li
-            key={family.slug}
-            className="w-full shrink-0 snap-start md:w-[calc((100%-16px)/2)] lg:w-[calc((100%-32px)/3)]"
-          >
-            <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
-              <Visual
-                image={family.image}
-                ratio="aspect-[4/3]"
-                sizes="(min-width: 1069px) 380px, (min-width: 735px) 50vw, 100vw"
-              />
-              <div className="p-16 md:p-24">
-                <h3 className="text-19 font-semibold md:text-21">
-                  {family.href ? (
-                    <Link
-                      href={family.href}
-                      className="after:absolute after:inset-0 after:content-[''] group-hover:underline"
-                    >
-                      {family.title}
-                    </Link>
-                  ) : (
-                    family.title
-                  )}
-                </h3>
-                <p className="mt-4 text-muted md:text-17">{family.text}</p>
-              </div>
-            </article>
-          </li>
-        ))}
-      </AutoCarousel>
-      <div className="mt-16">
-        <ActionLink
-          action={{ href: HOME_LINKS.catalogue, label: section.cta }}
-          className={secondary}
-        />
+    <section aria-labelledby="familles" className="mt-64 md:mt-96">
+      <h2 id="familles" className={h2}>{section.title}</h2>
+      <p className="mt-12 max-w-reading text-17 text-muted">{section.intro}</p>
+      <ProductDiscoveryTabs panels={panels.map((panel) => ({
+        slug: panel.slug,
+        title: panel.title,
+        content: (
+          <article className="overflow-hidden rounded-xl border border-border bg-surface">
+            <Visual image={panel.image} ratio="aspect-[16/9]" sizes="(min-width: 1069px) 760px, (min-width: 735px) 65vw, 100vw" />
+            <div className="p-24 md:p-32">
+              <h3 className="text-28 font-semibold">{panel.title}</h3>
+              {panel.subtitle && <p className="mt-8 text-19 font-medium">{panel.subtitle}</p>}
+              <p className="mt-8 text-17 text-muted">{panel.text}</p>
+              {panel.href && <div className="mt-24"><ActionLink action={{ href: panel.href, label: panel.cta }} className={secondary} /></div>}
+            </div>
+          </article>
+        ),
+      }))} />
+      <div className="mt-24">
+        <ActionLink action={{ href: HOME_LINKS.catalogue, label: section.cta }} className={secondary} />
       </div>
     </section>
   )
