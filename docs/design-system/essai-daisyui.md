@@ -49,7 +49,11 @@ Local, build de production sur la base locale de test :
 - interactions : défilement automatique (environ 32 px/s), pause au survol, pause et reprise sans saut, « Suivant », clavier des onglets avec bouclage, focus visible des cartes, copies du marquee inertes (24 liens sur 24), glissement tactile sur mobile, aucun message dans la console ;
 - Lighthouse mobile, laboratoire : performance 97, accessibilité 100, LCP 2,0 s, TBT 160 ms, CLS 0 ; seul message de console : favicon absent (404 connu sur tout le site).
 
-Preview : voir le rapport de la session (garde-fou de la base vérifié dans le journal de build).
+Preview (code `3e9b6b8`, déploiement prêt) :
+
+- garde-fou de la base confirmé dans le journal de build (contexte preview, branche Neon de preview, identité vérifiée) ; page d'essai statique ;
+- HTML : 1 H1, 6 H2, 26 H3 (collections publiées sur la preview), 10 panneaux, 92 liens produits, 4 collections, `noindex, nofollow`, aucun contenu `[DÉMO]`, absente du sitemap ; homepage `/` : même structure, aucune classe daisyUI ;
+- axe-core : 0 violation (1600 et 390 px, onglets Papeterie et Expo, avec et sans mouvement réduit) ; aucun débordement aux cinq largeurs ; interactions identiques au contrôle local, aucun message dans la console.
 
 ## Limites
 
