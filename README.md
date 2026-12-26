@@ -327,10 +327,11 @@ Essai de design system daisyUI (demande du propriétaire du 26/12/2026), preview
 
 Essai de design system Untitled UI React, V1 (demande du propriétaire du 26/12/2026), preview uniquement, soumis à la validation visuelle du propriétaire, sans être déclaré design system définitif :
 
-- Page de travail `/essais/untitled-ui` : homepage reconstruite avec les fondations (thème, police Inter, palette native) et les composants gratuits d'Untitled UI (licence MIT), mêmes textes, liens, sections et titres que la homepage validée ; `/` inchangée. 404 en production, `noindex`, hors sitemap et navigation.
+- Page de travail `/essais/untitled-ui` : homepage reconstruite avec les fondations (thème, police Inter, palette native) et les composants gratuits d'Untitled UI (licence MIT), mêmes textes, liens, sections et titres que la homepage validée (sauf Brand Value, retirée en deuxième passe) ; `/` inchangée. 404 en production, `noindex`, hors sitemap et navigation.
 - Mise en page racine et feuille de style propres (`src/app/(essai-untitled-ui)`, `src/styles/experiments/untitled-ui`) : feuille du site identique avant et après, aucune classe de l'essai sur les autres pages ni dans l'administration.
 - Dépendances ajoutées à la demande du propriétaire : `react-aria-components`, `tailwind-merge`, `@untitledui/icons`, `tailwindcss-react-aria-components` (développement). Licence des icônes à confirmer avant toute généralisation.
-- Product Discovery V3 : onglets `Tabs` d'Untitled UI, marquee de la version validée avec une couche visuelle Untitled UI (carrousel Embla étudié, non retenu). Détail, composants, compositions, contrôles, limitations et retrait : `docs/design-system/essai-untitled-ui.md`.
+- Product Discovery V3 : onglets `Tabs` d'Untitled UI, marquee de la version validée avec une couche visuelle Untitled UI (carrousel Embla étudié, non retenu).
+- Deuxième passe (26/12/2026, retours du propriétaire) : contenu de 1680 px sur un écran de 1920 px (marges de 120 px), section Brand Value retirée de l'essai, barre des familles sur une rangée avec une icône par famille, pied de page à colonnes sans texte ajouté, bandeau d'annonce et bloc de conversion en couleurs inversées, « Découvrir la catégorie » en lien souligné, actions principales des sections en bouton primaire. Détail, composants, compositions, contrôles, limitations et retrait : `docs/design-system/essai-untitled-ui.md`.
 
 « À propos » — Locked Baseline V5 (24/12/2026, CDC MOD-002.B et Partie V), preview uniquement ; conformité structurelle validée visuellement par le propriétaire et chantier clôturé le 24/12/2026. Baseline définitive : Architecture V5, Editorial V3, Technical SEO V1, positionnement 50 % Print / 50 % Expo.
 

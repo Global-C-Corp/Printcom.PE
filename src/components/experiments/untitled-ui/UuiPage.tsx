@@ -3,7 +3,6 @@ import { getCampaigns, getDiscoveryProducts, getFamilyCards } from '@/lib/data'
 import { homeCollections, homeFamilies } from '@/lib/home-content'
 
 import {
-  UuiBrandValue,
   UuiCollections,
   UuiConversion,
   UuiDiscovery,
@@ -16,7 +15,8 @@ import { UuiFooter, UuiHeader } from './UuiSiteChrome'
 /**
  * Contenu de la page d'essai /essais/untitled-ui (route : src/app/(essai-untitled-ui)). Placé dans le
  * dossier de l'essai, seul lu par sa feuille de style : ses classes y sont compilées. Mêmes données
- * que la homepage (familles, collections, produits publiés).
+ * que la homepage (familles, collections, produits publiés) ; section Brand Value retirée de l'essai à
+ * la demande du propriétaire (26/12/2026).
  */
 export async function UntitledHomeTrial() {
   const [families, campaigns, products] = await Promise.all([
@@ -40,7 +40,6 @@ export async function UntitledHomeTrial() {
         </p>
         <UuiHero />
         <UuiDiscovery families={homeFamilies(families)} products={products} />
-        <UuiBrandValue />
         <UuiUniverses />
         <UuiCollections collections={homeCollections(campaigns, hasCampaignContent)} />
         <UuiConversion />

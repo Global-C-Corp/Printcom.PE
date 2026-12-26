@@ -1,4 +1,4 @@
-# Essai de design system : Untitled UI React sur la homepage (V1)
+# Essai de design system : Untitled UI React sur la homepage (V1, deuxième passe)
 
 Demande du propriétaire du 26/12/2026 (« Untitled UI Free Experiment V1 ») : créer une version expérimentale de la homepage en adoptant le design system open-source Untitled UI React (https://github.com/untitleduico/react, documentation Next.js : https://www.untitledui.com/react/integrations/nextjs), version gratuite seulement.
 
@@ -16,7 +16,7 @@ Source : dépôt `untitleduico/react`, commit `1d8cefc` du 25/12/2026, licence M
 Recopié à l'identique (seuls les chemins d'import sont adaptés) :
 
 - fondations : `styles/theme.css`, `styles/typography.css` et `styles/globals.css` dans `src/styles/experiments/untitled-ui/` ;
-- composants et utilitaires dans `src/components/experiments/untitled-ui/vendor/`, avec `LICENSE` : `Button`, `Badge` (et ses types), `DotIcon`, `Input` (avec `Label`, `HintText`, `Tooltip`), `Tabs`, `FeaturedIcon`, `cx`, `isReactComponent`.
+- composants et utilitaires dans `src/components/experiments/untitled-ui/vendor/`, avec `LICENSE` : `Button`, `Badge` (et ses types), `DotIcon`, `Input` (avec `Label`, `HintText`, `Tooltip`), `Tabs`, `cx`, `isReactComponent`. `FeaturedIcon`, recopié en V1 pour les bénéfices de Brand Value, a été retiré avec cette section (deuxième passe).
 
 Dépendances ajoutées (versions exactes, pnpm), les seules qu'exigent les fichiers recopiés :
 
@@ -24,7 +24,7 @@ Dépendances ajoutées (versions exactes, pnpm), les seules qu'exigent les fichi
 |---|---|---|---|
 | `react-aria-components` | 1.23.0 | Apache-2.0 | Socle accessible des composants Untitled UI (bouton, lien, onglets, champ). |
 | `tailwind-merge` | 3.7.3 | MIT | Utilitaire `cx` d'Untitled UI : fusion des classes des variantes. |
-| `@untitledui/icons` | 0.0.23 | voir ci-dessous | Icônes gratuites officielles (flèches, menu, recherche, FAQ, bénéfices). |
+| `@untitledui/icons` | 0.0.23 | voir ci-dessous | Icônes gratuites officielles (flèches, menu, recherche, FAQ, familles). |
 | `tailwindcss-react-aria-components` (développement) | 2.2.0 | Apache-2.0 | Variantes Tailwind des états React Aria (`selected:`, `focus-visible:`, `orientation-vertical:`…), utilisées par les composants. |
 
 Non installées, bien que présentes dans le dépôt : `@tailwindcss/typography` et `tailwindcss-animate` (aucun texte riche ni composant animé sur la page), `embla-carousel-react` (voir Product Discovery V3), `next-themes` (pas de mode sombre), `motion`, `recharts`, `sonner`, `react-hook-form`, `zod` et les autres dépendances d'application.
@@ -47,36 +47,35 @@ Licence des icônes : le paquet `@untitledui/icons` se déclare MIT dans son `pa
 
 ## Composants Untitled UI adoptés
 
-- `Button` (lien et bouton, tailles `sm` à `xl`, couleurs `primary`, `secondary`, `tertiary`, `link-color`, `link-gray`, icône seule) : toutes les actions, navigation principale, barre des familles, pied de page, commandes du marquee, bannière de consentement.
+- `Button` (lien et bouton, tailles `sm` à `xl`, couleurs `primary`, `secondary`, `tertiary`, `link-color`, `link-gray`, icône seule) : toutes les actions, navigation principale, liens fléchés, pied de page, commandes du marquee, bannière de consentement.
 - `Tabs` (`TabList` vertical de type `button-gray`, `Tab`, `TabPanel`) : onglets de Product Discovery V3.
 - `Input` : recherche (en-tête et menu mobile).
 - `Badge` (`pill-color`, `brand`) : nombre de produits de « Ma demande » dans « Obtenir mon devis ».
-- `FeaturedIcon` (`light`, `brand`) : icônes des quatre bénéfices.
-- Fondations : thème (palette native, tokens sémantiques de texte, de fond et de bordure), échelle typographique (`text-md` à `text-display-xl`), ombres, rayons, conteneur `max-w-container` (1280 px), animation `animate-marquee`, utilitaire `scrollbar-hide`, police Inter.
-- Icônes gratuites `@untitledui/icons` : `ArrowRight`, `ChevronDown`, `ChevronLeft`, `ChevronRight`, `PauseCircle`, `PlayCircle`, `Menu02`, `XClose`, `SearchLg`, `Mail01`, `PlusCircle`, `MinusCircle`, `LayersThree01`, `Lightbulb02`, `ClipboardCheck`, `Target04` (décoratives, en attendant Streamline).
+- Fondations : thème (palette native, tokens sémantiques de texte, de fond et de bordure, fond de section de marque et textes « on-brand »), échelle typographique (`text-md` à `text-display-xl`), ombres, rayons, échelle d'espacement standard, animation `animate-marquee`, utilitaire `scrollbar-hide`, police Inter.
+- Icônes gratuites `@untitledui/icons` : `ArrowRight`, `ChevronDown`, `ChevronLeft`, `ChevronRight`, `PauseCircle`, `PlayCircle`, `Menu02`, `XClose`, `SearchLg`, `PlusCircle`, `MinusCircle` et, pour les familles, `File06`, `Announcement02`, `BookOpen01`, `Package`, `StickerSquare`, `Stand`, `Image03`, `MarkerPin02`, `Gift01`, `LayoutGrid01` en repli (décoratives, en attendant Streamline ; correspondance par slug dans `FamilyIcon.tsx`).
 
 ## Compositions réalisées à partir des primitives gratuites
 
 Faites des seuls tokens, composants et icônes ci-dessus (`primitives.ts` ne fait que nommer les combinaisons employées), sans valeur arbitraire ni seconde couche de tokens :
 
-- en-tête marketing : bandeau d'annonce, barre de 72 px (identité, navigation, recherche, devis), bande des familles avec mega menu, menu mobile en `<details>` natif ;
-- pied de page : identité et liens gris ;
+- en-tête marketing : bandeau d'annonce en couleurs inversées, barre de 72 px (identité, navigation, recherche, devis), barre des familles sur une seule rangée (icône au-dessus du nom) avec mega menu, menu mobile en `<details>` natif (icône devant chaque famille) ;
+- pied de page à colonnes : Printcom (Expo là où elle est servie, À propos de nous, Contact, Demande de devis), Catalogue (les neuf familles avec leur icône), Collections (les collections publiées et complètes), puis pages légales publiées et réglage de la mesure d'audience ; titres de groupe = liens existants, aucun texte ajouté ;
 - bannière de consentement : surface claire, ombre du thème, deux boutons identiques ;
 - en-tête de section (sur-titre, titre, texte d'appui limité à 768 px) et sections de 64 puis 96 px ;
 - hero « split image » : texte et actions, visuel 4:3 (16:9 sur tablette et mobile) ;
 - cartes produits : visuel 4:3 sans bordure et nom, lien natif ;
 - marquee des produits (`UuiProductMarquee`) ;
-- indicateurs (« metrics ») 9 / 1 / 0, grille des bénéfices (« features »), bloc e-mail ;
+- liens fléchés soulignés (bouton `link-color`, soulignement permanent) : « Découvrir la catégorie », « Découvrir Print » et « Découvrir Expo », liens des collections ;
 - Print & Expo : deux colonnes de même poids, visuel 16:9 ;
 - cartes de collection en grammaire « blog card », carte entière cliquable ;
-- section de conversion (« CTA section ») : surface claire unique, points et actions ;
+- section de conversion (« CTA section ») en couleurs inversées : carte sur le fond de section de marque, textes blancs, points et actions ;
 - FAQ : accordéon natif `<details>` en liste séparée par des filets.
 
 Visuels : aucune image de la médiathèque n'est disponible pour le hero et les univers ; aplats neutres du thème (`bg-tertiary`) aux proportions prévues. Les images des produits et des collections s'affichent quand elles existent dans Payload.
 
 ## Product Discovery V3
 
-Fonctions conservées : navigation verticale par catégorie (index 01 à 09), onglet Expo distinct, titre et description de la catégorie active, cartes de tous les produits publiés, marquee horizontal, action « Découvrir la catégorie » (« Découvrir Printcom Expo » pour Expo), action « Explorer tout le catalogue ».
+Fonctions conservées : navigation verticale par catégorie (index 01 à 09), onglet Expo distinct, titre et description de la catégorie active, cartes de tous les produits publiés, marquee horizontal, lien fléché souligné « Découvrir la catégorie » (« Découvrir Printcom Expo » pour Expo), action principale « Explorer tout le catalogue » en bouton primaire.
 
 - Onglets : composant `Tabs` officiel, activation automatique au clavier (flèches, Début, Fin), comme la version validée. Les 10 panneaux et tous les liens produits sont dans le HTML initial (`shouldForceMount`) ; React Aria ne donne le rôle `tabpanel` qu'au panneau actif, les autres sont `inert` et masqués.
 - Carrousel Embla d'Untitled UI étudié et non retenu : il fait défiler par diapositives, sans boucle continue (il faudrait le greffon `embla-carousel-auto-scroll`), remplace le défilement natif par un glissement piloté en script, et ne gère ni la pause, ni le mouvement réduit, ni la copie non focalisable de la boucle. Aucune dépendance Embla ajoutée.
@@ -84,13 +83,26 @@ Fonctions conservées : navigation verticale par catégorie (index 01 à 09), on
 
 ## Écarts et adaptations
 
-- En-tête complet à partir de 1280 px (`xl`) : en dessous, les neuf familles et la recherche demandent jusqu'à quatre rangées ; menu mobile jusque-là, comme le site, qui l'affiche lui aussi à 1024 px.
+- En-tête complet à partir de 1280 px (`xl`) : en dessous, les neuf familles et la recherche ne tiennent pas ; menu mobile jusque-là.
 - Bouton de recherche à icône seule, nommé « Rechercher » comme celui du site, pour que le champ affiche son texte d'aide en entier.
 - Pas de `RouterProvider` : les liens React Aria restent des liens HTML natifs ; ils mènent tous à une autre mise en page racine, donc à un chargement complet de page.
 - Pas de mode sombre ni de `ThemeProvider` : thème clair par défaut, sans personnalisation (violet de la marque Untitled UI conservé pour cette première expérimentation ; l'identité Printcom viendra après validation de l'équilibre visuel).
-- Textes de la homepage, liens, ordre des sections et hiérarchie des titres inchangés (1 H1, 5 H2, 22 H3 en local sans collection publiée).
+- Textes de la homepage, liens et ordre des sections inchangés, hormis la section Brand Value, retirée de l'essai (deuxième passe) : 1 H1, 4 H2 et 17 H3 en local sans collection publiée.
 
-## Contrôles locaux (build de production, base locale de test)
+## Deuxième passe (26/12/2026, demande du propriétaire)
+
+Retours du propriétaire sur la V1, appliqués à l'essai seulement (la homepage `/` validée n'est pas modifiée) :
+
+- Conteneur de page : contenu de 1680 px sur un écran de 1920 px, marges de 120 px ; largeur totale plafonnée à 1920 px, contenu centré au-delà. Marges de 16, 32, 80 puis 120 px à partir de 1536 px, dans l'échelle d'espacement standard, sans valeur arbitraire ni point de rupture ajouté. Contenu de 1280 px à 1440, de 1120 px à 1280. En-tête et pied de page suivent le même conteneur (la mention « 1600 px » du retour est comprise comme la largeur d'écran où l'en-tête et le pied de page étaient à retravailler).
+- Section Brand Value supprimée (indicateurs, bénéfices et bloc e-mail « Votre cahier des charges est déjà prêt ? »).
+- Product Discovery : « Découvrir la catégorie » en lien fléché souligné, sans cadre ; « Explorer tout le catalogue » en bouton primaire. Par cohérence, les autres liens fléchés (Print, Expo, collections) prennent le même soulignement et « Explorer toutes les collections » passe aussi en bouton primaire.
+- Bloc de conversion avant la FAQ et bandeau d'annonce en couleurs inversées : fond violet (fond de section de marque d'Untitled UI, prévu pour ces sections), textes blancs ; sur ce fond, « Obtenir mon devis » prend le bouton blanc (le plus contrasté) et l'e-mail le bouton primaire, comme dans les sections de marque d'Untitled UI. Contrastes AA (blanc sur ce violet : 8,7:1).
+- Barre des familles sur une seule rangée de colonnes égales, icône au-dessus de chaque nom (jeu gratuit d'Untitled UI) ; état ouvert du mega menu signalé par la couleur de marque. Libellés sur deux lignes au plus, sauf « Goodies et objets publicitaires » sur trois lignes entre 1280 et environ 1340 px de large. Icônes aussi dans le menu mobile et le pied de page.
+- Pied de page à colonnes (voir les compositions), sans texte ajouté.
+
+Contrôles locaux de la deuxième passe (build de production, base locale de test) : `pnpm typecheck` sans erreur, `pnpm lint` sans erreur (les 2 mêmes avertissements), `pnpm test` 116 sur 116, `pnpm build` réussi ; feuille du site identique (690 règles) ; aucune fuite sur les autres pages ; aucun débordement de 320 à 2560 px (320, 360, 390, 414, 768, 1024, 1280, 1366, 1440, 1536, 1920 et 2560 px) ; axe-core : 0 violation dans les mêmes états qu'en V1 ; interactions identiques à la V1 (mega menu, menu mobile, onglets, marquee, recherche, bandeau, « Ma demande ») ; HTML : 1 H1, 4 H2, 17 H3, `noindex, nofollow`, aucun `[DÉMO]`, aucun identifiant en double.
+
+## Contrôles locaux de la V1 (build de production, base locale de test)
 
 - `pnpm typecheck` sans erreur ; `pnpm lint` sans erreur (2 avertissements dans `badges.tsx`, code Untitled UI recopié tel quel : variantes à image, non utilisées) ; `pnpm test` : 116 tests sur 116 ; `pnpm build` réussi, `/essais/untitled-ui` statique.
 - Feuille du site identique avant et après ; accueil, catalogue, À propos, Contact, demande de devis, essai daisyUI et connexion à l'administration ne chargent ni la feuille ni aucune classe de l'essai.
@@ -100,7 +112,7 @@ Fonctions conservées : navigation verticale par catégorie (index 01 à 09), on
 - HTML initial : 1 H1, 10 panneaux, 92 liens produits et 4 solutions Expo, 5 questions de FAQ, `noindex, nofollow`, aucun contenu `[DÉMO]`, aucun identifiant en double ; page absente du sitemap.
 - Build local en mode production : la page répond 404, avec le même texte qu'une adresse inconnue ; la réponse référence encore la feuille de l'essai (import de la mise en page, inclus par Next.js dès que la route existe), sans aucun contenu de l'essai ; homepage `/` inchangée.
 
-## Preview (code `e143e75`, déploiement prêt)
+## Preview de la V1 (code `e143e75`, déploiement prêt)
 
 - Build Vercel réussi : garde-fou de base de données en contexte preview, identité de la base de preview vérifiée ; `/essais/untitled-ui` statique.
 - Page en 200, `noindex, nofollow` (balise et en-tête), absente du sitemap ; 1 H1, 6 H2, 26 H3 (quatre collections publiées sur la preview : Ramadan, Nouvel An amazigh, Coupe du monde, Brand Activation), 10 panneaux, aucun contenu `[DÉMO]`.
@@ -114,7 +126,8 @@ Fonctions conservées : navigation verticale par catégorie (index 01 à 09), on
 - Version gratuite sans sections marketing : en-tête, pied de page, cartes, FAQ et sections sont des compositions faites des primitives, non des modèles officiels.
 - Palette, typographie et icônes d'Untitled UI, non celles de Printcom : tokens Printcom, logo et icônes Streamline toujours attendus, aucun token inventé.
 - Aucun visuel du hero ni des univers : aplats neutres.
-- Collections en brouillon dans la base locale : la section 05 n'apparaît que là où des collections sont publiées et complètes (preview).
+- Collections en brouillon dans la base locale : la section Collections et la colonne Collections du pied de page ne listent des collections que là où elles sont publiées et complètes (preview).
+- Barre des familles : « Goodies et objets publicitaires » sur trois lignes entre 1280 et environ 1340 px (taille de texte de l'échelle Untitled UI conservée).
 - Feuille de l'essai d'environ 118 Ko (thème complet d'Untitled UI), chargée par cette seule page.
 
 ## Retrait

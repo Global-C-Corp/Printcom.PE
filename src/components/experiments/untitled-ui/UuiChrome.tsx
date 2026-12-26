@@ -13,6 +13,7 @@ import { openConsent, setConsent } from '@/lib/analytics'
 import type { NavFamily } from '@/lib/data'
 import { countLabel } from '@/lib/rfq'
 
+import { FamilyIcon } from './FamilyIcon'
 import { container } from './primitives'
 import { Badge } from './vendor/components/base/badges/badges'
 import { Button, styles as buttonStyles } from './vendor/components/base/buttons/button'
@@ -32,6 +33,15 @@ import { cx } from './vendor/utils/cx'
 const menuLink =
   'flex min-h-11 items-center rounded-md px-3 py-2 text-md font-semibold text-secondary outline-focus-ring transition duration-100 ease-linear hover:bg-primary_hover hover:text-secondary_hover focus-visible:outline-2 focus-visible:outline-offset-2'
 
+/**
+ * Élément de la barre des familles (composition) : icône au-dessus du libellé, sur une seule rangée de
+ * colonnes égales (demande du propriétaire du 26/12/2026) ; mêmes tokens que les éléments de navigation.
+ */
+const familyItem =
+  'group flex h-full w-full cursor-pointer flex-col items-center gap-1.5 rounded-md px-2 py-2.5 text-center text-sm font-semibold text-balance text-secondary outline-focus-ring transition duration-100 ease-linear hover:bg-primary_hover hover:text-secondary_hover focus-visible:outline-2 focus-visible:-outline-offset-2 aria-expanded:bg-primary_hover aria-expanded:text-brand-secondary'
+const familyIcon =
+  'size-5 shrink-0 text-fg-quaternary transition duration-100 ease-linear group-hover:text-fg-brand-secondary group-aria-expanded:text-fg-brand-secondary'
+
 /** Défilement minimal avant de masquer ou de réafficher le bandeau : évite les clignotements. */
 const TOLERANCE = 6
 
@@ -39,7 +49,9 @@ const TOLERANCE = 6
  * Bandeau d'annonce commerciale (texte et destination approuvés le 23/12/2026), même logique que
  * src/components/AnnouncementBar.tsx : visible à l'arrivée, masqué en descendant, réaffiché en
  * remontant ou au focus clavier ; variables `--pc-announce-h` et `data-announce` publiées sur <html>
- * (déplacement de l'en-tête : src/styles/experiments/untitled-ui/essai.css).
+ * (déplacement de l'en-tête : src/styles/experiments/untitled-ui/essai.css). Couleurs inversées
+ * (demande du propriétaire du 26/12/2026) : fond de section de marque d'Untitled UI, texte blanc
+ * « on-brand », bouton secondaire (blanc).
  */
 export function UuiAnnouncement() {
   const ref = useRef<HTMLDivElement>(null)
@@ -96,9 +108,9 @@ export function UuiAnnouncement() {
   }, [])
 
   return (
-    <div ref={ref} className="border-b border-secondary bg-secondary">
+    <div ref={ref} className="bg-brand-section">
       <div className={cx(container, 'flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6')}>
-        <p className="min-w-0 text-sm text-pretty text-secondary">{ANNOUNCEMENT.text}</p>
+        <p className="min-w-0 text-sm font-medium text-pretty text-primary_on-brand">{ANNOUNCEMENT.text}</p>
         <Button href={ANNOUNCEMENT.href} color="secondary" size="sm" className="shrink-0 self-start sm:self-auto">
           {ANNOUNCEMENT.cta}
           {/* Distingue ce lien e-mail du bouton d'envoi du formulaire de devis, de même libellé. */}
@@ -153,7 +165,7 @@ export function UuiConsentSettings() {
   const state = useConsentState()
   if (state === 'off') return null
   return (
-    <Button color="link-gray" size="lg" onPress={openConsent}>
+    <Button color="link-gray" size="md" onPress={openConsent}>
       Mesure d’audience
     </Button>
   )
@@ -190,9 +202,11 @@ export function UuiConsentBanner() {
 /**
  * Barre des familles et mega menu desktop, même logique que src/components/CategoryNav.tsx :
  * ouverture au survol et au clic, Échap et clic extérieur referment, le focus revient au bouton ;
- * tous les liens dans le HTML, panneaux masqués par `hidden`. Boutons tertiaires d'Untitled UI ;
- * panneau en composition (surface, ombre et liens de navigation du thème), pleine largeur sous la
- * barre (ancêtre positionné : la bande de la barre des familles, dans UuiSiteChrome.tsx).
+ * tous les liens dans le HTML, panneaux masqués par `hidden`. Une seule rangée de colonnes égales,
+ * icône de la famille au-dessus de son nom (composition `familyItem`, la version gratuite n'a pas
+ * d'élément de navigation d'en-tête) ; état ouvert signalé par `aria-expanded` (fond et couleur de
+ * marque). Panneau en composition (surface, ombre et liens de navigation du thème), pleine largeur
+ * sous la barre (ancêtre positionné : la bande de la barre des familles, dans UuiSiteChrome.tsx).
  */
 export function UuiCategoryNav({ families }: { families: NavFamily[] }) {
   const [open, setOpen] = useState<string | null>(null)
@@ -240,44 +254,42 @@ export function UuiCategoryNav({ families }: { families: NavFamily[] }) {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(null)
       }}
     >
-      {/* Texte du premier bouton de chaque rangée aligné sur le bord du contenu : marge négative égale
-          au retrait du bouton (12 px) et de son libellé (2 px). */}
-      <ul className="-ml-3.5 flex flex-wrap items-center gap-x-1 gap-y-1">
+      <ul className="flex items-stretch">
         {families.map((family) => {
           const panelId = `menu-${family.slug}`
           const expanded = open === family.slug
+          const label = (
+            <>
+              <FamilyIcon slug={family.slug} className={familyIcon} />
+              {family.title}
+            </>
+          )
           if (family.products.length === 0) {
             return (
-              <li key={family.slug}>
-                <Button href={family.href} color="tertiary" size="sm">
-                  {family.title}
-                </Button>
+              <li key={family.slug} className="min-w-0 flex-1">
+                <Link href={family.href} className={familyItem}>
+                  {label}
+                </Link>
               </li>
             )
           }
           return (
             <li
               key={family.slug}
+              className="min-w-0 flex-1"
               onPointerEnter={(event) => event.pointerType === 'mouse' && hover(family.slug)}
               onPointerLeave={(event) => event.pointerType === 'mouse' && hover(null)}
             >
-              <Button
+              <button
+                type="button"
                 id={`menu-bouton-${family.slug}`}
-                color="tertiary"
-                size="sm"
                 aria-expanded={expanded}
                 aria-controls={panelId}
-                onPress={() => setOpen(expanded ? null : family.slug)}
-                iconTrailing={
-                  <ChevronDown
-                    data-icon="trailing"
-                    className={cx('size-4 shrink-0 text-fg-quaternary transition duration-100 ease-linear', expanded && 'rotate-180')}
-                  />
-                }
-                className={cx(expanded && 'bg-primary_hover text-tertiary_hover')}
+                onClick={() => setOpen(expanded ? null : family.slug)}
+                className={familyItem}
               >
-                {family.title}
-              </Button>
+                {label}
+              </button>
               <div
                 id={panelId}
                 hidden={!expanded}
@@ -372,13 +384,17 @@ export function UuiMobileNav({
               {families.map((family) => (
                 <li key={family.slug}>
                   {family.products.length === 0 ? (
-                    <Link href={family.href} className={menuLink}>
-                      {family.title}
+                    <Link href={family.href} className={cx(menuLink, 'gap-3')}>
+                      <FamilyIcon slug={family.slug} className="size-5 shrink-0 text-fg-quaternary" />
+                      <span className="text-pretty">{family.title}</span>
                     </Link>
                   ) : (
                     <details className="group/family">
                       <summary className={cx(menuLink, 'cursor-pointer list-none justify-between gap-3')}>
-                        <span className="min-w-0 text-pretty">{family.title}</span>
+                        <span className="flex min-w-0 items-center gap-3">
+                          <FamilyIcon slug={family.slug} className="size-5 shrink-0 text-fg-quaternary" />
+                          <span className="text-pretty">{family.title}</span>
+                        </span>
                         <ChevronDown
                           aria-hidden="true"
                           className="size-5 shrink-0 text-fg-quaternary transition duration-100 ease-linear group-open/family:rotate-180"

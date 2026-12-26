@@ -1,15 +1,5 @@
-import {
-  ArrowRight,
-  ClipboardCheck,
-  LayersThree01,
-  Lightbulb02,
-  Mail01,
-  MinusCircle,
-  PlusCircle,
-  Target04,
-} from '@untitledui/icons'
+import { ArrowRight, MinusCircle, PlusCircle } from '@untitledui/icons'
 import Image from 'next/image'
-import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import type { ConfigImage } from '@/lib/configurator/index.ts'
@@ -17,25 +7,25 @@ import type { Card } from '@/lib/data'
 import { HOME, HOME_DISCOVERY, HOME_LINKS } from '@/lib/home-content'
 import { paths } from '@/lib/urls'
 
-import { container, sectionSpacing, text } from './primitives'
+import { container, sectionSpacing, text, underlined } from './primitives'
 import { UuiDiscoveryTabs } from './UuiDiscoveryTabs'
 import { UuiProductMarquee } from './UuiProductMarquee'
 import { Button } from './vendor/components/base/buttons/button'
-import { FeaturedIcon } from './vendor/components/foundations/featured-icon/featured-icon'
 import { cx } from './vendor/utils/cx'
 
 /**
  * Essai Untitled UI sur la homepage (demande du propriétaire du 26/12/2026, « Untitled UI Free
  * Experiment V1 »). Mêmes textes (src/lib/home-content, recopiés à l'identique), mêmes liens, même
  * hiérarchie de titres et même ordre de sections que la homepage V7 avec Product Discovery V3
- * (src/components/home), qui reste la référence validée et n'est pas modifiée.
+ * (src/components/home), qui reste la référence validée et n'est pas modifiée ; section Brand Value
+ * retirée de l'essai seulement, à la demande du propriétaire (deuxième passe du 26/12/2026).
  *
  * Couche visuelle : fondations officielles d'Untitled UI React (thème, police Inter, palette native,
- * tokens sémantiques) et composants gratuits (Button, Tabs, FeaturedIcon, Badge, Input). La version
- * gratuite n'a ni section marketing, ni carte produit, ni accordéon : ces compositions sont faites
- * de ses seules primitives (primitives.ts), selon la grammaire de ses pages marketing : en-tête de
- * section (sur-titre, titre, texte d'appui limité à 768 px), sections de 64 puis 96 px, conteneur de
- * 1280 px, surfaces sans bordure décorative, une seule couche de carte.
+ * tokens sémantiques) et composants gratuits (Button, Tabs, Badge, Input). La version gratuite n'a ni
+ * section marketing, ni carte produit, ni accordéon : ces compositions sont faites de ses seules
+ * primitives (primitives.ts), selon la grammaire de ses pages marketing : en-tête de section
+ * (sur-titre, titre, texte d'appui limité à 768 px), sections de 64 puis 96 px, conteneur de 1680 px
+ * sur un écran de 1920 px, surfaces sans bordure décorative, une seule couche de carte.
  *
  * Server Components, textes et liens dans le HTML initial ; aplats neutres du thème à la place des
  * visuels manquants, à ratio fixe.
@@ -112,6 +102,35 @@ function Visual({
 /** Boutons d'action : empilés pleine largeur sur mobile (texte replié), en ligne à partir de `sm`. */
 const ctaRow = 'mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-12'
 const ctaButton = 'w-full whitespace-normal text-center text-balance sm:w-auto'
+
+/**
+ * Lien fléché souligné : bouton « link-color » d'Untitled UI, soulignement permanent (demande du
+ * propriétaire du 26/12/2026 pour « Découvrir la catégorie », étendue aux autres liens fléchés).
+ */
+function ArrowLink({
+  href,
+  describedBy,
+  className,
+  children,
+}: {
+  href: string
+  describedBy?: string
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <Button
+      href={href}
+      color="link-color"
+      size="lg"
+      aria-describedby={describedBy}
+      iconTrailing={<ArrowRight data-icon="trailing" />}
+      className={cx(underlined, className)}
+    >
+      {children}
+    </Button>
+  )
+}
 
 /** Destination non publique (Expo en production) : libellé conservé, sans lien actif. */
 function Inactive({ label }: { label: string }) {
@@ -201,15 +220,9 @@ function CategoryPanel({
   action: { href: string | null; label: string }
 }) {
   const footer = action.href ? (
-    <Button
-      href={action.href}
-      color="secondary"
-      size="lg"
-      aria-describedby={id}
-      iconTrailing={<ArrowRight data-icon="trailing" />}
-    >
+    <ArrowLink href={action.href} describedBy={id}>
       {action.label}
-    </Button>
+    </ArrowLink>
   ) : (
     <Inactive label={action.label} />
   )
@@ -290,7 +303,7 @@ export function UuiDiscovery({
       <SectionHeader id="familles" title={section.title} intro={section.intro} />
       <UuiDiscoveryTabs label={labels.tabsLabel} panels={panels} />
       <div className={ctaRow}>
-        <Button href={HOME_LINKS.catalogue} color="secondary" size="xl" className={ctaButton}>
+        <Button href={HOME_LINKS.catalogue} color="primary" size="xl" className={ctaButton}>
           {section.cta}
         </Button>
       </div>
@@ -298,74 +311,7 @@ export function UuiDiscovery({
   )
 }
 
-/* --- 03. Brand Value --------------------------------------------------------------------------- */
-
-/** Icônes décoratives des quatre bénéfices (jeu gratuit d'Untitled UI, en attendant Streamline). */
-const BENEFIT_ICONS = [LayersThree01, Lightbulb02, ClipboardCheck, Target04]
-
-/**
- * Indicateurs en « metrics » (chiffre en display, libellé, texte), bénéfices en grille de
- * « features » (icône mise en avant, titre, texte), puis bloc e-mail en surface claire.
- */
-export function UuiBrandValue() {
-  const { brand } = HOME
-  return (
-    <Section labelledBy="valeur" tone="secondary">
-      <SectionHeader id="valeur" eyebrow={brand.eyebrow} title={brand.title} intro={brand.intro} />
-      <ul className="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-8">
-        {brand.indicators.map((indicator) => (
-          <li key={indicator.value} className="border-t border-secondary pt-6 md:pt-8">
-            <p>
-              <span className="block text-display-lg font-semibold text-brand-tertiary_alt md:text-display-xl">
-                {indicator.value}
-              </span>{' '}
-              <span className="mt-3 block text-lg font-semibold text-primary">{indicator.label}</span>
-            </p>
-            <p className={cx('mt-1', text.body)}>{indicator.text}</p>
-          </li>
-        ))}
-      </ul>
-      <ul className="mt-16 grid gap-10 md:mt-24 md:grid-cols-2 md:gap-x-8 md:gap-y-12">
-        {brand.benefits.map((benefit, index) => (
-          <li key={benefit.title} className="flex flex-col gap-4 sm:flex-row sm:gap-5">
-            <FeaturedIcon icon={BENEFIT_ICONS[index % BENEFIT_ICONS.length]} color="brand" theme="light" size="lg" />
-            <div>
-              <h3 className={text.title}>{benefit.title}</h3>
-              <p className={cx('mt-2', text.body)}>{benefit.text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div
-        role="group"
-        aria-labelledby="cahier-des-charges"
-        className="mt-16 flex flex-col gap-8 rounded-2xl bg-primary p-6 md:mt-24 md:p-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16"
-      >
-        <div className="max-w-2xl">
-          <h3 id="cahier-des-charges" className={text.title}>
-            {brand.email.title}
-          </h3>
-          <p className="mt-3 text-md font-semibold text-pretty text-secondary">{brand.email.lead}</p>
-          <p className={cx('mt-2', text.body)}>{brand.email.text}</p>
-        </div>
-        <div className="flex shrink-0 flex-col items-stretch gap-3 sm:items-start lg:items-end">
-          <Button
-            href={HOME_LINKS.email}
-            color="primary"
-            size="xl"
-            iconLeading={<Mail01 data-icon="leading" />}
-            className={ctaButton}
-          >
-            {brand.email.cta}
-          </Button>
-          <p className={text.small}>{brand.email.address}</p>
-        </div>
-      </div>
-    </Section>
-  )
-}
-
-/* --- 04. Print & Expo -------------------------------------------------------------------------- */
+/* --- 03. Print & Expo -------------------------------------------------------------------------- */
 
 /** Deux colonnes de même poids, visuel 16:9 ; Expo sans lien là où la landing n'est pas servie. */
 export function UuiUniverses() {
@@ -386,14 +332,7 @@ export function UuiUniverses() {
             <p className={cx('mt-3', text.body)}>{panel.text}</p>
             <div className="mt-6">
               {panel.href ? (
-                <Button
-                  href={panel.href}
-                  color="link-color"
-                  size="lg"
-                  iconTrailing={<ArrowRight data-icon="trailing" />}
-                >
-                  {panel.cta}
-                </Button>
+                <ArrowLink href={panel.href}>{panel.cta}</ArrowLink>
               ) : (
                 <Inactive label={panel.cta} />
               )}
@@ -405,7 +344,7 @@ export function UuiUniverses() {
   )
 }
 
-/* --- 05. Collections --------------------------------------------------------------------------- */
+/* --- 04. Collections --------------------------------------------------------------------------- */
 
 /** Cartes de collection en grammaire « blog card » : visuel, titre, texte, lien ; carte entière cliquable. */
 export function UuiCollections({
@@ -431,27 +370,28 @@ export function UuiCollections({
             <Visual
               image={collection.image}
               ratio="aspect-4/3"
-              sizes="(min-width: 1024px) 300px, (min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw"
             />
             <h3 id={`collection-${collection.slug}`} className={cx('mt-5', text.title)}>
               {collection.title}
             </h3>
             <p className={cx('mt-2', text.body)}>{collection.text}</p>
+            {/* Carte entière cliquable : la zone du lien (pseudo-élément) couvre la carte, position statique
+                pour que le pseudo-élément se rapporte à la carte et non au lien. */}
             <p className="mt-auto pt-4">
-              <Link
+              <ArrowLink
                 href={collection.href}
-                aria-describedby={`collection-${collection.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-sm text-md font-semibold text-brand-secondary outline-focus-ring transition duration-100 ease-linear after:absolute after:inset-0 hover:text-brand-secondary_hover focus-visible:outline-2 focus-visible:outline-offset-2"
+                describedBy={`collection-${collection.slug}`}
+                className="static after:absolute after:inset-0"
               >
                 {collection.cta}
-                <ArrowRight aria-hidden="true" className="size-5 text-fg-brand-secondary_alt" />
-              </Link>
+              </ArrowLink>
             </p>
           </li>
         ))}
       </ul>
       <div className={ctaRow}>
-        <Button href={paths.campaigns()} color="secondary" size="xl" className={ctaButton}>
+        <Button href={paths.campaigns()} color="primary" size="xl" className={ctaButton}>
           {section.cta}
         </Button>
       </div>
@@ -459,38 +399,44 @@ export function UuiCollections({
   )
 }
 
-/* --- 06. Conversion ---------------------------------------------------------------------------- */
+/* --- 05. Conversion ---------------------------------------------------------------------------- */
 
-/** Section CTA : surface claire unique dans la bande, texte à gauche, points et actions à droite. */
+/**
+ * Section CTA en couleurs inversées (demande du propriétaire du 26/12/2026) : carte sur le fond de
+ * section de marque d'Untitled UI (`bg-brand-section`), textes « on-brand » (blanc, puis lavande claire
+ * pour le texte d'appui, contrastes AA). Sur ce fond, l'action principale prend le bouton secondaire
+ * (blanc, le plus contrasté) et l'e-mail le bouton primaire, comme dans les sections de marque
+ * d'Untitled UI.
+ */
 export function UuiConversion() {
   const { conversion } = HOME
   return (
     <section aria-labelledby="devis" className={cx('bg-primary', sectionSpacing)}>
       <div className={container}>
-        <div className="grid gap-10 rounded-2xl bg-secondary px-6 py-10 md:p-16 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-10 rounded-2xl bg-brand-section px-6 py-10 md:p-16 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 id="devis" className={text.h2}>
+            <h2 id="devis" className="text-display-sm font-semibold text-balance text-primary_on-brand md:text-display-md">
               {conversion.title}
             </h2>
-            <p className="mt-4 text-lg font-semibold text-pretty text-secondary md:mt-5 md:text-xl">
+            <p className="mt-4 text-lg font-semibold text-pretty text-primary_on-brand md:mt-5 md:text-xl">
               {conversion.question}
             </p>
-            <p className={cx('mt-4', text.body)}>{conversion.text}</p>
+            <p className="mt-4 text-md text-pretty text-secondary_on-brand">{conversion.text}</p>
           </div>
           <div>
             <ul className="flex flex-col gap-4">
               {conversion.points.map((point) => (
-                <li key={point} className="flex gap-3 text-md text-pretty text-tertiary">
-                  <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-fg-brand-secondary" />
+                <li key={point} className="flex gap-3 text-md text-pretty text-primary_on-brand">
+                  <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-fg-white" />
                   {point}
                 </li>
               ))}
             </ul>
             <div className={ctaRow}>
-              <Button href={HOME_LINKS.quote} color="primary" size="xl" className={ctaButton}>
+              <Button href={HOME_LINKS.quote} color="secondary" size="xl" className={ctaButton}>
                 {conversion.primaryCta}
               </Button>
-              <Button href={HOME_LINKS.email} color="secondary" size="xl" className={ctaButton}>
+              <Button href={HOME_LINKS.email} color="primary" size="xl" className={ctaButton}>
                 {conversion.emailCta}
               </Button>
             </div>
@@ -501,7 +447,7 @@ export function UuiConversion() {
   )
 }
 
-/* --- 07. FAQ ----------------------------------------------------------------------------------- */
+/* --- 06. FAQ ----------------------------------------------------------------------------------- */
 
 /** Titre à gauche, questions à droite (à partir de `lg`) ; accordéon natif `<details>`, sans script. */
 export function UuiFaq() {
