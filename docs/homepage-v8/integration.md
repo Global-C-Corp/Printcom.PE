@@ -2,7 +2,7 @@
 
 Mandat du propriétaire du 26/12/2026 (« PRINTCOM — Homepage V8 Design Implementation ») : refonte visuelle complète de la homepage, direction Corporate Serious × Swiss Layout × identité Printcom. Material UI et Apple Design abandonnés comme références, aucune nouvelle bibliothèque, Rubik conservée. Architecture V7 conservée (en-tête, 01 Hero, 02 Product Discovery V3, 03 Brand Value, 04 Print & Expo, 05 Collections, 06 Conversion, 07 FAQ, 08 pied de page), textes validés inchangés.
 
-État : intégrée sur la branche de travail et sur la preview, soumise à la validation visuelle du propriétaire. Aucune autre intervention sur le site avant cette validation. Aucune publication en production, aucun merge dans `main`.
+État : validée visuellement par le propriétaire le 26/12/2026 sur la preview (code `fb93297`). La V8 devient la référence visuelle de la homepage. Les limites ci-dessous restent ouvertes et sont traitées dans leurs chantiers (médias, tokens Printcom, logo et favicon, pied de page définitif, ouverture d'Expo avec le lancement global). Aucune publication en production, aucun merge dans `main` : mise en production avec le lancement global.
 
 ## Système de mise en page
 
