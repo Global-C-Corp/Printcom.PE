@@ -310,7 +310,7 @@ Homepage V7 (chantier ouvert et clôturé le 24/12/2026 sur la preview, CDC Part
 - SEO : un H1, H2 par section, H3 pour les familles, bénéfices, bloc e-mail, univers, collections et questions ; graphe Organization et WebSite du layout réutilisé, sans entité ajoutée ; langue `fr-MA` (CDC T16) ; homepage au sitemap, indexable seulement après le lancement ; aucune image Open Graph tant qu'aucun média réel n'est validé.
 - Suivi, contrôles, inventaire des visuels et décisions ouvertes : `docs/homepage-v7/integration.md`.
 
-Homepage V8 (26/12/2026, mandat « Homepage V8 Design Implementation » du propriétaire), preview uniquement, validée visuellement par le propriétaire le 26/12/2026 (code `fb93297`) ; mise en production avec le lancement global :
+Homepage V8 (26/12/2026, mandat « Homepage V8 Design Implementation » du propriétaire), preview uniquement (code `fb93297`), non validée par le propriétaire le 26/12/2026, retouches à préciser :
 
 - Refonte visuelle complète, direction Corporate Serious × Swiss Layout × identité Printcom ; Material UI et Apple Design abandonnés comme références ; Rubik conservée, aucune bibliothèque ajoutée ; architecture et textes V7 inchangés.
 - Grille de 12 colonnes dans un conteneur de 1600 px, marge 64 px, gouttière 32 px, sections 112 px, réduction progressive par point de rupture ; tokens centralisés dans `src/styles/tokens.css` (`px-page`, `gap-x-gutter`, `py-section`, `max-w-grid`, `w-card`), surfaces inversées sur les gris existants, aucune couleur inventée.
