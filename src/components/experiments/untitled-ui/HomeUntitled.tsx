@@ -105,7 +105,8 @@ const ctaButton = 'w-full whitespace-normal text-center text-balance sm:w-auto'
 
 /**
  * Lien fléché souligné : bouton « link-color » d'Untitled UI, soulignement permanent (demande du
- * propriétaire du 26/12/2026 pour « Découvrir la catégorie », étendue aux autres liens fléchés).
+ * propriétaire du 26/12/2026 pour « Découvrir la catégorie », étendue aux autres liens fléchés) ;
+ * libellé replié s'il dépasse sa colonne (le bouton l'interdit par défaut).
  */
 function ArrowLink({
   href,
@@ -125,7 +126,7 @@ function ArrowLink({
       size="lg"
       aria-describedby={describedBy}
       iconTrailing={<ArrowRight data-icon="trailing" />}
-      className={cx(underlined, className)}
+      className={cx(underlined, 'whitespace-normal text-left', className)}
     >
       {children}
     </Button>
