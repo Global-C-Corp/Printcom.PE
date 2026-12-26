@@ -10,7 +10,7 @@ Conséquences :
 - Tokens de la grille V8 (1600 px, 12 colonnes, marges, sections 112 px), surfaces inversées, voile du hero, tailles display et emplacement d'image du hero : retirés. La refonte V8 reste consultable dans l'historique Git (`fb93297`).
 - Section 02 : Product Discovery V3 remplace Product Discovery V2 (une carte par famille). Titre, introduction et CTA « Explorer tout le catalogue » de la V7 inchangés.
 
-État : intégré sur la branche de travail et sur la preview, soumis à la validation visuelle du propriétaire. Aucune publication en production, aucun merge dans `main`.
+État : validé visuellement par le propriétaire le 26/12/2026 sur la preview (code `faa219a`) : homepage V7 avec section 02 en Product Discovery V3, référence de la homepage. Aucune publication en production, aucun merge dans `main` : mise en production avec le lancement global.
 
 ## Product Discovery V3 dans la V7
 

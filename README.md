@@ -310,7 +310,7 @@ Homepage V7 (chantier ouvert et clôturé le 24/12/2026 sur la preview, CDC Part
 - SEO : un H1, H2 par section, H3 pour les familles, bénéfices, bloc e-mail, univers, collections et questions ; graphe Organization et WebSite du layout réutilisé, sans entité ajoutée ; langue `fr-MA` (CDC T16) ; homepage au sitemap, indexable seulement après le lancement ; aucune image Open Graph tant qu'aucun média réel n'est validé.
 - Suivi, contrôles, inventaire des visuels et décisions ouvertes : `docs/homepage-v7/integration.md`.
 
-Homepage, section 02 (décision du propriétaire du 26/12/2026), preview uniquement, en attente de validation visuelle :
+Homepage, section 02 (décision du propriétaire du 26/12/2026), preview uniquement, validée visuellement par le propriétaire le 26/12/2026 (code `faa219a`) ; mise en production avec le lancement global :
 
 - Refonte V8 non retenue (code `fb93297`, consultable dans l'historique) : homepage V7 conservée à l'identique (sections, en-tête, pied de page, tokens).
 - Section catalogue remplacée par Product Discovery V3 : onglets verticaux (neuf familles puis Expo, rangée horizontale sur mobile), panneaux complets dans le HTML initial, tous les produits publiés de chaque famille en marquee d'une ligne (CSS, pause, prise de main, mouvement réduit statique), solutions Expo de la landing, aucune page créée ; titre, introduction et CTA de la V7 inchangés.
