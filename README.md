@@ -310,6 +310,15 @@ Homepage V7 (chantier ouvert et clôturé le 24/12/2026 sur la preview, CDC Part
 - SEO : un H1, H2 par section, H3 pour les familles, bénéfices, bloc e-mail, univers, collections et questions ; graphe Organization et WebSite du layout réutilisé, sans entité ajoutée ; langue `fr-MA` (CDC T16) ; homepage au sitemap, indexable seulement après le lancement ; aucune image Open Graph tant qu'aucun média réel n'est validé.
 - Suivi, contrôles, inventaire des visuels et décisions ouvertes : `docs/homepage-v7/integration.md`.
 
+Homepage V8 (26/12/2026, mandat « Homepage V8 Design Implementation » du propriétaire), preview uniquement, en attente de validation visuelle :
+
+- Refonte visuelle complète, direction Corporate Serious × Swiss Layout × identité Printcom ; Material UI et Apple Design abandonnés comme références ; Rubik conservée, aucune bibliothèque ajoutée ; architecture et textes V7 inchangés.
+- Grille de 12 colonnes dans un conteneur de 1600 px, marge 64 px, gouttière 32 px, sections 112 px, réduction progressive par point de rupture ; tokens centralisés dans `src/styles/tokens.css` (`px-page`, `gap-x-gutter`, `py-section`, `max-w-grid`, `w-card`), surfaces inversées sur les gris existants, aucune couleur inventée.
+- Product Discovery V3 : onglets verticaux (neuf familles puis Expo), panneaux complets dans le HTML initial, tous les produits publiés de chaque famille en marquee d'une ligne (CSS, pause, prise de main, mouvement réduit statique), solutions Expo de la landing, aucune page créée.
+- Hero pleine largeur avec emplacement d'image `HOME_MEDIA.hero` (vide tant qu'aucune photographie validée) ; en-tête et pied de page alignés sur la grille sur toutes les pages.
+- Aucun changement de schéma, de taxonomie, de RFQ, de GA4 ni de GTM ; `noindex` et règles de lancement inchangés.
+- Système, composants, contrôles et limites : `docs/homepage-v8/integration.md`.
+
 « À propos » — Locked Baseline V5 (24/12/2026, CDC MOD-002.B et Partie V), preview uniquement ; conformité structurelle validée visuellement par le propriétaire et chantier clôturé le 24/12/2026. Baseline définitive : Architecture V5, Editorial V3, Technical SEO V1, positionnement 50 % Print / 50 % Expo.
 
 - Sources verrouillées dans `docs/a-propos/` : Architecture V5, Editorial V3 (textes recopiés à l'identique dans `src/lib/about-content/index.ts`, test de correspondance exacte `content.test.ts`), Technical SEO V1 (métadonnées, structure HTML, données structurées, 20 critères d'acceptation).
