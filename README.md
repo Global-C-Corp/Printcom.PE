@@ -152,6 +152,12 @@ Mesure Lighthouse 12 du 19/12/2026 sur la preview (contenus `[DÉMO]`), mobile a
 - LCP mobile : le chiffre du tableau est l'estimation de Lighthouse avec réseau lent simulé, de 2,3 à 3,0 s, au-dessus du seuil « bon » de 2,5 s sur quatre pages. Le chargement réellement observé pendant la mesure reste entre 0,4 et 0,5 s. Après le lancement, les données réelles de Speed Insights font référence.
 - Cache : `x-vercel-cache: HIT` sur le catalogue et les familles ; fiche produit `PRERENDER` au premier appel, puis `HIT`.
 - Avec la bannière de consentement GA4 (20/12/2026, preview) : fiche produit 95 en mobile et 100 en desktop, catalogue 95 et 100, CLS 0. Sur le catalogue, le texte de la bannière devient l'élément LCP, sans changer sa durée.
+- Catalogue après la remédiation du 28/12/2026 (Lighthouse 13.9.1, preview, médianes) :
+  - mobile au premier passage : LCP d'environ 3,0 s. L'élément LCP est le texte de la bannière de consentement, rendu côté client ; le chiffre est inchangé par rapport à avant la correction ;
+  - mobile quand le choix de consentement est déjà fait : LCP d'environ 1,3 s ;
+  - ordinateur : LCP de 0,4 à 0,8 s ;
+  - TBT de 69 à 145 ms sur mobile (`?page=2` compris), CLS de 0 à 0,001 ;
+  - liste présente dans le HTML initial.
 
 **Mesure commerciale** :
 
