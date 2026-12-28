@@ -5,6 +5,7 @@
  * Vérifie : robots.txt, sitemap, et pour chaque URL du sitemap : statut 200, canonical = URL,
  * robots, un seul h1, JSON-LD valide sans offre, prix ni avis. Détecte les pages orphelines
  * (non atteintes en suivant les liens depuis l'accueil) et contrôle qu'un slug inconnu répond 404.
+ * Catalogue : produits dans le HTML initial, 404 réelles hors limites de pagination (24 par page).
  * Preview protégée : variable SEO_CHECK_BYPASS (clé Vercel temporaire) ou SEO_CHECK_COOKIE
  * (cookie d'un lien de partage Vercel), jamais affichées.
  */
@@ -57,6 +58,44 @@ const internalLinks = (html: string): string[] =>
     .filter((href) => href.startsWith('/') && !href.startsWith('//'))
     .map((href) => new URL(href, origin).pathname)
     .filter((path) => !path.startsWith('/admin') && !path.startsWith('/api'))
+
+/** Liens produits du contenu principal, hors blocs envoyés en flux après la page (`<div hidden id="S:…">`). */
+const productLinksInMain = (html: string): number => {
+  const streamed = html.indexOf('<div hidden id="S:')
+  const initial = streamed < 0 ? html : html.slice(0, streamed)
+  const main = initial.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? ''
+  return new Set([...main.matchAll(/href="\/produits\/([a-z0-9-]+)"/g)].map((match) => match[1])).size
+}
+
+/**
+ * Catalogue (remédiation SEO du 28/12/2026) : produits de la page demandée dans le HTML initial, et
+ * vraies 404 pour une page hors limites ou un paramètre de page invalide ; recherche sans résultat en 200.
+ */
+async function checkCatalogue() {
+  const first = await get(`${origin}/catalogue`)
+  const total = Number(first.body.match(/role="status"[^>]*>(\d+)/)?.[1] ?? NaN)
+  const lastPage = Number.isFinite(total) ? Math.max(1, Math.ceil(total / 24)) : NaN
+  const cases: Array<[string, number, boolean]> = [
+    ['/catalogue', 200, total > 0],
+    [`/catalogue?page=${lastPage}`, 200, total > 0],
+    [`/catalogue?page=${lastPage + 1}`, 404, false],
+    ['/catalogue?page=99', 404, false],
+    ['/catalogue?page=0', 404, false],
+    ['/catalogue?page=abc', 404, false],
+    ['/catalogue?page=2&page=3', 404, false],
+    ['/catalogue?q=seo-check-aucun-resultat', 200, false],
+    ['/catalogue?q=seo-check-aucun-resultat&page=2', 404, false],
+    ['/catalogue-resultats/page/2', 404, false],
+  ]
+  if (!Number.isFinite(lastPage)) fail('catalogue : nombre de produits illisible dans le HTML initial')
+  for (const [path, expected, needsProducts] of cases) {
+    const page = path === '/catalogue' ? first : await get(`${origin}${path}`)
+    const links = productLinksInMain(page.body)
+    if (page.status !== expected) fail(`${path} : statut ${page.status} au lieu de ${expected}`)
+    if (needsProducts && links === 0) fail(`${path} : aucun produit dans le HTML initial`)
+    console.log(`  ${page.status} ${path} — produits dans le HTML initial : ${links}`)
+  }
+}
 
 async function main() {
   const robots = await get(`${origin}/robots.txt`)
@@ -133,6 +172,8 @@ async function main() {
   const missing = await get(`${origin}/produits/seo-check-inexistant`)
   if (missing.status !== 404) fail(`slug inconnu : statut ${missing.status} au lieu de 404`)
   console.log(`Slug inconnu : ${missing.status}`)
+
+  await checkCatalogue()
 
   if (problems.length) {
     console.log(`\n${problems.length} problème(s) :`)

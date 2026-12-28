@@ -1,6 +1,10 @@
-import Link from 'next/link'
-
-/** Pagination serveur (T7) : liens réels, état courant annoncé, filtres conservés. */
+/**
+ * Pagination serveur (T7) : liens réels, état courant annoncé, filtres conservés.
+ *
+ * Liens HTML natifs (navigation complète), pas `next/link` : `/catalogue?page=n` est réécrit par le
+ * proxy vers la route interne du catalogue. Le routeur client de Next.js suppose qu'une réécriture ne
+ * dépend pas des paramètres d'URL et réafficherait la page statique `/catalogue` déjà chargée.
+ */
 export function Pagination({
   page,
   totalPages,
@@ -20,9 +24,9 @@ export function Pagination({
       <ul className="flex flex-wrap items-center justify-center gap-4">
         {page > 1 && (
           <li>
-            <Link href={hrefFor(page - 1)} className={`${item} hover:bg-surface-alt`}>
+            <a href={hrefFor(page - 1)} className={`${item} hover:bg-surface-alt`}>
               Précédent
-            </Link>
+            </a>
           </li>
         )}
         {pages.map((p, index) => (
@@ -34,18 +38,18 @@ export function Pagination({
                 {p}
               </span>
             ) : (
-              <Link href={hrefFor(p)} className={`${item} hover:bg-surface-alt`}>
+              <a href={hrefFor(p)} className={`${item} hover:bg-surface-alt`}>
                 <span className="sr-only">Page </span>
                 {p}
-              </Link>
+              </a>
             )}
           </li>
         ))}
         {page < totalPages && (
           <li>
-            <Link href={hrefFor(page + 1)} className={`${item} hover:bg-surface-alt`}>
+            <a href={hrefFor(page + 1)} className={`${item} hover:bg-surface-alt`}>
               Suivant
-            </Link>
+            </a>
           </li>
         )}
       </ul>

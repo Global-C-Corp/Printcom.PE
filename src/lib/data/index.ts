@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from 'next/cache'
 import { getPayload, type Where } from 'payload'
 
 import { collectionTag, documentTag } from '../cache-tags'
+import type { CatalogueQuery } from '../catalogue-query.ts'
 import { toImage, type ConfigImage } from '../configurator/index.ts'
 import type { TechnicalDetail, TechnicalTerm } from '../product/technical.ts'
 import { LEGAL_PAGES, type LegalPageKey } from '../legal'
@@ -225,14 +226,8 @@ export async function getCatalogueFacets(): Promise<CatalogueFacets> {
 
 export const CATALOGUE_PAGE_SIZE = 24
 
-export type CatalogueQuery = {
-  q: string
-  famille: string
-  supports: string[]
-  finitions: string[]
-  usages: string[]
-  page: number
-}
+/** Requête du catalogue : définie dans un module pur, partagé avec le proxy (src/lib/catalogue-query.ts). */
+export type { CatalogueQuery }
 
 export type CataloguePage = { cards: Card[]; page: number; totalPages: number; totalDocs: number }
 
