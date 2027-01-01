@@ -70,7 +70,7 @@
   --container-reading: 760px;
   --container-standard: 980px;
   --container-wide: 1200px;
-  --container-ultra: 1440px;
+  --container-ultra: 90vw;
 
   /* Ratio des photographies produits de Product Discovery V3. */
   --aspect-photo: 4 / 3;
