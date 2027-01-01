@@ -73,7 +73,7 @@
   --radius-lg: 18px;
   --radius-xl: 24px;
   --radius-2xl: 32px;
-  --radius-full: 9999px;
+  /*--radius-full: 9999px;*/
 
   /* Typographie T11 (px) ; interlignes 1.47 corps, 1.14 titre, 1.05 display. */
   --text-*: initial;
